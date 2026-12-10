@@ -20,6 +20,16 @@ WEIGHT_PRED_RATIO = 0.85 # decay ratio: predecessor
 WEIGHT_SUCC_RATIO = 0.85  # decay ratio: successor
 GRAPH_PRED_DEPTH = 5   # graph depth: predecessor
 GRAPH_SUCC_DEPTH = 5   # graph depth: successor
+
+# Environment overrides (unset => original behaviour):
+#   VD_USE_WEIGHT, VD_PRED_DEPTH, VD_SUCC_DEPTH, VD_PRED_RATIO, VD_SUCC_RATIO, VD_WFG_DIR
+# If any of the four depth/ratio variables is set, /tmp/weight is ignored by load_weight().
+_VD_PARAM_ENVS = ('VD_PRED_DEPTH', 'VD_SUCC_DEPTH', 'VD_PRED_RATIO', 'VD_SUCC_RATIO')
+if os.environ.get('VD_USE_WEIGHT') is not None:
+	USE_WEIGHT = int(os.environ['VD_USE_WEIGHT'])
+
+# Directory where code2graph.py stores WFGs
+WFG_DIR = os.environ.get('VD_WFG_DIR', '../data/wfgs/')
 # ------------------------------ #
 
 
@@ -74,6 +84,13 @@ def load_weight():
 	global WEIGHT_SUCC_RATIO
 	global GRAPH_PRED_DEPTH
 	global GRAPH_SUCC_DEPTH
+	if any(os.environ.get(k) is not None for k in _VD_PARAM_ENVS):
+		# Env vars take over; unset ones keep the defaults above. /tmp/weight is not read.
+		if os.environ.get('VD_PRED_DEPTH') is not None: GRAPH_PRED_DEPTH = int(os.environ['VD_PRED_DEPTH'])
+		if os.environ.get('VD_SUCC_DEPTH') is not None: GRAPH_SUCC_DEPTH = int(os.environ['VD_SUCC_DEPTH'])
+		if os.environ.get('VD_PRED_RATIO') is not None: WEIGHT_PRED_RATIO = float(os.environ['VD_PRED_RATIO'])
+		if os.environ.get('VD_SUCC_RATIO') is not None: WEIGHT_SUCC_RATIO = float(os.environ['VD_SUCC_RATIO'])
+		return WEIGHT_PRED_RATIO, WEIGHT_SUCC_RATIO, GRAPH_PRED_DEPTH, GRAPH_SUCC_DEPTH
 	if not os.path.exists(weight_path): return WEIGHT_PRED_RATIO, WEIGHT_SUCC_RATIO, GRAPH_PRED_DEPTH, GRAPH_SUCC_DEPTH
 	with open(weight_path, 'r') as fd:
 		ret= eval(fd.read())

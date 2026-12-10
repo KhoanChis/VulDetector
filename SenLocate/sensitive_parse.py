@@ -11,10 +11,17 @@
 # Contact: cuilei@iie.ac.cn
 # =================================================================================
 
+import os
 import sys
 
 #global keywords
 keywords = ["memcpy", "strcpy", "read", "free", "buf" ] #NOTE: Define your own keywords here
+
+# VD_KEYWORDS: path to a file with one keyword per line (blank lines and '#' lines ignored).
+# Unset => the original 5 keywords. A missing file is an error (no silent fallback).
+if os.environ.get('VD_KEYWORDS'):
+	with open(os.environ['VD_KEYWORDS'], 'r') as _fd:
+		keywords = [l.strip() for l in _fd if l.strip() and not l.strip().startswith('#')]
 
 def contain_keywords(string):
 	global keywords

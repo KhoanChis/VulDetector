@@ -444,6 +444,7 @@ def code2wfg(src_cfg_path, cfg_data, src_code_file, line_no=-1):
 # Generate a set of WFGs for a function
 def code2graph(src_cfg_path, src_code_file, line_no=-1):
 	config.WEIGHT_PRED_RATIO, config.WEIGHT_SUCC_RATIO, config.GRAPH_PRED_DEPTH, config.GRAPH_SUCC_DEPTH  = config.load_weight() 
+	if not os.path.isdir(config.WFG_DIR): os.makedirs(config.WFG_DIR) # VD_WFG_DIR may not exist yet
 	cfg_data=cfg_dump(src_cfg_path)
 	cfg_file = None 
 	cfg_node_cnt = 0
@@ -452,7 +453,7 @@ def code2graph(src_cfg_path, src_code_file, line_no=-1):
 	if src_code_file == 'no':  
 		wfg = code2wfg(src_cfg_path, cfg_data, 'None', -1)
 		# save wfg to /tmp
-		wfg_file = os.path.join('../data/wfgs/', src_cfg_path.split('/')[-1]+'_-1')
+		wfg_file = os.path.join(config.WFG_DIR, src_cfg_path.split('/')[-1]+'_-1')
 		store_wfg(wfg, wfg_file)
 		return [wfg]
 
@@ -481,7 +482,7 @@ def code2graph(src_cfg_path, src_code_file, line_no=-1):
 		wfg = code2wfg(src_cfg_path, cfg_data, src_code_file, sen_line)
 		#print len(wfg.nodes())
 
-		wfg_file = os.path.join('../data/wfgs/', src_cfg_path.split('/')[-1]+"_"+str(sen_line))
+		wfg_file = os.path.join(config.WFG_DIR, src_cfg_path.split('/')[-1]+"_"+str(sen_line))
 		store_wfg(wfg, wfg_file)
 
 		if DUMP_GRAPH: dump_graph(wfg)

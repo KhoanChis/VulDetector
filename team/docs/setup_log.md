@@ -70,3 +70,54 @@ Files: `config.py`, `WFGParse/code2graph.py`, `SenLocate/sensitive_parse.py`.
   `node_dicts[id]['weight']`); fixed the check script, not the code.
 - First keyword test used `free`/`memcpy`, which gave the same lines as the default; redone with `OPENSSL`.
 - Temp files left outside repo: /tmp/wfgtest/, /tmp/kw_free.txt (owner to decide).
+
+## A2: team/scripts/extract_version.sh written (2026-12-11, not yet run)
+- Usage: `extract_version.sh <ver> [jobs=2]`; work dir `~/vd_work/<ver>` (outside repo, override with `VD_WORK`).
+- Steps timed into `team/results/timing.csv` (`version,step,seconds,note`; columns chosen by A, not part of the C contract):
+  download, config, build, extract_cfg, extract_func. Finished steps leave `.done_<step>` markers; re-run skips them, `FORCE=1` redoes.
+- Design choices to verify on the first real run (1.0.2):
+  - OpenSSL's Makefile hard-codes `CC= gcc`, so the build runs `scan-build ... sh -c 'make -j2 CC="$CC"'` to force the analyzer wrapper.
+    If `cfg_desc.log` has no `(ENTRY)]`, the script fails with the head of the log (trap 8).
+  - `extract_func.py` runs with cwd=`$VD_WORK/<ver>` so its scratch `test.log` does not collide; output names use the file basename only (as in the author's samples), so same-named .c files in different dirs may collide.
+  - `scan-build -o` sends reports to the work dir instead of /tmp.
+- Checked so far: `bash -n` OK, usage message OK. No download or build executed.
+
+### A2: 1.0.2 first run was invalid -> build changed from make -j2 to make -j1 (2026-12-11)
+- Symptom: `extract_cfg_desc.py` produced only 642 CFG files while `cfg_desc.log` had 6646 `(ENTRY)]`; the script printed
+  `>>>>>>>>>>> 1096090 1092615` and called `exit(0)`, so `extract_version.sh` reported success.
+- Cause: `scan-build ... make -j2` runs two clang processes that write CFG dumps to the same stderr file; their lines interleave
+  (e.g. near cfg_desc.log:1092616 a `seed.c` CFG is mixed with `tls1_P_hash` of `t1_enc.c`, and an extra `[B61 (ENTRY)]` appears inside it).
+  The extractor assumes one CFG after another, so it aborts.
+- Fix: build uses `make -j1` (CLAUDE.md said -j2; changed with owner's approval). Cost: -j2 build took 266.6 s, -j1 is slower but still minutes.
+- Other fixes in the same change: `export LC_ALL=C` (vi_VN locale wrote `10,0` into timing.csv; old rows corrected by hand and the two
+  invalid rows annotated); `extract_cfg` now compares CFG file count with the `(ENTRY)]` count and fails (exit 1) on mismatch;
+  `FORCE` accepts a step list (`FORCE=build,extract_cfg`).
+- The first run's log is kept as team/results/logs/1.0.2.j2.log. extract_func output (6204 files, 1352.1 s) was kept.
+
+### A2: 1.0.2 extract_cfg check and name collisions (2026-12-11)
+- Same source tree (OpenSSL_1_0_2), same scan-build: `make -j2` gave 6646 `(ENTRY)]` (interleaved, corrupted log), `make -j1` gave 6850.
+  The -j1 number is the valid one; the -j2 log was interleaved so some CFGs were damaged or merged.
+- `extract_cfg_desc.py` now has a team copy (`team/scripts/extract_cfg_desc.py`; original untouched). It counts
+  `n_read`, `n_skip_h` (CFG of functions defined in .h files, original skips them), `n_overwrite` (same `<file>#<func>` written twice)
+  and passes when `n_read == ENTRY` and `files == n_read - n_skip_h - n_overwrite`; otherwise exit 1.
+  Result 1.0.2: `CHECK ENTRY=6850 n_read=6850 n_skip_h=845 n_overwrite=17 expected_files=5988 files=5988 -> PASS`.
+- Naming is unchanged. Collisions are written to `team/results/logs/<ver>_cfg_collisions.txt`.
+  1.0.2: 4 colliding names, all with EMPTY function name (`cryptlib.c#`, `ssl_lib.c#`, `ssl_sess.c#`, `ui_lib.c#`). They are
+  functions that return a function pointer, e.g. `void (*CRYPTO_get_locking_callback())(int, int, const char *, int)`;
+  the extractor's regex `\w*\(` matches the `(` of `(*name` and yields an empty name, so these CFGs overwrite each other
+  (17 CFGs lost, only the last of each name stays). The file-level `candidate_src` column lists same-basename files under the source root.
+- **Rule for B2:** exclude any CVE whose function is in the collision list of ANY version (`<ver>_cfg_collisions.txt`),
+  and also any CVE whose function returns a function pointer (same extraction bug, even if the collision shows only in another version).
+- Related, not collisions: 845 CFGs of header-defined functions are skipped by design (original code only handles `.c`).
+
+### Session summary 2026-12-11 (A2, version 1.0.2)
+Done: `team/scripts/extract_version.sh <ver>` (download, config, build, extract_cfg, extract_func; each step timed into `team/results/timing.csv`,
+markers `~/vd_work/<ver>/.done_<step>`, `FORCE=<steps>` to redo); `team/scripts/extract_cfg_desc.py` (team copy with counts + collision report).
+1.0.2 result: cfg 5988 files, func 6204 files, check PASS, build -j1 470.5 s, extract_func 1352.1 s.
+Errors and fixes (details in the sections above):
+1. `make -j2` interleaved stderr -> extractor aborted at 642/6646 CFGs yet reported success -> `make -j1` (6850 ENTRY), count check added.
+2. vi_VN locale wrote decimal commas into timing.csv -> `export LC_ALL=C`, old rows fixed by hand.
+3. Check "files == ENTRY" was wrong by design (845 header functions, 17 overwrites) -> counts n_read/n_skip_h/n_overwrite.
+4. 17 overwrites = functions returning a function pointer (empty name from regex) -> collision list + B2 exclusion rule (also excludes such functions).
+5. Stale `.done_extract_cfg` marker from the invalid run removed by hand.
+Not done: the other 6 versions (1.0.0 1.0.0c 1.0.1 1.0.1a 1.0.1i 1.0.1s), A3-A6.

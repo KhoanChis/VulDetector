@@ -227,6 +227,9 @@ def get_cfg(src_path, cfg_data, src_file='None', root_line = -1):
 		reserved_lines = {}
 	else:
 		# Sliced lines need reserved
+		# VD_FIX_SLICING=1: slicing() expects a line number relative to the function file
+		if os.environ.get('VD_FIX_SLICING') == '1':
+			root_line = root_line - get_start_line(src_file) + 1
 		reserved_lines = slicing(src_file, root_line) 
 	if DEBUG: end_t = time.time() 
 	if DEBUG: print 'slicing time, ', end_t - start_t 

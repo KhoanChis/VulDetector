@@ -1,5 +1,14 @@
 # VulDetector
 
+## Original Project
+* Based on VulDetector by Lei Cui.
+* Original Repository: https://github.com/leontsui1987/VulDetector
+* Original License: GNU GPL-3.0
+
+## Modifications
+
+* This repository contains modifications and extensions developed for an academic project.
+
 ## Description
 * VulDetector is a static-analysis tool to detect C/C++ vulnerabilities based on graph comparison at the granularity of function. At the key of VulDetector is a weighted feature graph (WFG) model which characterizes function with a small yet semantically rich graph. It first pinpoints vulnerability-sensitive keywords to slice the control flow graph of a function, thereby reducing the graph size without compromising security-related semantics. Then, each sliced subgraph is characterized using WFG, which provides both syntactic and semantic features in varying degrees of security. Here we provide the key modules on WFG generation and comparison. 
 * Please refer our [paper](https://ieeexplore.ieee.org/document/9309254) for more details. 

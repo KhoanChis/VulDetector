@@ -121,3 +121,66 @@ Errors and fixes (details in the sections above):
 4. 17 overwrites = functions returning a function pointer (empty name from regex) -> collision list + B2 exclusion rule (also excludes such functions).
 5. Stale `.done_extract_cfg` marker from the invalid run removed by hand.
 Not done: the other 6 versions (1.0.0 1.0.0c 1.0.1 1.0.1a 1.0.1i 1.0.1s), A3-A6.
+
+### A2: all 7 versions extracted (2026-12-11)
+Run: `team/scripts/run_all_versions.sh 1.0.1a 1.0.0 1.0.0c 1.0.1 1.0.1i 1.0.1s` in tmux `cfg_all` (sequential, `make -j1`),
+log `team/results/logs/a2_all.log`, table `team/results/logs/a2_summary.txt`. Counts below are re-measured from disk.
+
+| version | check | ENTRY | cfg files | func files | collision names | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1.0.1a | PASS | 6387 | 5584 | 5795 | 4 | 1390 |
+| 1.0.0  | PASS | 6118 | 5299 | 5543 | 4 | 1295 |
+| 1.0.0c | PASS | 6120 | 5301 | 5546 | 4 | 1306 |
+| 1.0.1  | PASS | 6387 | 5584 | 5795 | 4 | 4541 (stall) |
+| 1.0.1i | PASS | 6410 | 5607 | 5781 | 4 | 1382 |
+| 1.0.1s | PASS | 6470 | 5583 | 5794 | 4 | 3965 (stall) |
+| 1.0.2  | PASS | 6850 | 5988 | 6204 | 4 | (run separately, see timing.csv) |
+
+Not an error: 1.0.1 and 1.0.1a have identical ENTRY/cfg/func counts but are different sources.
+Different tarball sha256 (1.0.1: 99e94d27...c913b6, 1.0.1a: 1d1f9b90...e7efd), 30 `.c/.h` files differ (`diff -rq` on fresh untars),
+and `asn1_d2i_read_bio` differs (CVE-2012-2110: `int` -> `size_t`, overflow checks; `CHANGES` of 1.0.1a confirms).
+1.0.1a only changes function bodies, no function is added or removed, so the counts coincide. After normalizing `0x...` addresses,
+323 of 5584 CFG files and 42 of 5795 func files (compared ignoring the `#<line>` suffix) differ between the two.
+
+### A2: VM stall in two steps -> timings invalid (2026-12-11)
+Two steps took far longer than the same step in sibling versions; the output is fine (check PASS), only the time is wrong.
+
+| row in timing.csv | seconds | same step in 1.0.1a / 1.0.1i | excess |
+|---|---|---|---|
+| `1.0.1,build` | 3535.4 | 388.8 / 389.3 | ~3147 |
+| `1.0.1s,extract_func` | 3567.2 | 995.5 / 986.7 | ~2572 |
+
+Evidence (each step has exactly ONE stall, the rest runs at normal speed):
+1. **mtime gaps.** 1.0.1 build: the only gap >60 s between consecutive `.o` mtimes is 3151 s, from `rsa_err.o` (03:39:51) to `rsa_pk1.o` (04:32:22);
+   the rest of the build took ~5 min. `rsa_pk1.c` is not among the 30 files that differ from 1.0.1a, and 1.0.1a compiled it normally.
+   1.0.1s extract_func: the only gap >60 s between output file mtimes is 2455 s, ending 06:13:43.
+2. **Journal silence.** Gaps between consecutive journal entries: 03:36:11 -> 04:43:31 (4040 s) and 05:28:42 -> 06:13:42 (2700 s);
+   idle gaps elsewhere are 400-900 s.
+3. **Catch-up timer.** The second gap ends at 06:13:42 with `Starting Refresh fwupd metadata and update motd...` (a systemd timer that was due while
+   the VM was not running and fires immediately on resume). For the first gap this is less clean: the stall ends 04:32:22 but the next journal entry is 04:43:31.
+4. **No memory pressure.** `dmesg`/`journalctl`: no `oom`/`killed process`; the `make_stdout`, `extract_cfg`, `extract_func` logs of 1.0.1a, 1.0.1, 1.0.1s have
+   0 lines matching `killed|cannot allocate|out of memory|segmentation|terminated`; swap used 4.5 MB of 2 GB.
+
+Hypothesis (not proven): the host paused or froze the VM. Not rerun (owner decision); the two rows in `timing.csv` carry the note `VM stall (xem setup_log)`.
+
+**Representative numbers for E4 (same size sources, 1.0.1 family):**
+- build `-j1`: 388.8 s (1.0.1a), 389.3 s (1.0.1i)
+- extract_func: 995.5 s (1.0.1a), 986.7 s (1.0.1i)
+
+**Rule for A5:** report the **median** per step over `timing.csv` rows, **excluding every row whose note contains `stall`** and the rows
+marked INVALID or FAILED (the `make -j2` run and the first `extract_cfg` of 1.0.2). Report the number of rows used. Compare only the ratio with
+Tables VI-VII of the paper (different hardware).
+Check of the rule on the current `timing.csv` (python3, `statistics.median`): build n=6 median 389.05 s; extract_cfg n=7 median 1.9 s; extract_func n=6 median 991.1 s.
+
+### Session summary 2026-12-11 (A2, remaining 6 versions)
+Done:
+- `team/scripts/run_all_versions.sh <ver>...`: runs `extract_version.sh` per version sequentially (`make -j1`), keeps going after a FAILED version,
+  prints a table re-measured from disk (`team/results/logs/a2_summary.txt`). Run in tmux `cfg_all` for 1.0.1a 1.0.0 1.0.0c 1.0.1 1.0.1i 1.0.1s: all PASS.
+- Disk check before the run: `/dev/sda5` 30 GB free for about 2 GB needed.
+- Verified that 1.0.1 and 1.0.1a (equal counts) are different sources (sha256, `diff -rq`, `asn1_d2i_read_bio`, CHANGES). Details above.
+Errors and fixes:
+1. Two timings invalid because of a VM stall (`1.0.1,build` 3535.4 s; `1.0.1s,extract_func` 3567.2 s). Output is correct (check PASS), so no rerun;
+   rows noted `VM stall (xem setup_log)`; A5 reports the median without them (rule above).
+2. Equal ENTRY/cfg/func counts for 1.0.1 and 1.0.1a looked like a duplicate download; it was a coincidence (1.0.1a changes bodies only). No fix needed.
+Known small flaw (not fixed): in `run_all_versions.sh` the ENTRY count prints `0` followed by `NA` if a log exists but has no ENTRY (`grep -c` exits 1 and `|| echo NA` also runs); such a version is FAIL anyway.
+Not done: A3-A6; A2 condition "every (CVE, version) pair has CFG + func" waits for B2 (`dataset.csv`).

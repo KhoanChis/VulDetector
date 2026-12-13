@@ -184,3 +184,36 @@ Errors and fixes:
 2. Equal ENTRY/cfg/func counts for 1.0.1 and 1.0.1a looked like a duplicate download; it was a coincidence (1.0.1a changes bodies only). No fix needed.
 Known small flaw (not fixed): in `run_all_versions.sh` the ENTRY count prints `0` followed by `NA` if a log exists but has no ENTRY (`grep -c` exits 1 and `|| echo NA` also runs); such a version is FAIL anyway.
 Not done: A3-A6; A2 condition "every (CVE, version) pair has CFG + func" waits for B2 (`dataset.csv`).
+
+## C — C1 trên Windows
+
+- Giữ giao diện CLI và schema hiện có. Bổ sung kiểm tra tiêu đề CSV trùng,
+  đọc CSV ở chế độ nghiêm ngặt và so sánh F1 bằng phân số khi chọn ngưỡng.
+- Ghi đủ hai CSV vào thư mục tạm trước khi thay thế từng file đầu ra.
+  Mỗi lần thay thế là nguyên tử ở mức file.
+- Kiểm thử bằng Python 3.14.3 qua `py -B -m unittest discover -s team/scripts/tests -v`.
+  Bộ kiểm thử có đáp án tính tay, 150 cặp tổng hợp, trường hợp CSV lỗi,
+  và kiểm tra chạy lại với thứ tự dòng thay đổi.
+- Lần chạy với CSV chính thức còn chờ đầu vào của A và B.
+
+## C — C2 trên Windows
+
+- Máy có Python, Java và Pygments. PMD CPD chưa có sẵn trên PATH. Bản hiện tại
+  dùng phương án dự phòng Pygments và `SequenceMatcher(autojunk=False)`.
+  Khi trình bày kết quả, gọi phương pháp này là token baseline.
+- Script mặc định đọc `team/data/dataset.csv`, `team/data/labels.csv` và
+  `team/data/vuln/<CVE>/{V.c,P.c}`. Mỗi hàm kiểm thử nằm trong
+  `team/data/func/<version>/` theo tên `<basename>#<size>#<function>#<line>.c`,
+  `<function>.c` hoặc `<src_file>/<function>.c`. Nếu thiếu tệp hoặc có nhiều
+  ứng viên, script dừng và báo cặp xảy ra lỗi.
+- Chạy C2 bằng `py team/scripts/baselines/token_sim.py` trên Windows hoặc
+  `python3 team/scripts/baselines/token_sim.py` trên Linux. Hai hệ điều hành
+  cần có Pygments trong môi trường Python đang dùng. Có thể chỉ định
+  `--data-dir` và `--scores`.
+- C2 tính điểm cho các cặp có `t_present=1`, kể cả cặp có nhãn `NA`.
+  C1 loại nhãn `NA` khi chấm. Trường `n_wfg_t` để trống vì C2 không sinh WFG.
+- Chạy C2 sau khi A ghi xong scores.csv để tránh hai tiến trình cùng sửa CSV.
+  C2 giữ các dòng của phương pháp khác và thay nhóm `method=token` sau khi
+  tính thành công toàn bộ điểm.
+- Kiểm thử trên hàm C tự tạo đạt yêu cầu và C1 đọc được CSV đầu ra. Lệnh
+  `py -B -m unittest discover -s team/scripts/tests -v` cho kết quả 10/10.

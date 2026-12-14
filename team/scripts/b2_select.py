@@ -132,6 +132,14 @@ FIRST5 = ["CVE-2015-1792", "CVE-2015-0205", "CVE-2014-3567", "CVE-2015-3194", "C
 # 5th = smallest diff(V,parent) left outside the first 4 (owner rule): three CVEs have diff 0 (3511, 0221, 3470);
 # tie broken by the shortest function (len_v 125 / 401 / 709) -> CVE-2014-0221. CVE-2015-1789 stays in the dataset.
 N_SELECT = 25
+# CVE removed after the A3 check (check_vp.py): the removed line of the patch is not in V, because an earlier
+# commit (before the fix) renamed ASN1_INTEGER_free -> ASN1_STRING_clear_free, so P differs from V by more than the fix.
+# Picked together with the other 24 first (so the selection of the 24 does not shift), then removed: dataset has 24 rows.
+A3_EXCLUDE = {
+    "CVE-2016-0705": "A3: dòng R không có trong V do đổi tên hàm trước bản vá "
+                     "(1.0.1a dùng ASN1_INTEGER_free(privkey), commit trước bản vá đổi thành ASN1_STRING_clear_free); "
+                     "check_vp.py: R 5/6, P khác V nhiều hơn bản vá; còn 24 CVE",
+}
 
 
 def pick_cwe(cwe_field):
@@ -145,7 +153,7 @@ def pick_cwe(cwe_field):
 def select_and_write(rows):
     """Selection rule (fixed before looking at any score): from the eligible CVEs drop those whose function is
     missing a CFG in some test version (compiled out), then drop the largest diff(V, parent) until N_SELECT remain."""
-    elig = [r for r in rows if r["decision"] == "ĐỦ ĐIỀU KIỆN"]
+    elig = [r for r in rows if r["decision"] == "ĐỦ ĐIỀU KIỆN" or r["cve"] in A3_EXCLUDE]
     dropped = []
     for r in list(elig):
         if r["missing_in_test"]:
@@ -155,6 +163,10 @@ def select_and_write(rows):
     for r in elig[N_SELECT:]:
         dropped.append((r["cve"], "bỏ khỏi 25: diff(V,parent)=%s lớn nhất" % r["diff_v_parent"]))
     chosen = elig[:N_SELECT]
+    for c in A3_EXCLUDE:
+        if any(r["cve"] == c for r in chosen):
+            dropped.append((c, "bỏ sau A3: " + A3_EXCLUDE[c]))
+    chosen = [r for r in chosen if r["cve"] not in A3_EXCLUDE]
     ids = [r["cve"] for r in chosen]
     assert all(c in ids for c in FIRST5), "FIRST5 not all in selection"
     order = FIRST5 + sorted([c for c in ids if c not in FIRST5], key=lambda c: int(next(r for r in chosen if r["cve"] == c)["diff_v_parent"]))
@@ -174,16 +186,19 @@ def select_and_write(rows):
                 note.append("cwe_nvd=%s" % r["cwe"])
             if c == "CVE-2014-3567":
                 note.append("backup=CVE-2016-6302 (same function tls_decrypt_ticket)")
+            if c == "CVE-2016-2178":
+                note.append("B6 candidate (hypothesis written 2026-12-14 before any score): net change V->P is ONE added line "
+                            "(BN_set_flags(&kq, BN_FLG_CONSTTIME), check_vp.py), so expect sim_v ~ sim_p, i.e. a likely false positive/negative")
             if r["fnote"]:
                 note.append("fix_commit by hand: " + r["fnote"])
             w.writerow([c, pick_cwe(r["cwe"]), r["src_file"], r["function"], r["fix_commit"], FIX_BRANCH,
                         r["fixed_in"], "; ".join(note)])
     n = sum(1 for _ in csv.DictReader(open(out, encoding="utf-8")))
-    if n != N_SELECT:
-        print("FAIL: dataset rows %d != %d" % (n, N_SELECT), file=sys.stderr)
+    if n != N_SELECT - len(A3_EXCLUDE):
+        print("FAIL: dataset rows %d != %d" % (n, N_SELECT - len(A3_EXCLUDE)), file=sys.stderr)
         sys.exit(1)
     print("\nwrote %s (%d rows)" % (out, n))
-    print("dropped from the 25:", *dropped, sep="\n  ")
+    print("dropped from the 25 (and after A3):", *dropped, sep="\n  ")
     from collections import Counter
     print("CWE spread:", dict(Counter(pick_cwe(by[c]["cwe"]) for c in order)))
 
@@ -259,6 +274,10 @@ def main():
     for r in rows:
         if r["cve"] == "CVE-2016-6302":
             r["decision"], r["reason"] = "DỰ PHÒNG", "trùng hàm tls_decrypt_ticket với CVE-2014-3567 (giữ CVE-2014-3567)"
+
+    for r in rows:
+        if r["cve"] in A3_EXCLUDE:
+            r["decision"], r["reason"] = "LOẠI", A3_EXCLUDE[r["cve"]]
 
     cols = ["cve", "cwe", "src_file", "function", "fix_commit", "fixed_in", "len_v", "n_present", "present",
             "missing_in_test", "diff_v_parent", "diff_parent_p", "same_file_as_collision", "decision", "reason", "fnote"]

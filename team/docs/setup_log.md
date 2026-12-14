@@ -184,3 +184,44 @@ Errors and fixes:
 2. Equal ENTRY/cfg/func counts for 1.0.1 and 1.0.1a looked like a duplicate download; it was a coincidence (1.0.1a changes bodies only). No fix needed.
 Known small flaw (not fixed): in `run_all_versions.sh` the ENTRY count prints `0` followed by `NA` if a log exists but has no ENTRY (`grep -c` exits 1 and `|| echo NA` also runs); such a version is FAIL anyway.
 Not done: A3-A6; A2 condition "every (CVE, version) pair has CFG + func" waits for B2 (`dataset.csv`).
+
+### Session 2026-12-14 (B1, candidates.csv)
+Commands and sources:
+- `git clone https://github.com/openssl/openssl.git ~/openssl-git` (41974 commits; `origin/OpenSSL_1_0_1-stable` = 4675a56a3c, tags `OpenSSL_1_0_1a`..`u` present).
+- CVE list: official page https://openssl-library.org/news/vulnerabilities-1.0.1/ (accessed 2026-12-14; `openssl.org/news/vulnerabilities.html` returns the same all-versions page). 78 entries parsed.
+  Kept the 75 whose 1.0.1 range contains 1.0.1a. Dropped 3: CVE-2015-1793 (from 1.0.1n), CVE-2014-3569 (from 1.0.1j), CVE-2012-2110 (before 1.0.1a).
+  The page gives "Severity: None" for old CVEs; written as `?`. The page carries no CWE; column `cwe` is `?` (to fill from NVD with a cited source).
+- `python3 -I team/scripts/b1_candidates.py --html <saved page> --repo ~/openssl-git --out team/data/candidates.csv --out-funcs team/data/candidates_funcs.csv --access-date 2026-12-14`
+  - `git log --all -i --grep=<CVE>`, keep commits reachable from `origin/OpenSSL_1_0_1-stable` (not `--contains`, which was too slow).
+  - Changed functions: own brace-depth C parser on old and new file, mapped from `git diff -U0` hunks (no ctags on the VM). Handles `#if/#else/#endif` (both branches scanned, depth reset at `#else`).
+    Test: parses all 891 `.c` files of 1.0.1a with balanced braces (24 unnamed functions, written `?`). Cross-checked CVE-2016-6306 and CVE-2016-0799 against git's own hunk headers.
+  - "Test file" = under `test/` or a name containing `test` (e.g. `ssl/heartbeat_test.c`); such files go to `other_files`, not counted.
+  - `fix_commit` is filled only when exactly one 1_0_1 commit changes C source; with several it is `?` and the list is in `commits_1_0_1`. Nothing guessed.
+  - Self-check: rows = kept CVEs (75), every row has the same number of columns, else exit 1.
+Errors and fixes:
+1. First parser run: `ssl/s3_clnt.c` unbalanced (ifdef branches both opened a brace). Fix: reset depth at `#else`, take the end state of the first branch at `#endif`.
+2. First run counted `ssl/heartbeat_test.c` as source (CVE-2014-0160 got 2 commits, 20 functions, `fixed_in_git` 1.0.1h). Fix: the test-file rule above.
+3. `mkdir team/data/web` was refused by a deny rule; not worked around. The saved HTML stays in the session scratchpad only.
+
+### Session 2026-12-14 (B1, filter by CLAUDE.md criteria)
+- CWE: `team/scripts/b1_fetch_cwe.py` calls NVD API 2.0 (`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=<CVE>`, accessed 2026-12-14, 7 s between requests)
+  -> `team/data/cwe_nvd.csv` (75 rows, source URL and NVD lastModified per row). `cwe` in `candidates.csv` = NVD primary CWE (`b1_candidates.py --cwe`).
+  NVD uses today's CWE ids (125, 787, 190...), not the old categories in the B1 list (119, 189, 399...); they are reported as NVD gives them.
+- Filter: `team/scripts/b1_filter.py` -> `team/data/b1_filter.csv` (75 rows, 31 GIỮ). Rules: has a 1_0_1 commit; n_functions == 1, or one function holds >= 80% of the changed
+  lines (80% is my operational reading of "chủ yếu một hàm", fixed before looking at results, shown per row); no asm file under `/asm/` changed; that function > 10 lines in 1.0.1a.
+- Error fixed: first version flagged `util/mkdef.pl` as asm (CVE-2014-3513, already rejected for other reasons). Now only `*/asm/*.pl|.s|.S`.
+
+### Session summary 2026-12-14 (B1)
+Done:
+- Clone `~/openssl-git`; CVE list from the official 1.0.1 page (78 entries -> 75 affect 1.0.1a); fix commits by `git log --all -i --grep` limited to `origin/OpenSSL_1_0_1-stable`;
+  changed functions by a own C parser; CWE from NVD; filter by the B1 criteria -> 31 kept. Details in the two B1 sections above.
+- Owner decisions: keep the 80% "one main function" threshold; do not search more for the 10 CVEs without a commit (reason text: "không tìm thấy bằng git log --grep", in `candidates.csv` note and `b1_filter.csv`).
+Errors and fixes (all):
+1. `ssl/s3_clnt.c` parsed as unbalanced braces (both `#if/#else` branches opened a brace) -> depth reset at `#else`; now 891/891 `.c` files of 1.0.1a balanced.
+2. `ssl/heartbeat_test.c` counted as source (CVE-2014-0160 got 2 commits, wrong `fixed_in_git`) -> files with `test` in the name or under `test/` are excluded.
+3. `util/mkdef.pl` flagged as asm -> only `*/asm/*.pl|.s|.S` count as asm.
+4. `mkdir team/data/web` refused by a deny rule -> not worked around; HTML kept in the scratchpad only.
+5. `git branch -r --contains` per commit too slow (> 2 min) -> use `git rev-list origin/OpenSSL_1_0_1-stable` once.
+Limits to report: grep by CVE id misses commits that do not name the CVE; parser does not name functions returning function pointers (written `?`, none occurred in the 75); `fixed_in` differs between git and web for
+CVE-2016-2108 and CVE-2014-0224 (flagged `MISMATCH`); NVD CWE ids are the current ones (125, 787, 190...), not the old categories of the B1 list.
+Not done: B2-B6, A3-A6; the 31 kept CVEs have not been through the B2 exclusion rule.

@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-14, end of A3 session)
+# Progress (updated 2026-12-14, end of B3 session)
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -41,17 +41,23 @@
   - Manual check of 3 CVE (2015-1792, 2014-0221, 2015-0205): P differs from V exactly at the fix; 2015-0205 also differs at `516 -> SSL3_RT_MAX_PLAIN_LENGTH` (an earlier commit, not the fix).
   - CVE-2016-2178: net change V->P is one added line; hypothesis (written before any score) sim_v ~ sim_p, candidate for B6 (also in `note` of `dataset.csv`).
 
+- B3 (2026-12-14): `team/scripts/label.py` -> `team/data/labels.csv` (144 rows = 24 CVE x 6 versions; columns unchanged) + `results/labels_detail.csv` (adds `tier`, state counts, reason). Rule v3 (hybrid), details and history in `docs/labeling_notes.md`.
+  - Result: 5 absent; 139 present pairs -> label 1: 102, 0: 29, NA: 8. Self-check T=V -> 1 and T=P -> 0 passes 24/24 (`python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv`, exit 0; stdout in `results/logs/b3_run_v3.txt`).
+  - v1 (substring) -> v3: exactly 11 rows changed (CVE-2014-3567 x5, CVE-2014-3470 x6, all NA -> 1/0); the 6 rows where v2 (count) had gone to NA are back to the v1 label. Evidence kept: `results/labels_v1_substring.csv`, `results/labels_v2_count.csv` (+ detail and log copies).
+  - Tier 1 (presence, lines on one side only) for 22 CVE (127 rows); tier 2 (counts) for CVE-2014-3567 and CVE-2014-3470 (12 rows), weaker: it assumes the rest of the function keeps the same occurrence count.
+- **LABEL RULE FROZEN (v3, 2026-12-14), before A4 and before `scores.csv` exists.** No rule or label changes after this, except through B4 (cross-check with C's blind labels). B3b hand labels are the only allowed edits (`how=manual`).
+
 ## Open
+- **B3b (hand labelling, next for B):** look at every tier-2 row (12) and every NA row (8) by hand (19 distinct rows; CVE-2014-3567 1.0.1i is in both), write the reason in `docs/labeling_notes.md`, set `how=manual`.
+- **B4 sample:** the 20% random sample (seed written down) is **in addition to** all 12 tier-2 rows and the 6 oscillating rows (CVE-2014-3511 1.0.0 and 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2; CVE-2014-3572 1.0.1i, which v1/v2 labelled differently). Export without the label column for C.
 - **A3 cleanup (blocked):** `rm -r team/data/vuln/CVE-2016-0705` was refused by a deny rule (not worked around). The directory is stale: nothing reads it (A4 and `check_vp.py` iterate `dataset.csv`). Owner deletes it by hand: `rm -r team/data/vuln/CVE-2016-0705`.
 - **A4** (next): `run_vd.py` -> `scores.csv`. Note for A4: P is compiled with the flags of its own tree (1.0.1n has no `-DTERMIO`), threat to validity.
-- **B3** `label.py`: use `team/scripts/vdnorm.py` (same normalisation as A3; do not write a second one). CVE-2016-2178: cumulative diff `d168705e11^..3681a4558c`. s2_srvr.c functions are not an issue (none left).
-  Substring matching cannot separate a short line from the longer line that contains it (e.g. `else if (c)` -> `if (c)`): see the subsumption rule in `check_vp.py`.
 - A2 condition (every present pair has CFG + func): checked on the 25 -> OK (145 pairs, 0 missing; 139 after dropping CVE-2016-0705). Mark A2 fully done when the owner agrees.
 - Backup CVE for the duplicate function: CVE-2016-6302 (same function as CVE-2014-3567). Dropped from the 25 by rule: 2015-3197, 2015-0293 (no CFG in 1.0.1s), 2015-1790, 2016-6304 (largest diff).
 - Near-threshold B1 rejects (70-79%): 2016-2181, 2014-3510, 2013-6450, 2015-3195, 2014-3571. Threshold kept at 80% by owner decision.
-- A5-A6: not started. B4-B6: not started.
+- A5-A6: not started. B4 (see sample rule above), B5, B6: not started.
 - The HTML of the OpenSSL page is only in the session scratchpad (a deny rule blocked `mkdir team/data/web`); re-download from the URL above if needed.
-- Owner commits the A2, B1, B2 and A3 files (list at the end of the A3 session; not `cfg/`, `func/`, logs).
+- Owner commits the A2, B1, B2 and A3 files (list at the end of the A3 session; not `cfg/`, `func/`, logs). B3 files to commit: see the end of the B3 session (`team/scripts/label.py`, `team/data/labels.csv`, `team/docs/labeling_notes.md`, `team/results/labels_*.csv`).
 
 ## Running in tmux
-- Nothing. `tmux ls` reports no server (the old `cfg_all` session is gone; A2 had finished).
+- Nothing. `tmux ls` reports no server (checked at the end of the B3 session; B3 ran in the foreground, each run under 2 minutes).

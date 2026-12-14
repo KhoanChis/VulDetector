@@ -321,3 +321,28 @@ Errors and fixes (all):
 5. `check_vp.py` typo (`a` instead of `s` in the subsumption test) -> fixed on the next run.
 6. **Blocked:** `rm -r team/data/vuln/CVE-2016-0705` refused by a deny rule -> not worked around; the stale directory is listed in `progress.md` for the owner to delete.
 Not done: A4-A6, B3-B6. Nothing is running in tmux (`tmux ls`: no server). `git status data/wfgs`: clean.
+
+## B3 – label.py, labels.csv (2026-12-14)
+Commands (all from `~/VulDetector/team`, python3, no install needed):
+- `python3 -I scripts/label.py` (v1 and v2 runs, while the rule was being fixed)
+- final: `python3 -I scripts/label.py --old results/labels_v1_substring.csv --old-detail results/labels_detail_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv > results/logs/b3_run_v3.txt` -> exit 0.
+
+What was built: `team/scripts/label.py` reuses `check_vp.py` (`fix_commits`, `changed_lines`: cumulative diff `<first_commit>^..<fix_commit>`), `vdnorm.py` (same normalisation as A3) and `b2_select.locate`
+(presence by git, cross-checked against `team/data/func/<ver>/`; the func file is the text that gets labelled). Output: `team/data/labels.csv` (144 rows, columns unchanged), `results/labels_detail.csv`
+(+ `tier`), `results/logs/b3_detail.txt`. Rule, history and limits: `docs/labeling_notes.md`.
+
+Errors and fixes (all):
+1. First run crashed: `CVE-2015-0286 1.0.0: present in git but no func file`. `extract_func` writes lower-case function names (`a_type.c#small#asn1_type_cmp#116.c` for `ASN1_TYPE_cmp`); the glob compared case-sensitively
+   -> compare with `.lower()` (`b2_select.has_files` already did this).
+2. **v1 rule (substring) failed the self-check for 2 CVE** (CVE-2014-3567, CVE-2014-3470; 12 rows NA, T=V and T=P both NA): their added lines (`EVP_CIPHER_CTX_cleanup(&ctx);`, `goto err;`...) already occur elsewhere in V,
+   so "A is not a substring of V" dropped them all. Stopped and asked; owner chose to count occurrences (as `check_vp.py` does).
+3. **v2 rule (count everywhere) moved 6 rows outside those 2 CVE to NA** (CVE-2014-3511 x2, CVE-2014-0195 x3, CVE-2014-3572 x1): boilerplate lines (`#endif` c_V=5/c_P=4, `goto err;` 6/7, `goto f_err;` 24/39)
+   change count in T for reasons unrelated to the patch. The script refused to write `labels.csv` (exit 2, candidate saved), I stopped and reported. Owner chose the hybrid v3 and declared it final.
+4. NA reason text "R partly present (0/1)" was wrong (no R line was present) -> reworded, rule unchanged.
+5. The migration check header said "old(substring) vs new(count)" in the final run; cosmetic, fixed to "--old file vs new labels" before the last run.
+Evidence kept: `results/labels_v1_substring.csv`, `results/labels_v2_count.csv` (+ `_detail_` copies, `logs/b3_detail_*`). Not deleted or overwritten: `data/labels.csv` stayed the v1 file until the v3 checks passed.
+
+Result: 144 rows; 5 absent; 139 present pairs -> 1: 102, 0: 29, NA: 8. Self-check T=V -> 1, T=P -> 0: 24/24. v1 -> v3: exactly the 11 expected rows changed; the 6 v1/v2-oscillating rows are back to their v1 label.
+Disclosure: v2 and v3 were chosen after seeing labels (never scores; `results/scores.csv` does not exist). Rule frozen 2026-12-14 before A4; later changes only through B4.
+Interpretation of CLAUDE.md: "has A" = all A lines, "no A" = no A line, partial A = NA (decided 0 rows).
+Not done: B3b (hand labels for 12 tier-2 rows and 8 NA rows), B4-B6, A4-A6. Nothing runs in tmux (`tmux ls`: no server). `git status data/wfgs`: clean.

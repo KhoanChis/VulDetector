@@ -265,3 +265,59 @@ Problems met and how they were handled:
 3. `diff_V_parent` mixes style and logic changes (2015 reformat) -> used only as ordering heuristic.
 4. CVE with several 1_0_1 commits (`fix_commit` = `?`): chosen by hand, recorded in `note`.
 Not done: A3-A6, B3-B6. Nothing is running in tmux. `git status data/wfgs` is clean.
+
+### A3: V and P for the 25 CVE (2026-12-14)
+Scripts: `team/scripts/extract_vp.sh` (V copy + P per-file extraction), `team/scripts/check_vp.py` (diff check), `team/scripts/vdnorm.py` (normalisation shared with B3).
+Output: `team/data/vuln/<CVE>/{V.cfg,V.c,P.cfg,P.c,meta.txt}` (25 dirs; `meta.txt` is an extra file: it keeps the func file names, which carry the start line that `slicing()` needs, trap 7),
+`team/results/a3_vp_check.csv`, `team/results/logs/a3_vp_check_detail.txt`.
+- V = copy from `data/cfg/1.0.1a`, `data/func/1.0.1a` (A2). P = same function at `fix_commit`: `git archive <fix_commit>` (not `git checkout`: `~/openssl-git` stays untouched) -> `./config` -> `make links`
+  -> compile command taken from `make -n` of the object file, compiler replaced by `clang --analyze -Xclang -analyzer-checker=debug.DumpCFG` -> team `extract_cfg_desc.py` (CHECK PASS required) and the
+  author's `extract_func.py` on that one file. ~5 s per CVE, 25 CVE in 2 m 22 s (no tmux needed).
+- **Validation of the per-file mode:** `extract_vp.sh --validate-v` re-extracts V per-file from the 1.0.1a tag and compares with the A2 whole-project output: **25/25 identical** (func file byte-identical,
+  CFG identical after normalising `0x` addresses). So per-file P is produced the same way as the whole-project V.
+- Error 1: first version used only the sub-Makefile's `INCLUDES`; 3 CVE failed (`asn1_locl.h` / `openssl/crypto.h` not found: CVE-2015-3194, CVE-2016-0705, CVE-2016-6303).
+  Cause: `crypto/<sub>/` is built by `crypto/Makefile`, which passes its own `INCLUDES` (`-I.. -I../.. -I../modes -I../asn1 -I../evp -I../../include`) to the sub-make with `-e`; the sub Makefile's line is
+  overridden (`crypto/mdc2/Makefile` has an empty `INCLUDES=`). Fix: for `crypto/*/` read `INCLUDES` from `crypto/Makefile` and pass `TOP=../.. DIR=<sub> INCLUDES=...`; for `ssl/` use `TOP=.. DIR=ssl`.
+  (The first 22 V/P pairs had been made with the incomplete flags; all 25 were regenerated after the fix.)
+- Error 2: a top-level `make -n -w` cannot be used to read the flags: the recursive call is hidden inside `$(BUILD_CMD)`, so make only prints it.
+- P is compiled with the flags of ITS tree (`./config` at that commit), e.g. 1.0.1n has no `-DTERMIO`; V keeps the flags of 1.0.1a. Not an issue for the CFG of these functions, but a threat to validity to mention.
+
+#### A3 check: does diff(V.c, P.c) contain the +/- lines of the fix commit?
+Rule (as B3): R/A lines of `git diff -U0 <first>^ <fix_commit>` inside the function; comments dropped, all whitespace removed, lines < 6 chars skipped; substring test on the whole normalised function.
+R is "in the diff" if `count_V(R) > count_P(R)`; A if `count_P(A) > count_V(A)` (occurrence counts, so a line that occurs elsewhere in the function is not passed/failed by accident).
+Lines both removed and added after normalisation (pure re-indent/brace move) cancel out. CVE-2016-2178 uses the cumulative diff `d168705e11^..3681a4558c`; its net change is a single added line
+(`BN_set_flags(&kq, BN_FLG_CONSTTIME);`): the first commit's changes are undone by the second one except for that line.
+Result: **strict 19/25 khop, 6 khong_khop.** For 5 of the 6 the failing line is a substring of a line of the opposite sign (`&& param->type==...` -> `&& param && param->type==...`; `else if (c)` -> `if (c)`;
+`bn_data =` -> `bn_data = OPENSSL_malloc(...)`; `if (*str == 'Z')` -> `if (*str == 'Z') {`; `top = p->top;` -> `int top = p->top;`), which substring counting cannot separate.
+Refinement **added after seeing these 5 failures** (disclosed in the script docstring): such a line is skipped and the longer line carries the check. With it: **24/25 khop**, both verdicts are in the CSV
+(`verdict_strict`, `verdict`).
+The remaining one is real: **CVE-2016-0705** `dsa_priv_decode`: removed line `ASN1_STRING_clear_free(privkey);` is not in V (V=0, P=2). 1.0.1a still has `ASN1_INTEGER_free(privkey)`; an earlier
+commit (before the fix) renamed it, so P differs from V by more than this fix (diff_V_parent = 50). Left as `khong_khop`, not forced.
+Sanity columns: `src_V`/`src_P` = V.c/P.c equal the function body parsed from git (25/25 after allowing extra macro lines before the function, e.g. `IMPLEMENT_STACK_OF(...)` that the B1 parser counts as part of
+`ASN1_TYPE_cmp` and `SSL_CTX_new`; clang's range in V.c is the right one).
+Manual check of 3 CVE (`diff -w -B V.c P.c` vs `git show -U0 <fix>`): CVE-2015-1792 differs exactly at `while (f && f != upto)` (+ brace style); CVE-2014-0221 exactly at `redo:` / `goto redo`;
+CVE-2015-0205 at `if (peer != NULL)` **and** at `516 -> SSL3_RT_MAX_PLAIN_LENGTH`, the second change is not part of the fix commit (earlier commit between 1.0.1a and the fix parent).
+Limits: the check works on text, not semantics; reformat can still hide a changed line when the changed text stays inside a longer unchanged line; and P = V + fix only when no other commit touched the function in between.
+
+### A3 follow-up: CVE-2016-0705 removed, dataset = 24 CVE (2026-12-14, owner decision)
+- **CVE-2016-0705 (`dsa_priv_decode`) removed from `dataset.csv`.** Reason (also in `b2_eval.csv`: `decision=LOẠI`, `reason` column): a removed line of the patch is not in V, because the line was renamed
+  before the fix (1.0.1a has `ASN1_INTEGER_free(privkey)`, a commit before the fix changed it to `ASN1_STRING_clear_free(privkey)`). `check_vp.py` gave R 5/6; P differs from V by more than the fix
+  (diff_V_parent = 50), so "P = V + patch" does not hold for this CVE. The other 24 CVE are unchanged (the same 24 of the previous 25; the selection of the 24 did not shift).
+- Done in `team/scripts/b2_select.py` (constant `A3_EXCLUDE`, applied after the 25 were picked) and the script was re-run, so `b2_select.py` reproduces the 24-row `dataset.csv` and the `b2_eval.csv` row.
+  Diff of the re-run against the files before: only the CVE-2016-0705 row (removed from dataset, `ĐỦ ĐIỀU KIỆN` -> `LOẠI` in b2_eval). CRLF line endings are the script's (csv module), as before.
+- `team/data/vuln/CVE-2016-0705/` is still on disk (generated before the decision); it is not read by `check_vp.py` or by anything that iterates `dataset.csv`. Delete it if you want the tree to match.
+- Re-run `python3 team/scripts/check_vp.py`: rows=24, verdict khop 24/24, strict 19/24 (the 5 strict failures are the substring cases above), **exit 0**.
+- **Note for B6: CVE-2016-2178 (`dsa_sign_setup`).** The net change V -> P is ONE added line (`BN_set_flags(&kq, BN_FLG_CONSTTIME);`, see `a3_vp_check_detail.txt`; the 2 commits cancel each other otherwise).
+  Hypothesis, written before any score exists: sim(T,V) ~ sim(T,P), so the case is a likely false positive/negative and a candidate for `error_analysis.md`. Also stored in the `note` column of `dataset.csv`.
+  Not to be used to change any parameter; if the scores disagree with the hypothesis, report that as is.
+
+### Session summary 2026-12-14 (A3)
+Done: `extract_vp.sh` (+ `--validate-v`), `check_vp.py`, `vdnorm.py`; `team/data/vuln/` for 24 CVE; `team/results/a3_vp_check.csv`; CVE-2016-0705 removed (dataset 24 CVE, `b2_select.py` `A3_EXCLUDE`); note for B6 on CVE-2016-2178.
+Errors and fixes (all):
+1. 3 CVE (3194, 0705, 6303) failed in `clang --analyze` (header not found) -> sub-Makefile `INCLUDES` is overridden by `crypto/Makefile`; now read from `crypto/Makefile` (details in the A3 section above). All pairs regenerated.
+2. `make -n -w` at the top level cannot give the flags (recursion hidden in `$(BUILD_CMD)`) -> per-directory `make -n` with `TOP/DIR/INCLUDES`.
+3. First `check_vp.py`: 6/25 `khong_khop`; 5 were substring artefacts -> subsumption rule added (after seeing them, disclosed); 1 real (CVE-2016-0705) -> CVE removed by owner decision.
+4. `src_V/src_P` sanity failed for ASN1_TYPE_cmp and SSL_CTX_new: B1 parser counts macro lines before the function (`IMPLEMENT_STACK_OF(...)`) -> V.c must be a suffix of the parsed body; clang's range in V.c is the correct one.
+5. `check_vp.py` typo (`a` instead of `s` in the subsumption test) -> fixed on the next run.
+6. **Blocked:** `rm -r team/data/vuln/CVE-2016-0705` refused by a deny rule -> not worked around; the stale directory is listed in `progress.md` for the owner to delete.
+Not done: A4-A6, B3-B6. Nothing is running in tmux (`tmux ls`: no server). `git status data/wfgs`: clean.

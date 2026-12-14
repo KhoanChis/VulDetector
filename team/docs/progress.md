@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-14)
+# Progress (updated 2026-12-14, end of A3 session)
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -31,17 +31,27 @@
 - B2 (2026-12-14): `team/scripts/b2_select.py` -> `team/data/b2_eval.csv` (31 rows) and `team/data/dataset.csv` (**25 CVE**, first 5 marked `first5#k` in `note`).
   Excluded: 1 by the extraction rule (2016-2107), 1 duplicate function (2016-6302, backup), 2 compiled out of 1.0.1s (no-ssl2), 2 largest diff (1790, 6304). Details in setup_log.
   Owner confirmed (2026-12-14): fix_commit CVE-2016-2178 = 3681a4558c (B3 must use cumulative diff `d168705e11^..3681a4558c`); first 5 = 2015-1792, 2015-0205, 2014-3567, 2015-3194, 2014-0221 (1789 stays in the dataset).
-  Findings no-ssl2 (1.0.1s) and 2015 reformat inflating diff are in setup_log. Next: A3 for the first 5; B3 `label.py`.
+  Findings no-ssl2 (1.0.1s) and 2015 reformat inflating diff are in setup_log.
+  **Update after A3: CVE-2016-0705 removed (owner decision) -> `dataset.csv` = 24 CVE** (139 (CVE, test version) pairs = 145 - 6). `b2_select.py` reproduces it (`A3_EXCLUDE`); `b2_eval.csv` row = `LOẠI` + reason.
+
+- A3 (2026-12-14): V and P for all 24 CVE in `team/data/vuln/<CVE>/{V.cfg,V.c,P.cfg,P.c,meta.txt}` (`meta.txt` is an extra file: func file names carry the start line for `slicing()`).
+  Scripts: `team/scripts/extract_vp.sh` (P per-file at `fix_commit`), `check_vp.py`, `vdnorm.py` (normalisation shared with B3). Results: `team/results/a3_vp_check.csv`, `logs/a3_vp_check_detail.txt`.
+  - Per-file mode validated: `extract_vp.sh --validate-v` -> V re-extracted from tag 1.0.1a is identical to the A2 whole-project output for 25/25 (func byte-identical, CFG equal after normalising `0x`).
+  - Check diff(V.c,P.c) vs fix +/- lines: `python3 team/scripts/check_vp.py` -> **24/24 khop, exit 0**; strict (no subsumption rule) 19/24. The subsumption rule was added after seeing 5 strict failures (disclosed in the script and setup_log).
+  - Manual check of 3 CVE (2015-1792, 2014-0221, 2015-0205): P differs from V exactly at the fix; 2015-0205 also differs at `516 -> SSL3_RT_MAX_PLAIN_LENGTH` (an earlier commit, not the fix).
+  - CVE-2016-2178: net change V->P is one added line; hypothesis (written before any score) sim_v ~ sim_p, candidate for B6 (also in `note` of `dataset.csv`).
 
 ## Open
-- **A3** (next): extract V and P for the first 5 CVE (2015-1792, 2015-0205, 2014-3567, 2015-3194, 2014-0221), then the other 20. P at `fix_commit` (CVE-2016-2178: 3681a4558c).
-- **B3** `label.py`: for CVE-2016-2178 use the cumulative diff `d168705e11^..3681a4558c`. For versions 1.0.1s the s2_srvr.c functions are not an issue in the 25 (none left).
-- A2 condition (every present pair has CFG + func): **checked on the 25 -> OK** (145 pairs, 0 missing; see setup_log). Mark A2 fully done when the owner agrees.
+- **A3 cleanup (blocked):** `rm -r team/data/vuln/CVE-2016-0705` was refused by a deny rule (not worked around). The directory is stale: nothing reads it (A4 and `check_vp.py` iterate `dataset.csv`). Owner deletes it by hand: `rm -r team/data/vuln/CVE-2016-0705`.
+- **A4** (next): `run_vd.py` -> `scores.csv`. Note for A4: P is compiled with the flags of its own tree (1.0.1n has no `-DTERMIO`), threat to validity.
+- **B3** `label.py`: use `team/scripts/vdnorm.py` (same normalisation as A3; do not write a second one). CVE-2016-2178: cumulative diff `d168705e11^..3681a4558c`. s2_srvr.c functions are not an issue (none left).
+  Substring matching cannot separate a short line from the longer line that contains it (e.g. `else if (c)` -> `if (c)`): see the subsumption rule in `check_vp.py`.
+- A2 condition (every present pair has CFG + func): checked on the 25 -> OK (145 pairs, 0 missing; 139 after dropping CVE-2016-0705). Mark A2 fully done when the owner agrees.
 - Backup CVE for the duplicate function: CVE-2016-6302 (same function as CVE-2014-3567). Dropped from the 25 by rule: 2015-3197, 2015-0293 (no CFG in 1.0.1s), 2015-1790, 2016-6304 (largest diff).
 - Near-threshold B1 rejects (70-79%): 2016-2181, 2014-3510, 2013-6450, 2015-3195, 2014-3571. Threshold kept at 80% by owner decision.
-- A4-A6: not started. B4-B6: not started.
+- A5-A6: not started. B4-B6: not started.
 - The HTML of the OpenSSL page is only in the session scratchpad (a deny rule blocked `mkdir team/data/web`); re-download from the URL above if needed.
-- Owner commits the A2, B1 and B2 files.
+- Owner commits the A2, B1, B2 and A3 files (list at the end of the A3 session; not `cfg/`, `func/`, logs).
 
 ## Running in tmux
 - Nothing. `tmux ls` reports no server (the old `cfg_all` session is gone; A2 had finished).

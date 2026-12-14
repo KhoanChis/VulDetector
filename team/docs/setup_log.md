@@ -225,3 +225,43 @@ Errors and fixes (all):
 Limits to report: grep by CVE id misses commits that do not name the CVE; parser does not name functions returning function pointers (written `?`, none occurred in the 75); `fixed_in` differs between git and web for
 CVE-2016-2108 and CVE-2014-0224 (flagged `MISMATCH`); NVD CWE ids are the current ones (125, 787, 190...), not the old categories of the B1 list.
 Not done: B2-B6, A3-A6; the 31 kept CVEs have not been through the B2 exclusion rule.
+
+### B2: select 25 CVE for dataset.csv (2026-12-14)
+Script `team/scripts/b2_select.py` (py3; reads b1_filter.csv GIỮ rows, `~/openssl-git` tags, cfg/func dirs, collision lists; self-check exit 1 if row counts differ).
+Output `team/data/b2_eval.csv` (31 rows, decision + reason + n_present + diff) and `team/data/dataset.csv` (25 rows).
+- Exclusion rule (CLAUDE.md B2), applied to the 31 CVE kept by B1: missing CFG/func file in 1.0.1a: 1 (CVE-2016-2107, `aesni_cbc_hmac_sha1_cipher`: CFG exists,
+  `extract_func` produced no file); name in any `<ver>_cfg_collisions.txt`: 0; function returns a function pointer: 0. Total excluded by the rule: 1.
+  (Collision names are all empty, e.g. `ssl_lib.c#`; CVE-2016-0800 `SSL_CTX_new` lives in `ssl_lib.c` but has its own CFG, so it is kept.)
+- (a) Duplicate function: CVE-2016-6302 and CVE-2014-3567 are both `ssl/t1_lib.c#tls_decrypt_ticket`; kept CVE-2014-3567, CVE-2016-6302 is the backup.
+- 31 -> 29 eligible -> 25: two more dropped because the function has **no CFG in 1.0.1s** (CVE-2015-3197 `get_client_hello`, CVE-2015-0293 `get_client_master_key`, both in `ssl/s2_srvr.c`):
+  1.0.1s `./config` defaults to `no-ssl2` (`-DOPENSSL_NO_SSL2`), so the function is compiled out: the source has it but scan-build emits no CFG. Two with the largest
+  diff(V, parent) dropped: CVE-2015-1790 (243), CVE-2016-6304 (477). The selection rule was fixed before looking at any score.
+- (b) diff(V, parent(fix_commit)) = removed + added lines inside the function, comments dropped, whitespace normalised. Caveat: part of it can be pure style, e.g.
+  `do_free_upto` (CVE-2015-1792) diff 9 comes from the 2015 auto-reformat (brace style), not from logic.
+- fix_commit by hand: CVE-2016-2178 -> 3681a4558c (later of 2 commits; the first is d168705e11) **(owner confirmed)**; CVE-2015-0293 -> cd56a08d4e (dropped anyway).
+  Both commits are written in the `note` of CVE-2016-2178. **B3 must use the cumulative diff `d168705e11^..3681a4558c`** for this CVE (R/A lines of both commits), not the single commit.
+  Also, its `diff_V_parent` (91) is measured against the parent of 3681a4558c, which already contains the first fix.
+- First 5 (owner revision): the 5th is CVE-2014-0221 instead of CVE-2015-1789 (smallest diff(V, parent) outside the first 4; three CVEs have diff 0: 2014-3511, 2014-0221, 2014-3470;
+  tie broken by the shortest function: len 125 / 401 / 709). CVE-2015-1789 stays in dataset.csv. First 5 now: 2015-1792, 2015-0205, 2014-3567, 2015-3194, 2014-0221.
+
+#### Findings from B2 (for the report)
+1. **OpenSSL 1.0.1s builds with `no-ssl2` by default** (`./config` adds `-DOPENSSL_NO_SSL2`; seen in the Makefile `OPTIONS=... no-ssl2 ...`). `ssl/s2_srvr.c` is compiled out:
+   the function exists in the source and in `data/func/1.0.1s`, but scan-build emits no CFG (`data/cfg/1.0.1s` has 0 `s2_srvr.c#*` files, 1.0.1i has 11).
+   Consequence: a function defined inside `#ifndef OPENSSL_NO_SSL2` has a function file but no CFG in 1.0.1s, so "present in the source" is not "present in the build".
+   CVE-2015-3197 and CVE-2015-0293 were dropped from the 25 for this reason. A tool limitation (VulDetector works on CFGs of what the build compiles), not a data error.
+2. **The 2015 auto-reformat inflates diff(V, parent).** 1.0.1a still has the old brace style (`{` on its own line, tabs); branches after the 2015 reformat use another style.
+   `diff_V_parent` counts removed + added lines after whitespace normalisation only, so brace moves are counted as changes.
+   Example: CVE-2015-1792 `do_free_upto` diff 9 comes mostly from brace style, not from logic. So `diff_V_parent` is an ordering heuristic for A3,
+   not a measure of semantic distance between V and the parent. (Style change also changes AST/CFG node layout slightly, which may affect sim(T,V) in the experiments; mention as a threat to validity.)
+- dataset.csv `cwe` holds ONE CWE (first one in the B1 target set, else the first listed); the full NVD list is in `note` as `cwe_nvd=...` when there were several.
+
+### Session summary 2026-12-14 (B2)
+Done: `team/scripts/b2_select.py` -> `team/data/b2_eval.csv` (31 rows) + `team/data/dataset.csv` (25 CVE, first 5 marked). Run: `python3 team/scripts/b2_select.py` (exit 0, ~4 s).
+A2 condition checked on the 25: 145 (CVE, test version) pairs with the function present, 0 CVE with a missing CFG or function file (column `missing_in_test` empty); V in 1.0.1a has both files for all 25.
+Problems met and how they were handled:
+1. Collision lists only hold EMPTY names (`ssl_lib.c#`), so "function in the collision list" can never match by name. Rule applied as: name check anyway (0 hits) + CFG/func file must exist in 1.0.1a
+   + signature regex `\(\s*\*\s*<func>\s*\(` for function-pointer return (0 hits; regex sanity-tested on `CRYPTO_get_locking_callback`).
+2. Function present in the source but without a CFG in 1.0.1s (`no-ssl2`): treated as a tool limitation, the two CVE dropped (see B2 findings above).
+3. `diff_V_parent` mixes style and logic changes (2015 reformat) -> used only as ordering heuristic.
+4. CVE with several 1_0_1 commits (`fix_commit` = `?`): chosen by hand, recorded in `note`.
+Not done: A3-A6, B3-B6. Nothing is running in tmux. `git status data/wfgs` is clean.

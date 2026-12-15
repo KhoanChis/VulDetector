@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-15, end of A4 session: first 5 CVE, 6 configs)
+# Progress (updated 2026-12-15 evening, end of the B5 / Phase 13 / Phase 15 queue session)
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -57,16 +57,26 @@
   - Ties (`sim_v == sim_p`, 28 pairs): ASW_fix 21, ASW_fix_diff 10, ASW_fix_diff_e01 6. No accuracy/F1 computed.
   - The diff configs have their own WFG cache (not shared with ASW_fix); the WFG files are byte-identical (157/157).
 
+- B5 (2026-12-15): **done, `team/data/keywords.txt` frozen** (27 words, sha1 90dee3c7...). Script `scripts/keywords_tfdf.py`, decisions in `docs/setup_log.md` (B5 sections), files in `data/b5/`. Corpus = 41 CVE outside `dataset.csv` (10 skipped: no 1_0_1 commit). Coverage on `func/1.0.2`: kw5 37.5% of functions, keywords.txt 72.2% (the paper's 72% is a coincidence, noted). CWE-476 has no keyword (0 corpus CVE).
+- Root lines (2026-12-15): mean root lines / WFG after dedup per function: kw5 T 9.9 / 6.6, keywords.txt T 34.7 / 17.9 (paper kw: 10.6 / 6.1). `run_vd.py` had no O2 (dedup); decision: add it as `--dedup` (see CLAUDE.md A4). Bug fixed in `run_vd.py`: T lookup was case-sensitive (64/139 pairs would have failed).
+- O2 + `--tag` (2026-12-15): written in `scripts/run_vd_new.py` (a copy, because Phase 13 was running). Tests: no-dedup run on the first 5 CVE reproduces `scores.csv` 168/168; dedup T WFG 116 -> 86. Merge and the two runs are done by the driver below.
+- O2 limits (2026-12-15, count only, rule unchanged; `scripts/b5_o2_limits.py`, section in `setup_log.md`): roots outside the CFG are 22-23% of all root lines, of which 30-37% are code lines, not comments (kw5 T 117/315, keywords.txt T 322/1067). Tie-decided representatives: 14-15% of all O2 groups, but 71% (kw5) / 39% (keywords.txt) of the groups with >= 2 root lines. Only `strcpy` has score 0 (memcpy 10, read 9). 6 case-only function-name twins (limit of `extract_func`, none in the dataset).
+
 ## Open
-- **B4 sample (next for B):** the 20% random sample (seed written down) is **in addition to** all 12 tier-2 rows and the 6 oscillating rows (CVE-2014-3511 1.0.0 and 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2; CVE-2014-3572 1.0.1i, which v1/v2 labelled differently). Export without the label column for C.
-- A3 cleanup: done (`team/data/vuln/` has the 24 CVE directories; `CVE-2016-0705` is gone).
-- **A4 (next):** day 6 full run, 24 CVE x 6 configs with the original 5 keywords (`str.find`); day 7 official run with `keywords.txt` (needs B5). Estimate for the full kw5 run: 5-10 min wall with `--jobs 3` (setup_log, session summary 2026-12-15); `keywords.txt` not measured, test on the first 5 CVE first. Use tmux. Threat to validity: P is compiled with the flags of its own tree (1.0.1n has no `-DTERMIO`). Open decision of the owner: which of eps = 0 / 0.01 is reported as the main diff config (CLAUDE.md says eps = 0 main, 0.01 sensitivity).
-- A2 condition (every present pair has CFG + func): checked on the 25 -> OK (145 pairs, 0 missing; 139 after dropping CVE-2016-0705). Mark A2 fully done when the owner agrees.
-- Backup CVE for the duplicate function: CVE-2016-6302 (same function as CVE-2014-3567). Dropped from the 25 by rule: 2015-3197, 2015-0293 (no CFG in 1.0.1s), 2015-1790, 2016-6304 (largest diff).
-- Near-threshold B1 rejects (70-79%): 2016-2181, 2014-3510, 2013-6450, 2015-3195, 2014-3571. Threshold kept at 80% by owner decision.
-- A5-A6: not started. B4 (see sample rule above), B5, B6: not started.
-- The HTML of the OpenSSL page is only in the session scratchpad (a deny rule blocked `mkdir team/data/web`); re-download from the URL above if needed.
-- Owner commits (A4 session): see the list printed at the end of the A4 session (scripts `run_vd.py`, `a4_*.py`; `results/scores.csv`, `a4_ties*.csv`, `a4_vp_class.csv`, `a4_wfg_gen_time.csv`; `docs/setup_log.md`, `docs/progress.md`; not `wfg_cache/`, `matrix/`, logs). Earlier B3/B3b files (already committed if `git log` shows them): `team/scripts/label.py`, `team/labels/manual_labels.csv`, `team/labels/reviewed.csv`, `team/data/labels.csv`, `team/docs/labeling_notes.md`, `team/results/labels_detail.csv` (v1/v2 files are already tracked).
+- **Status of the runs (2026-12-15 20:37):** Phase 13 (A4c, kw5, no O2, `scores_kw5.csv`, tmux `a4_kw5_full`, started 19:09, estimate 2.7 h, plausible 2.1-4 h) was at A 139/139, AS 119, ASW_orig 118, ASW_fix 118, the two diff configs not started, 0 FAIL. Phase 15 (A4d, tmux `a4_phase15`, `scripts/run_phase15.sh`) waits for `a4_kw5_full.end`, then merges `run_vd_new.py` into `run_vd.py` and runs kw5 + `--dedup` (`scores_kw5_o2.csv`, about 0.15 h) and `keywords.txt` + `--dedup` (`scores.csv`, official, about 0.8 h), `--jobs 3`. A5 (timing table) comes after Phase 15 and is not started.
+- **Morning check (in this order; evaluation `eval.py` is NOT run yet):**
+  1. `tmux ls` and `cat team/results/logs/a4_kw5_full.end` (exists only when Phase 13 is done).
+  2. `tail -30 team/results/logs/phase15_driver.log` must end with `PHASE 15 DONE` and `DRIVER_EXIT=0`; a line `STOP:` means a check failed, then read the line and do not rerun anything.
+  3. `python3 -I team/scripts/a4_rows_check.py team/results/scores.csv 834` and the same for `team/results/scores_kw5_o2.csv` and `team/results/scores_kw5.csv`: all three must pass (834 rows = 139 pairs x 6 configs, no empty value, no duplicate key).
+  4. `sha1sum team/data/keywords.txt` = `90dee3c7c1547b281cc8511304b9f5e772a1b4f2`; `git status data/wfgs SenLocate WFGParse` clean.
+  5. Only then tell C (below), then A5 and A6.
+- **RULE: after Phase 15 there is no rerun with other parameters** (keywords, depth, decay, thresholds, tie rule, epsilon, `--dedup` choices). If a run fails for a reason with evidence (bug), report it to the owner before anything is rerun; the three scores files are the final set: `scores.csv` (keywords.txt + O2, official), `scores_kw5_o2.csv` and `scores_kw5.csv` (ablations).
+- **Tell C:** `scores.csv` now holds all 24 CVE with `keywords.txt` + O2 (`n_wfg_t` = WFGs after dedup); `scores_kw5.csv` (no O2) and `scores_kw5_o2.csv` are ablations; format unchanged (9 columns, last column `blind`). The old 168-row `scores.csv` is in `results/logs/first5_kw5_backup/`.
+- Then A5 (timing table from `timing.csv` and `scores.csv`; `time_s` is compare time only, WFG generation time is in `a4_wfg_gen_time.csv`, which now has a `tag` column) and A6.
+- B4 sample (next for B): the 20% random sample (seed written down) **in addition to** all 12 tier-2 rows and the 6 oscillating rows (CVE-2014-3511 1.0.0 and 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2; CVE-2014-3572 1.0.1i). Export without the label column for C. B6 not started.
+- A2 condition (every present pair has CFG + func): OK (139 pairs, 0 missing); mark A2 fully done when the owner agrees. Open decision of the owner: which of eps = 0 / 0.01 is the main diff config (CLAUDE.md: eps = 0 main).
+- Known limits for the report: P is compiled with the flags of its own tree; 22-23% of the root lines are comment lines outside the CFG (whole-graph WFG); 6 case-only function-name twins in OpenSSL (none in the dataset); `keywords.txt` matching is case-sensitive.
+- Owner commits (this session): `team/scripts/keywords_tfdf.py`, `b5_coverage.py`, `b5_py2_count.py`, `b5_roots.py`, `b5_roots_summary.py`, `b5_cost_model.py`, `b5_o2_limits.py`, `a4_rows_check.py`, `run_phase15.sh`, `run_vd.py` (case fix + O2 once merged), `run_vd_pre_o2.py` (optional), `team/data/keywords.txt`, `team/data/b5/*`, `team/docs/setup_log.md`, `team/docs/progress.md`. Not: `CLAUDE.md` (never committed), logs, `results/matrix`, `wfg_cache`, `first5_kw5_backup`, `o2_test`.
 
 ## Running in tmux
-- Nothing. `tmux ls` reports no server (checked at the end of the A4 session; the last tmux session `a4_six` ended, EXIT=0, 71 s).
+- `a4_kw5_full` (Phase 13) and `a4_phase15` (waiting for it). Do not touch them. Watch: `tmux attach -t a4_kw5_full` (leave with Ctrl-b d); `cd ~/VulDetector/team/results/logs && for c in A AS ASW_orig ASW_fix ASW_fix_diff ASW_fix_diff_e01; do echo "$c $(grep -c '^OK' a4_$c.log)/139 $(grep -c '^FAIL' a4_$c.log) FAIL"; done`; `tail -f phase15_driver.log`. Phase 15 logs: `a4_kw5_o2_<config>.log`, `a4_kw27_o2_<config>.log`, `phase15_run1_parent.log`, `phase15_run2_parent.log`.

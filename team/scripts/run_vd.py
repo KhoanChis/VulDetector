@@ -43,8 +43,9 @@ GEN_TIME_CSV = os.path.join(RESULTS, 'a4_wfg_gen_time.csv')
 WEIGHT_CHECK_CSV = os.path.join(LOGS, 'a4_weight_check.csv')
 
 METHOD = 'vd'
-GEN_COLS = ['config', 'role', 'cve', 'version', 'cfg', 'n_wfg', 'gen_s', 'cached']
-WC_COLS = ['config', 'role', 'cve', 'version', 'wfg', 'n_nodes', 'n_code_nodes', 'n_code_w0', 'max_weight']
+GEN_COLS = ['config', 'role', 'cve', 'version', 'cfg', 'n_wfg', 'gen_s', 'cached', 'tag']   # tag '' = runs before --tag existed (kw5, no dedup)
+WC_COLS = ['config', 'role', 'cve', 'version', 'wfg', 'n_nodes', 'n_code_nodes', 'n_code_w0', 'max_weight', 'tag']
+DEFAULT_KW_SCORES = os.path.join(DATA, 'b5', 'kw_scores.csv')
 SCORE_COLS = ['method', 'config', 'cve', 'version', 'sim_v', 'sim_p', 'n_wfg_t', 'time_s', 'blind']
 
 # Fixed parameters (original defaults). Setting them in the env makes config.load_weight()
@@ -77,12 +78,14 @@ def kw_tag(keywords):
         return 'kw_' + hashlib.sha1(fd.read()).hexdigest()[:8]
 
 
-def worker_env(config, keywords, cache_root):
+def worker_env(config, keywords, cache_root, dedup=False, kw_scores=''):
     env = dict((k, v) for k, v in os.environ.items() if not k.startswith('VD_'))
     env['PYTHONDONTWRITEBYTECODE'] = '1'   # do not rewrite the tracked .pyc files of the original code
     env.update(PARAM_ENV)
     env.update(CONFIGS[config]['env'])
-    env['VD_WFG_DIR'] = os.path.join(cache_root, config + '_' + kw_tag(keywords)) + '/'
+    env['VD_WFG_DIR'] = os.path.join(cache_root, config + '_' + kw_tag(keywords) + ('_o2' if dedup else '')) + '/'
+    if dedup:
+        env['VD_DEDUP'] = '1'            # not read by the original code; recorded in logs and matrices
     if keywords:
         env['VD_KEYWORDS'] = os.path.abspath(keywords)
     return env
@@ -129,7 +132,7 @@ def find_t_files(version, src_file, function):
             continue
         prefix = n[:-2].rsplit('#', 1)[0]          # <file>#small#<func>
         fpart, func = prefix.split('#small#', 1)
-        if func == function:
+        if func.lower() == function.lower():   # extract_func lowercases function names in file names (ASN1_TYPE_cmp -> asn1_type_cmp)
             names.append(n)
     same = [n for n in names if n.startswith(base + '#')]
     pick = same if same else names
@@ -166,11 +169,14 @@ class Worker(object):
         os.chdir(os.path.join(REPO, 'WFGParse'))
         sys.path.insert(0, REPO)
         import config
-        from WFGParse.code2graph import code2graph
+        from WFGParse.code2graph import code2graph, cfg_dump, build_CFG, find_bid_by_fixedline
         from WFGParse.slicing import get_start_line
         from WFGParse.wfg_mngr import load_wfg
         from SimCompare.cfgcmp import compare_wfg
         from sensitive_parse import extract_sensitive_lines  # SenLocate is on sys.path via code2graph
+        import sensitive_parse
+        self.sp = sensitive_parse
+        self.cfg_dump, self.build_CFG, self.find_bid = cfg_dump, build_CFG, find_bid_by_fixedline
         self.config_mod = config
         self.code2graph = code2graph
         self.get_start_line = get_start_line
@@ -179,6 +185,9 @@ class Worker(object):
         self.extract_sensitive_lines = extract_sensitive_lines
         self.gen_rows = []
         self.weight_rows = []
+        self.dedup = bool(args.dedup)
+        self.dedup_rows = []             # (role, cve, version, before, after, outside)
+        self.kw_scores = load_kw_scores(args.kw_scores, sensitive_parse.keywords) if self.dedup else {}
         import SimCompare.cfgcmp as cfgcmp_mod
         self.cfgcmp_mod = cfgcmp_mod
         self.diff_eps = self.spec.get('diff_eps')       # None for the four plain configs
@@ -186,8 +195,35 @@ class Worker(object):
         self.fix_only = (os.environ.get('VD_FIX_SLICING') == '1')
         self.use_weight = (os.environ.get('VD_USE_WEIGHT', '1') == '1')
 
+    # -- O2 (paper, Section IV-B): one root line per root node
+    def dedup_plan(self, cfg_path, src_path):
+        """Return (all root lines, kept root lines, n_outside), lines relative to the function file.
+        Root lines in the same root node of the full CFG form a group; the kept line is the one with the highest
+        sum of TF x DF (data/b5/kw_scores.csv) over the keywords that match the line (str.find, ALL keywords, not only
+        the first); ties -> the smallest line number (the paper picks at random; fixed here to be reproducible).
+        Root lines that are in no CFG node (comment lines; get_subcfg would use the whole graph) form ONE group."""
+        lines = self.extract_sensitive_lines(src_path)
+        if not lines:
+            return lines, lines, 0
+        start = self.get_start_line(src_path)
+        with open(src_path, 'r') as fd:
+            text = fd.readlines()
+        cfg = self.build_CFG(self.cfg_dump(cfg_path), [], {})
+        best, outside = {}, 0
+        for l in lines:
+            bid = self.find_bid(cfg, l + start - 1, [])
+            key = bid if bid else 'FULL'          # same test as get_subcfg: no node (or node 0) -> whole graph
+            if not bid:
+                outside += 1
+            score = sum(self.kw_scores[k] for k in self.sp.keywords if text[l - 1].find(k) >= 0)
+            cand = (-score, l)
+            if key not in best or cand < best[key]:
+                best[key] = cand
+        keep = sorted(c[1] for c in best.values())
+        return lines, keep, outside
+
     # -- WFG generation / cache
-    def ensure_wfgs(self, role_dir, cfg_path, src_path):
+    def ensure_wfgs(self, role_dir, cfg_path, src_path, keep=None):
         """Return (list of absolute WFG file paths, gen_seconds, from_cache)."""
         dest = os.path.join(self.cache, role_dir)
         if not os.path.isdir(dest):
@@ -205,10 +241,15 @@ class Worker(object):
             wfgs = self.code2graph(cfg_path, 'no', '-1')
             names = [base + '_-1']
         else:
-            lines = self.extract_sensitive_lines(src_path)
+            lines = self.extract_sensitive_lines(src_path) if keep is None else keep
             start = self.get_start_line(src_path)
             names = [base + '_' + str(l + start - 1) for l in lines] or [base + '_-1']
-            wfgs = self.code2graph(cfg_path, src_path, '-1')
+            if keep is None or not keep:
+                wfgs = self.code2graph(cfg_path, src_path, '-1')
+            else:                       # --dedup: one code2graph call per kept root line (same WFG as the '-1' path gives)
+                wfgs = []
+                for l in keep:
+                    wfgs += self.code2graph(cfg_path, src_path, str(l))
         gen = time.time() - t0
         if len(wfgs) != len(names) or not all(os.path.exists(os.path.join(dest, n)) for n in names):
             raise RuntimeError('WFG generation self-check failed for %s: %d graphs, expected files %r'
@@ -230,11 +271,18 @@ class Worker(object):
         """role in V/P/T; returns list of WFG file paths."""
         role_dir = role + '/' + key
         staged = self.stage_source(role_dir, src_path, as_name) if self.spec['mode'] == 'sliced' else None
-        files, gen, cached = self.ensure_wfgs(role_dir, cfg_path, staged)
+        keep = None
+        if self.dedup and staged is not None:
+            allv, keep, outside = self.dedup_plan(cfg_path, staged)
+            self.dedup_rows.append((role, cve, version, max(1, len(allv)), max(1, len(keep)), outside))
+            if role == 'T':
+                print('DEDUP T %s %s %s: WFG before=%d after=%d (root lines outside the CFG: %d)'
+                      % (self.config, cve, version, max(1, len(allv)), max(1, len(keep)), outside))
+        files, gen, cached = self.ensure_wfgs(role_dir, cfg_path, staged, keep)
         if not cached:   # only real generations are timed; a cache hit must not overwrite them
             self.gen_rows.append({'config': self.config, 'role': role, 'cve': cve, 'version': version,
                                   'cfg': os.path.basename(cfg_path), 'n_wfg': len(files),
-                                  'gen_s': '%.3f' % gen, 'cached': 0})
+                                  'gen_s': '%.3f' % gen, 'cached': 0, 'tag': self.args.tag})
         return files
 
     # -- weight check (USE_WEIGHT=1 with slicing)
@@ -247,7 +295,7 @@ class Worker(object):
         self.weight_rows.append({'config': self.config, 'role': role, 'cve': cve, 'version': version,
                                  'wfg': os.path.basename(path), 'n_nodes': len(g.nodes()),
                                  'n_code_nodes': len(code_nodes), 'n_code_w0': len(w0),
-                                 'max_weight': '%.4f' % wmax})
+                                 'max_weight': '%.4f' % wmax, 'tag': self.args.tag})
         if w0 and self.fix_only:   # per-WFG warnings only for ASW_fix; ASW_orig is summarised
             print('WARN weight0: config=%s %s %s %s %s: %d/%d nodes with code lines have weight 0 (nodes %r), max_weight=%.4f'
                   % (self.config, role, cve, version, os.path.basename(path), len(w0), len(code_nodes),
@@ -285,7 +333,7 @@ class Worker(object):
                     raise RuntimeError('unrounded check failed %s V%d P%d: %r vs %r' % (cve, i, j, raw[i][j], norm[i][j]))
         dt = time.time() - t0
         self.gen_rows.append({'config': self.config, 'role': 'VxP', 'cve': cve, 'version': '-',
-                              'cfg': 'V.cfg,P.cfg', 'n_wfg': len(vg) * len(pg), 'gen_s': '%.3f' % dt, 'cached': 0})
+                              'cfg': 'V.cfg,P.cfg', 'n_wfg': len(vg) * len(pg), 'gen_s': '%.3f' % dt, 'cached': 0, 'tag': self.args.tag})
         self.vp_cache[cve] = raw
         return raw
 
@@ -328,11 +376,11 @@ class Worker(object):
         sim_p = max(max(r) for r in mp)
 
         rec = {'config': self.config, 'cve': cve, 'version': version,
-               'env': vd_env_subset(os.environ), 'function': t['function'],
+               'env': vd_env_subset(os.environ), 'tag': self.args.tag, 'dedup': self.dedup, 'function': t['function'],
                'T_wfg': t_files, 'V_wfg': v_files, 'P_wfg': p_files,
                'M_V': mv, 'M_P': mp, 'sim_v': sim_v, 'sim_p': sim_p, 'time_s': elapsed}
         rec.update(extra)
-        mdir = os.path.join(MATRIX_DIR, self.config)
+        mdir = os.path.join(MATRIX_DIR, self.args.tag, self.config) if self.args.tag else os.path.join(MATRIX_DIR, self.config)
         if not os.path.isdir(mdir):
             os.makedirs(mdir)
         with open(os.path.join(mdir, '%s__%s.json' % (cve, version)), 'w') as fd:
@@ -371,6 +419,13 @@ class Worker(object):
             n_nodes = sum(r['n_code_w0'] for r in self.weight_rows)
             print('WEIGHT-CHECK %s: %d WFG checked, %d WFG with code-line nodes of weight 0, %d such nodes in total'
                   % (self.config, len(self.weight_rows), n_bad, n_nodes))
+        if self.dedup:
+            for role in ('T', 'V', 'P'):
+                sel = [r for r in self.dedup_rows if r[0] == role]
+                if sel:
+                    print('DEDUP-SUMMARY %s %s: %d functions, WFG before %d (mean %.2f) -> after %d (mean %.2f)'
+                          % (self.config, role, len(sel), sum(r[3] for r in sel), sum(r[3] for r in sel) / len(sel),
+                             sum(r[4] for r in sel), sum(r[4] for r in sel) / len(sel)))
         print('DONE %s: %d rows, %d failed' % (self.config, len(rows), failed))
         return 1 if failed else 0
 
@@ -388,13 +443,26 @@ def write_csv(path, cols, rows):
             w.writerow(r)
 
 
+def load_kw_scores(path, keywords):
+    """data/b5/kw_scores.csv (keyword,tf,df,score): global TF x DF of the B5 corpus. Every active keyword must be listed."""
+    sc = {}
+    for r in read_csv(path):
+        sc[r['keyword']] = int(r['score'])
+    missing = [k for k in keywords if k not in sc]
+    if missing:
+        raise SystemExit('FAIL: keywords without a score in %s: %r' % (path, missing))
+    return sc
+
+
 def append_csv(path, cols, rows, key):
     """Merge rows into a CSV, replacing rows with the same key (idempotent re-runs)."""
     old = []
     if os.path.exists(path):
         old = read_csv(path)
-    new_keys = set(tuple(str(r[k]) for k in key) for r in rows)
-    kept = [r for r in old if tuple(r[k] for k in key) not in new_keys]
+    new_keys = set(tuple(str(r.get(k, '')) for k in key) for r in rows)
+    for r in old:
+        r.setdefault('tag', '')                # rows written before the tag column existed
+    kept = [r for r in old if tuple(r.get(k, '') for k in key) not in new_keys]
     write_csv(path, cols, kept + rows)
 
 
@@ -405,11 +473,13 @@ def parent(args):
     for c in configs:
         if c not in CONFIGS:
             raise SystemExit('unknown config ' + c)
+    if args.dedup and not args.tag:
+        raise SystemExit('--dedup needs --tag (otherwise it would overwrite the legacy matrices and logs)')
     tasks = select_tasks(args.cves, args.versions)
     if not tasks:
         raise SystemExit('no (CVE, version) pair selected')
     cache_root = os.path.abspath(args.cache)
-    part_dir = os.path.join(cache_root, '_parts')
+    part_dir = os.path.join(cache_root, '_parts' + ('_' + args.tag if args.tag else ''))
     if not os.path.isdir(part_dir):
         os.makedirs(part_dir)
     for c in configs:
@@ -427,9 +497,13 @@ def parent(args):
     while queue or running:
         while queue and len(running) < args.jobs:
             c = queue.pop(0)
-            env = worker_env(c, args.keywords, cache_root)
-            log_path = os.path.join(LOGS, 'a4_%s.log' % c)
+            env = worker_env(c, args.keywords, cache_root, args.dedup, args.kw_scores)
+            log_path = os.path.join(LOGS, 'a4_%s%s.log' % (args.tag + '_' if args.tag else '', c))
             cmd = [sys.executable, os.path.abspath(__file__), '--worker', c, '--part-dir', part_dir]
+            if args.tag:
+                cmd += ['--tag', args.tag]
+            if args.dedup:
+                cmd += ['--dedup', '--kw-scores', args.kw_scores]
             if args.cves:
                 cmd += ['--cves', ','.join(args.cves)]
             if args.versions:
@@ -471,8 +545,8 @@ def parent(args):
         print('SELF-CHECK FAIL: ' + '; '.join(problems))
         print('scores.csv NOT updated')
         return 1
-    append_csv(GEN_TIME_CSV, GEN_COLS, gen_rows, key=('config', 'role', 'cve', 'version', 'cfg'))
-    append_csv(WEIGHT_CHECK_CSV, WC_COLS, wc_rows, key=('config', 'role', 'cve', 'version', 'wfg'))
+    append_csv(args.gen_csv, GEN_COLS, gen_rows, key=('tag', 'config', 'role', 'cve', 'version', 'cfg'))
+    append_csv(args.wc_csv, WC_COLS, wc_rows, key=('tag', 'config', 'role', 'cve', 'version', 'wfg'))
     out = os.path.abspath(args.out)
     cfg_order = dict((c, i) for i, c in enumerate(CONFIGS))
     old = read_csv(out) if os.path.exists(out) else []
@@ -496,6 +570,11 @@ def main():
     ap.add_argument('--out', default=DEFAULT_OUT)
     ap.add_argument('--cache', default=DEFAULT_CACHE)
     ap.add_argument('--jobs', type=int, default=2, help='parallel config workers (mind free RAM)')
+    ap.add_argument('--tag', default='', help='run label (kw5, kw5_o2, kw27_o2...): matrix/log paths and the tag column of the gen-time / weight-check CSV. Empty = legacy paths')
+    ap.add_argument('--dedup', action='store_true', help='O2 of the paper: one root line per root node (see Worker.dedup_plan); default off')
+    ap.add_argument('--kw-scores', default=DEFAULT_KW_SCORES, help='keyword,tf,df,score table used to pick the root line of a node')
+    ap.add_argument('--gen-csv', default=GEN_TIME_CSV)
+    ap.add_argument('--wc-csv', default=WEIGHT_CHECK_CSV)
     ap.add_argument('--print-matrix', action='store_true')
     ap.add_argument('--worker', default='', help=argparse.SUPPRESS)
     ap.add_argument('--part-dir', default='', help=argparse.SUPPRESS)

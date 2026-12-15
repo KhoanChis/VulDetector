@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-14, end of B3 session)
+# Progress (updated 2026-12-15, end of B3b session)
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -42,14 +42,17 @@
   - CVE-2016-2178: net change V->P is one added line; hypothesis (written before any score) sim_v ~ sim_p, candidate for B6 (also in `note` of `dataset.csv`).
 
 - B3 (2026-12-14): `team/scripts/label.py` -> `team/data/labels.csv` (144 rows = 24 CVE x 6 versions; columns unchanged) + `results/labels_detail.csv` (adds `tier`, state counts, reason). Rule v3 (hybrid), details and history in `docs/labeling_notes.md`.
-  - Result: 5 absent; 139 present pairs -> label 1: 102, 0: 29, NA: 8. Self-check T=V -> 1 and T=P -> 0 passes 24/24 (`python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv`, exit 0; stdout in `results/logs/b3_run_v3.txt`).
+  - Automatic result (before B3b): 5 absent; 139 present pairs -> label 1: 102, 0: 29, NA: 8. Self-check T=V -> 1 and T=P -> 0 passes 24/24 (`python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv`, exit 0; stdout in `results/logs/b3_run_v3.txt`).
   - v1 (substring) -> v3: exactly 11 rows changed (CVE-2014-3567 x5, CVE-2014-3470 x6, all NA -> 1/0); the 6 rows where v2 (count) had gone to NA are back to the v1 label. Evidence kept: `results/labels_v1_substring.csv`, `results/labels_v2_count.csv` (+ detail and log copies).
   - Tier 1 (presence, lines on one side only) for 22 CVE (127 rows); tier 2 (counts) for CVE-2014-3567 and CVE-2014-3470 (12 rows), weaker: it assumes the rest of the function keeps the same occurrence count.
-- **LABEL RULE FROZEN (v3, 2026-12-14), before A4 and before `scores.csv` exists.** No rule or label changes after this, except through B4 (cross-check with C's blind labels). B3b hand labels are the only allowed edits (`how=manual`).
+- **LABEL RULE FROZEN (v3, 2026-12-14), before A4 and before `scores.csv` exists.** No rule or label changes after this, except through B4 (cross-check with C's blind labels).
+
+- B3b (2026-12-15): **done.** 8 NA rows hand-labelled in `team/labels/manual_labels.csv` (CVE-2015-0205 x4 -> 0, CVE-2014-3572 1.0.2 -> 0, CVE-2014-3567 1.0.1i -> 1, CVE-2015-1788 1.0.0 and 1.0.0c -> 1); 11 other tier-2 rows reviewed, labels kept (`team/labels/reviewed.csv`, checker=Khoan). `label.py` applies both files after the automatic labelling, with self-checks (override pair must exist, auto label must be NA, else exit 1).
+  - Final `labels.csv`: 144 rows, 5 absent, 139 present -> **label 1: 105, 0: 34, NA: 0**; how: 120 auto/label.py, 11 auto/Khoan, 8 manual/Khoan. Two runs of `label.py` byte-identical; self-check T=V/T=P 24/24; `dataset.csv` 24 CVE = `labels.csv` 24 CVE.
+  - Reproduce: command in `docs/labeling_notes.md` section 10 (stdout copy `results/logs/b3_run_manual.txt`). Reasons, sources and the disagreement with the advisory for CVE-2015-0205 (1.0.0, 1.0.0c, 1.0.1): `docs/labeling_notes.md` sections 8-9.
 
 ## Open
-- **B3b (hand labelling, next for B):** look at every tier-2 row (12) and every NA row (8) by hand (19 distinct rows; CVE-2014-3567 1.0.1i is in both), write the reason in `docs/labeling_notes.md`, set `how=manual`.
-- **B4 sample:** the 20% random sample (seed written down) is **in addition to** all 12 tier-2 rows and the 6 oscillating rows (CVE-2014-3511 1.0.0 and 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2; CVE-2014-3572 1.0.1i, which v1/v2 labelled differently). Export without the label column for C.
+- **B4 sample (next for B):** the 20% random sample (seed written down) is **in addition to** all 12 tier-2 rows and the 6 oscillating rows (CVE-2014-3511 1.0.0 and 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2; CVE-2014-3572 1.0.1i, which v1/v2 labelled differently). Export without the label column for C.
 - **A3 cleanup (blocked):** `rm -r team/data/vuln/CVE-2016-0705` was refused by a deny rule (not worked around). The directory is stale: nothing reads it (A4 and `check_vp.py` iterate `dataset.csv`). Owner deletes it by hand: `rm -r team/data/vuln/CVE-2016-0705`.
 - **A4** (next): `run_vd.py` -> `scores.csv`. Note for A4: P is compiled with the flags of its own tree (1.0.1n has no `-DTERMIO`), threat to validity.
 - A2 condition (every present pair has CFG + func): checked on the 25 -> OK (145 pairs, 0 missing; 139 after dropping CVE-2016-0705). Mark A2 fully done when the owner agrees.
@@ -57,7 +60,7 @@
 - Near-threshold B1 rejects (70-79%): 2016-2181, 2014-3510, 2013-6450, 2015-3195, 2014-3571. Threshold kept at 80% by owner decision.
 - A5-A6: not started. B4 (see sample rule above), B5, B6: not started.
 - The HTML of the OpenSSL page is only in the session scratchpad (a deny rule blocked `mkdir team/data/web`); re-download from the URL above if needed.
-- Owner commits the A2, B1, B2 and A3 files (list at the end of the A3 session; not `cfg/`, `func/`, logs). B3 files to commit: see the end of the B3 session (`team/scripts/label.py`, `team/data/labels.csv`, `team/docs/labeling_notes.md`, `team/results/labels_*.csv`).
+- Owner commits the A2, B1, B2 and A3 files (list at the end of the A3 session; not `cfg/`, `func/`, logs). B3/B3b files to commit: `team/scripts/label.py`, `team/labels/manual_labels.csv`, `team/labels/reviewed.csv`, `team/data/labels.csv`, `team/docs/labeling_notes.md`, `team/results/labels_detail.csv` (v1/v2 files are already tracked).
 
 ## Running in tmux
-- Nothing. `tmux ls` reports no server (checked at the end of the B3 session; B3 ran in the foreground, each run under 2 minutes).
+- Nothing. `tmux ls` reports no server (checked at the end of the B3b session; `label.py` runs in the foreground, about 2 minutes).

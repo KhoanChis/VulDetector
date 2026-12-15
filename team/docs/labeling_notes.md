@@ -22,7 +22,7 @@ A line is *distinguishing* when `c_P > c_V` (A) or `c_V > c_P` (R). Two tiers, d
 Label per (CVE, version): function absent -> `t_present=0`, label NA. Otherwise: any tier-2 line *partial* -> NA ("vá một phần");
 all A new (and nA > 0) -> 0; some A new, some old -> NA; no A new and all R old (or R empty with nA > 0) -> 1; R mixed or all R new with
 no A new -> NA. "Has A" means **all** A lines, "no A" means **no** A line (a half-applied patch is NA, not 0; my reading of CLAUDE.md, it decided 0 rows).
-`how=auto`, `checker=label.py` for every row. NA rows are for hand labelling (B3b).
+`how=auto`, `checker=label.py` for every row at this stage (hand labels and review marks are added later, sections 8-9). NA rows are for hand labelling (B3b).
 Self-check: T = V (`V.c`) must give 1 and T = P (`P.c`) must give 0 for every CVE -> **24/24 pass**.
 
 ## 2. History v1 -> v2 -> v3 (all on 2026-12-14)
@@ -137,5 +137,57 @@ Blank/comment-only lines and duplicates inside a patch are dropped silently (cou
 ## 7. Follow-up
 
 - **Rule frozen before A4**: no change to rule or labels after `scores.csv` exists, except through B4 (cross-check with C's blind labels).
-- **B3b**: hand-label every tier-2 row (12) and every NA row (8, one is also tier 2: 19 distinct rows); write the reason here and set `how=manual`.
+- **B3b (done 2026-12-15)**: the 8 NA rows are hand labels (section 8, `labels/manual_labels.csv`); the 11 other tier-2 rows were reviewed and kept (section 9, `labels/reviewed.csv`).
 - **B4**: the cross-check sample must contain all tier-2 rows (12) and the 6 oscillating rows of section 3, in addition to the random 20% (seed written down).
+
+## 8. B3b: hand labels for the 8 NA rows (2026-12-15)
+
+Labels set by hand, applied by `scripts/label.py` from `labels/manual_labels.csv` (cve, version, label, checker, note_ref; 8 rows) after the automatic labelling: `how=manual`,
+`checker=Khoan`. Each row must match exactly one existing pair with `t_present=1` whose automatic label was NA, otherwise `label.py` exits 1; it prints the number of overrides applied and the (empty)
+list of pairs whose automatic label was not NA. Evidence was re-checked verbatim in `~/openssl-git` (clone of the OpenSSL repo) before writing. Re-running `label.py` reproduces `labels.csv` byte for byte.
+
+| CVE | version | label | reason |
+|---|---|---|---|
+| CVE-2015-0205 | 1.0.0, 1.0.0c, 1.0.1 | 0 | The upstream advisory lists 1.0.0 and 1.0.1 as affected (Sources below), but in these three versions the line is `if ((peer != NULL) && (type \| EVP_PKT_SIGN))`: `type \| EVP_PKT_SIGN` is non-zero, so the condition is equivalent to `peer != NULL`, i.e. the behaviour of P. The `\|` -> `&` change is commit `c2770c0e0e` (2012-04-15, PR 2538, `ssl/s3_srvr.c` 1 line, on `OpenSSL_1_0_1-stable`; first tag `OpenSSL_1_0_1a`); the same typo fix is `0041925844` on 1.0.0-stable, `09f17419a6` on 1.0.2-stable, `3b1fb1a022` on master. The CVE fix `98a0f9660d` then reverts to `peer != NULL`. Tags: `OpenSSL_1_0_0` line 2700, `1_0_0c` line 2712, `1_0_1` line 2933 all `\|`; `1_0_1a` line 2933 `&`. Deliberately a label by semantics, not by advisory: **disagrees with the advisory's version list**. |
+| CVE-2015-0205 | 1.0.1s | 0 | Function rewritten after the fix: it returns early when `s->session->peer == NULL` and no longer depends on `type & EVP_PKT_SIGN` at the `reuse_message` check. Equivalent to P. |
+| CVE-2014-3567 | 1.0.1i | 1 | The HMAC-mismatch branch `if (CRYPTO_memcmp(tick_hmac, etick + eticklen, mlen)) return 2;` still has no `EVP_CIPHER_CTX_cleanup(&ctx);` (the A line). **This is a wrong tier-2 case from drifting occurrence counts**: T has 4 cleanups (V 3, P 5) because another, unrelated leak fix added a cleanup in the decrypt-fail branch, so `c_V < c_T < c_P` gave "partial". Tier 2 assumed the rest of the function keeps its count (section 6); here it did not. The 1.0.1s and 1.0.2 rows stay 0 (auto). |
+| CVE-2015-1788 | 1.0.0, 1.0.0c | 1 | Different implementation (no `ubits/vbits/udp[]`, so R and A cannot match). Same defect: no `BN_is_zero(u)` guard inside `while (!BN_is_odd(u))`, so `u == 0` (after `BN_GF2m_add(u,u,v)`) loops forever. The guard was added on 1.0.0-stable by `419a530194` (2011-06-22, PR 2540, 1 line in `bn_gf2m.c`: `+ if (BN_is_zero(u)) goto err;`); first 1.0.0 tag containing it is `OpenSSL_1_0_0e`. Upstream advisory: 1.0.0d and earlier affected (Sources below). Label from code reading and the advisory, no program was run. |
+| CVE-2014-3572 | 1.0.2 | 0 | A is present under new names: `if (alg_k & (SSL_kDHE \| SSL_kECDHE))` reject (`SSL_R_UNEXPECTED_MESSAGE`); in 1.0.2 `ssl/ssl_locl.h:300` `# define SSL_kDHE SSL_kEDH` and `:310` `# define SSL_kECDHE SSL_kEECDH`, so it is P's `alg_k & (SSL_kEDH\|SSL_kEECDH)`. The string match failed only because of the macro rename. |
+
+Effect on `labels.csv` (139 present pairs): NA 8 -> 0, label 1: 102 -> 105, label 0: 29 -> 34.
+
+Sources for the advisory version lines (found by web search, 2026-12-15; the affected-version sentence was read on the page and compared with the code evidence above):
+- CVE-2015-0205: "OpenSSL Security Advisory [08 Jan 2015]", section "DH client certificates accepted without verification [Server] (CVE-2015-0205)", Severity: Low:
+  "This issue affects OpenSSL versions: 1.0.1 and 1.0.0." Fix: "OpenSSL 1.0.1 users should upgrade to 1.0.1k." and "OpenSSL 1.0.0 users should upgrade to 1.0.0p." Read at
+  https://openssl-library.org/news/secadv/20150108.txt (HTTP 200). The mailing-list copy https://mta.openssl.org/pipermail/openssl-dev/2015-January/000325.html is listed by the search engine but
+  returned HTTP 404 when fetched, so it was not read; it is kept as the reference given by the owner.
+- CVE-2015-1788: https://bugzilla.redhat.com/show_bug.cgi?id=1228600 (read; the description starts with "The following was reported by OpenSSL upstream:"; bug opened 2015-06-05):
+  "This issue affects OpenSSL versions: 1.0.2 and 1.0.1." "Recent 1.0.0 and 0.9.8 versions are not affected." "1.0.0d and 0.9.8r and below are affected." Fix: "OpenSSL 1.0.0d (and below) users should upgrade to 1.0.0s".
+  This agrees with the code: the 1.0.0 guard `419a530194` first appears in tag `OpenSSL_1_0_0e`, so 1.0.0 and 1.0.0c (<= 1.0.0d) are affected.
+- Note: the advisory's affected-version lines say nothing about the `|` typo. The 0205 labels for 1.0.0, 1.0.0c and 1.0.1 are 0 by the code argument above, which **contradicts** the advisory's "1.0.1 and 1.0.0 affected".
+
+## 9. B3b: tier-2 rows reviewed by hand, label unchanged (2026-12-15)
+
+The 11 remaining tier-2 rows (CVE-2014-3567 x5, CVE-2014-3470 x6; the 12th, CVE-2014-3567 1.0.1i, is in section 8) were read by hand and the automatic label is correct in all 11.
+They are listed in `labels/reviewed.csv` (cve, version, checker, note_ref): `label.py` sets `checker=Khoan` and keeps `label` and `how=auto`.
+
+| Pair | Label | What T contains |
+|---|---|---|
+| CVE-2014-3567 1.0.0, 1.0.0c | 1 | `if (memcmp(tick_hmac, ...)) goto tickerr;` and `tickerr:` does not clean `ctx` (leak). Fixed on 1.0.0-stable by `74f77d40a9` (2014-10-15), tag `OpenSSL_1_0_0o`, not in `1_0_0n`. |
+| CVE-2014-3567 1.0.1 | 1 | `if (memcmp(tick_hmac, ...)) return 2;` with no `EVP_CIPHER_CTX_cleanup`. |
+| CVE-2014-3567 1.0.1s, 1.0.2 | 0 | The mismatch branch calls `EVP_CIPHER_CTX_cleanup(&ctx);` before `return 2;`. |
+| CVE-2014-3470 1.0.0, 1.0.0c, 1.0.1 | 1 | ECDH branch (`alg_k & (SSL_kEECDH\|SSL_kECDHr\|SSL_kECDHe)`) has no `sess_cert == NULL` guard (only the DH branch has one). |
+| CVE-2014-3470 1.0.1i, 1.0.1s, 1.0.2 | 0 | ECDH branch starts with the `sess_cert == NULL` guard (`ssl3_send_alert`, `SSLerr`, `goto err`). |
+
+Only one of the 12 tier-2 rows was wrong (CVE-2014-3567 1.0.1i, section 8), so the weakness described in section 6 shows up in 1 of 12 rows.
+
+## 10. Tái lập (reproduce)
+
+Needs `~/openssl-git` (OpenSSL clone, tags), `data/dataset.csv`, `data/vuln/*`, `data/func/*`, `labels/manual_labels.csv`, `labels/reviewed.csv`, and the two migration files below (tracked in git).
+Command, run verbatim from `~/VulDetector/team` (about 2 minutes; exit 0):
+```
+python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv
+```
+Writes `data/labels.csv`, `results/labels_detail.csv`, `results/logs/b3_detail.txt`. A second run gives byte-identical stdout and files (checked 2026-12-15).
+Stdout of the run that produced the committed `labels.csv`: `results/logs/b3_run_manual.txt` (log, not committed). Expected summary: 144 rows, 5 absent, 139 present -> label 1: 105, 0: 34, NA: 0; manual overrides applied: 8; reviewed marks applied: 11.
+Consistency (2026-12-15): `dataset.csv` has 24 CVE and `labels.csv` has the same 24 (none missing either way); CVE-2016-0705, which B2 had selected (25 CVE), was removed from `dataset.csv` after A3 (`A3_EXCLUDE` in `b2_select.py`, commit `10e27dc`).

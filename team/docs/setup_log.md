@@ -346,3 +346,23 @@ Result: 144 rows; 5 absent; 139 present pairs -> 1: 102, 0: 29, NA: 8. Self-chec
 Disclosure: v2 and v3 were chosen after seeing labels (never scores; `results/scores.csv` does not exist). Rule frozen 2026-12-14 before A4; later changes only through B4.
 Interpretation of CLAUDE.md: "has A" = all A lines, "no A" = no A line, partial A = NA (decided 0 rows).
 Not done: B3b (hand labels for 12 tier-2 rows and 8 NA rows), B4-B6, A4-A6. Nothing runs in tmux (`tmux ls`: no server). `git status data/wfgs`: clean.
+
+## B3b – hand labels for the 8 NA rows, review of the tier-2 rows (2026-12-15)
+Commands (from `~/VulDetector/team`, python3, no install): evidence with `git -C ~/openssl-git show <tag>:<file> | grep -n`, `git log -S`, `git show --stat`, `grep` in `~/openssl-OpenSSL_1_0_2/ssl/ssl_locl.h`;
+final run `python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv` (twice; stdout in `results/logs/b3_run_manual.txt`).
+
+What was built: `team/labels/manual_labels.csv` (8 rows: cve,version,label,checker,note_ref), `team/labels/reviewed.csv` (11 rows: cve,version,checker,note_ref), and `label.py` now applies them after the automatic labelling
+(`read_override_file`, `apply_overrides`): manual rows -> label, `how=manual`, checker from the file; reviewed rows -> only `checker`. Self-checks (exit 1 on failure): the pair must exist, `t_present=1`, no duplicate, label 0/1,
+automatic label before the override must be NA (list printed, empty), reviewed pair not in manual and not NA. Migration check still sees the pure automatic labels. Details and per-row reasons: `docs/labeling_notes.md` sections 8-10.
+
+Errors and fixes:
+1. `Edit` on `team/data/labels.csv` was refused by a permission rule on `team/data/`. Not worked around by hand. Owner chose to keep hand labels in separate files applied by `label.py` (re-running `label.py` would otherwise erase hand edits, because it rewrote every row).
+2. The owner's URL for CVE-2015-0205 (`mta.openssl.org/.../000325.html`) returned HTTP 404 when fetched (a search engine still lists it). The advisory was read at `https://openssl-library.org/news/secadv/20150108.txt` instead; the 1788 page (`bugzilla.redhat.com ... id=1228600`) loaded.
+   The owner's wording "found by web search, cross-checked" was not copied blindly: notes record what was actually read for each URL.
+3. First proposal of the label totals in chat had an arithmetic slip; the final numbers come from the script output (below), not from the chat text.
+
+Result: 8 NA rows -> 5 x label 0 (CVE-2015-0205 x4, CVE-2014-3572 1.0.2) and 3 x label 1 (CVE-2014-3567 1.0.1i, CVE-2015-1788 1.0.0 and 1.0.0c). 11 other tier-2 rows read by hand, all automatic labels correct (checker=Khoan, how=auto).
+`labels.csv`: 139 present pairs -> 1: 105, 0: 34, NA: 0; 5 absent. Self-check T=V -> 1, T=P -> 0: 24/24. Two runs of `label.py`: stdout and the 3 output files byte-identical. `dataset.csv` 24 CVE = `labels.csv` 24 CVE.
+Disclosure: CVE-2015-0205 1.0.0/1.0.0c/1.0.1 are labelled 0 by code semantics (`type | EVP_PKT_SIGN` makes the condition equal to P) although the advisory lists 1.0.0 and 1.0.1 as affected; CVE-2015-1788 1.0.0/1.0.0c are labelled 1 from code reading + advisory, no program was run.
+No `scores.csv` exists yet, so no label was chosen after seeing a score. `git status data/wfgs`: clean. Nothing runs in tmux (`tmux ls`: no server).
+Not done: B4 (blind cross-check export for C), B5, B6, A4-A6.

@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-15, end of B3b session)
+# Progress (updated 2026-12-15, end of A4 session: first 5 CVE, 6 configs)
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -51,16 +51,22 @@
   - Final `labels.csv`: 144 rows, 5 absent, 139 present -> **label 1: 105, 0: 34, NA: 0**; how: 120 auto/label.py, 11 auto/Khoan, 8 manual/Khoan. Two runs of `label.py` byte-identical; self-check T=V/T=P 24/24; `dataset.csv` 24 CVE = `labels.csv` 24 CVE.
   - Reproduce: command in `docs/labeling_notes.md` section 10 (stdout copy `results/logs/b3_run_manual.txt`). Reasons, sources and the disagreement with the advisory for CVE-2015-0205 (1.0.0, 1.0.0c, 1.0.1): `docs/labeling_notes.md` sections 8-9.
 
+- A4 (partly done, 2026-12-15): `team/scripts/run_vd.py` (python2; one worker process per config, WFG cache, matrices in `results/matrix/`) -> `team/results/scores.csv`. **5 first CVE x all versions x 6 configs = 168 rows (28 present pairs x 6), no empty value, no duplicate key** (`python3 -I team/scripts/a4_check_diff.py --backup team/results/scores.backup_before_diff.csv`: PASS; stdout in `results/logs/a4_check_diff.txt`).
+  - Contract change (owner approved): `scores.csv` has a last column `blind` (0/1); 6 configs: `A, AS, ASW_orig, ASW_fix, ASW_fix_diff, ASW_fix_diff_e01` (definition in CLAUDE.md, A4, fixed 15/12). **C must be told.** Old configs: 112 rows identical to the backup (sim_v, sim_p, n_wfg_t), blind=0.
+  - Evidence tools: `a4_verify.py` (sim in scores.csv == max of the matrix, `cfgcmp.py` command line reproduces each cell), `a4_summary.py`, `a4_show.py`, `a4_diag.py` (+ `a4_py2_helper.py`): V x P class (a)/(b), new A0 check (0 violations in 1962 nodes), root line not in CFG (34/151 WFG, all comments; 74/358 rows), 2742 old zero-weight nodes = 2662 + 80.
+  - Ties (`sim_v == sim_p`, 28 pairs): ASW_fix 21, ASW_fix_diff 10, ASW_fix_diff_e01 6. No accuracy/F1 computed.
+  - The diff configs have their own WFG cache (not shared with ASW_fix); the WFG files are byte-identical (157/157).
+
 ## Open
 - **B4 sample (next for B):** the 20% random sample (seed written down) is **in addition to** all 12 tier-2 rows and the 6 oscillating rows (CVE-2014-3511 1.0.0 and 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2; CVE-2014-3572 1.0.1i, which v1/v2 labelled differently). Export without the label column for C.
-- **A3 cleanup (blocked):** `rm -r team/data/vuln/CVE-2016-0705` was refused by a deny rule (not worked around). The directory is stale: nothing reads it (A4 and `check_vp.py` iterate `dataset.csv`). Owner deletes it by hand: `rm -r team/data/vuln/CVE-2016-0705`.
-- **A4** (next): `run_vd.py` -> `scores.csv`. Note for A4: P is compiled with the flags of its own tree (1.0.1n has no `-DTERMIO`), threat to validity.
+- A3 cleanup: done (`team/data/vuln/` has the 24 CVE directories; `CVE-2016-0705` is gone).
+- **A4 (next):** day 6 full run, 24 CVE x 6 configs with the original 5 keywords (`str.find`); day 7 official run with `keywords.txt` (needs B5). Estimate for the full kw5 run: 5-10 min wall with `--jobs 3` (setup_log, session summary 2026-12-15); `keywords.txt` not measured, test on the first 5 CVE first. Use tmux. Threat to validity: P is compiled with the flags of its own tree (1.0.1n has no `-DTERMIO`). Open decision of the owner: which of eps = 0 / 0.01 is reported as the main diff config (CLAUDE.md says eps = 0 main, 0.01 sensitivity).
 - A2 condition (every present pair has CFG + func): checked on the 25 -> OK (145 pairs, 0 missing; 139 after dropping CVE-2016-0705). Mark A2 fully done when the owner agrees.
 - Backup CVE for the duplicate function: CVE-2016-6302 (same function as CVE-2014-3567). Dropped from the 25 by rule: 2015-3197, 2015-0293 (no CFG in 1.0.1s), 2015-1790, 2016-6304 (largest diff).
 - Near-threshold B1 rejects (70-79%): 2016-2181, 2014-3510, 2013-6450, 2015-3195, 2014-3571. Threshold kept at 80% by owner decision.
 - A5-A6: not started. B4 (see sample rule above), B5, B6: not started.
 - The HTML of the OpenSSL page is only in the session scratchpad (a deny rule blocked `mkdir team/data/web`); re-download from the URL above if needed.
-- Owner commits the A2, B1, B2 and A3 files (list at the end of the A3 session; not `cfg/`, `func/`, logs). B3/B3b files to commit: `team/scripts/label.py`, `team/labels/manual_labels.csv`, `team/labels/reviewed.csv`, `team/data/labels.csv`, `team/docs/labeling_notes.md`, `team/results/labels_detail.csv` (v1/v2 files are already tracked).
+- Owner commits (A4 session): see the list printed at the end of the A4 session (scripts `run_vd.py`, `a4_*.py`; `results/scores.csv`, `a4_ties*.csv`, `a4_vp_class.csv`, `a4_wfg_gen_time.csv`; `docs/setup_log.md`, `docs/progress.md`; not `wfg_cache/`, `matrix/`, logs). Earlier B3/B3b files (already committed if `git log` shows them): `team/scripts/label.py`, `team/labels/manual_labels.csv`, `team/labels/reviewed.csv`, `team/data/labels.csv`, `team/docs/labeling_notes.md`, `team/results/labels_detail.csv` (v1/v2 files are already tracked).
 
 ## Running in tmux
-- Nothing. `tmux ls` reports no server (checked at the end of the B3b session; `label.py` runs in the foreground, about 2 minutes).
+- Nothing. `tmux ls` reports no server (checked at the end of the A4 session; the last tmux session `a4_six` ended, EXIT=0, 71 s).

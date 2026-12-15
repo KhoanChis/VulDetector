@@ -53,6 +53,17 @@ How:
   8. Presence is decided by git (b2_select.locate on the tag) and cross-checked against team/data/func/<ver>/; the
      text labelled is the func file (exactly what VulDetector will read), checked to be inside the git body.
 
+  9. Hand labels (B3b), applied AFTER the automatic labelling and after the migration check (which therefore still
+     compares the pure automatic output):
+        team/labels/manual_labels.csv  cve,version,label,checker,note_ref   -> label, how=manual, checker from file.
+            Each row must match exactly one existing (cve,version) pair with t_present=1, label 0 or 1, no duplicate,
+            and the automatic label of that pair must be NA (a manual label never silently overrides an automatic
+            0/1: the list of such pairs is printed and must be empty, else exit 1).
+        team/labels/reviewed.csv       cve,version,checker,note_ref        -> "looked at by hand, label unchanged":
+            only checker is set; label and how keep their value. Pair must exist, t_present=1, label not NA, and not
+            also be in manual_labels.csv.
+     Re-running this script reproduces labels.csv byte for byte (deterministic); manual labels are never lost.
+
 Limit (tier 2 only): the rule assumes that the rest of the function keeps the same number of occurrences of a line; a
 line that is also added or deleted elsewhere in T by an unrelated change shifts c_T and can flip a label. Tier 1 can
 still be fooled by a line that appears in T for an unrelated reason (a coincidental substring).
@@ -90,6 +101,10 @@ OUT_CAND = os.path.join(TEAM, "results/labels_v3_candidate.csv")
 OUT_DETAIL = os.path.join(TEAM, "results/labels_detail.csv")
 OUT_LOG = os.path.join(TEAM, "results/logs/b3_detail.txt")
 LABEL_COLS = ["cve", "version", "t_present", "label", "how", "checker"]
+MANUAL = os.path.join(TEAM, "labels/manual_labels.csv")
+REVIEWED = os.path.join(TEAM, "labels/reviewed.csv")
+MANUAL_COLS = ["cve", "version", "label", "checker", "note_ref"]
+REVIEWED_COLS = ["cve", "version", "checker", "note_ref"]
 
 
 def read(path):
@@ -186,6 +201,78 @@ def classify(Ts, R, A, tier):
     if cnt["R_new"] == nR:
         return "NA", tag + ": R gone, no A new (function rewritten differently)", cnt
     return "NA", tag + ": R mixed old/new, no A new", cnt
+
+
+def read_override_file(path, cols):
+    """Rows of an override CSV, or exit 1 on a wrong header / duplicate pair / empty field."""
+    with open(path, newline="", encoding="utf-8") as f:
+        rd = csv.DictReader(f)
+        if rd.fieldnames != cols:
+            print("ERROR: %s header %s, expected %s" % (path, rd.fieldnames, cols), file=sys.stderr)
+            sys.exit(1)
+        rows = list(rd)
+    seen = set()
+    for r in rows:
+        k = (r["cve"], r["version"])
+        if k in seen:
+            print("ERROR: %s: duplicate pair %s" % (path, k), file=sys.stderr)
+            sys.exit(1)
+        seen.add(k)
+        if any(not (r[c] or "").strip() for c in cols):
+            print("ERROR: %s: empty field in row %s" % (path, k), file=sys.stderr)
+            sys.exit(1)
+    return rows
+
+
+def apply_overrides(labels, details):
+    """Apply manual_labels.csv and reviewed.csv in place. Exit 1 on any inconsistency. Returns report lines."""
+    idx = {}
+    for i, l in enumerate(labels):
+        idx[(l["cve"], l["version"])] = i
+    if len(idx) != len(labels) or len(labels) != len(details):
+        print("ERROR: duplicate (cve,version) in labels or labels/details length mismatch", file=sys.stderr)
+        sys.exit(1)
+    errors, non_na = [], []
+    manual = read_override_file(MANUAL, MANUAL_COLS)
+    reviewed = read_override_file(REVIEWED, REVIEWED_COLS)
+    mkeys = set((r["cve"], r["version"]) for r in manual)
+    for r in manual:
+        k = (r["cve"], r["version"])
+        if k not in idx:
+            errors.append("manual %s matches no (cve,version) pair" % (k,))
+            continue
+        l = labels[idx[k]]
+        if r["label"] not in ("0", "1"):
+            errors.append("manual %s: label %r is not 0 or 1" % (k, r["label"]))
+        if l["t_present"] != 1:
+            errors.append("manual %s: function absent in that version (t_present=0)" % (k,))
+        if l["label"] != "NA":
+            non_na.append((k, l["label"]))
+    for r in reviewed:
+        k = (r["cve"], r["version"])
+        if k not in idx:
+            errors.append("reviewed %s matches no (cve,version) pair" % (k,))
+        elif k in mkeys:
+            errors.append("reviewed %s is also in manual_labels.csv" % (k,))
+        elif labels[idx[k]]["t_present"] != 1 or labels[idx[k]]["label"] == "NA":
+            errors.append("reviewed %s: absent or NA, nothing to confirm" % (k,))
+    report = ["manual rows in file: %d" % len(manual), "reviewed rows in file: %d" % len(reviewed),
+              "pairs where the automatic label before the override was not NA (must be empty): %s" % (non_na or "[]")]
+    if errors or non_na:
+        for e in errors:
+            report.append("ERROR: " + e)
+        return report, False
+    for r in manual:
+        i = idx[(r["cve"], r["version"])]
+        auto_reason = details[i]["reason"]
+        labels[i].update(label=r["label"], how="manual", checker=r["checker"])
+        details[i].update(label=r["label"], reason="manual (%s): was NA, %s" % (r["note_ref"], auto_reason))
+    for r in reviewed:
+        i = idx[(r["cve"], r["version"])]
+        labels[i]["checker"] = r["checker"]
+    report.append("manual overrides applied: %d" % len(manual))
+    report.append("reviewed marks applied (checker only, label and how unchanged): %d" % len(reviewed))
+    return report, True
 
 
 def main():
@@ -302,6 +389,17 @@ def main():
                 if a != c3:
                     unexpected.append((cve, ver))
         print()
+
+    # ---- hand labels (B3b): only after the migration check, which must see the pure automatic labels
+    if not unexpected:
+        report, ok = apply_overrides(labels, details)
+        print("HAND LABELS (labels/manual_labels.csv, labels/reviewed.csv)")
+        for line in report:
+            print("  " + line)
+        print()
+        if not ok:
+            print("STOP: inconsistent override file(s); nothing written", file=sys.stderr)
+            sys.exit(1)
 
     target = OUT_CAND if unexpected else OUT_LABELS
     with open(target, "w", newline="", encoding="utf-8") as f:

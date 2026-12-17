@@ -217,3 +217,26 @@ Not done: A3-A6; A2 condition "every (CVE, version) pair has CFG + func" waits f
   tính thành công toàn bộ điểm.
 - Kiểm thử trên hàm C tự tạo đạt yêu cầu và C1 đọc được CSV đầu ra. Lệnh
   `py -B -m unittest discover -s team/scripts/tests -v` cho kết quả 10/10.
+
+## C — C3 tích hợp kết quả VUDDY-style
+
+- CSV điểm đầu vào cần các cột `cve,version,sim_v,sim_p,time_s`. Hai điểm
+  nhận `0` hoặc `1`. `time_s` là thời gian chấm cặp do bước sinh điểm cung
+  cấp, tính bằng giây. C3 yêu cầu đủ điểm cho các cặp có `t_present=1`,
+  kể cả khi nhãn là `NA`.
+- Trên Windows, chạy
+  `py team/scripts/baselines/vuddy.py --input <duong-dan-CSV-diem>`.
+  Trên Linux, dùng `python3` với cùng script và tham số. Có thể dùng
+  `--labels` và `--scores` để chọn đường dẫn riêng.
+- Chạy lệnh sau khi các tiến trình ghi điểm khác kết thúc. Script thay các
+  dòng `method=vuddy`, ghi `config=default`, giữ các dòng của phương pháp
+  khác rồi thay file đích sau khi ghi xong. Chạy C1 để tính metrics.
+- Chế độ mặc định sinh fingerprint trên các cặp hàm do nhóm chọn.
+  Dùng Tree-sitter C để bỏ comment và chuẩn hóa tham số, biến cục bộ, kiểu
+  dữ liệu và tên lời gọi trực tiếp. Băm chuỗi token bằng MD5 để tính điểm
+  nhị phân. Chế độ `--input` đọc điểm đã tính.
+- Môi trường kiểm thử dùng `tree-sitter==0.27.0` và
+  `tree-sitter-c==0.24.2`. Lệnh chạy trong `team/docs/experiments.md`.
+- Lệnh kiểm thử `py -B -m unittest discover -s team/scripts/tests -v`
+  đạt 13/13 với Tree-sitter C. C3 sinh đủ 139 dòng trên bộ dữ liệu từ
+  commit `2036fdf`. Bộ phân tích phục hồi cú pháp trong 45 tệp hàm riêng biệt.

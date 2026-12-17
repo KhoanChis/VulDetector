@@ -14,6 +14,6 @@ Dấu ≈ chỉ giá trị đọc gần đúng từ Hình 7.
 | CPD | Bài báo | 0.52 | ≈0.56 | ≈0.54 | ≈0.68 |
 | Token | Nhóm | 0.787 | 0.952 | 0.862 | 0.770 |
 | VUDDY | Bài báo | 1.00 | 0.62 | ≈0.77 | ≈0.77 |
-| VUDDY-style | Nhóm (chờ điểm) | — | — | — | — |
+| VUDDY-style | Nhóm | 1.000 | 0.667 | 0.800 | 0.748 |
 
 Nguồn số liệu nhóm là metrics.csv, split=all.

@@ -1,4 +1,5 @@
 import csv
+import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -83,3 +84,43 @@ class VuddyImportTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertIn(error, result.stderr)
                 self.assertEqual(self.scores.read_bytes(), before)
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("tree_sitter") and importlib.util.find_spec("tree_sitter_c"),
+    "fingerprint generation requires Tree-sitter C",
+)
+class VuddyGenerationTest(unittest.TestCase):
+    def test_normalization_and_binary_scores_through_cli(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data = Path(temporary)
+            target = data / "func/1/f.c"
+            target.parent.mkdir(parents=True)
+            target.write_text("int f(int x) { /* comment */ int a = foo(x); return a + 1; }",
+                              encoding="utf-8")
+            references = data / "vuln/FAKE-A"
+            references.mkdir(parents=True)
+            (references / "V.c").write_text(
+                "long f(long input) { long value=bar(input); return value+1; }",
+                encoding="utf-8",
+            )
+            (references / "P.c").write_text(
+                "long f(long input) { long value=bar(input); return value+2; }",
+                encoding="utf-8",
+            )
+            (data / "dataset.csv").write_text(
+                "cve,src_file,function\nFAKE-A,src.c,f\n", encoding="utf-8",
+            )
+            (data / "labels.csv").write_text(
+                "cve,version,t_present,label,how,checker\nFAKE-A,1,1,1,fixture,test\n",
+                encoding="utf-8",
+            )
+            scores = data / "scores.csv"
+            command = [sys.executable, "-B", str(SCRIPTS / "baselines/vuddy.py"),
+                       "--data-dir", temporary, "--scores", str(scores)]
+            for _ in range(2):
+                result = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            with scores.open(newline="", encoding="utf-8") as stream:
+                row, = csv.DictReader(stream)
+            self.assertEqual((row["method"], row["sim_v"], row["sim_p"]), ("vuddy", "1", "0"))

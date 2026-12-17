@@ -62,7 +62,7 @@ def function_path(data, version, source, function):
     return candidates.pop()
 
 
-def score_pairs(data):
+def function_pairs(data, labels_path=None):
     dataset = {}
     for where, row in read_rows(data / "dataset.csv", ("cve", "src_file", "function")):
         cve = row["cve"]
@@ -71,8 +71,7 @@ def score_pairs(data):
         dataset[cve] = row["src_file"], row["function"]
 
     seen = set()
-    output = []
-    for where, row in read_rows(data / "labels.csv", LABEL_COLUMNS):
+    for where, row in read_rows(labels_path or data / "labels.csv", LABEL_COLUMNS):
         cve, version = pair = row["cve"], row["version"]
         if not all(pair) or pair in seen or cve not in dataset:
             raise ValueError(f"{where}: empty or duplicate pair, or CVE absent from dataset: {pair}")
@@ -84,13 +83,23 @@ def score_pairs(data):
             raise ValueError(f"{where}: invalid t_present or label")
         if row["t_present"] == "0":
             continue
+        try:
+            target = function_path(data, version, *dataset[cve])
+        except (OSError, ValueError) as error:
+            raise ValueError(f"{cve}/{version}: {error}") from error
+        references = data / "vuln" / cve
+        yield cve, version, target, references / "V.c", references / "P.c"
+
+
+def score_pairs(data):
+    output = []
+    for cve, version, target_path, vulnerable, patched in function_pairs(data):
         start = perf_counter()
         try:
-            target = tokens(function_path(data, version, *dataset[cve]))
-            references = data / "vuln" / cve
+            target = tokens(target_path)
             sim_v, sim_p = [
-                SequenceMatcher(None, target, tokens(references / name), autojunk=False).ratio()
-                for name in ("V.c", "P.c")
+                SequenceMatcher(None, target, tokens(reference), autojunk=False).ratio()
+                for reference in (vulnerable, patched)
             ]
         except (OSError, ValueError) as error:
             raise ValueError(f"{cve}/{version}: {error}") from error

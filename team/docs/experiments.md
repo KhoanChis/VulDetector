@@ -14,7 +14,17 @@ py team/scripts/plots.py
 C2 cần Pygments, `team/data/dataset.csv`, `team/data/labels.csv`, các tệp
 `V.c` và `P.c` trong `team/data/vuln/` cùng các hàm kiểm thử trong
 `team/data/func/<version>/`. Chạy sau khi A bàn giao điểm VulDetector.
-Nếu dùng C3, nhập CSV điểm fingerprint sau C2 và trước khi chạy đánh giá.
+Nếu dùng C3, chạy bước sau khi có mã hàm và trước khi chạy C1.
+
+```powershell
+py -m pip install tree-sitter==0.27.0 tree-sitter-c==0.24.2
+py team/scripts/baselines/vuddy.py
+```
+
+C3 chuẩn hóa fingerprint bằng cú pháp C rồi đối sánh MD5. Đây là baseline
+VUDDY-style của nhóm. Tree-sitter phân tích từng đoạn hàm và phục hồi cú pháp
+khi gặp phần không phân tích trọn vẹn. Script in số tệp gặp trường hợp đó.
+Lệnh `vuddy.py --input <csv>` vẫn hỗ trợ nhập điểm nhị phân có sẵn.
 
 - E1 dùng `vd/ASW_fix` với `withP` và các baseline với `noP`. E2 hiển thị
   `A`, `AS`, `ASW_orig`, `ASW_fix` theo hai quy tắc. Các cấu hình diff

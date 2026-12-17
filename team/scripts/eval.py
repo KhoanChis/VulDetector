@@ -93,11 +93,15 @@ def metrics(rows, rule, threshold):
         fp += predicted and label == 0
         tn += not predicted and label == 0
         fn += not predicted and label == 1
+    return tp, fp, tn, fn, *rates(tp, fp, tn, fn)
+
+
+def rates(tp, fp, tn, fn):
     precision = tp / (tp + fp) if tp + fp else math.nan
     recall = tp / (tp + fn) if tp + fn else math.nan
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else math.nan
-    accuracy = (tp + tn) / len(rows)
-    return tp, fp, tn, fn, precision, recall, f1, accuracy
+    accuracy = (tp + tn) / (tp + fp + tn + fn)
+    return precision, recall, f1, accuracy
 
 
 def f1_rank(candidate):
@@ -108,10 +112,13 @@ def f1_rank(candidate):
     return Fraction(2 * tp, 2 * tp + fp + fn)
 
 
+def best_threshold(rows, rule):
+    # max keeps the first candidate on a tie, and thresholds are ascending.
+    return max(((i / 100, metrics(rows, rule, i / 100)) for i in range(50, 100)),
+               key=f1_rank)
+
+
 def evaluate(labels, groups, eligible, fixed_threshold):
-    thresholds = [fixed_threshold] if fixed_threshold is not None else [
-        i / 100 for i in range(50, 100)
-    ]
     overall, by_version = [], []
     for (method, config), scores in sorted(groups.items()):
         versions = defaultdict(list)
@@ -122,9 +129,11 @@ def evaluate(labels, groups, eligible, fixed_threshold):
             versions[pair[1]].append(row)
 
         for rule in ("noP", "withP"):
-            candidates = [(threshold, metrics(rows, rule, threshold)) for threshold in thresholds]
-            # max keeps the first candidate on a tie, and thresholds are ascending.
-            threshold, result = max(candidates, key=f1_rank)
+            if fixed_threshold is None:
+                threshold, result = best_threshold(rows, rule)
+            else:
+                threshold = fixed_threshold
+                result = metrics(rows, rule, threshold)
             key = (method, config, rule, "all", threshold)
             for name, value in zip(("precision", "recall", "f1"), result[4:7]):
                 if math.isnan(value):

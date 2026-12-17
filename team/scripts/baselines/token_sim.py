@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 from difflib import SequenceMatcher
+from fnmatch import fnmatchcase
 from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
@@ -39,18 +40,22 @@ def tokens(path):
     return result
 
 
+@lru_cache(maxsize=32)
+def extracted_functions(folder):
+    return tuple(path for path in folder.iterdir() if path.is_file()) if folder.is_dir() else ()
+
+
 def function_path(data, version, source, function):
     folder = data / "func" / version
     source = Path(source.replace("\\", "/"))
     if source.anchor or ".." in source.parts or not function.isidentifier():
         raise ValueError(f"invalid source or function: {source}/{function}")
-    candidates = {
-        path for path in (
-            folder / source / f"{function}.c",
-            folder / f"{function}.c",
-            *folder.glob(f"{source.name}#*#{function}#*.c"),
-        ) if path.is_file()
-    }
+    pattern = f"{source.name}#*#{function}#*.c".casefold()
+    plain = folder / source / f"{function}.c"
+    candidates = {plain} if plain.is_file() else set()
+    candidates.update(path for path in extracted_functions(folder)
+                      if path.name.casefold() == f"{function}.c".casefold()
+                      or fnmatchcase(path.name.casefold(), pattern))
     if len(candidates) != 1:
         raise ValueError(f"{version}/{source}/{function}: expected one function file, "
                          f"found {len(candidates)} under {folder}")
@@ -96,7 +101,7 @@ def score_pairs(data):
     return sorted(output)
 
 
-def update_scores(path, output):
+def update_scores(path, output, *, method="token"):
     columns, existing = list(SCORE_COLUMNS), []
     if path.exists():
         with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -107,7 +112,7 @@ def update_scores(path, output):
             for row in reader:
                 if None in row or any(value is None for value in row.values()):
                     raise ValueError(f"{path}:{reader.line_num}: row length differs from header")
-                if row["method"].strip() != "token":
+                if row["method"].strip() != method:
                     existing.append(row)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as staging:

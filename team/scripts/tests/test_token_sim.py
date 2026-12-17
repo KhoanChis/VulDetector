@@ -26,7 +26,7 @@ class TokenBaselineTest(unittest.TestCase):
                 folder.mkdir(parents=True)
                 (folder / "example.c#small#f#10.c").write_text(source, encoding="utf-8")
             (data / "dataset.csv").write_text(
-                "cve,src_file,function\nFAKE-A,src/example.c,f\n", encoding="utf-8",
+                "cve,src_file,function\nFAKE-A,src/example.c,F\n", encoding="utf-8",
             )
             labels = data / "labels.csv"
             labels.write_text(

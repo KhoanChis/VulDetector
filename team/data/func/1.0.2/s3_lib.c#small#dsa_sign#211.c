@@ -1,0 +1,2 @@
+     SSL_HANDSHAKE_MAC_DEFAULT | TLS1_PRF,
+     40,

@@ -1,0 +1,2 @@
+
+# ifndef HAVE_FORK

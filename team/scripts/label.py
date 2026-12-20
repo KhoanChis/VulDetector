@@ -64,6 +64,13 @@ How:
             also be in manual_labels.csv.
      Re-running this script reproduces labels.csv byte for byte (deterministic); manual labels are never lost.
 
+ 10. Corrections (B4), applied AFTER the manual overrides:
+        team/labels/corrections.csv    cve,version,label,checker,note_ref   -> label, how=manual, checker from file.
+            For a pair whose AUTOMATIC label is wrong (found by the cross-check with C, owner approved). Each row must
+            match exactly one existing pair with t_present=1, label 0 or 1, no duplicate; the pair must not be in
+            manual_labels.csv or reviewed.csv; its current label must be an automatic 0/1 (not NA, how=auto) and
+            different from the corrected one. Anything else: exit 1, nothing written.
+
 Limit (tier 2 only): the rule assumes that the rest of the function keeps the same number of occurrences of a line; a
 line that is also added or deleted elsewhere in T by an unrelated change shifts c_T and can flip a label. Tier 1 can
 still be fooled by a line that appears in T for an unrelated reason (a coincidental substring).
@@ -103,6 +110,7 @@ OUT_LOG = os.path.join(TEAM, "results/logs/b3_detail.txt")
 LABEL_COLS = ["cve", "version", "t_present", "label", "how", "checker"]
 MANUAL = os.path.join(TEAM, "labels/manual_labels.csv")
 REVIEWED = os.path.join(TEAM, "labels/reviewed.csv")
+CORRECTIONS = os.path.join(TEAM, "labels/corrections.csv")
 MANUAL_COLS = ["cve", "version", "label", "checker", "note_ref"]
 REVIEWED_COLS = ["cve", "version", "checker", "note_ref"]
 
@@ -272,6 +280,39 @@ def apply_overrides(labels, details):
         labels[i]["checker"] = r["checker"]
     report.append("manual overrides applied: %d" % len(manual))
     report.append("reviewed marks applied (checker only, label and how unchanged): %d" % len(reviewed))
+
+    # corrections of wrong automatic labels (after the manual overrides, which they must not touch)
+    corrections = read_override_file(CORRECTIONS, MANUAL_COLS)
+    rkeys = set((r["cve"], r["version"]) for r in reviewed)
+    cerrors = []
+    for r in corrections:
+        k = (r["cve"], r["version"])
+        if k not in idx:
+            cerrors.append("correction %s matches no (cve,version) pair" % (k,))
+            continue
+        l = labels[idx[k]]
+        if r["label"] not in ("0", "1"):
+            cerrors.append("correction %s: label %r is not 0 or 1" % (k, r["label"]))
+        if l["t_present"] != 1:
+            cerrors.append("correction %s: function absent in that version (t_present=0)" % (k,))
+        elif k in mkeys or k in rkeys or l["how"] != "auto":
+            cerrors.append("correction %s: pair is in manual_labels.csv or reviewed.csv (how=%s)" % (k, l["how"]))
+        elif l["label"] == "NA":
+            cerrors.append("correction %s: automatic label is NA (use manual_labels.csv)" % (k,))
+        elif l["label"] == r["label"]:
+            cerrors.append("correction %s: automatic label already %s" % (k, l["label"]))
+    if cerrors:
+        report.extend("ERROR: " + e for e in cerrors)
+        return report, False
+    done = []
+    for r in corrections:
+        i = idx[(r["cve"], r["version"])]
+        was = labels[i]["label"]
+        done.append("%s %s %s->%s" % (r["cve"], r["version"], was, r["label"]))
+        auto_reason = details[i]["reason"]
+        labels[i].update(label=r["label"], how="manual", checker=r["checker"])
+        details[i].update(label=r["label"], reason="correction (%s): automatic label was %s, %s" % (r["note_ref"], was, auto_reason))
+    report.append("corrections applied (automatic 0/1 replaced): %d %s" % (len(corrections), done))
     return report, True
 
 

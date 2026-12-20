@@ -6,6 +6,7 @@
 Reports observed agreement and Cohen's kappa (categories 0, 1, NA; an NA from C against our 0/1 is a
 disagreement) for: the random sample (the unbiased estimate), the purposive rows that are not in the random
 sample, all purposive rows (only if some are in both), and lists every disagreement.
+--drop "CVE:ver,CVE:ver" adds a sensitivity block: the random part without those pairs (they must be in it).
 Read-only. Exit 1 if the sheet is incomplete or malformed (nothing is computed then).
 """
 import argparse
@@ -70,6 +71,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("filled")
     ap.add_argument("--key", default=os.path.join(TEAM, "data/crosscheck_key.csv"))
+    ap.add_argument("--drop", default="", help="comma-separated CVE:version pairs removed from the random part (sensitivity)")
     ap.add_argument("--labels", default=os.path.join(TEAM, "data/labels.csv"))
     args = ap.parse_args()
 
@@ -106,6 +108,12 @@ def main():
     purp_all = [k for k in keys if key[k]["in_purposive"] == "1"]
     print("rows: %d  (random %d, purposive only %d, purposive total %d)" % (len(keys), len(rand), len(purp_only), len(purp_all)))
     show("RANDOM sample (estimate for the whole labelled set)", rand, ours, theirs)
+    if args.drop:
+        drop = [tuple(x.strip().split(":")) for x in args.drop.split(",")]
+        bad_drop = [d for d in drop if d not in rand]
+        if bad_drop or len(set(drop)) != len(drop):
+            sys.exit("ERROR: --drop pairs not (all distinct and) in the random part: %s" % bad_drop)
+        show("RANDOM sample minus %d dropped pairs (sensitivity)" % len(drop), [k for k in rand if k not in drop], ours, theirs)
     show("PURPOSIVE rows not in the random sample", purp_only, ours, theirs)
     if len(purp_all) != len(purp_only):
         show("PURPOSIVE, all rows (overlaps the random sample)", purp_all, ours, theirs)

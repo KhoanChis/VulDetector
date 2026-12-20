@@ -512,3 +512,71 @@ No `scores*.csv` file was opened in this part (owner instruction); only `labels.
 | Blindness is not guaranteed | `labels.csv`, notes and logs are in git; `eval.py` of C reads `labels.csv` | The guide told C not to open them and to say if they had; the returned file does not say; reported as a limit |
 
 State at the end of the session: no tmux session, no background job; `git status data/wfgs` clean (0 lines); `labels.csv` sha1 b782142af0231e1683f6a3f12e7af533cf6faff9; `keywords.txt` unchanged; no `scores*.csv` opened in this part; no `git add/commit/push/reset/clean` run.
+
+## C — C1 trên Windows
+
+- Giữ giao diện CLI và schema hiện có. Bổ sung kiểm tra tiêu đề CSV trùng,
+  đọc CSV ở chế độ nghiêm ngặt và so sánh F1 bằng phân số khi chọn ngưỡng.
+- Ghi đủ hai CSV vào thư mục tạm trước khi thay thế từng file đầu ra.
+  Mỗi lần thay thế là nguyên tử ở mức file.
+- Kiểm thử bằng Python 3.14.3 qua `py -B -m unittest discover -s team/scripts/tests -v`.
+  Bộ kiểm thử có đáp án tính tay, 150 cặp tổng hợp, trường hợp CSV lỗi,
+  và kiểm tra chạy lại với thứ tự dòng thay đổi.
+- Lần chạy với CSV chính thức còn chờ đầu vào của A và B.
+
+## C — C2 trên Windows
+
+- Máy có Python, Java và Pygments. PMD CPD chưa có sẵn trên PATH. Bản hiện tại
+  dùng phương án dự phòng Pygments và `SequenceMatcher(autojunk=False)`.
+  Khi trình bày kết quả, gọi phương pháp này là token baseline.
+- Script mặc định đọc `team/data/dataset.csv`, `team/data/labels.csv` và
+  `team/data/vuln/<CVE>/{V.c,P.c}`. Mỗi hàm kiểm thử nằm trong
+  `team/data/func/<version>/` theo tên `<basename>#<size>#<function>#<line>.c`,
+  `<function>.c` hoặc `<src_file>/<function>.c`. Nếu thiếu tệp hoặc có nhiều
+  ứng viên, script dừng và báo cặp xảy ra lỗi.
+- Chạy C2 bằng `py team/scripts/baselines/token_sim.py` trên Windows hoặc
+  `python3 team/scripts/baselines/token_sim.py` trên Linux. Hai hệ điều hành
+  cần có Pygments trong môi trường Python đang dùng. Có thể chỉ định
+  `--data-dir` và `--scores`.
+- C2 tính điểm cho các cặp có `t_present=1`, kể cả cặp có nhãn `NA`.
+  C1 loại nhãn `NA` khi chấm. Trường `n_wfg_t` để trống vì C2 không sinh WFG.
+- Chạy C2 sau khi A ghi xong scores.csv để tránh hai tiến trình cùng sửa CSV.
+  C2 giữ các dòng của phương pháp khác và thay nhóm `method=token` sau khi
+  tính thành công toàn bộ điểm.
+- Kiểm thử trên hàm C tự tạo đạt yêu cầu và C1 đọc được CSV đầu ra. Lệnh
+  `py -B -m unittest discover -s team/scripts/tests -v` cho kết quả 10/10.
+
+## C — C3 tích hợp kết quả VUDDY-style
+
+- CSV điểm đầu vào cần các cột `cve,version,sim_v,sim_p,time_s`. Hai điểm
+  nhận `0` hoặc `1`. `time_s` là thời gian chấm cặp do bước sinh điểm cung
+  cấp, tính bằng giây. C3 yêu cầu đủ điểm cho các cặp có `t_present=1`,
+  kể cả khi nhãn là `NA`.
+- Trên Windows, chạy
+  `py team/scripts/baselines/vuddy.py --input <duong-dan-CSV-diem>`.
+  Trên Linux, dùng `python3` với cùng script và tham số. Có thể dùng
+  `--labels` và `--scores` để chọn đường dẫn riêng.
+- Chạy lệnh sau khi các tiến trình ghi điểm khác kết thúc. Script thay các
+  dòng `method=vuddy`, ghi `config=default`, giữ các dòng của phương pháp
+  khác rồi thay file đích sau khi ghi xong. Chạy C1 để tính metrics.
+- Chế độ mặc định sinh fingerprint trên các cặp hàm do nhóm chọn.
+  Dùng Tree-sitter C để bỏ comment và chuẩn hóa tham số, biến cục bộ, kiểu
+  dữ liệu và tên lời gọi trực tiếp. Băm chuỗi token bằng MD5 để tính điểm
+  nhị phân. Chế độ `--input` đọc điểm đã tính.
+- Môi trường kiểm thử dùng `tree-sitter==0.27.0` và
+  `tree-sitter-c==0.24.2`. Lệnh chạy trong `team/docs/experiments.md`.
+- Lệnh kiểm thử `py -B -m unittest discover -s team/scripts/tests -v`
+  đạt 13/13 với Tree-sitter C. C3 sinh đủ 139 dòng trên bộ dữ liệu từ
+  commit `2036fdf`. Bộ phân tích phục hồi cú pháp trong 45 tệp hàm riêng biệt.
+
+### C — nhãn dùng cho metrics và hình của C (ghi bởi A, 2026-12-20)
+
+- `team/results/person_c/metrics.csv`, `acc_by_version.csv`, `b1_bootstrap.csv`, `b2_*.csv`
+  và các hình trong `team/results/person_c/figs/` ở commit `22a886b` được tính trên
+  `labels.csv` cũ (sha1 `80f73c01…`, commit `2036fdf`), chưa phải `labels.csv` hiện tại
+  (`b782142a…`). Hai bản khác đúng 1 dòng: `CVE-2014-3509,1.0.2` từ `1,1,auto` thành
+  `1,0,manual` (commit `5b595d2`).
+- Kiểm chứng: chạy `eval.py` với labels cũ cho 16 dòng đều có trong `metrics.csv` của C;
+  với labels mới cả 16 dòng đều khác.
+- Các số này chưa dùng cho báo cáo. Chờ C chạy lại `eval.py`, `experiments.py`, `plots.py`
+  trên `labels.csv` `b782142a…`.

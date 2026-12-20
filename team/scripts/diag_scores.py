@@ -1,13 +1,13 @@
 #!/usr/bin/python3
 # Read-only diagnostics on A4 outputs (no accuracy / F1 anywhere, sim is never recomputed differently).
-#   python3 -I team/scripts/a4_diag.py vp    # V-vs-P WFG matrix, class (a)/(b), join with a4_ties.csv
-#   python3 -I team/scripts/a4_diag.py a0    # new A0 check + root-not-in-CFG + classification of old zero-weight nodes
+#   python3 -I team/scripts/diag_scores.py vp    # V-vs-P WFG matrix, class (a)/(b), join with ties.csv
+#   python3 -I team/scripts/diag_scores.py a0    # new A0 check + root-not-in-CFG + classification of old zero-weight nodes
 import ast, collections, csv, glob, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import a4_lib as L
+import matrix_lib as L
 
 CVES = ['CVE-2015-1792', 'CVE-2015-0205', 'CVE-2014-3567', 'CVE-2015-3194', 'CVE-2014-0221']
-HELPER = os.path.join(L.HERE, 'a4_py2_helper.py')
+HELPER = os.path.join(L.HERE, 'diag_py2_helper.py')
 
 
 def helper(mode, config, payload):
@@ -29,7 +29,7 @@ def short(t, n=46):
 # ------------------------------------------------------------------ task 1
 def cmd_vp():
     labels = {(r['cve'], r['version']): r['label'] for r in csv.DictReader(open(os.path.join(L.DATA, 'labels.csv')))}
-    ties = list(csv.DictReader(open(os.path.join(L.RESULTS, 'a4_ties.csv'))))
+    ties = list(csv.DictReader(open(os.path.join(L.RESULTS, 'ties.csv'))))
     cls = {}
     for config in ('AS', 'ASW_fix'):
         files = {}
@@ -52,7 +52,7 @@ def cmd_vp():
             cls[(config, cve)] = (c, len(V), n_copy)
             print('  -> V WFG: %d, with a 1.000 copy in P: %d => class (%s) %s' % (
                 len(V), n_copy, c, 'some V WFG has no copy' if c == 'a' else 'every V WFG has a copy: representation blind to the patch'))
-    with open(os.path.join(L.RESULTS, 'a4_vp_class.csv'), 'w', newline='') as fd:
+    with open(os.path.join(L.RESULTS, 'vp_wfg_class.csv'), 'w', newline='') as fd:
         w = csv.writer(fd, lineterminator='\n')
         w.writerow(['config', 'cve', 'class', 'n_V_wfg', 'n_V_wfg_with_copy_in_P'])
         for (config, cve), (c, n, k) in sorted(cls.items()):
@@ -66,7 +66,7 @@ def cmd_vp():
             r = dict(r)
             r['class'] = cls[(r['config'], r['cve'])][0]
             out.append(r)
-    with open(os.path.join(L.RESULTS, 'a4_ties_class.csv'), 'w', newline='') as fd:
+    with open(os.path.join(L.RESULTS, 'ties_class.csv'), 'w', newline='') as fd:
         w = csv.DictWriter(fd, list(out[0].keys()), lineterminator='\n')
         w.writeheader()
         w.writerows(out)
@@ -83,7 +83,7 @@ def cmd_vp():
         for cve in CVES:
             n = sum(1 for r in out if r['config'] == config and r['cve'] == cve)
             print('  %-8s %-14s class (%s)  ties %2d / %d pairs' % (config, cve, cls[(config, cve)][0], n, allpairs[cve]))
-    print('\nwrote results/a4_vp_class.csv, results/a4_ties_class.csv')
+    print('\nwrote results/vp_wfg_class.csv, results/ties_class.csv')
 
 
 # ------------------------------------------------------------------ task 2

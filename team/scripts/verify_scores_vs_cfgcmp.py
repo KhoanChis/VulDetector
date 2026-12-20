@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 # A4 evidence: sim_v / sim_p in scores.csv == max of the sim matrix, and the command line
 # `python2.7 cfgcmp.py <wfg_T> <wfg_X>` reproduces every cell (in particular the argmax cell).
-# Usage: python3 -I team/scripts/a4_verify.py --cve CVE-2015-1792 --version 1.0.1s [--configs A,AS,...]
+# Usage: python3 -I team/scripts/verify_scores_vs_cfgcmp.py --cve CVE-2015-1792 --version 1.0.1s [--configs A,AS,...]
 import argparse, csv, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

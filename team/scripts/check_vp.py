@@ -29,7 +29,7 @@ lines, informational); src_V/src_P = does V.c/P.c equal the function body parsed
 (OpenSSL_1_0_1a / fix_commit) after normalisation; the parsed body may start with a few extra lines
 (macro invocations such as IMPLEMENT_STACK_OF(...) before the function), so V.c must be a SUFFIX of it (sanity check that the right function was extracted).
 
-Output: table on stdout, team/results/a3_vp_check.csv, team/results/logs/a3_vp_check_detail.txt.
+Output: table on stdout, team/results/vp_check.csv, team/results/logs/a3_vp_check_detail.txt.
 Self-check: exit 1 on any error, if rows != dataset rows, or if any CVE is not 'khop'.
 """
 import csv
@@ -49,7 +49,7 @@ VTAG = "OpenSSL_1_0_1a"
 sys.path.insert(0, HERE)
 import vdnorm  # noqa: E402
 
-spec = importlib.util.spec_from_file_location("b1", os.path.join(HERE, "b1_candidates.py"))
+spec = importlib.util.spec_from_file_location("b1", os.path.join(HERE, "build_candidates.py"))
 b1 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b1)
 
@@ -222,7 +222,7 @@ def main():
 
     cols = ["cve", "function", "n_commits", "R_ok", "R", "A_ok", "A", "style_only", "short_skipped", "subsumed",
             "diff_VP", "src_V", "src_P", "verdict_strict", "verdict"]
-    res = os.path.join(TEAM, "results/a3_vp_check.csv")
+    res = os.path.join(TEAM, "results/vp_check.csv")
     with open(res, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()

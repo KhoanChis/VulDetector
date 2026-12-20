@@ -1,9 +1,9 @@
 #!/usr/bin/python2.7
 # -*- coding: utf-8 -*-
-# Read-only helper for a4_diag.py. Calls the ORIGINAL functions, nothing is changed:
+# Read-only helper for diag_scores.py. Calls the ORIGINAL functions, nothing is changed:
 #   vp    : sim(V_wfg_i, P_wfg_j) with cfgcmp.compare_wfg, under the env of a config
 #   slice : lines returned by slicing() with weight > 0 for given (function file, root line)
-# usage: python2.7 a4_py2_helper.py {vp|slice} CONFIG IN.json OUT.json
+# usage: python2.7 diag_py2_helper.py {vp|slice} CONFIG IN.json OUT.json
 from __future__ import print_function
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))

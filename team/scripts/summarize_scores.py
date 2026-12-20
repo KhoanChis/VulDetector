@@ -1,10 +1,10 @@
 #!/usr/bin/python3
-# A4 summary of scores.csv (read-only on scores; writes results/a4_ties.csv).
-#   python3 -I team/scripts/a4_summary.py --cves CVE-A,CVE-B,...
+# A4 summary of scores.csv (read-only on scores; writes results/ties.csv).
+#   python3 -I team/scripts/summarize_scores.py --cves CVE-A,CVE-B,...
 # Does NOT change how sim is computed; it only reads scores.csv and the matrix JSON files.
 import argparse, collections, csv, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import a4_lib as L
+import matrix_lib as L
 
 CONFIGS = ['A', 'AS', 'ASW_orig', 'ASW_fix', 'ASW_fix_diff', 'ASW_fix_diff_e01']
 TIE_COLS = ['config', 'cve', 'version', 'label', 'sim_v', 'sim_p', 'tie_at_1',
@@ -23,7 +23,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cves', required=True)
     ap.add_argument('--scores', default=os.path.join(L.RESULTS, 'scores.csv'))
-    ap.add_argument('--ties-out', default=os.path.join(L.RESULTS, 'a4_ties.csv'))
+    ap.add_argument('--ties-out', default=os.path.join(L.RESULTS, 'ties.csv'))
     a = ap.parse_args()
     cves = a.cves.split(',')
     labels = {(r['cve'], r['version']): r for r in csv.DictReader(open(os.path.join(L.DATA, 'labels.csv')))}

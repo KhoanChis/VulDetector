@@ -1,4 +1,5 @@
 # Setup log
+Từ 2026-12-20 các file được đổi tên; tên file trong tài liệu này là tên tại thời điểm ghi; tra tên hiện tại ở team/docs/file_renames.md.
 
 ## 2026-12-10 – A0: verify and fix the line-number bug in slicing
 

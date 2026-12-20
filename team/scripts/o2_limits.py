@@ -1,7 +1,7 @@
 #!/usr/bin/python2.7
 # -*- coding: utf-8 -*-
 # O2 limits, count only (no WFG, no clang). Uses the original sensitive_parse (str.find) and build_CFG/find_bid_by_fixedline.
-#   VD_KEYWORDS=<file or unset> python2.7 scripts/b5_o2_limits.py <kwset> [--examples N] > out.tsv  (summary on stderr-free stdout)
+#   VD_KEYWORDS=<file or unset> python2.7 scripts/o2_limits.py <kwset> [--examples N] > out.tsv  (summary on stderr-free stdout)
 # For every T/V/P of the dataset:
 #   (1) root lines in no CFG node, split into 'comment' (the keyword matches only inside a comment: after removing
 #       comments no keyword is left on the line) and 'code' (a keyword still matches in the code part: declaration,

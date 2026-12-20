@@ -1,11 +1,11 @@
 #!/usr/bin/python3
 """B6 step 2: print the evidence of one (CVE, version) pair for ASW_fix and ASW_fix_diff (official run, tag kw27_o2).
 Read-only. Shows: patch lines, root lines, best-matching WFG pair (T,V) and (T,P), tie count, top-weight nodes.
-usage: python3 -I team/scripts/b6_case.py CVE VERSION [--nodes N]
+usage: python3 -I team/scripts/error_case_evidence.py CVE VERSION [--nodes N]
 """
 import argparse, ast, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import a4_lib as L
+import matrix_lib as L
 
 KINDS = ["VarDecl", "FunctionDecl", "FieldDecl", "DeclRefExpr", "IntegerLiteral", "TypeDefDecl", "EnumConstantDecl",
          "BinaryOperator", "ParenExpr", "CStyleCastExpr", "CallExpr", "UnaryOperator", "CompoundStmt", "IfStmt",
@@ -17,7 +17,7 @@ MATRIX = os.path.join(L.RESULTS, 'matrix', 'kw27_o2')
 
 
 def staged_source_ci(wfg_path):
-    """a4_lib.staged_source is case-sensitive; extract_func lower-cases function file names (trap 14)."""
+    """matrix_lib.staged_source is case-sensitive; extract_func lower-cases function file names (trap 14)."""
     import glob
     d = os.path.dirname(wfg_path)
     key_dir = os.path.relpath(d, os.path.dirname(os.path.dirname(d)))

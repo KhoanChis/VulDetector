@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B5b: keyword coverage on team/data/func/<ver>. Same rule as SenLocate/sensitive_parse.py:
 line index 0 and 1 (signature) are skipped, a line matches if keyword occurs by str.find (case-sensitive).
-usage: b5_coverage.py <func_dir> <keywords_file> [--tsv out.tsv]
+usage: keyword_coverage.py <func_dir> <keywords_file> [--tsv out.tsv]
 Prints: % functions with >= 1 match, mean matched lines per function (all / matching ones), top-5 keywords by matched lines.
 """
 import collections

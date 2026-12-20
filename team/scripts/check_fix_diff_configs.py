@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # Checks after adding ASW_fix_diff / ASW_fix_diff_e01 (A4). Read-only.
-#   python3 -I team/scripts/a4_check_diff.py --backup team/results/scores.backup_before_diff.csv
+#   python3 -I team/scripts/check_fix_diff_configs.py --backup team/results/scores.backup_before_diff.csv
 import argparse, collections, csv, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); TEAM = os.path.dirname(HERE)
 OLD = ['A', 'AS', 'ASW_orig', 'ASW_fix']; NEW = ['ASW_fix_diff', 'ASW_fix_diff_e01']

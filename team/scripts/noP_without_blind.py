@@ -2,7 +2,7 @@
 """B6 supplement 2. Read-only: changes no label, parameter, scores.csv or metrics.csv.
 
 RULES (written 2026-12-20 BEFORE this script was first run; not edited after seeing results).
-Data and thresholds as in b6_extra.py (official scores.csv kw27_o2, labels.csv, theta from person_c/metrics.csv split=all).
+Data and thresholds as in error_groups_sensitivity.py (official scores.csv kw27_o2, labels.csv, theta from person_c/metrics.csv split=all).
 
 (a) noP without the 6 blind pairs.
     The 6 pairs with blind = 1 in ASW_fix_diff (CVE-2016-2105 at 1.0.0, 1.0.0c, 1.0.1, 1.0.1i, 1.0.1s, 1.0.2; all label 1).
@@ -10,10 +10,10 @@ Data and thresholds as in b6_extra.py (official scores.csv kw27_o2, labels.csv, 
       - for each of the 6 pairs print sim_v and the outcome (TP/FN) at the config's own theta;
       - TP FP TN FN, precision, recall, F1 on all 139 pairs and on the 133 pairs without these 6 (theta kept);
       - the same with theta re-selected by the eval.py rule (sweep 0.50..0.99, best F1, smallest on tie) on the 133 pairs.
-    Written to results/b6_noP_without_blind.csv.
+    Written to results/noP_without_blind.csv.
 
 (c) CVE-2016-2178, ASW_fix_diff (eps 0), all present pairs (1.0.0, 1.0.0c, 1.0.1, 1.0.1i, 1.0.1s, 1.0.2).
-    Print rounded sim_v, sim_p and UNROUNDED sim_v_raw, sim_p_raw (same method as rule (2) of b6_extra.py: max over the cells
+    Print rounded sim_v, sim_p and UNROUNDED sim_v_raw, sim_p_raw (same method as rule (2) of error_groups_sensitivity.py: max over the cells
     that can hold the maximum, compare_wfg with round() shadowed in the worker process; check round(raw,3) == stored value).
     Report raw margin = sim_v_raw - sim_p_raw and whether it is < 0.001. Also check the logical claim: rounding is monotone, so
     rounded sim_v > rounded sim_p implies raw sim_v > raw sim_p (the strict inequality cannot be reversed by rounding).
@@ -21,7 +21,7 @@ Data and thresholds as in b6_extra.py (official scores.csv kw27_o2, labels.csv, 
 import csv, importlib.util, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import b6_extra as X
+import error_groups_sensitivity as X
 
 TEAM = X.TEAM
 BLIND = [('CVE-2016-2105', v) for v in ('1.0.0', '1.0.0c', '1.0.1', '1.0.1i', '1.0.1s', '1.0.2')]
@@ -58,7 +58,7 @@ def part_a(labels, sc, thr):
         for var, pset, t, res in (('139_theta_kept', 139, th, a), ('133_theta_kept', 133, th, b), ('133_theta_reselected', 133, tb, b2)):
             out.append(dict(config=c, variant=var, n_pairs=pset, threshold=t, tp=res[0], fp=res[1], tn=res[2], fn=res[3],
                             precision=res[4], recall=res[5], f1=res[6], accuracy=res[7]))
-    path = os.path.join(TEAM, 'results/b6_noP_without_blind.csv')
+    path = os.path.join(TEAM, 'results/noP_without_blind.csv')
     with open(path, 'w', newline='') as fd:
         w = csv.DictWriter(fd, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print('\nwrote', path, len(out), 'rows')
@@ -76,7 +76,7 @@ def part_c(labels, sc):
         tasks['%s|%s|V' % p] = cc['V']; tasks['%s|%s|P' % p] = cc['P']
     fin = os.path.join(X.SCRATCH, 'b6_raw2_in.json'); fout = os.path.join(X.SCRATCH, 'b6_raw2_out.json')
     json.dump(tasks, open(fin, 'w'))
-    r = subprocess.run(['python2.7', os.path.join(HERE, 'b6_py2_raw.py'), c, fin, fout], capture_output=True, text=True)
+    r = subprocess.run(['python2.7', os.path.join(HERE, 'raw_similarity_py2.py'), c, fin, fout], capture_output=True, text=True)
     print(r.stdout.strip())
     if r.returncode != 0:
         sys.exit('FAIL: py2 helper\n' + r.stderr[-2000:])

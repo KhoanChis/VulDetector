@@ -310,7 +310,7 @@ def main():
     ap.add_argument("--out-funcs", required=True)
     ap.add_argument("--access-date", required=True)
     ap.add_argument("--branch", default="origin/OpenSSL_1_0_1-stable")
-    ap.add_argument("--cwe", help="cwe_nvd.csv from b1_fetch_cwe.py (fills column cwe)")
+    ap.add_argument("--cwe", help="cwe_nvd.csv from fetch_cwe_nvd.py (fills column cwe)")
     a = ap.parse_args()
 
     entries = parse_page(a.html)

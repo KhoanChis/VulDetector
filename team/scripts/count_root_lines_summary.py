@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summary of b5_roots.py output, plus two validations against the first-5-CVE run (kw5):
+"""Summary of count_root_lines.py output, plus two validations against the first-5-CVE run (kw5):
 (1) n_wfg_run of every T pair == n_wfg_t in results/scores.csv (config ASW_fix);
 (2) distinct root nodes vs distinct WFG file contents in results/wfg_cache/ASW_fix_kw5."""
 import collections, csv, glob, hashlib, os, statistics, sys

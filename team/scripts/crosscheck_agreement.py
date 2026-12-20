@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4: agreement between data/labels.csv and the blind labels returned by C.
 
-  python3 -I team/scripts/b4_agree.py path/to/crosscheck_from_C.csv [--key K] [--labels L]
+  python3 -I team/scripts/crosscheck_agreement.py path/to/crosscheck_from_C.csv [--key K] [--labels L]
 
 Reports observed agreement and Cohen's kappa (categories 0, 1, NA; an NA from C against our 0/1 is a
 disagreement) for: the random sample (the unbiased estimate), the purposive rows that are not in the random

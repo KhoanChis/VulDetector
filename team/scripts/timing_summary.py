@@ -1,20 +1,20 @@
 #!/usr/bin/python3
 # A5: timing table (E4) + A0-new summary on the official run (tag kw27_o2, config ASW_fix).
-# Read-only on every input; writes team/results/a5_timing.csv and prints the tables. Does NOT rerun run_vd.py.
-#   python3 -I team/scripts/a5_timing.py
+# Read-only on every input; writes team/results/timing_summary.csv and prints the tables. Does NOT rerun run_vd.py.
+#   python3 -I team/scripts/timing_summary.py
 # Inputs : results/timing.csv, results/a4_wfg_gen_time.csv (tag kw27_o2), results/scores.csv, results/matrix/kw27_o2/<config>/*.json,
 #          results/a4_wfg_gen_time.csv + results/logs/a4_weight_check.csv (tag kw27_o2), the WFG files of the cache.
 # Optional: data/paper_timing.csv (columns: item,value,unit,source) with the numbers of Tables VI-VII typed in by the owner;
 #          ratios are computed only from that file, nothing from the paper is hard-coded here.
 import collections, csv, glob, json, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import a4_lib as L
-import a4_diag as D
+import matrix_lib as L
+import diag_scores as D
 
 TAG = 'kw27_o2'
 
-# a4_lib.staged_source matches the function name case-sensitively, but run_vd.py looks T up case-insensitively (extract_func has
-# case-only name twins, e.g. CFG name BN_GF2m_mod_inv -> function file bn_gf2m_mod_inv). Wrap it for this process only (a4_lib untouched).
+# matrix_lib.staged_source matches the function name case-sensitively, but run_vd.py looks T up case-insensitively (extract_func has
+# case-only name twins, e.g. CFG name BN_GF2m_mod_inv -> function file bn_gf2m_mod_inv). Wrap it for this process only (matrix_lib untouched).
 _orig_staged = L.staged_source
 
 
@@ -34,7 +34,7 @@ def _staged_ci(wfg_path):
 
 L.staged_source = _staged_ci
 CONFIGS = ['A', 'AS', 'ASW_orig', 'ASW_fix', 'ASW_fix_diff', 'ASW_fix_diff_e01']
-OUT = os.path.join(L.RESULTS, 'a5_timing.csv')
+OUT = os.path.join(L.RESULTS, 'timing_summary.csv')
 rows = []          # section,item,config,role,n,median_s,mean_s,min_s,max_s,total_s,note
 fail = []
 
@@ -332,7 +332,7 @@ with open(OUT, 'w', newline='') as fd:
     w.writerows(rows)
 back = list(csv.DictReader(open(OUT)))
 if len(back) != len(rows):
-    fail.append('a5_timing.csv rows written %d != %d' % (len(back), len(rows)))
+    fail.append('timing_summary.csv rows written %d != %d' % (len(back), len(rows)))
 print('\nwrote %s (%d rows)' % (os.path.relpath(OUT, os.path.dirname(L.TEAM)), len(back)))
 if fail:
     print('\nFAIL:')

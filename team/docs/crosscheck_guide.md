@@ -9,7 +9,7 @@ Trước khi nộp file, **không mở**:
 - `team/data/labels.csv`, `team/data/crosscheck_key.csv`;
 - thư mục `team/labels/`, `team/results/`;
 - `team/docs/labeling_notes.md`, `team/docs/setup_log.md`, `team/docs/progress.md`;
-- `team/scripts/label.py`, `team/scripts/b4_sample.py`.
+- `team/scripts/label.py`, `team/scripts/crosscheck_sample.py`.
 
 Không trao đổi về đáp án với thành viên khác. Nếu trước đây bạn đã xem `labels.csv` (ví dụ khi viết `eval.py`), hãy nói rõ khi nộp; việc này sẽ được ghi vào báo cáo, không phải lỗi của bạn.
 

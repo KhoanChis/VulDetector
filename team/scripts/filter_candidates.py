@@ -20,7 +20,7 @@ from collections import OrderedDict, Counter
 
 DOMINANT = 0.80
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("b1", os.path.join(HERE, "b1_candidates.py"))
+spec = importlib.util.spec_from_file_location("b1", os.path.join(HERE, "build_candidates.py"))
 b1 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b1)
 

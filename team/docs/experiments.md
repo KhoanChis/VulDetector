@@ -40,4 +40,15 @@ Lệnh `vuddy.py --input <csv>` vẫn hỗ trợ nhập điểm nhị phân có 
   `b2_summary.csv` ghi trung bình và độ lệch chuẩn mẫu trên 10 seed,
   cùng số seed có F1 xác định.
 
-Kết quả đã chạy nằm trong `team/results/person_c/`. File `source_commit.txt` ghi commit của dữ liệu đầu vào.
+Kết quả đã chạy nằm trong `team/results/person_c/`. File `source_commit.txt`
+ghi commit đầu vào, bao gồm nhãn sau B4 và bộ điểm lưu sẵn của nhóm.
+Để tái tạo kết quả từ các điểm này, chạy lệnh kiểm tra trước khi đánh giá.
+Lệnh kiểm tra đối chiếu từng dòng VD với `team/results/scores.csv`, in số
+cặp `blind=1` theo cấu hình và accuracy của dự đoán luôn báo lỗi.
+
+```powershell
+py team/scripts/audit_person_c.py
+py team/scripts/eval.py --scores team/results/person_c/scores.csv --out-dir team/results/person_c
+py team/scripts/experiments.py --scores team/results/person_c/scores.csv --out-dir team/results/person_c
+py team/scripts/plots.py --results team/results/person_c --scope "Post-B4 labels"
+```

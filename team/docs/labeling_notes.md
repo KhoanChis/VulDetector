@@ -189,5 +189,113 @@ Command, run verbatim from `~/VulDetector/team` (about 2 minutes; exit 0):
 python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2014-3567,CVE-2014-3470 --expect-changed 11 --v2 results/labels_v2_count.csv
 ```
 Writes `data/labels.csv`, `results/labels_detail.csv`, `results/logs/b3_detail.txt`. A second run gives byte-identical stdout and files (checked 2026-12-15).
-Stdout of the run that produced the committed `labels.csv`: `results/logs/b3_run_manual.txt` (log, not committed). Expected summary: 144 rows, 5 absent, 139 present -> label 1: 105, 0: 34, NA: 0; manual overrides applied: 8; reviewed marks applied: 11.
+Stdout of the run that produced the committed `labels.csv`: `results/logs/b3_run_manual.txt` (log, not committed). Expected summary (after the B4 correction, section 11): 144 rows, 5 absent, 139 present -> label 1: 104, 0: 35, NA: 0; manual overrides applied: 8; reviewed marks applied: 11; corrections applied: 1 (`labels/corrections.csv` is a further input). Before the correction it was 105 / 34 (`results/logs/b3_run_manual.txt`); stdout of the current run: `results/logs/b3_run_corrected.txt`.
 Consistency (2026-12-15): `dataset.csv` has 24 CVE and `labels.csv` has the same 24 (none missing either way); CVE-2016-0705, which B2 had selected (25 CVE), was removed from `dataset.csv` after A3 (`A3_EXCLUDE` in `b2_select.py`, commit `10e27dc`).
+
+## 11. B4: cross-check sample (2026-12-17)
+
+Script `scripts/b4_sample.py` (command `python3 -I team/scripts/b4_sample.py`, python 3.8.10). **C must not open this file before returning the labels.**
+
+- **Frame:** the 139 pairs with `t_present=1` in `labels.csv` (only filter; the `label` column is not used), sorted by (cve, version).
+- **Random part:** 28 pairs (round(20% of 139)), uniform without replacement, `random.Random(42).sample`. `SAMPLE_SEED = 42`; `SHUFFLE_SEED = 20261217` (row order of the sheet).
+- **Purposive part:** 20 pairs = 8 hand labels (section 8) + 11 reviewed tier-2 rows (section 9) + CVE-2014-3572 1.0.1i. The last one was added after the draw, before the sheet was sent to C, because sections 3 and 7 commit B4 to all 6 oscillating rows.
+- **Overlap:** 3 pairs are in both parts, so the sheet has **45 rows** (25 random only, 3 both, 17 purposive only). In `data/crosscheck_key.csv` the 3 overlaps have `group=random`, `in_purposive=1`.
+- **Coverage:** all 12 tier-2 rows and all 6 oscillating rows are in the sheet.
+- **Oscillating rows in the random part:** 5 of the 6 (CVE-2014-3511 1.0.0, 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2), none of them in manual or reviewed. Expected number 6 x 28/139 = 1.21; hypergeometric P(5 or more of 6) = 0.0013 (N=139, K=6, n=28; computed after the draw). Checks: an independent redraw gives the same 28 pairs; over 20000 other seeds the inclusion frequency per pair is 0.194 to 0.209 (expected 0.201), so the sampler is not biased. Seed 42 was fixed before the draw and is kept.
+- **Consequence:** the random part holds more of these unstable rows than a typical draw would, so its agreement may be lower than the average over all 139 pairs. It is still reported as drawn.
+- **Scoring:** `python3 -I team/scripts/b4_agree.py <file from C>`: agreement and Cohen's kappa for the random part and the purposive part separately, plus the list of disagreements.
+
+### Result of the cross-check (2026-12-20)
+
+C returned `data/crosscheck_C_labels.csv` (kept in `data/`, not edited). Checked before any computation: 45 rows, same (cve, version) set and row order as the sheet sent, columns other than `label`/`note` unchanged (version strings intact), no empty label, 45/45 rows have a note, C used no NA. The file does not say whether C had seen `labels.csv` before labelling (the guide asked for this; to be confirmed with C and stated in the report).
+Command (stdout in `results/logs/b4_agree.txt`; `labels.csv` untouched, sha1 80f73c01...):
+`python3 -I team/scripts/b4_agree.py team/data/crosscheck_C_labels.csv --drop CVE-2014-3511:1.0.0,CVE-2014-3511:1.0.0c,CVE-2014-0195:1.0.1i,CVE-2014-0195:1.0.1s,CVE-2014-0195:1.0.2`
+(`--drop` added to `b4_agree.py` on 2026-12-20 for the sensitivity run below; tested on synthetic data, n=8 all agree gives kappa 1.0 and p_e 0.531 as computed by hand).
+
+| Part | n | agree | agreement | kappa | ours 1 / C 1, ours 1 / C 0, ours 0 / C 1, ours 0 / C 0 |
+|---|---|---|---|---|---|
+| random (headline, unbiased estimate) | 28 | 27 | 96.4% (Wilson 95%: about 82-99%) | 0.900 | 21, 1, 0, 6 |
+| random without the 5 oscillating rows (sensitivity, 23 pairs) | 23 | 22 | 95.7% | 0.832 | 19, 1, 0, 3 |
+| purposive, rows not in the random part | 17 | 17 | 100% | 1.000 | 7, 0, 0, 10 |
+| purposive, all 20 (3 overlap the random part) | 20 | 20 | 100% | 1.000 | 10, 0, 0, 10 |
+
+- The sensitivity run (random part without the 5 oscillating rows) was asked for by the owner on 2026-12-20, before any agreement figure had been computed; the headline figure stays the 28-pair one. The 5 oscillating rows in the random part and CVE-2014-3572 1.0.1i all agree, so the instability of those rows under rule v2 did not lower the agreement here.
+- All 12 tier-2 rows and all 8 hand-labelled rows agree with C (inside the purposive 20).
+- **One disagreement in 45 rows:** CVE-2014-3509 1.0.2 (ours 1, C 0; random part). C's note: in 1.0.2 the function only calls `ssl_scan_serverhello_tlsext`, and that helper updates the EC point format list only when `!s->hit`. Analysis and decision: next subsection.
+- Limits: 28 pairs with one disagreement give a wide interval; kappa depends on the label mix (6 label-0 pairs in the random part); agreement between two labellers shows consistency, not truth (both read the same code and diff).
+
+### Correction of CVE-2014-3509 1.0.2 (owner approved 2026-12-20)
+
+**Label 1 -> 0**, `how=manual`, `checker=Khoan`, applied by `label.py` from `labels/corrections.csv` (cve, version, label, checker, note_ref; rule 10 in the `label.py` docstring: the pair must be an automatic 0/1 label that differs from the corrected one, not in `manual_labels.csv` or `reviewed.csv`, otherwise exit 1; tested on 10 synthetic cases). Effect on `labels.csv`: exactly one row changed; label 1: 105 -> 104, label 0: 34 -> 35.
+- **Why the automatic label was wrong:** the fix adds `if (!s->hit)` around the update of `tlsext_ecpointformatlist` (add-only patch, R empty). In 1.0.2 `ssl_parse_serverhello_tlsext` is a 17-line wrapper that calls `ssl_scan_serverhello_tlsext`; the guarded update is in that static helper (tag `OpenSSL_1_0_2`, `ssl/t1_lib.c` line 2554, same code as line A). B3 looks only at the body of T, found no A line and applied "add-only patch, A not applied -> 1". The helper does not exist in 1.0.1a, 1.0.1i or 1.0.1s, so no other row of this CVE is affected.
+- **Limit of rule v3 shown by this row:** a patch line that moved into a function called by T is invisible to the rule; add-only patches (R empty) are the most exposed, because "A absent" is the only evidence for label 1.
+- **Date screen** (`scripts/b4_date_screen.py`, output `results/logs/b4_date_screen.txt`, `.csv`; it does not read any scores file). Tag date = committer date of the commit the tag `OpenSSL_<ver>` points to; fix date = committer date of `fix_commit` in `~/openssl-git`. Tags: 1.0.0 2010-03-29, 1.0.0c 2010-12-02, 1.0.1 2012-03-14, 1.0.2 2015-01-22, 1.0.1i 2014-08-06, 1.0.1s 2016-03-01.
+  - (a) label 1 and tag after the fix: **0 rows** after the correction. On the labels before the correction the rule gave exactly 1 row, CVE-2014-3509 1.0.2 (tag 2015-01-22, fix 2014-08-06), so the screen finds this kind of error.
+  - (b) label 0 and tag before the fix: 3 rows, all CVE-2015-0205 (1.0.0, 1.0.0c, 1.0.1; hand labels, section 8: the old condition `type | EVP_PKT_SIGN` is always true, so it behaves like P; this contradicts the advisory's version list on purpose). All three were in C's blind sheet and C also gave 0.
+  - (c) same day: 3 rows (CVE-2014-3511 and CVE-2014-3509 at 1.0.1i, CVE-2016-0800 at 1.0.1s), all label 0 with all A lines present: these tags are the releases that contain the fix.
+  - **Limit:** all 104 label-1 rows have a tag before the fix date (15 of them are 1.0.2, tag 2015-01-22, fix dates 2015-03-02 to 2016-08-24). The screen cannot say anything about them: the fix commit is on `OpenSSL_1_0_1-stable`, and 1.0.2 is a different branch whose code may have been rewritten, as in CVE-2014-3509. So it does not clear the other add-only 1.0.2 rows; only a code check can.
+
+### Scope rule for a patch that is not found in the body of T (fixed 2026-12-20, before the 5 add-only 1.0.2 rows were read)
+
+For a pair whose automatic label is 1 only because no A line was found in the body of T (CVE-2015-3194, 2015-0286, 2015-0288, 2016-2178, 2016-0800 at 1.0.2; the ca of CVE-2014-3509 1.0.2 above is the model), the question is whether T still contains the defect. **Scope = the body of T plus the functions in the same source file that T calls directly** (one level; not their callees, not other files).
+- The code that A guards (the vulnerable statement or branch) is in scope and A or equivalent logic is **absent** -> keep label 1.
+- A or equivalent logic is **present** in scope -> propose 0.
+- The guarded code is **not found** in scope -> NA, reported to the owner, nothing is guessed.
+Equivalent logic is judged on behaviour, not on the text. This rule only proposes; a change goes through `labels/corrections.csv` after the owner approves.
+
+### The 5 add-only 1.0.2 rows checked with the scope rule (2026-12-20; proposal only, `corrections.csv` not changed)
+
+Tool: `scripts/b4_scope_check.py <CVE>` (prints A/R, T with file line numbers, the same-file functions T calls directly). Tag `OpenSSL_1_0_2`. Conclusion for all five: **keep label 1** (guarded code in scope, A and equivalent logic absent); no NA.
+
+| CVE | A (what it guards) | Where the guarded code is in 1.0.2 | Absent |
+|---|---|---|---|
+| CVE-2015-3194 | `&& param &&` before `param->type` (NULL dereference of `maskGenAlgorithm->parameter`) | T `rsa_pss_decode` (`crypto/rsa/rsa_ameth.c` 283-304) calls the same-file helper `rsa_mgf1_decode(pss->maskGenAlgorithm)` at line 301; the dereference is `alg->parameter->type` at line 275 (helper lines 267-281) | helper checks `alg == NULL` (271) but not `alg->parameter`; the check on line 292 of T is on the outer `alg->parameter`, a different pointer |
+| CVE-2015-0286 | `case V_ASN1_BOOLEAN:` in the switch of `ASN1_TYPE_cmp` | T (`crypto/asn1/a_type.c` 111-154): `switch` at 118, BOOLEAN falls into `default:` at 147, `ASN1_STRING_cmp(a->value.ptr, ...)` at 148-149 | no BOOLEAN case; no same-file function called |
+| CVE-2015-0288 | `if (pktmp == NULL) goto err;` after `X509_get_pubkey` | T (`crypto/x509/x509_req.c` 70-108): `pktmp = X509_get_pubkey(x)` at 94, used in `X509_REQ_set_pubkey(ret, pktmp)` at 95 | no NULL check; `X509_REQ_set_pubkey` is in `x509rset.c`, outside the scope, not read |
+| CVE-2016-2178 | `BN_set_flags(&kq, BN_FLG_CONSTTIME);` after `BN_copy(&kq, &k)` | T (`crypto/dsa/dsa_ossl.c` 222-313): `BN_copy(&kq, &k)` at 264, `K = &kq` at 281, used as exponent in `DSA_BN_MOD_EXP` at 285 | only `k` gets the flag (line 252); no same-file function called |
+| CVE-2016-0800 | `ret->options \|= SSL_OP_NO_SSLv2;` (SSLv2 off by default) | T `SSL_CTX_new` (`ssl/ssl_lib.c` 1861-2058): options set at 2049, `return (ret)` at 2051 | no `SSL_OP_NO_SSLv2`; the only same-file callee is `SSL_CTX_free` (cleanup) |
+
+Tool note: for 3194 the helper is also what makes this row different from CVE-2014-3509: there the helper contained A, here it does not.
+
+### Number of label-1 rows whose only evidence is "add-only patch, A not applied" (for the limits section of the report)
+
+From `labels.csv` (after the 3509 correction) and `labels_detail.csv`; `how=auto` rows with label 1 and the reason "add-only patch, A not applied" (R empty: the patch only adds lines, so label 1 means only that no A line was found in T).
+
+| version | label 1 | add-only | in C's blind sheet (C agreed) | checked above | not checked by code or by C |
+|---|---|---|---|---|---|
+| 1.0.0 | 20 | 8 | 4 | 0 | 4 |
+| 1.0.0c | 21 | 9 | 4 | 0 | 5 |
+| 1.0.1 | 23 | 11 | 4 | 0 | 7 |
+| 1.0.1i | 18 | 6 | 0 | 0 | 6 |
+| 1.0.1s | 7 | 1 | 0 | 0 | 1 |
+| 1.0.2 | 15 | 6 | 1 | 5 | 0 |
+| **total** | **104** | **41** | **13** | **5** | **23** |
+
+41 of the 104 label-1 rows (39%) rest on add-only evidence; they come from 11 of the 24 CVE. The other 60 label-1 rows are "all R old" (the removed line is still in T) and 3 are hand labels. The 23 rows not checked are on 1.0.0, 1.0.0c, 1.0.1, 1.0.1i and 1.0.1s, whose function bodies are close to V (the move of code into a helper found for CVE-2014-3509 and the structure checked here are 1.0.2 features), so they are less exposed, but they were not checked.
+
+### The 23 remaining add-only rows (1.0.0, 1.0.0c, 1.0.1, 1.0.1i, 1.0.1s), same scope rule (2026-12-20; proposal only)
+
+Tools: `scripts/b4_scope_check.py <CVE> --version <v>` and, for locating the guarded code and the same-file callees at a tag, an ad-hoc helper (scratchpad, not kept). **Result: all 23 keep label 1; no NA; no pair is in the "guarded code does not exist in this version" branch** (the CVE-2015-1788 / CVE-2015-0205 case): in every 1.0.0 / 1.0.0c row the code that A guards is present, with the line numbers below. `corrections.csv` unchanged.
+
+Mechanical criterion used first: for 15 of the 23 rows the source file at the tag is **byte-identical to the same file at 1.0.1a** (same git blob hash). Then T, and every function of the file T calls, is identical to V; V is vulnerable by construction of the dataset and A is absent from it (tier-1 line, `c_V = 0`), so label 1 follows. The 8 rows whose file differs from 1.0.1a were read by hand.
+
+| CVE | Version (file vs 1.0.1a) | Guarded code in scope (file lines at the tag) | A / equivalent |
+|---|---|---|---|
+| 2013-4353 | 1.0.1 (identical) | `ssl3_take_mac` 207-224: `final_finish_mac` called at 222 with no `new_cipher == NULL` test | absent |
+| 2014-0195 | 1.0.0c (differs) | `dtls1_reassemble_fragment` 597-697: `frag = item->data` 636, `frag->reassembly` 641; no `msg_len` comparison; same-file callees `dtls1_hm_fragment_new/_free` only allocate/free | absent |
+| 2014-0195 | 1.0.1 (identical) | 584-684: `frag = item->data` 623, `frag->reassembly` 628 | absent |
+| 2014-3509 | 1.0.0 (differs) | `ssl_parse_serverhello_tlsext` 984-1171: EC point format update 1032-1040; branch condition 1021-1022 only tests `version != DTLS1_VERSION`; no same-file callee | no `!s->hit` |
+| 2015-0286 | 1.0.0, 1.0.0c, 1.0.1i (identical) | `ASN1_TYPE_cmp` 116-159: `switch` 122, `default:` 152, `ASN1_STRING_cmp(a->value.ptr...)` 153; no same-file callee | no `case V_ASN1_BOOLEAN` |
+| 2015-0287 | 1.0.0c, 1.0.1, 1.0.1i (identical) | `ASN1_item_ex_d2i` 154-526: CHOICE branch allocates only `if (!*pval ...)` at 315 (no `asn1_get_choice_selector`, no free of an existing value); SEQUENCE: "Get each field entry" loop at 410-411 with no ADB-free loop before it; `ASN1_template_free` at 460 and 495 frees absent OPTIONAL fields (also in V); same-file callee `asn1_template_ex_d2i` frees only on its error path (614) | absent |
+| 2015-0288 | 1.0.0, 1.0.1, 1.0.1i (identical) | `X509_to_X509_REQ` 70-108: `pktmp = X509_get_pubkey(x)` 94, used at 95; no same-file callee | no `pktmp == NULL` test |
+| 2015-3194 | 1.0.1 (identical) | `rsa_pss_decode` 268-299: `param->type` at 290 | no `param &&` |
+| 2015-3194 | 1.0.1i (differs) | same function 268-299, `param->type` at 290 | no `param &&` |
+| 2016-0800 | 1.0.0c (differs) | `SSL_CTX_new` 1511-1698: `options` set at 1638 (`NO_TICKET`) and 1690 (`LEGACY_SERVER_CONNECT`); only same-file callee `SSL_CTX_free` (cleanup) | no `SSL_OP_NO_SSLv2` |
+| 2016-0800 | 1.0.1 (identical) | 1674-1876: 1809, 1868 | no `SSL_OP_NO_SSLv2` |
+| 2016-0800 | 1.0.1i (differs) | 1685-1889: 1822, 1881 | no `SSL_OP_NO_SSLv2` |
+| 2016-2178 | 1.0.0, 1.0.0c (differ) | `dsa_sign_setup` 211-300: `BN_copy(&kq,&k)` 256, `K = &kq` 270, `DSA_BN_MOD_EXP` 276; flag only on `k` (241); no same-file callee | no `BN_set_flags(&kq,...)` |
+| 2016-2178 | 1.0.1, 1.0.1i (identical) | 216-305: 261, 275, 281; flag on `k` 246 | no `BN_set_flags(&kq,...)` |
+| 2016-2178 | 1.0.1s (differs) | 222-313: 264, 281, 285; flag on `k` 252 | no `BN_set_flags(&kq,...)` |
+
+**Status of the add-only evidence (for the limits section of the report):** all 41 label-1 rows resting on "add-only patch, A not applied" have now been looked at: **28 by this scope rule** (5 on 1.0.2 above, 23 here) and **13 by C's blind labels** (C judged by behaviour, not by this rule; all 13 agree). The 28 give label 1 with no change; the only error found in this class was CVE-2014-3509 at 1.0.2 (corrected, label 0).
+Limits that remain: the rule looks one level of same-file callees; code that moves to another file is not followed (not seen in any of the 28 rows); and for "all R old" rows (60) the only checks are tier-1 presence, the date screen and the C sample.

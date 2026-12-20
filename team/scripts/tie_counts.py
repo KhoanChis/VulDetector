@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """B6 (a): ties (sim_v == sim_p) and blind flags per config on the official run; read-only.
-usage: python3 -I team/scripts/b6_ties.py"""
+usage: python3 -I team/scripts/tie_counts.py"""
 import csv, os
 from collections import Counter
 TEAM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

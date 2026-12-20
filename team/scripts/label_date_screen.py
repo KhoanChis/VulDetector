@@ -7,7 +7,7 @@ For each of the present pairs: tag date of the tested version vs date of the fix
 Compared as calendar days. List (a): label 1 and tag AFTER the fix; list (b): label 0 and tag BEFORE the fix;
 list (c): same day. A date is only a flag: the 1.0.0 / 1.0.1 / 1.0.2 branches are patched by separate commits
 and the fix on 1_0_1-stable says nothing about when another branch got it.
-Usage: python3 -I team/scripts/b4_date_screen.py [--csv OUT]
+Usage: python3 -I team/scripts/label_date_screen.py [--csv OUT]
 """
 import argparse
 import csv

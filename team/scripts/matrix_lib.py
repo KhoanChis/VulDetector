@@ -1,4 +1,4 @@
-# Helpers shared by a4_show.py / a4_summary.py (python3, read-only analysis of A4 outputs).
+# Helpers shared by show_sim_matrix.py / summarize_scores.py (python3, read-only analysis of A4 outputs).
 import ast, csv, difflib, glob, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))

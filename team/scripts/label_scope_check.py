@@ -7,7 +7,7 @@ Read-only. For a (cve, version) pair it prints
   - the functions of the SAME source file that T calls directly (identifier followed by '(' in the body of T and
     defined in that file at the tag), with their line range in the file, and the code of each one.
 It does not decide anything: whether A or equivalent logic is present is judged by reading.
-Usage: python3 -I team/scripts/b4_scope_check.py CVE-2015-3194 [--version 1.0.2] [--max-lines 60]
+Usage: python3 -I team/scripts/label_scope_check.py CVE-2015-3194 [--version 1.0.2] [--max-lines 60]
 Does not read any scores file.
 """
 import argparse
@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--version", default="1.0.2")
     ap.add_argument("--max-lines", type=int, default=60)
     args = ap.parse_args()
-    lab, b1, b2 = load("label"), load("b1_candidates"), load("b2_select")
+    lab, b1, b2 = load("label"), load("build_candidates"), load("select_dataset_cves")
     row = next(r for r in csv.DictReader(open(os.path.join(TEAM, "data/dataset.csv"), encoding="utf-8")) if r["cve"] == args.cve)
     src, func, ver = row["src_file"], row["function"], args.version
     tag = b2.TAG[ver]

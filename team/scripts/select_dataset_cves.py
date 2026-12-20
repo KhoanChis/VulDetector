@@ -2,10 +2,10 @@
 """B2 step 1: check the 31 B1-kept CVEs against 1.0.1a and the test versions, apply the
 extraction exclusion rule, compute diff(V, parent(fix_commit)) per function.
 
-Output: team/data/b2_eval.csv (one row per kept CVE, with decision + reason) and a printed table.
-Reads: team/data/{b1_filter,candidates}.csv, team/data/cfg|func/<ver>/, team/results/logs/<ver>_cfg_collisions.txt,
+Output: team/data/dataset_selection.csv (one row per kept CVE, with decision + reason) and a printed table.
+Reads: team/data/{candidates_filter,candidates}.csv, team/data/cfg|func/<ver>/, team/results/logs/<ver>_cfg_collisions.txt,
        git repo ~/openssl-git (tags OpenSSL_<ver>).
-Self-check: exit 1 if #output rows != #GIỮ rows in b1_filter.csv.
+Self-check: exit 1 if #output rows != #GIỮ rows in candidates_filter.csv.
 """
 import csv
 import difflib
@@ -35,7 +35,7 @@ MANUAL = {
                       "8ca79fcbf4 (2015-03-19, only signed/unsigned warnings); took cd56a08d4e"),
 }
 
-spec = importlib.util.spec_from_file_location("b1", os.path.join(HERE, "b1_candidates.py"))
+spec = importlib.util.spec_from_file_location("b1", os.path.join(HERE, "build_candidates.py"))
 b1 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b1)
 
@@ -204,7 +204,7 @@ def select_and_write(rows):
 
 
 def main():
-    flt = [r for r in csv.DictReader(open(os.path.join(TEAM, "data/b1_filter.csv"), encoding="utf-8"))
+    flt = [r for r in csv.DictReader(open(os.path.join(TEAM, "data/candidates_filter.csv"), encoding="utf-8"))
            if r["decision"] == "GIỮ"]
     cand = {r["cve"]: r for r in csv.DictReader(open(os.path.join(TEAM, "data/candidates.csv"), encoding="utf-8"))}
     col_names, col_files = load_collisions()
@@ -281,7 +281,7 @@ def main():
 
     cols = ["cve", "cwe", "src_file", "function", "fix_commit", "fixed_in", "len_v", "n_present", "present",
             "missing_in_test", "diff_v_parent", "diff_parent_p", "same_file_as_collision", "decision", "reason", "fnote"]
-    out = os.path.join(TEAM, "data/b2_eval.csv")
+    out = os.path.join(TEAM, "data/dataset_selection.csv")
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
         w.writeheader()

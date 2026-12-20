@@ -1,9 +1,9 @@
 #!/usr/bin/python2.7
 # -*- coding: utf-8 -*-
-# Read-only helper of b6_extra.py (rule (2)). Calls the ORIGINAL compare_wfg; nothing is changed.
-# Unrounded similarity: `round` is shadowed inside the module SimCompare.cfgcmp only (same device as a4_py2_helper.py).
+# Read-only helper of error_groups_sensitivity.py (rule (2)). Calls the ORIGINAL compare_wfg; nothing is changed.
+# Unrounded similarity: `round` is shadowed inside the module SimCompare.cfgcmp only (same device as diag_py2_helper.py).
 # For every cell the helper checks round(raw, 3) == stored matrix value (python2 round, the one compare_wfg used).
-# usage: python2.7 b6_py2_raw.py CONFIG IN.json OUT.json
+# usage: python2.7 raw_similarity_py2.py CONFIG IN.json OUT.json
 #   IN : {"task id": [[t_wfg_path, x_wfg_path, stored_rounded_value], ...], ...}
 #   OUT: {"raw": {"task id": [repr(raw), ...]}, "mismatch": [[task id, cell index, repr(raw), stored], ...]}
 from __future__ import print_function

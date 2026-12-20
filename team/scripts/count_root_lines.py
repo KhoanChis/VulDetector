@@ -3,7 +3,7 @@
 # B5 step 1: count root lines / root nodes for T, V, P of the dataset WITHOUT generating WFGs.
 # Uses the ORIGINAL code: SenLocate/sensitive_parse (keywords via VD_KEYWORDS, str.find), WFGParse.code2graph.build_CFG
 # (full CFG, no slicing) and find_bid_by_fixedline (root line -> node). No clang call, no WFG file.
-#   VD_KEYWORDS=<file or unset> python2.7 scripts/b5_roots.py <kwset_name> > out.tsv
+#   VD_KEYWORDS=<file or unset> python2.7 scripts/count_root_lines.py <kwset_name> > out.tsv
 # columns: kwset role cve version function n_lines n_nodes n_not_in_cfg n_wfg_run
 #   n_lines      = sensitive lines (= number of WFGs that run_vd.py generates; 0 lines -> 1 full-graph WFG)
 #   n_nodes      = distinct root nodes after dedup (roots outside the CFG all count as ONE 'full graph' key)

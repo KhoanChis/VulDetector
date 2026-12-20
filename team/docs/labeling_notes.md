@@ -190,11 +190,11 @@ python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2
 ```
 Writes `data/labels.csv`, `results/labels_detail.csv`, `results/logs/b3_detail.txt`. A second run gives byte-identical stdout and files (checked 2026-12-15).
 Stdout of the run that produced the committed `labels.csv`: `results/logs/b3_run_manual.txt` (log, not committed). Expected summary (after the B4 correction, section 11): 144 rows, 5 absent, 139 present -> label 1: 104, 0: 35, NA: 0; manual overrides applied: 8; reviewed marks applied: 11; corrections applied: 1 (`labels/corrections.csv` is a further input). Before the correction it was 105 / 34 (`results/logs/b3_run_manual.txt`); stdout of the current run: `results/logs/b3_run_corrected.txt`.
-Consistency (2026-12-15): `dataset.csv` has 24 CVE and `labels.csv` has the same 24 (none missing either way); CVE-2016-0705, which B2 had selected (25 CVE), was removed from `dataset.csv` after A3 (`A3_EXCLUDE` in `b2_select.py`, commit `10e27dc`).
+Consistency (2026-12-15): `dataset.csv` has 24 CVE and `labels.csv` has the same 24 (none missing either way); CVE-2016-0705, which B2 had selected (25 CVE), was removed from `dataset.csv` after A3 (`A3_EXCLUDE` in `select_dataset_cves.py`, commit `10e27dc`).
 
 ## 11. B4: cross-check sample (2026-12-17)
 
-Script `scripts/b4_sample.py` (command `python3 -I team/scripts/b4_sample.py`, python 3.8.10). **C must not open this file before returning the labels.**
+Script `scripts/crosscheck_sample.py` (command `python3 -I team/scripts/crosscheck_sample.py`, python 3.8.10). **C must not open this file before returning the labels.**
 
 - **Frame:** the 139 pairs with `t_present=1` in `labels.csv` (only filter; the `label` column is not used), sorted by (cve, version).
 - **Random part:** 28 pairs (round(20% of 139)), uniform without replacement, `random.Random(42).sample`. `SAMPLE_SEED = 42`; `SHUFFLE_SEED = 20261217` (row order of the sheet).
@@ -203,14 +203,14 @@ Script `scripts/b4_sample.py` (command `python3 -I team/scripts/b4_sample.py`, p
 - **Coverage:** all 12 tier-2 rows and all 6 oscillating rows are in the sheet.
 - **Oscillating rows in the random part:** 5 of the 6 (CVE-2014-3511 1.0.0, 1.0.0c; CVE-2014-0195 1.0.1i, 1.0.1s, 1.0.2), none of them in manual or reviewed. Expected number 6 x 28/139 = 1.21; hypergeometric P(5 or more of 6) = 0.0013 (N=139, K=6, n=28; computed after the draw). Checks: an independent redraw gives the same 28 pairs; over 20000 other seeds the inclusion frequency per pair is 0.194 to 0.209 (expected 0.201), so the sampler is not biased. Seed 42 was fixed before the draw and is kept.
 - **Consequence:** the random part holds more of these unstable rows than a typical draw would, so its agreement may be lower than the average over all 139 pairs. It is still reported as drawn.
-- **Scoring:** `python3 -I team/scripts/b4_agree.py <file from C>`: agreement and Cohen's kappa for the random part and the purposive part separately, plus the list of disagreements.
+- **Scoring:** `python3 -I team/scripts/crosscheck_agreement.py <file from C>`: agreement and Cohen's kappa for the random part and the purposive part separately, plus the list of disagreements.
 
 ### Result of the cross-check (2026-12-20)
 
 C returned `data/crosscheck_C_labels.csv` (kept in `data/`, not edited). Checked before any computation: 45 rows, same (cve, version) set and row order as the sheet sent, columns other than `label`/`note` unchanged (version strings intact), no empty label, 45/45 rows have a note, C used no NA. The file does not say whether C had seen `labels.csv` before labelling (the guide asked for this; to be confirmed with C and stated in the report).
 Command (stdout in `results/logs/b4_agree.txt`; `labels.csv` untouched, sha1 80f73c01...):
-`python3 -I team/scripts/b4_agree.py team/data/crosscheck_C_labels.csv --drop CVE-2014-3511:1.0.0,CVE-2014-3511:1.0.0c,CVE-2014-0195:1.0.1i,CVE-2014-0195:1.0.1s,CVE-2014-0195:1.0.2`
-(`--drop` added to `b4_agree.py` on 2026-12-20 for the sensitivity run below; tested on synthetic data, n=8 all agree gives kappa 1.0 and p_e 0.531 as computed by hand).
+`python3 -I team/scripts/crosscheck_agreement.py team/data/crosscheck_C_labels.csv --drop CVE-2014-3511:1.0.0,CVE-2014-3511:1.0.0c,CVE-2014-0195:1.0.1i,CVE-2014-0195:1.0.1s,CVE-2014-0195:1.0.2`
+(`--drop` added to `crosscheck_agreement.py` on 2026-12-20 for the sensitivity run below; tested on synthetic data, n=8 all agree gives kappa 1.0 and p_e 0.531 as computed by hand).
 
 | Part | n | agree | agreement | kappa | ours 1 / C 1, ours 1 / C 0, ours 0 / C 1, ours 0 / C 0 |
 |---|---|---|---|---|---|
@@ -229,7 +229,7 @@ Command (stdout in `results/logs/b4_agree.txt`; `labels.csv` untouched, sha1 80f
 **Label 1 -> 0**, `how=manual`, `checker=Khoan`, applied by `label.py` from `labels/corrections.csv` (cve, version, label, checker, note_ref; rule 10 in the `label.py` docstring: the pair must be an automatic 0/1 label that differs from the corrected one, not in `manual_labels.csv` or `reviewed.csv`, otherwise exit 1; tested on 10 synthetic cases). Effect on `labels.csv`: exactly one row changed; label 1: 105 -> 104, label 0: 34 -> 35.
 - **Why the automatic label was wrong:** the fix adds `if (!s->hit)` around the update of `tlsext_ecpointformatlist` (add-only patch, R empty). In 1.0.2 `ssl_parse_serverhello_tlsext` is a 17-line wrapper that calls `ssl_scan_serverhello_tlsext`; the guarded update is in that static helper (tag `OpenSSL_1_0_2`, `ssl/t1_lib.c` line 2554, same code as line A). B3 looks only at the body of T, found no A line and applied "add-only patch, A not applied -> 1". The helper does not exist in 1.0.1a, 1.0.1i or 1.0.1s, so no other row of this CVE is affected.
 - **Limit of rule v3 shown by this row:** a patch line that moved into a function called by T is invisible to the rule; add-only patches (R empty) are the most exposed, because "A absent" is the only evidence for label 1.
-- **Date screen** (`scripts/b4_date_screen.py`, output `results/logs/b4_date_screen.txt`, `.csv`; it does not read any scores file). Tag date = committer date of the commit the tag `OpenSSL_<ver>` points to; fix date = committer date of `fix_commit` in `~/openssl-git`. Tags: 1.0.0 2010-03-29, 1.0.0c 2010-12-02, 1.0.1 2012-03-14, 1.0.2 2015-01-22, 1.0.1i 2014-08-06, 1.0.1s 2016-03-01.
+- **Date screen** (`scripts/label_date_screen.py`, output `results/logs/b4_date_screen.txt`, `.csv`; it does not read any scores file). Tag date = committer date of the commit the tag `OpenSSL_<ver>` points to; fix date = committer date of `fix_commit` in `~/openssl-git`. Tags: 1.0.0 2010-03-29, 1.0.0c 2010-12-02, 1.0.1 2012-03-14, 1.0.2 2015-01-22, 1.0.1i 2014-08-06, 1.0.1s 2016-03-01.
   - (a) label 1 and tag after the fix: **0 rows** after the correction. On the labels before the correction the rule gave exactly 1 row, CVE-2014-3509 1.0.2 (tag 2015-01-22, fix 2014-08-06), so the screen finds this kind of error.
   - (b) label 0 and tag before the fix: 3 rows, all CVE-2015-0205 (1.0.0, 1.0.0c, 1.0.1; hand labels, section 8: the old condition `type | EVP_PKT_SIGN` is always true, so it behaves like P; this contradicts the advisory's version list on purpose). All three were in C's blind sheet and C also gave 0.
   - (c) same day: 3 rows (CVE-2014-3511 and CVE-2014-3509 at 1.0.1i, CVE-2016-0800 at 1.0.1s), all label 0 with all A lines present: these tags are the releases that contain the fix.
@@ -245,7 +245,7 @@ Equivalent logic is judged on behaviour, not on the text. This rule only propose
 
 ### The 5 add-only 1.0.2 rows checked with the scope rule (2026-12-20; proposal only, `corrections.csv` not changed)
 
-Tool: `scripts/b4_scope_check.py <CVE>` (prints A/R, T with file line numbers, the same-file functions T calls directly). Tag `OpenSSL_1_0_2`. Conclusion for all five: **keep label 1** (guarded code in scope, A and equivalent logic absent); no NA.
+Tool: `scripts/label_scope_check.py <CVE>` (prints A/R, T with file line numbers, the same-file functions T calls directly). Tag `OpenSSL_1_0_2`. Conclusion for all five: **keep label 1** (guarded code in scope, A and equivalent logic absent); no NA.
 
 | CVE | A (what it guards) | Where the guarded code is in 1.0.2 | Absent |
 |---|---|---|---|
@@ -275,7 +275,7 @@ From `labels.csv` (after the 3509 correction) and `labels_detail.csv`; `how=auto
 
 ### The 23 remaining add-only rows (1.0.0, 1.0.0c, 1.0.1, 1.0.1i, 1.0.1s), same scope rule (2026-12-20; proposal only)
 
-Tools: `scripts/b4_scope_check.py <CVE> --version <v>` and, for locating the guarded code and the same-file callees at a tag, an ad-hoc helper (scratchpad, not kept). **Result: all 23 keep label 1; no NA; no pair is in the "guarded code does not exist in this version" branch** (the CVE-2015-1788 / CVE-2015-0205 case): in every 1.0.0 / 1.0.0c row the code that A guards is present, with the line numbers below. `corrections.csv` unchanged.
+Tools: `scripts/label_scope_check.py <CVE> --version <v>` and, for locating the guarded code and the same-file callees at a tag, an ad-hoc helper (scratchpad, not kept). **Result: all 23 keep label 1; no NA; no pair is in the "guarded code does not exist in this version" branch** (the CVE-2015-1788 / CVE-2015-0205 case): in every 1.0.0 / 1.0.0c row the code that A guards is present, with the line numbers below. `corrections.csv` unchanged.
 
 Mechanical criterion used first: for 15 of the 23 rows the source file at the tag is **byte-identical to the same file at 1.0.1a** (same git blob hash). Then T, and every function of the file T calls, is identical to V; V is vulnerable by construction of the dataset and A is absent from it (tier-1 line, `c_V = 0`), so label 1 follows. The 8 rows whose file differs from 1.0.1a were read by hand.
 

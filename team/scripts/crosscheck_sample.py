@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4: draw the cross-check sample and export the blind labelling sheet for C.
 
-Command (from anywhere):  python3 -I team/scripts/b4_sample.py
+Command (from anywhere):  python3 -I team/scripts/crosscheck_sample.py
 Seeds: SAMPLE_SEED = 42 (random part), SHUFFLE_SEED = 20261217 (row order of the sheet).
 
 Population: every (cve, version) with t_present=1 in data/labels.csv (the label column is never used here),

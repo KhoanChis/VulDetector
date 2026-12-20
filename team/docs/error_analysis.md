@@ -4,7 +4,7 @@ Không đổi nhãn, tham số hay file dữ liệu nào. Mọi số liệu lấ
 `team/results/scores.csv` (chính thức, `keywords.txt` + O2, `kw27_o2`) và ngưỡng trong
 `team/results/person_c/metrics.csv` (`split=all`, ngưỡng do `eval.py` chọn theo F1 cao nhất; không chọn lại).
 Đã kiểm: `person_c/scores.csv` có đúng 834 dòng `vd` bằng `results/scores.csv`; ma trận nhầm lẫn tính lại từ điểm
-trùng `metrics.csv` ở mọi (config, rule) (`b6_select.py` in `PASS`); chạy lại `eval.py` vào thư mục tạm cho ra
+trùng `metrics.csv` ở mọi (config, rule) (`select_error_cases.py` in `PASS`); chạy lại `eval.py` vào thư mục tạm cho ra
 `metrics.csv` giống hệt (chỉ khác ký tự CR).
 
 Điểm vận hành dùng trong tài liệu (từ `metrics.csv`):
@@ -21,7 +21,7 @@ Thuật ngữ: **tie** = `sim_v == sim_p`. **V′/P′** = các WFG của V (c�
 mã gốc dùng cả đồ thị với mọi trọng số bằng 0; xem A5, 122/3373 WFG file). **Dòng vá** = dòng V (P) mà `difflib` thấy bị
 đổi/thêm/xóa giữa V và P, dùng để biết WFG có chứa chỗ sửa hay không.
 
-## 1. Tiêu chí chọn ca (viết trước khi chạy `b6_select.py`; script giữ nguyên văn bản này trong docstring)
+## 1. Tiêu chí chọn ca (viết trước khi chạy `select_error_cases.py`; script giữ nguyên văn bản này trong docstring)
 
 - **K0.** Ngưỡng lấy từ `metrics.csv` như bảng trên. Không tính lại, không thử ngưỡng khác.
 - **K1 (5 FN).** Pool = cặp có nhãn 1 mà `ASW_fix_diff` + withP (θ = 0,79) **không** báo. Lấy 5 CVE khác nhau bằng
@@ -43,7 +43,7 @@ lấy từ FP của `ASW_fix` + **noP**, nên nó **không** phải FP của lu�
 của `ASW_fix` hòa (`sim_v == sim_p`), nên bị dự đoán "không lỗi" bất kể nhãn. Trong 117 cặp hòa có 28 cặp nhãn 0 (thành TN) và 89 cặp nhãn 1 (thành FN); chỉ 13 cặp có
 `sim_v > sim_p` và cả 13 đều nhãn 1. Vì vậy `ASW_fix` withP có TP 13, FP 0, TN 35, FN 91 (recall 0,125): "không FP" đi cùng "gần như không phát hiện gì".
 
-Kết quả chọn (`team/results/b6_cases.csv`, `results/logs/b6_select.txt`):
+Kết quả chọn (`team/results/error_cases.csv`, `results/logs/b6_select.txt`):
 
 | # | Loại | Nguồn | CVE | T | nhãn | `ASW_fix` (v / p) | `ASW_fix_diff` (v / p) |
 |---|---|---|---|---|---|---|---|
@@ -59,8 +59,8 @@ Kết quả chọn (`team/results/b6_cases.csv`, `results/logs/b6_select.txt`):
 | FP5 | FP | fix noP | CVE-2015-3194 | 1.0.1s | 0 | 1,000 / 1,000 | 0,963 / 1,000 |
 
 Bằng chứng từng ca (WFG con khớp nhất của T/V/P, root line, nút trọng số cao, ô hòa): `team/results/logs/b6_cases_detail.txt`
-(sinh bởi `scripts/b6_case.py`; ký hiệu `*` = WFG chứa dòng vá, `Z` = có WFG toàn trọng số 0). Khoảng cách văn bản T–V–P
-(đếm token đổi sau khi bỏ comment): `results/logs/b6_drift.txt` (`scripts/b6_drift.py`).
+(sinh bởi `scripts/error_case_evidence.py`; ký hiệu `*` = WFG chứa dòng vá, `Z` = có WFG toàn trọng số 0). Khoảng cách văn bản T–V–P
+(đếm token đổi sau khi bỏ comment): `results/logs/b6_drift.txt` (`scripts/token_drift.py`).
 
 ## 2. Từng ca
 
@@ -152,7 +152,7 @@ Chưa loại được trường hợp T có root line nhưng không có root lin
 
 ## 3. Phần (a): vì sao `keywords.txt` hòa 84% cặp ở `ASW_fix`, và `ASW_fix_diff` gỡ được bao nhiêu
 
-Số liệu: `results/logs/b6_ties.txt` (`b6_ties.py`) và `results/logs/b6_tie_mech.txt` (`b6_tie_mech.py`).
+Số liệu: `results/logs/b6_ties.txt` (`tie_counts.py`) và `results/logs/b6_tie_mech.txt` (`tie_mechanism.py`).
 
 | config | tie | tie ở 1,000 | tie < 1,000 | tie nhãn 1 / nhãn 0 | `blind=1` | `sim_v > sim_p` |
 |---|---:|---:|---:|---:|---:|---:|
@@ -260,21 +260,21 @@ Bảng dưới là kết quả của từng cặp tại các ngưỡng ở đầ
 
 ```bash
 cd ~/VulDetector
-python3 -I team/scripts/b6_select.py        # chọn 10 ca; ghi team/results/b6_cases.csv, in PASS tính lại ma trận nhầm lẫn
-python3 -I team/scripts/b6_case.py CVE-2014-3572 1.0.1       # bằng chứng một ca (đã chạy cho 13 cặp -> logs/b6_cases_detail.txt)
-python3 -I team/scripts/b6_ties.py          # mục 3, bảng tie / blind
-python3 -I team/scripts/b6_tie_mech.py      # mục 3, cơ chế tie
-python3 -I team/scripts/b6_drift.py CVE-2014-3572:1.0.1 ...  # khoảng cách token T-V-P
-B6_SCRATCH=<thư mục tạm> python3 -I team/scripts/b6_extra.py   # mục 7 (cần python2.7 cho b6_py2_raw.py; ~3,5 phút)
+python3 -I team/scripts/select_error_cases.py        # chọn 10 ca; ghi team/results/error_cases.csv, in PASS tính lại ma trận nhầm lẫn
+python3 -I team/scripts/error_case_evidence.py CVE-2014-3572 1.0.1       # bằng chứng một ca (đã chạy cho 13 cặp -> logs/b6_cases_detail.txt)
+python3 -I team/scripts/tie_counts.py          # mục 3, bảng tie / blind
+python3 -I team/scripts/tie_mechanism.py      # mục 3, cơ chế tie
+python3 -I team/scripts/token_drift.py CVE-2014-3572:1.0.1 ...  # khoảng cách token T-V-P
+B6_SCRATCH=<thư mục tạm> python3 -I team/scripts/error_groups_sensitivity.py   # mục 7 (cần python2.7 cho raw_similarity_py2.py; ~3,5 phút)
 ```
 
 
-## 7. Phân tích bổ sung (20/12; `scripts/b6_extra.py`)
+## 7. Phân tích bổ sung (20/12; `scripts/error_groups_sensitivity.py`)
 
-Quy tắc được ghi trong docstring của `b6_extra.py` **trước** khi chạy lần đầu; không chỉnh sau khi xem kết quả (chỉ sửa một lỗi mã **sau lần chạy đầu**, không phải trước: nhóm con của G4 chỉ định nghĩa cho FN. Lý do: lần chạy đầu dừng ở assertion do chính tôi viết (tổng nhóm con (a)+(b) phải bằng số cặp G4),
+Quy tắc được ghi trong docstring của `error_groups_sensitivity.py` **trước** khi chạy lần đầu; không chỉnh sau khi xem kết quả (chỉ sửa một lỗi mã **sau lần chạy đầu**, không phải trước: nhóm con của G4 chỉ định nghĩa cho FN. Lý do: lần chạy đầu dừng ở assertion do chính tôi viết (tổng nhóm con (a)+(b) phải bằng số cặp G4),
 assertion này sai với tập FP vì một FP luôn có `sim_v > sim_p` nên không thuộc (a) hay (b). Sửa chỉ ở mã (assertion chỉ áp dụng cho FN, bảng FP in "không định nghĩa"), không đổi nhóm G1..G4, thứ tự ưu tiên hay số đếm nào.
-Ghi chú tương ứng đã thêm vào docstring của `b6_extra.py`, ghi rõ là thêm sau lần chạy đầu). Không đổi nhãn, tham số, `scores.csv` hay `metrics.csv` (sha1 `labels.csv` vẫn `b782142a…`, `scores.csv` `b6ea4d23…`). Đầu ra nguyên văn ở mục 7.7 và `results/logs/b6_extra.txt`;
-bảng chi tiết: `results/b6_error_groups.csv`, `b6_rounding_sensitivity.csv`, `b6_label_sensitivity.csv`.
+Ghi chú tương ứng đã thêm vào docstring của `error_groups_sensitivity.py`, ghi rõ là thêm sau lần chạy đầu). Không đổi nhãn, tham số, `scores.csv` hay `metrics.csv` (sha1 `labels.csv` vẫn `b782142a…`, `scores.csv` `b6ea4d23…`). Đầu ra nguyên văn ở mục 7.7 và `results/logs/b6_extra.txt`;
+bảng chi tiết: `results/error_groups.csv`, `rounding_sensitivity.csv`, `label_sensitivity.csv`.
 
 ### 7.1 Phân loại toàn bộ lỗi (mỗi cặp vào đúng một nhóm, ưu tiên blind → hòa → biên ≤ 0,001 → còn lại)
 
@@ -318,7 +318,7 @@ bảng chi tiết: `results/b6_error_groups.csv`, `b6_rounding_sensitivity.csv`,
 ### 7.3 Độ nhạy theo nhãn tranh chấp (CVE-2015-0205 ở 1.0.0, 1.0.0c, 1.0.1 mang nhãn 1; `labels.csv` không bị ghi)
 
 A = giữ ngưỡng của `metrics.csv`; B = chọn lại ngưỡng đúng bằng quy tắc của `eval.py` trên nhãn mới (kiểm: B với nhãn chính thức tái lập `metrics.csv` cho cả 16 dòng). Đầy đủ 64 dòng ở
-`results/b6_label_sensitivity.csv`. Trích (P / R / F1):
+`results/label_sensitivity.csv`. Trích (P / R / F1):
 
 | method | config | luật | chính thức (θ) | A: giữ θ, nhãn mới | B: chọn lại θ, nhãn mới |
 |---|---|---|---|---|---|
@@ -344,7 +344,7 @@ A = giữ ngưỡng của `metrics.csv`; B = chọn lại ngưỡng đúng bằn
 - Tranh chấp nhãn này **không** là nguyên nhân khiến `vd` thua baseline token; nó chỉ làm FP của `ASW_fix_diff` giảm từ 4 xuống 1.
 - Config `ASW_fix` và `ASW_orig` (withP) gần như không đổi vì chúng đã dự đoán "không lỗi" cho ba cặp này (hòa).
 
-### 7.5 Luật noP khi bỏ 6 cặp blind (CVE-2016-2105; `scripts/b6_extra2.py`, quy tắc ghi trong docstring trước khi chạy)
+### 7.5 Luật noP khi bỏ 6 cặp blind (CVE-2016-2105; `scripts/noP_without_blind.py`, quy tắc ghi trong docstring trước khi chạy)
 
 6 cặp này nhãn 1 và **cùng là TP ở luật noP trong cả 6 config** (`sim_v = 1,000 ≥ θ`, kể cả `A`, `AS`, `ASW_orig` vốn không so với P). Đó là TP **không có cơ chế**: bản vá không đổi vector của WFG nào
 (V′ và P′ rỗng, `sim_v = sim_p = 1,000`), nên 1,000 chỉ nói T chứa hàm giống V, không nói gì về chỗ sửa. Luật withP, ngược lại, cho cả 6 cặp là FN. Khi bỏ chúng, TP giảm 6 và các chỉ số noP giảm
@@ -360,7 +360,7 @@ A = giữ ngưỡng của `metrics.csv`; B = chọn lại ngưỡng đúng bằn
 | ASW_fix_diff_e01 | 0,99 | 91 3 32 13 | 0,968 / 0,875 / 0,919 | 85 3 32 13 | 0,966 / 0,867 / 0,914 | −0,005 |
 
 Bỏ 6 cặp hạ F1 noP 0,005 đến 0,008 ở mọi config và không đổi thứ tự giữa các config. Báo cáo nên ghi rằng số noP bao gồm 6 TP không có cơ chế (một CVE).
-Bảng đầy đủ: `results/b6_noP_without_blind.csv`; đầu ra nguyên văn: `results/logs/b6_extra2.txt`.
+Bảng đầy đủ: `results/noP_without_blind.csv`; đầu ra nguyên văn: `results/logs/b6_extra2.txt`.
 
 ### 7.6 CVE-2016-2178: làm tròn không đảo được bất đẳng thức, biên thật < 0,001
 
@@ -380,7 +380,7 @@ Bảng đầy đủ: `results/b6_noP_without_blind.csv`; đầu ra nguyên văn:
 ### 7.7 Lệnh và đầu ra nguyên văn
 
 ```
-cd ~/VulDetector/team && export B6_SCRATCH=/tmp/claude-1000/s/843522149188/scratchpad && time python3 -I scripts/b6_extra.py 2>&1 | tee results/logs/b6_extra.txt
+cd ~/VulDetector/team && export B6_SCRATCH=/tmp/claude-1000/s/843522149188/scratchpad && time python3 -I scripts/error_groups_sensitivity.py 2>&1 | tee results/logs/b6_extra.txt
 ```
 
 ```
@@ -420,7 +420,7 @@ ASW_fix + withP, ALL errors in scope (FN): 91 pairs
    G3 margin<=0.001     0    0.0%   (with n_wfg_t <= 1: 0)
    G4 rest              2    2.2%   (with n_wfg_t <= 1: 0)
 
-wrote /home/khoan/VulDetector/team/results/b6_error_groups.csv 116 rows
+wrote /home/khoan/VulDetector/team/results/error_groups.csv 116 rows
 
 the pairs with blind = 1 in ASW_fix_diff (eps 0):
    CVE-2016-2105 1.0.0  label=1  diff sim_v=1.000 sim_p=1.000 | diff withP: FN  diff noP: TP | ASW_fix withP: FN  ASW_fix noP: TP
@@ -461,7 +461,7 @@ the pairs with blind = 1 in ASW_fix_diff (eps 0):
        flip withP CVE-2014-3572/1.0.1 label=1  rounded 1.000/1.000  raw 1.000000/0.999521
        flip withP CVE-2014-3572/1.0.1i label=1  rounded 1.000/1.000  raw 1.000000/0.999521
   ASW_fix_diff_e01   withP flips:  0 | noP flips:  0 | raw still exactly tied:  14 (of 15 recomputed pairs)
-  wrote /home/khoan/VulDetector/team/results/b6_rounding_sensitivity.csv
+  wrote /home/khoan/VulDetector/team/results/rounding_sensitivity.csv
 
 ====================================================================================================
 (3) độ nhạy theo nhãn tranh chấp: CVE-2015-0205 at 1.0.0, 1.0.0c, 1.0.1 relabelled 1 (labels.csv untouched)
@@ -483,13 +483,13 @@ the pairs with blind = 1 in ASW_fix_diff (eps 0):
   vd       ASW_orig           withP | 0.50 1.000 0.048 0.092 |   5   0  32 102 1.000 0.047 0.089 | 0.50 1.000 0.047 0.089
   vuddy    default            noP   | 0.50 1.000 0.673 0.805 |  70   0  32  37 1.000 0.654 0.791 | 0.50 1.000 0.654 0.791
   vuddy    default            withP | 0.50 1.000 0.673 0.805 |  70   0  32  37 1.000 0.654 0.791 | 0.50 1.000 0.654 0.791
-  wrote /home/khoan/VulDetector/team/results/b6_label_sensitivity.csv 64 rows
+  wrote /home/khoan/VulDetector/team/results/label_sensitivity.csv 64 rows
 ```
 
 Lệnh và đầu ra nguyên văn của mục 7.5 và 7.6 (`results/logs/b6_extra2.txt`):
 
 ```
-cd ~/VulDetector/team && export B6_SCRATCH=/tmp/claude-1000/s/843522149188/scratchpad && time python3 -I scripts/b6_extra2.py 2>&1 | tee results/logs/b6_extra2.txt
+cd ~/VulDetector/team && export B6_SCRATCH=/tmp/claude-1000/s/843522149188/scratchpad && time python3 -I scripts/noP_without_blind.py 2>&1 | tee results/logs/b6_extra2.txt
 ```
 
 ```
@@ -526,7 +526,7 @@ ASW_fix_diff_e01 noP (theta 0.99): the 6 blind pairs: 1.0.0:1.000=TP 1.0.0c:1.00
    133 pairs, theta kept        : TP  85 FP   3 TN  32 FN  13  P 0.966 R 0.867 F1 0.914
    133 pairs, theta re-selected : theta 0.99 TP  85 FP   3 TN  32 FN  13  P 0.966 R 0.867 F1 0.914
 
-wrote /home/khoan/VulDetector/team/results/b6_noP_without_blind.csv 18 rows
+wrote /home/khoan/VulDetector/team/results/noP_without_blind.csv 18 rows
 
 ====================================================================================================
 (c) CVE-2016-2178, ASW_fix_diff: rounded vs unrounded sim

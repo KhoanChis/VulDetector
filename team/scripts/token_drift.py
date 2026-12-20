@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """B6: textual distance (changed TOKENS after comment removal (identifiers, numbers, punctuation)) between T, V and P.
-Read-only; usage: python3 -I team/scripts/b6_drift.py CVE:VERSION ...   Output: dTV dTP dVP and which of V/P is closer to T."""
+Read-only; usage: python3 -I team/scripts/token_drift.py CVE:VERSION ...   Output: dTV dTP dVP and which of V/P is closer to T."""
 import csv, difflib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vdnorm

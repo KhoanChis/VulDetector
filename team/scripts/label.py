@@ -50,7 +50,7 @@ How:
      older labels file and prints every row that changed with both reasons. If a row of a CVE not in --expect
      changes, or the number of changed rows is not N, labels.csv is NOT written (the candidate goes to
      results/labels_v3_candidate.csv) and the script exits 2. --v2 prints the rows on which v1 and v2 disagreed.
-  8. Presence is decided by git (b2_select.locate on the tag) and cross-checked against team/data/func/<ver>/; the
+  8. Presence is decided by git (select_dataset_cves.locate on the tag) and cross-checked against team/data/func/<ver>/; the
      text labelled is the func file (exactly what VulDetector will read), checked to be inside the git body.
 
   9. Hand labels (B3b), applied AFTER the automatic labelling and after the migration check (which therefore still
@@ -101,7 +101,7 @@ def load(name):
 
 
 cv = load("check_vp")      # git(), fix_commits(), changed_lines()
-b2 = load("b2_select")     # locate(), VERSIONS, TEST_VERSIONS, TAG
+b2 = load("select_dataset_cves")     # locate(), VERSIONS, TEST_VERSIONS, TAG
 
 OUT_LABELS = os.path.join(TEAM, "data/labels.csv")
 OUT_CAND = os.path.join(TEAM, "results/labels_v3_candidate.csv")

@@ -35,7 +35,7 @@ Rounded values = the 3-decimal values stored in scores.csv.
       - count pairs with |sim_v - theta_rule| <= 0.001 (threshold edge) for rule noP and for rule withP.
     For the pairs counted above compute UNROUNDED sims: sim_raw = max over all cells (T WFG x X WFG of the same
     sets the config used: V', P' for the diff configs) of compare_wfg without its round(.,3) (the name `round`
-    is shadowed inside the module SimCompare.cfgcmp of the worker process, as a4_py2_helper.py does; the
+    is shadowed inside the module SimCompare.cfgcmp of the worker process, as diag_py2_helper.py does; the
     original code is untouched). Only cells with rounded value >= (rounded max - 0.0011) are computed, because
     no other cell can hold the unrounded maximum. Check: round(raw, 3) must equal the stored cell value for
     every computed cell, else exit 1.
@@ -50,7 +50,7 @@ Rounded values = the 3-decimal values stored in scores.csv.
       B) thresholds re-selected by exactly the rule of eval.py (sweep 0.50..0.99, best F1, smallest on tie)
          on the modified labels.
     Sanity: with the official labels, variant B must reproduce metrics.csv (split=all) exactly, else exit 1.
-    Written to results/b6_label_sensitivity.csv with a column `variant`.
+    Written to results/label_sensitivity.csv with a column `variant`.
 """
 
 import csv, importlib.util, json, os, subprocess, sys, tempfile
@@ -134,7 +134,7 @@ def part1(labels, sc, thr):
             print('   %-18s %3d  %5.1f%%   (with n_wfg_t <= 1: %d)' % (g, cnt[g], 100.0 * cnt[g] / len(sub), n1[g]))
     out = [dict(config=x[0], kind=x[1], cve=x[2][0], version=x[2][1], label=labels[x[2]], sim_v=x[3]['sv'], sim_p=x[3]['sp'],
                 blind=x[3]['blind'], n_wfg_t=x[3]['n'], group=group_of(x[3])) for x in sets]
-    path = os.path.join(TEAM, 'results/b6_error_groups.csv')
+    path = os.path.join(TEAM, 'results/error_groups.csv')
     with open(path, 'w', newline='') as fd:
         w = csv.DictWriter(fd, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print('\nwrote', path, len(out), 'rows')
@@ -208,7 +208,7 @@ def part2(labels, sc, thr):
     for c in CONFIGS:
         fin = os.path.join(SCRATCH, 'b6_raw_in_%s.json' % c); fout = os.path.join(SCRATCH, 'b6_raw_out_%s.json' % c)
         json.dump(work[c], open(fin, 'w'))
-        r = subprocess.run(['python2.7', os.path.join(HERE, 'b6_py2_raw.py'), c, fin, fout], capture_output=True, text=True)
+        r = subprocess.run(['python2.7', os.path.join(HERE, 'raw_similarity_py2.py'), c, fin, fout], capture_output=True, text=True)
         print('  ' + r.stdout.strip().replace('\n', '\n  '))
         if r.returncode != 0:
             sys.exit('FAIL: py2 helper %s\n%s' % (c, r.stderr[-2000:]))
@@ -235,7 +235,7 @@ def part2(labels, sc, thr):
         for e in ex[:6]:
             print('       flip %s %s/%s label=%d  rounded %.3f/%.3f  raw %.6f/%.6f' % ((e[0],) + e[1] + e[2:]))
         rows.append(dict(config=c, **stats[c], withP_flips=fl['withP'], noP_flips=fl['noP'], raw_still_tied=rt))
-    path = os.path.join(TEAM, 'results/b6_rounding_sensitivity.csv')
+    path = os.path.join(TEAM, 'results/rounding_sensitivity.csv')
     with open(path, 'w', newline='') as fd:
         w = csv.DictWriter(fd, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     print('  wrote', path)
@@ -288,7 +288,7 @@ def part3(labels):
             print('  %-8s %-18s %-5s | %.2f %s %s %s | %3d %3d %3d %3d %s %s %s | %.2f %s %s %s' % (
                 m, c, rule, th0, fmt(a0[4]), fmt(a0[5]), fmt(a0[6]), a1[0], a1[1], a1[2], a1[3], fmt(a1[4]), fmt(a1[5]), fmt(a1[6]),
                 tb, fmt(b1[4]), fmt(b1[5]), fmt(b1[6])))
-    path = os.path.join(TEAM, 'results/b6_label_sensitivity.csv')
+    path = os.path.join(TEAM, 'results/label_sensitivity.csv')
     with open(path, 'w', newline='') as fd:
         w = csv.DictWriter(fd, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print('  wrote', path, len(out), 'rows')

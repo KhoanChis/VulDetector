@@ -2,11 +2,11 @@
 """B6 (a): mechanism of the ASW_fix ties on the official run (kw27_o2). Read-only.
 A V WFG is a 'copy' when ASW_fix_diff (eps 0) put it outside V' (it has an identical WFG in P).
 For each ASW_fix tie, test whether sim(T,V) = max is reached ONLY at copy WFGs of V ('unpatched region'),
-and whether sim(T,P) = max is reached at a P copy WFG.  usage: python3 -I team/scripts/b6_tie_mech.py"""
+and whether sim(T,P) = max is reached at a P copy WFG.  usage: python3 -I team/scripts/tie_mechanism.py"""
 import csv, json, os, sys
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import a4_lib as L
+import matrix_lib as L
 M = os.path.join(L.RESULTS, 'matrix', 'kw27_o2')
 lab = {(r['cve'], r['version']): int(r['label']) for r in csv.DictReader(open(os.path.join(L.DATA, 'labels.csv'))) if r['t_present'] == '1'}
 

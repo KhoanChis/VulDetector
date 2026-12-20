@@ -84,7 +84,7 @@ def main():
                 for rule in ('noP', 'withP'):
                     row['%s_%s' % (config, rule)] = int(pred(scores, thr, config, rule, p))
             rows.append(row)
-    path = os.path.join(TEAM, 'results/b6_cases.csv')
+    path = os.path.join(TEAM, 'results/error_cases.csv')
     with open(path, 'w', newline='') as fd:
         w = csv.DictWriter(fd, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)

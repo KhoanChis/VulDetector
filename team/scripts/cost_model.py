@@ -7,7 +7,7 @@
 # Sizes of the not-yet-generated WFGs: a root line outside the CFG (and a function without root line) gives the WHOLE
 # CFG (get_subcfg returns the full graph); a root inside the CFG gives a slice whose size is drawn from the empirical
 # pool of sliced WFGs of the first-5 run.
-#   python2.7 scripts/b5_cost_model.py > results/logs/b5_cost_model.txt
+#   python2.7 scripts/cost_model.py > results/logs/b5_cost_model.txt
 from __future__ import print_function, division
 import os, sys, json, glob, collections, csv
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -1,10 +1,11 @@
-# Progress (updated 2026-12-20, end of the A5 session; B4 text of the same day; the A4 / B5 details below were written on 2026-12-15)
+# Progress (updated 2026-12-20, end of the B6 session; A5 / B4 text of the same day; the A4 / B5 details below were written on 2026-12-15)
 
 ## Status by code (2026-12-20)
-- **Done:** A0, A1, A2 (7/7 versions PASS; the owner still has to say that A2 is fully closed), A3, A4 (runs finished 2026-12-15: three scores files of 834 rows), B1, B2, B3, B3b, B4, B5, **A5** (2026-12-20, waiting for the owner's OK to close).
-- **Not started:** A6 (`demo.sh`), B6 (`error_analysis.md`).
+- **Done:** A0, A1, A2 (7/7 versions PASS; the owner still has to say that A2 is fully closed), A3, A4 (runs finished 2026-12-15: three scores files of 834 rows), B1, B2, B3, B3b, B4, B5, **A5** (2026-12-20, waiting for the owner's OK to close), **B6 draft** (2026-12-20, see below; the owner has not yet read or approved it).
+- **Not started:** A6 (`demo.sh`).
+- **B6 left open:** FP1 (CVE-2014-3511/1.0.1s) not explained (why V WFG 266/268 are only 0.917/0.910 like any P WFG); unrounded sim of the T x X cells exists only for pairs with margin <= 0.001 or near theta; the 5-FP list covers 3 CVE (3 pairs are CVE-2015-0205); the draft has not been read by C.
 - **Waiting for the owner:** whether C used `labels.csv` before the blind labelling; whether C has the final `labels.csv`; which of eps 0 / 0.01 is the main diff config; the commit of this session's files (list in `setup_log.md`, B4 follow-up).
-- **tmux:** no session, no background job (`tmux ls`: no server; no `a5_timing`/`run_vd` process).
+- **tmux:** no session, no background job (`tmux ls`: no server, 2026-12-20 end of the B6 session; no `b6_*`/`run_vd` process; the longest B6 command, `b6_extra.py`, ran 3 min 22 s in the foreground).
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -78,15 +79,25 @@
   - A0-new on the official run: 0 violations in 40075 nodes; root outside CFG 122 of 3373 WFG files (96 comment, 26 code line). On the full dataset 21% of them are code lines (macros, `#ifdef`), not only comments as in the first 5 CVE.
   - Details, tables, errors: `setup_log.md`, section "A5" (3 subsections).
 
+- B6 (2026-12-20, DRAFT): `team/docs/error_analysis.md` (7 sections). Scripts `b6_select.py` (choose cases; criteria K0-K3 in its docstring, seed 20261220), `b6_case.py` (evidence of one pair), `b6_ties.py`, `b6_tie_mech.py`, `b6_drift.py`, `b6_extra.py` + `b6_py2_raw.py` (error groups, unrounded sims), `b6_extra2.py` (noP without the 6 blind pairs, CVE-2016-2178 raw margin). Results `team/results/b6_cases.csv`, `b6_error_groups.csv`, `b6_rounding_sensitivity.csv`, `b6_label_sensitivity.csv`, `b6_noP_without_blind.csv`; stdout in `results/logs/b6_*.txt`. Nothing official changed: `labels.csv` sha1 b782142a..., `keywords.txt` 90dee3c7..., `scores.csv` b6ea4d23..., `git status data/wfgs` clean.
+  - Cases: 5 FN of `ASW_fix_diff` withP (CVE-2014-3567, 2016-0800, 2014-0195, 2014-3572, 2015-1788); 5 FP = all 4 FP of `ASW_fix_diff` withP (CVE-2014-3511/1.0.1s, CVE-2015-0205 x 3) + CVE-2015-3194/1.0.1s from `ASW_fix` noP.
+  - Ties: `ASW_fix` ties 117/139 (84.2%), `ASW_fix_diff` 14 (10.1%): effect of the config. `blind=1` 18 -> 6: effect of the keyword set (kw5 -> `keywords.txt`), not of the diff config. `ASW_fix` withP has 0 FP only because ties are predicted negative (recall 0.125).
+  - Error groups (`ASW_fix_diff` withP, 25 errors): blind 6 (one CVE, 2016-2105), tie 5, margin <= 0.001 3, rest 11; `ASW_fix` withP 91 FN: tie 89, rest 2. No error pair has `n_wfg_t <= 1`.
+  - Rounding: 4 withP decisions flip for `ASW_fix_diff` (CVE-2014-0195 x 2, CVE-2014-3572 x 2, all FN -> TP), 2 for `ASW_fix`; 0 flips for noP. CVE-2016-2178 stays TP: raw margin 0.000561.
+  - Label dispute CVE-2015-0205 (3 pairs as label 1): `ASW_fix_diff` withP P 0.954 -> 0.989, F1 0.869 -> 0.887; the token baseline stays above every `vd` config.
+  - The 6 CVE-2016-2105 pairs are TP in noP with no mechanism; without them F1 noP drops 0.005-0.008 in every config.
+
 ## Open
 - **Status of the runs:** Phase 13 and Phase 15 finished on 2026-12-15 (`results/logs/phase15_driver.log` ends with `PHASE 15 DONE`, `DRIVER_EXIT=0`, 23:59); `scores.csv`, `scores_kw5_o2.csv`, `scores_kw5.csv` each have 834 rows (139 pairs x 6 configs) and the driver log shows the row check PASS for each (read 2026-12-17, not rerun since); `keywords.txt` sha1 still 90dee3c7...; `tmux ls`: no session (checked 2026-12-17). The morning-check list that was here is done. `eval.py` (C) is not run by this side.
 - **RULE: after Phase 15 there is no rerun with other parameters** (keywords, depth, decay, thresholds, tie rule, epsilon, `--dedup` choices). If a run fails for a reason with evidence (bug), report it to the owner before anything is rerun; the three scores files are the final set: `scores.csv` (keywords.txt + O2, official), `scores_kw5_o2.csv` and `scores_kw5.csv` (ablations).
 - **Tell C:** `scores.csv` now holds all 24 CVE with `keywords.txt` + O2 (`n_wfg_t` = WFGs after dedup); `scores_kw5.csv` (no O2) and `scores_kw5_o2.csv` are ablations; format unchanged (9 columns, last column `blind`). The old 168-row `scores.csv` is in `results/logs/first5_kw5_backup/`. (Not confirmed in this session whether C was told.) **C must also use the final `labels.csv` (104 / 35), not an older copy: the label of CVE-2014-3509 / 1.0.2 changed from 1 to 0.**
 - Then A6 (A5 is done, see above).
-- B6 `error_analysis.md` (5 FP + 5 FN from C's results) not started; B6 candidate already noted: CVE-2016-2178 (net change V->P is one added line). A6 (`demo.sh`) not started.
+- B6 `error_analysis.md` is a draft (see Done). The two known candidates were checked: CVE-2015-0205 (1.0.0/1.0.0c/1.0.1) are real FP of `ASW_fix_diff` (not of `ASW_fix` withP), CVE-2016-2178 is NOT a FP (FN of `ASW_fix` withP, TP of `ASW_fix_diff`). A6 (`demo.sh`) not started.
+- **Tell C / owner (B6):** the 3 CVE-2015-0205 pairs (label 0 by hand) are 3 of the 4 FP of `ASW_fix_diff` withP; the advisory lists them as affected. Do not change labels, but the report should state it.
 - A2 condition (every present pair has CFG + func): OK (139 pairs, 0 missing); mark A2 fully done when the owner agrees. Open decision of the owner: which of eps = 0 / 0.01 is the main diff config (CLAUDE.md: eps = 0 main).
 - Known limits for the report: P is compiled with the flags of its own tree; 22-23% of the root lines are comment lines outside the CFG (whole-graph WFG); 6 case-only function-name twins in OpenSSL (none in the dataset); `keywords.txt` matching is case-sensitive.
+- Owner commits (B6 session): `team/docs/error_analysis.md`, `team/docs/setup_log.md`, `team/docs/progress.md`, `team/scripts/b6_select.py`, `b6_case.py`, `b6_ties.py`, `b6_tie_mech.py`, `b6_drift.py`, `b6_extra.py`, `b6_extra2.py`, `b6_py2_raw.py`, `team/results/b6_cases.csv`, `b6_error_groups.csv`, `b6_rounding_sensitivity.csv`, `b6_label_sensitivity.csv`, `b6_noP_without_blind.csv`. Not: `team/results/logs/b6_*.txt`, `team/docs/hieu_biet.md`, `CLAUDE.md`.
 - Owner commits (A5 session): `team/scripts/a5_timing.py`, `team/data/paper_timing.csv`, `team/results/a5_timing.csv`, `team/docs/setup_log.md`, `team/docs/progress.md`. Owner commits (earlier session): `team/scripts/keywords_tfdf.py`, `b5_coverage.py`, `b5_py2_count.py`, `b5_roots.py`, `b5_roots_summary.py`, `b5_cost_model.py`, `b5_o2_limits.py`, `a4_rows_check.py`, `run_phase15.sh`, `run_vd.py` (case fix + O2 once merged), `run_vd_pre_o2.py` (optional), `team/data/keywords.txt`, `team/data/b5/*`, `team/docs/setup_log.md`, `team/docs/progress.md`. Not: `CLAUDE.md` (never committed), logs, `results/matrix`, `wfg_cache`, `first5_kw5_backup`, `o2_test`.
 
 ## Running in tmux
-- None (`tmux ls`: no server, 2026-12-20).
+- None (`tmux ls`: no server, 2026-12-20, end of the B6 session).

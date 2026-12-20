@@ -36,8 +36,6 @@
   the author's sample. Workaround: run in a copy under the scratchpad. Proper fix is A1 (`VD_WFG_DIR`).
 - WFG files are one-line `repr(dict)`, not `NODE:` lines (those are stdout). Read with `ast.literal_eval`.
 
-### Not done
-- No commit made. (The `cfgcmp` = 0.876 check was done under A1.)
 
 ## A1: env-var parametrisation (2026-12-10)
 Files: `config.py`, `WFGParse/code2graph.py`, `SenLocate/sensitive_parse.py`.
@@ -700,3 +698,27 @@ Other clang call in `extract_func.py`: line 293 `clang_old --analyze -Xanalyzer 
 Done: `team/scripts/a5_timing.py` -> `team/results/a5_timing.csv` (timing table E4, ours vs paper, A0-new on the official run); `team/data/paper_timing.csv`; check of `extract_func.py` (it runs `clang -Xclang -ast-dump` through `search_include.py`), so build + extract_cfg + extract_func is the equivalent of the paper's extraction step; "compare two functions": mean is the main comparison (paper Sec. V-E: average), median secondary. Details in the three A5 sections above. Not done: nothing of A5 is open except the owner's OK to close it.
 Errors met and fixes (all in the script, no data changed): (1) `team/data/versions.txt` does not exist -> version list written in the script and checked against `team/data/cfg/` and `timing.csv`. (2) `a4_lib.staged_source` is case-sensitive but T lookup in `run_vd.py` is not (case-only twins such as `BN_GF2m_mod_inv`) -> wrapped in-process, `a4_lib.py` untouched. (3) `a4_lib.load_rec` reads the old `matrix/<config>`, not `matrix/kw27_o2/<config>` -> the script reads `matrix/<tag>/<config>`; the first run failed its own check (`tag None`, `time_s` mismatch) and gave a wrong WFG-pair count (64056 instead of 165883). (4) First draft of the log said `extract_func` was "our own splitting step, not an analysis" and later "the paper's numbers are not in the repo": both statements replaced after the check and after the owner typed the numbers. (5) `a4_diag.py a0` is hard-wired to the old first-5 matrix, so its logic was re-implemented for `kw27_o2` inside `a5_timing.py`.
 `run_vd.py` not rerun; `scores*.csv` not modified; `keywords.txt` sha1 90dee3c7... unchanged; `git status data/wfgs` clean.
+
+
+### Session summary 2026-12-20 (B6, error analysis, DRAFT)
+Done: `team/docs/error_analysis.md` (draft, 7 sections) and the scripts and tables that feed it. Selection criteria were written in the docstring of `b6_select.py` before it ran (K0-K3, seed 20261220). Rules of `b6_extra.py` and `b6_extra2.py` were written in their docstrings before the first run.
+Commands (all read-only on official data; `python3 -I` from `~/VulDetector`/`team`):
+```
+python3 -I scripts/b6_select.py | tee results/logs/b6_select.txt          # 10 cases -> results/b6_cases.csv; recomputed confusion matrices == metrics.csv: PASS
+python3 -I scripts/b6_case.py <CVE> <version>                              # run for 13 pairs -> results/logs/b6_cases_detail.txt
+python3 -I scripts/b6_ties.py | tee results/logs/b6_ties.txt               # ASW_fix 117/139 ties, ASW_fix_diff 14
+python3 -I scripts/b6_tie_mech.py | tee results/logs/b6_tie_mech.txt
+python3 -I scripts/b6_drift.py CVE:ver ... | tee results/logs/b6_drift.txt # T-V-P token distance
+B6_SCRATCH=<scratch> python3 -I scripts/b6_extra.py | tee results/logs/b6_extra.txt    # 3 min 22 s: error groups, rounding sensitivity (13333 cells, 0 mismatches), label sensitivity
+B6_SCRATCH=<scratch> python3 -I scripts/b6_extra2.py | tee results/logs/b6_extra2.txt  # noP without the 6 blind pairs; CVE-2016-2178 raw margin 0.000561
+```
+Checks: `person_c/scores.csv` vd rows == `results/scores.csv` (834 = 834); `eval.py` rerun into a scratch dir reproduces `metrics.csv` (CR only difference); the `eval.py` threshold rule reproduces `metrics.csv` for 16 rows before any relabelled run. `labels.csv` sha1 b782142a..., `keywords.txt` 90dee3c7..., `scores.csv` b6ea4d23... unchanged; `git status data/wfgs` clean; `tmux ls`: no server.
+Errors met and fixes:
+1. `a4_lib.staged_source` is case-sensitive (trap 14): `SSL_CTX_new` and `BN_GF2m_mod_inv` raised `cannot find staged source`. Fix: a case-insensitive replacement inside `b6_case.py` only (a4_lib untouched).
+2. First `b6_case.py` printed "the first best cell", which is arbitrary when many cells tie. Fix: prefer the tied cell whose WFG contains a patch line; list all tied cells; mark `Z` for all-zero-weight WFGs.
+3. `b6_drift.py` first counted changed LINES; the 2015 reformat inflated them (CVE-2016-2178 looked 43 lines away). Fix: count changed TOKENS after removing comments.
+4. In `b6_extra.py` my own assertion on the G4 sub-split failed for the FP set (an FP has `sim_v > sim_p`). Fix after the first run: assertion only for FN; recorded as a post-run amendment in the docstring; no group or count changed.
+5. First draft of `error_analysis.md` contained claims I had not checked; found by re-reading the data and corrected: `|=` called a `BinaryOperator` (not verified, removed); "7 tied cells" for CVE-2014-3572 was the `ASW_fix` number (the diff config has 1); fix location of CVE-2014-3572; "1.0.1s, 2015" date; "3/3 FP of K2" (it is 3 of 4).
+6. I started `b6_extra.py` a second time by accident (command meant only to edit a docstring). It finished; stdout identical to `results/logs/b6_extra.txt` (`diff`), the `results/b6_*.csv` it rewrote have the same content.
+Findings (details in `error_analysis.md`): CVE-2015-0205 (1.0.0, 1.0.0c, 1.0.1) are FP of `ASW_fix_diff` (vector cannot tell `|` from `&`; label 0 is semantic, advisory disagrees); CVE-2016-2178 is not a FP; ties of `ASW_fix` come from unchanged regions; `blind` 18 -> 6 is a keyword effect; rounding flips only 4 + 2 decisions.
+Not done / open: FP1 (CVE-2014-3511) cause not found; unrounded T x X sims only for near-margin pairs; the draft is not reviewed by the owner or C.

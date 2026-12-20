@@ -1,10 +1,10 @@
-# Progress (updated 2026-12-20, end of the B4 cross-check session; the A4 / B5 details below were written on 2026-12-15)
+# Progress (updated 2026-12-20, end of the A5 session; B4 text of the same day; the A4 / B5 details below were written on 2026-12-15)
 
 ## Status by code (2026-12-20)
-- **Done:** A0, A1, A2 (7/7 versions PASS; the owner still has to say that A2 is fully closed), A3, A4 (runs finished 2026-12-15: three scores files of 834 rows), B1, B2, B3, B3b, **B4**, B5.
-- **Not started:** A5 (timing table), A6 (`demo.sh`), B6 (`error_analysis.md`).
+- **Done:** A0, A1, A2 (7/7 versions PASS; the owner still has to say that A2 is fully closed), A3, A4 (runs finished 2026-12-15: three scores files of 834 rows), B1, B2, B3, B3b, B4, B5, **A5** (2026-12-20, waiting for the owner's OK to close).
+- **Not started:** A6 (`demo.sh`), B6 (`error_analysis.md`).
 - **Waiting for the owner:** whether C used `labels.csv` before the blind labelling; whether C has the final `labels.csv`; which of eps 0 / 0.01 is the main diff config; the commit of this session's files (list in `setup_log.md`, B4 follow-up).
-- **tmux:** no session, no background job.
+- **tmux:** no session, no background job (`tmux ls`: no server; no `a5_timing`/`run_vd` process).
 
 ## Done
 - A0 (code): bug confirmed; `VD_FIX_SLICING` added in `WFGParse/code2graph.py` `get_cfg()`.
@@ -72,15 +72,21 @@
   - C's blind labels (`data/crosscheck_C_labels.csv`): random 27/28 = 96.4%, kappa 0.900 (without the 5 oscillating rows 22/23 = 95.7%, kappa 0.832); purposive 20/20, kappa 1.000. One disagreement, CVE-2014-3509 1.0.2, C was right: the patch code moved into a helper in 1.0.2. **Corrected 1 -> 0** through the new `labels/corrections.csv` (rule 10 of `label.py`). **Final `labels.csv`: 139 present pairs, label 1: 104, label 0: 35, NA: 0** (sha1 b782142a...). C's note about whether C had seen `labels.csv` before: not stated in the file; ask C and put it in the report.
   - Checks after the correction (no `scores*.csv` opened): date screen (`b4_date_screen.py`: 0 label-1 rows with tag after the fix; the only one before the correction was 3509), scope check of the 41 add-only label-1 rows (`b4_scope_check.py`, rule in `labeling_notes.md` section 11): 28 read with the rule, all keep 1; the other 13 were in C's sheet and agree. Details, tables and limits: `labeling_notes.md` section 11, `setup_log.md` (B4 sections).
 
+- A5 (2026-12-20): `team/scripts/a5_timing.py` -> `team/results/a5_timing.csv` (93 rows), stdout `results/logs/a5_timing.txt`, paper numbers in `team/data/paper_timing.csv` (typed by the owner, Tables VI-VII, Sec. V-E). Does not rerun `run_vd.py`. Exit 0, `CHECKS PASS`.
+  - CFG extraction (new definition, owner: build + extract_cfg + extract_func = equivalent of the paper's `clang -Xclang -ast-dump` pass, checked in `search_include.py:40`): median 1377.9 s over 5 versions (1.0.1 and 1.0.1s excluded by `stall`), 0.247 s per CFG (1.0.2: 1824.8 s, 0.305 s). Old definition (build + extract_cfg: 0.070 s per CFG) kept in the CSV.
+  - Ours vs paper (ASW_fix, `kw27_o2`): WFG generation 0.133 vs 0.156 s per WFG; compare two WFGs 0.0096 vs 0.088 s; **compare two functions, mean 5.719 vs 0.49 s (11.7x slower; paper Sec. V-E = average)**, median 2.144 s secondary; implied WFG pairs per function pair 597 vs 5.57 (ours 17.9 WFGs per function, paper 6.1). Hardware differs, so only ratios count.
+  - A0-new on the official run: 0 violations in 40075 nodes; root outside CFG 122 of 3373 WFG files (96 comment, 26 code line). On the full dataset 21% of them are code lines (macros, `#ifdef`), not only comments as in the first 5 CVE.
+  - Details, tables, errors: `setup_log.md`, section "A5" (3 subsections).
+
 ## Open
 - **Status of the runs:** Phase 13 and Phase 15 finished on 2026-12-15 (`results/logs/phase15_driver.log` ends with `PHASE 15 DONE`, `DRIVER_EXIT=0`, 23:59); `scores.csv`, `scores_kw5_o2.csv`, `scores_kw5.csv` each have 834 rows (139 pairs x 6 configs) and the driver log shows the row check PASS for each (read 2026-12-17, not rerun since); `keywords.txt` sha1 still 90dee3c7...; `tmux ls`: no session (checked 2026-12-17). The morning-check list that was here is done. `eval.py` (C) is not run by this side.
 - **RULE: after Phase 15 there is no rerun with other parameters** (keywords, depth, decay, thresholds, tie rule, epsilon, `--dedup` choices). If a run fails for a reason with evidence (bug), report it to the owner before anything is rerun; the three scores files are the final set: `scores.csv` (keywords.txt + O2, official), `scores_kw5_o2.csv` and `scores_kw5.csv` (ablations).
 - **Tell C:** `scores.csv` now holds all 24 CVE with `keywords.txt` + O2 (`n_wfg_t` = WFGs after dedup); `scores_kw5.csv` (no O2) and `scores_kw5_o2.csv` are ablations; format unchanged (9 columns, last column `blind`). The old 168-row `scores.csv` is in `results/logs/first5_kw5_backup/`. (Not confirmed in this session whether C was told.) **C must also use the final `labels.csv` (104 / 35), not an older copy: the label of CVE-2014-3509 / 1.0.2 changed from 1 to 0.**
-- Then A5 (timing table from `timing.csv` and `scores.csv`; `time_s` is compare time only, WFG generation time is in `a4_wfg_gen_time.csv`, which now has a `tag` column) and A6.
-- B6 `error_analysis.md` (5 FP + 5 FN from C's results) not started; B6 candidate already noted: CVE-2016-2178 (net change V->P is one added line). A5 (timing table) and A6 (`demo.sh`) not started.
+- Then A6 (A5 is done, see above).
+- B6 `error_analysis.md` (5 FP + 5 FN from C's results) not started; B6 candidate already noted: CVE-2016-2178 (net change V->P is one added line). A6 (`demo.sh`) not started.
 - A2 condition (every present pair has CFG + func): OK (139 pairs, 0 missing); mark A2 fully done when the owner agrees. Open decision of the owner: which of eps = 0 / 0.01 is the main diff config (CLAUDE.md: eps = 0 main).
 - Known limits for the report: P is compiled with the flags of its own tree; 22-23% of the root lines are comment lines outside the CFG (whole-graph WFG); 6 case-only function-name twins in OpenSSL (none in the dataset); `keywords.txt` matching is case-sensitive.
-- Owner commits (this session): `team/scripts/keywords_tfdf.py`, `b5_coverage.py`, `b5_py2_count.py`, `b5_roots.py`, `b5_roots_summary.py`, `b5_cost_model.py`, `b5_o2_limits.py`, `a4_rows_check.py`, `run_phase15.sh`, `run_vd.py` (case fix + O2 once merged), `run_vd_pre_o2.py` (optional), `team/data/keywords.txt`, `team/data/b5/*`, `team/docs/setup_log.md`, `team/docs/progress.md`. Not: `CLAUDE.md` (never committed), logs, `results/matrix`, `wfg_cache`, `first5_kw5_backup`, `o2_test`.
+- Owner commits (A5 session): `team/scripts/a5_timing.py`, `team/data/paper_timing.csv`, `team/results/a5_timing.csv`, `team/docs/setup_log.md`, `team/docs/progress.md`. Owner commits (earlier session): `team/scripts/keywords_tfdf.py`, `b5_coverage.py`, `b5_py2_count.py`, `b5_roots.py`, `b5_roots_summary.py`, `b5_cost_model.py`, `b5_o2_limits.py`, `a4_rows_check.py`, `run_phase15.sh`, `run_vd.py` (case fix + O2 once merged), `run_vd_pre_o2.py` (optional), `team/data/keywords.txt`, `team/data/b5/*`, `team/docs/setup_log.md`, `team/docs/progress.md`. Not: `CLAUDE.md` (never committed), logs, `results/matrix`, `wfg_cache`, `first5_kw5_backup`, `o2_test`.
 
 ## Running in tmux
-- None (`tmux ls`: no server, 2026-12-17).
+- None (`tmux ls`: no server, 2026-12-20).

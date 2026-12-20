@@ -580,3 +580,123 @@ State at the end of the session: no tmux session, no background job; `git status
   với labels mới cả 16 dòng đều khác.
 - Các số này chưa dùng cho báo cáo. Chờ C chạy lại `eval.py`, `experiments.py`, `plots.py`
   trên `labels.csv` `b782142a…`.
+
+## A5: timing table (E4) and A0-new summary on the official run (2026-12-20)
+
+Script `team/scripts/a5_timing.py` (python3, read-only on inputs; does NOT rerun `run_vd.py`) -> `team/results/a5_timing.csv` (67 rows in the first run, 91 after the update below; columns `section,item,config,role,n,median_s,mean_s,min_s,max_s,total_s,note`) and the tables printed to stdout (copy: `team/results/logs/a5_timing.txt`).
+Run: `python3 -I team/scripts/a5_timing.py` (about 3 min: the A0-new part calls the python2 helper `slice` for 3373 WFG files). Exit 0, `CHECKS PASS`. Checks inside the script: medians equal the rule's numbers (build n=6 389.05; extract_cfg n=7 1.9; extract_func n=6 991.1); `a4_wfg_gen_time.csv` tag `kw27_o2` has 139/24/24 rows per config for T/V/P and no cached row; `scores.csv` 834 rows and no empty `time_s`; `time_s` equals the matrix `time_s` for all 834 rows and every matrix has `tag=kw27_o2`; number of WFG slots in the matrix = rows of `a4_weight_check.csv` for tag `kw27_o2`, ASW_fix (7797); zero-weight code nodes recomputed from the WFG files = `n_code_w0` of `a4_weight_check.csv` (22138).
+
+**1. CFG extraction per version** (`timing.csv`; rows with note `stall`, `INVALID`, `FAILED` excluded: 5 of 38 rows; 33 used). Seconds on this VM:
+
+| version | cfg files | build -j1 | extract_cfg | extract_func |
+|---|---|---|---|---|
+| 1.0.1a | 5584 | 388.8 | 2.0 | 995.5 |
+| 1.0.0 | 5299 | 360.2 | 1.8 | 928.0 |
+| 1.0.0c | 5301 | 364.0 | 1.8 | 934.2 |
+| 1.0.1 | 5584 | stall (excluded) | 1.9 | 997.8 |
+| 1.0.1i | 5607 | 389.3 | 1.9 | 986.7 |
+| 1.0.1s | 5583 | 391.4 | 1.9 | stall (excluded) |
+| 1.0.2 | 5988 | 470.5 | 2.2 | 1352.1 |
+| **median** (n) | | **389.05** (6) | **1.9** (7) | **991.1** (6) |
+
+CFG extraction (`build` + `extract_cfg`) = median 390.9 s for a median of 5584 CFG files = **0.070 s per CFG**. `extract_func` is a separate, slower step (it is not part of the paper's pipeline as we run it).
+
+**2. WFG generation, official run (`a4_wfg_gen_time.csv`, tag `kw27_o2`, O2 dedup, 139 pairs).** One row = all WFGs of one function. Mean seconds per function / per WFG:
+
+| config | T (139 fn, 2482 WFG) | V (24 fn, 433 WFG) | P (24 fn, 466 WFG) |
+|---|---|---|---|
+| A (full graph) | 0.032 / 0.032 | 0.033 / 0.033 | 0.034 / 0.034 |
+| AS | 2.246 / 0.126 | 2.220 / 0.123 | 2.569 / 0.132 |
+| ASW_orig | 2.116 / 0.119 | 2.232 / 0.124 | 2.561 / 0.132 |
+| ASW_fix | 2.380 / 0.133 | 2.360 / 0.131 | 2.732 / 0.141 |
+| ASW_fix_diff | 2.592 / 0.145 | 2.562 / 0.142 | 2.930 / 0.151 |
+| ASW_fix_diff_e01 | 2.603 / 0.146 | 2.590 / 0.144 | 2.986 / 0.154 |
+
+Median per function (ASW_fix, T): 0.653 s (the mean is 3.6x larger: a few functions have many roots). Sliced WFG costs about 4x a full-graph WFG per graph (it calls `clang -cc1 -dump-tokens` per function and slices per root). The V x P copy test of the diff configs (`role=VxP`, 24 CVE, 14796 cells) took 286.6 s (eps 0) and 288.2 s (eps 0.01) in total, median 4.7 s per CVE. V and P are generated once per CVE (24), not once per pair (139), so the total generation time of the run is the sum of the rows, not rows x versions.
+
+**3. Compare one pair** (`scores.csv` `time_s` = `sim_v` + `sim_p` for one (CVE, version) pair; WFG generation not included; 139 pairs per config):
+
+| config | median s | mean s | max s | WFG pairs (sum) | s per WFG pair |
+|---|---|---|---|---|---|
+| A | 0.176 | 0.394 | 3.114 | 278 | 0.1968 |
+| AS | 4.141 | 11.046 | 134.005 | 165883 | 0.00926 |
+| ASW_orig | 4.267 | 11.418 | 139.356 | 165883 | 0.00957 |
+| ASW_fix | 4.288 | 11.438 | 135.487 | 165883 | 0.00958 |
+| ASW_fix_diff | 2.088 | 8.167 | 123.714 | 103233 | 0.01100 |
+| ASW_fix_diff_e01 | 1.477 | 7.405 | 119.400 | 96439 | 0.01067 |
+
+"WFG pairs" = cells of `M_V` + `M_P` in the matrix json. The full graph is one big pair (0.197 s) while a sliced pair is 0.0096 s, but one (T; V, P) pair has about 1190 sliced WFG pairs on average (165883 / 139), so the time per function pair is about 24x larger for sliced configs (median 4.29 s vs 0.18 s). Diff configs compare fewer cells (V', P' only), hence the lower time; the VxP copy test (item 2) is extra cost of those configs and is not in `time_s`.
+
+**4. Ratios (ours; the only thing to compare with Tables VI-VII of the paper, since hardware differs: paper Xeon E5-2630, 64 GB RAM; here a Ubuntu 20.04 VM shared with the desktop).**
+- WFG generation of one T function (ASW_fix, mean 2.38 s) / CFG extraction per function (0.070 s): 34.0.
+- compare one pair (ASW_fix, mean 11.44 s) / WFG generation of one T function (2.38 s): 4.8.
+- compare one pair (ASW_fix) / CFG extraction per function: 163.4.
+- compare one pair, A / ASW_fix: 0.034. compare one pair, ASW_fix_diff / ASW_fix: 0.714.
+- **(Superseded by "A5 update" below: the owner typed the paper numbers into `team/data/paper_timing.csv`, and "CFG extraction" on our side was redefined.)** Before that update: the numbers of the paper's Tables VI-VII were not in the repo or in the docs, and I did not reproduce them from memory. `a5_timing.py` reads them from the optional file `team/data/paper_timing.csv` (columns `item,value,unit,source`) if the owner creates it; without it the paper columns stay empty. The ratios above are computed from our side only. When the numbers are typed in, the owner has to decide which paper quantity matches which of our ratios (per project vs per function).
+
+**5. A0-new and root outside CFG, official run (tag `kw27_o2`, ASW_fix; `a4_diag.py a0` is hard-wired to the old first-5 matrix, so the same logic is re-implemented in `a5_timing.py` on `matrix/kw27_o2/ASW_fix`).**
+- WFG slots (T + V + P per pair): 7797 = rows of `a4_weight_check.csv` (tag `kw27_o2`, ASW_fix). Unique WFG files: 3381 (3373 with a root line, 8 whole-graph files with root -1).
+- **A0-new:** nodes with at least one line in S (slicing weight > 0): 40075 checked, **0 violations** (weight not in (0, 1]; expected 0). Code nodes with weight 0 in `a4_weight_check.csv`: 22138 of 115435 code nodes (slots); this is by design (node has code but no line of S), not a violation.
+- **Root line outside the CFG:** 122 of 3373 WFG files with a root line (3.6%), 278 of 7797 slots (3.6%); by role (files) T 90, V 15, P 17. **Comment line** (starts with `/*`, `*` or `//`): 96 files / 217 slots; **code line**: 26 files / 61 slots. Of the 22138 zero-weight code nodes, 17272 are in these whole-graph WFGs (all weights 0 since no line gets a slice weight) and 4866 elsewhere.
+- Code lines outside the CFG (examples, from the printed list): `n2s(sdata, ...)`, `bn_correct_top(c);` (macro expansions with no CFG block), `if (num > (int)sizeof(ebcdic_buf))` (inside `#ifdef CHARSET_EBCDIC`, not compiled), `ret->s2->challenge=NULL;`. So the first-5 statement "all are comments" (34/151) does not hold on the full dataset: 26 of 122 files (21%; 61 of 278 slots, 22%) are code lines.
+- Limit of the comment test: it only looks at the first characters of the line, so a line inside a multi-line comment that does not start with `*` would be counted as code; only the first 15 of the 26 code lines are printed (`logs/a5_timing.txt`); those are macro calls or `#ifdef`'d code, none looks like prose; the other 11 were not read.
+
+**Findings while writing the script (no data changed).** (1) `a4_lib.staged_source` matches the function name case-sensitively, but `run_vd.py` finds T case-insensitively (case-only twins, e.g. CFG `BN_GF2m_mod_inv` -> function file `bn_gf2m_mod_inv`): `a5_timing.py` wraps it in-process, `a4_lib.py` is untouched. (2) `L.load_rec` reads `matrix/<config>` (old runs, no dedup), not `matrix/kw27_o2/<config>`; my first run used it and the check failed on `tag None` / `time_s` mismatch; fixed by reading `matrix/<tag>/<config>`. (3) My first "WFG pairs" column used the wrong matrix and gave 64056 for AS; the 165883 above is from the official matrix.
+`git status data/wfgs`: clean (checked at the end of the session). `keywords.txt` sha1 90dee3c7... unchanged; `scores.csv` not modified.
+
+### A5 update: paper numbers, new definition of "CFG extraction", implied WFG pairs (2026-12-20)
+
+Changes (owner request): (1) `team/data/paper_timing.csv` (`item,value,unit,source`, 7 rows typed by the owner from the paper, OpenSSL-1.0.2: Table VI cfg_extraction 9000 s / 12668 functions, wfg_formalization 564 s / 3617 graphs (text Sec. V-E says 563 s), Table VII compare_two_functions VD 0.49 s and CPD 0.399 s, Sec. V-E compare_two_wfgs 0.088 s); Source of the paper numbers: đọc từ bài báo trang 2014 (Bảng VI, VII, Mục V-E), đối chiếu 20/12 (owner); `a5_timing.py` only reads them and fails if an item is missing. (2) "CFG extraction" on our side = **build + extract_cfg + extract_func** (the step that corresponds to the paper's `clang -ast-dump` pass); the old definition (build + extract_cfg) is kept in `a5_timing.csv` (`section=cfg_extraction_old`) for comparison. (3) New output: implied WFG pairs per function pair. Rerun: `python3 -I team/scripts/a5_timing.py` -> exit 0, `CHECKS PASS`, 91 rows; stdout copy `team/results/logs/a5_timing.txt` (overwritten, the first run is superseded). `run_vd.py` not rerun; `scores.csv` not modified.
+
+**CFG extraction, new definition** (only versions with all three steps valid: 1.0.1 and 1.0.1s are out because of `stall`, so n = 5):
+
+| version | build+extract_cfg+extract_func (s) | cfg files | s per CFG |
+|---|---|---|---|
+| 1.0.1a | 1386.3 | 5584 | 0.2483 |
+| 1.0.0 | 1290.0 | 5299 | 0.2434 |
+| 1.0.0c | 1300.0 | 5301 | 0.2452 |
+| 1.0.1i | 1377.9 | 5607 | 0.2457 |
+| 1.0.2 | 1824.8 | 5988 | 0.3047 |
+| **median** | **1377.9** | 5584 | **0.2468** |
+
+Old definition (kept): median 391.0 s over 6 versions (median of per-version sums; the first run's 390.9 s was the sum of per-step medians), 5583 CFGs, 0.0700 s per CFG. Per-version rows are in `a5_timing.csv` (`section=cfg_extraction_ver`).
+
+**Ours vs paper** (paper = OpenSSL-1.0.2; ours = ASW_fix, tag `kw27_o2`, 139 pairs; hardware differs: paper Xeon E5-2630 64 GB, ours a VM, so only the dimensionless rows mean something):
+
+| quantity | paper | ours (median of versions) | ours (1.0.2 only) |
+|---|---|---|---|
+| CFG extraction per CFG / function (s) | 0.7105 | 0.2468 | 0.3047 |
+| WFG generation per WFG (s) | 0.1559 | 0.1333 | 0.1333 |
+| compare two WFGs (s) | 0.0880 | 0.00958 | 0.00958 |
+| **compare two functions, VD, mean (s) (main)** | 0.490 (average, Sec. V-E) | **5.719** | **5.719** |
+| compare two functions, VD, median (s) (secondary) | (paper value is an average) | 2.144 | 2.144 |
+| **implied WFG pairs per function pair** | **5.57** (CPD 4.53) | **596.7** | 596.7 |
+| gen per WFG / CFG extraction per CFG | 0.219 | 0.540 | 0.437 |
+| compare two WFGs / gen per WFG | 0.564 | 0.072 | 0.072 |
+| **compare two functions (mean) / CFG extraction per CFG (main)** | 0.690 | **23.2** | **18.8** |
+| compare two functions (median, secondary) / CFG extraction per CFG | 0.690 | 8.7 | 7.0 |
+
+How ours is computed: WFG generation per WFG = sum of `gen_s` / sum of `n_wfg` of the T rows (2482 WFGs); compare two WFGs = sum of `time_s` / number of matrix cells (`M_V` + `M_P`, 165883); compare two functions = mean `time_s` / 2, because one `time_s` holds two function comparisons (T x V and T x P). **The main comparison uses the mean**: Sec. V-E of the paper states "average time of comparing any two functions" (owner, 20/12), so the paper's 0.49 s is an average. The median (2.144 s) is kept only as secondary information on the skew of our distribution (the mean is 2.7x larger: a few functions with hundreds of WFG pairs, max `time_s` 135 s); it is not compared with the paper; the paper's 12668 / 3617 are the paper's own counts.
+
+**Implied WFG pairs per function pair** = (compare two functions) / (compare two WFGs). Paper: 0.49 / 0.088 = 5.57 (CPD: 0.399 / 0.088 = 4.53). Ours per config: A 1.0 (one full-graph pair), AS 596.7, ASW_orig 596.7, ASW_fix 596.7, ASW_fix_diff 371.3, ASW_fix_diff_e01 346.9. For ours this is the mean number of matrix cells per function pair (cells / 278), so it is the same number by construction, not an independent measurement; for the paper it is derived from two reported values (0.49 s is an average over function pairs, 0.088 s is the time of comparing two WFGs), so it assumes both come from the same kind of pair; ours uses the same kind of quantity (mean over function pairs / mean per WFG pair), so the two implied numbers are comparable.
+Reading, as arithmetic only (not tested): ours has a mean of 17.9 WFGs per T function and 18.0 per V function (O2, `keywords.txt`), the paper reports 6.1 WFGs per function after O2 (recorded in `progress.md`). All-pairs would be 6.1 x 6.1 = 37 pairs for the paper and 17.9 x 18.0 = 322 for ours (our implied 597 is higher than 322 because the mean of the products is dominated by large functions, not the product of the means). The paper's implied 5.57 is far below 37, so either the paper's 0.088 s or 0.49 s refers to something other than an all-pairs comparison, or their functions have fewer WFGs than the 6.1 average; I cannot tell which from the numbers. What is solid: **our compare of one WFG pair is about 9x faster than the paper's (0.0096 vs 0.088 s, different hardware), but our function pair needs about 107x more WFG pairs (597 vs 5.57), so one function pair is about 11.7x slower (5.719 vs 0.49 s, mean vs average)**; relative to CFG extraction the compare step is 18.8-23.2x (ours) vs 0.69x (paper). The median-based figures (2.144 s, 7.0-8.7x) are secondary and do not enter this comparison. The number of WFGs per function (keywords.txt gives 17.9, kw5 would give fewer) is the main driver, not the cost of one comparison.
+
+**Different denominators (note for the report).** The paper's 12668 "functions" and our 5584 CFG files (5988 for 1.0.2) are not the same set: our extractor drops 845 CFGs inside `.h` files, 17 overwritten CFGs (bug 13), assembly and macro-generated functions, and only functions compiled with the default `./config` have a CFG (`ENTRY` count for 1.0.2: 6850). So "per CFG" seconds are per-unit values over different sets and cannot be read as the same unit; they are close to each other only if both sets have similar mean function size, which was not checked. Also: the paper's CFG time is for the clang pass over the source; ours is a full `make -j1` under `scan-build` (CFG dump) plus `extract_cfg` plus `extract_func`. See the check below for why `extract_func` belongs to the equivalent step. Both definitions are in the CSV.
+
+### A5 check: does `extract_func.py` call clang? (read-only, 2026-12-20)
+
+Yes, indirectly. `DataPrepare/extract_func.py` has no `-ast-dump` itself; the call chain is `extract_funcs()` -> `extract_func_from_file()` (line 122) -> `get_ast()` (line 143; line 153 `ret = handle_one_file(input_file, temp_file, header_directory)`) -> `handle_one_file()` in `DataPrepare/search_include.py`, which builds and runs the command (`search_include.py:40`):
+
+```
+cmd1="clang -Xclang -ast-dump %s -I %s -I %s " % (src_file, top_dir, default_include_dir)
+```
+
+It runs once per source file, then loops (up to depth 20, re-running `commands.getstatusoutput(cmd1)`) while clang reports a missing header, adding include directories. The AST dump is then parsed to get each function's name, start line and end line, and the function body is cut out (`extract_func_from_line`) into `<file>#small#<func>#<start>.c`.
+Other clang call in `extract_func.py`: line 293 `clang_old --analyze -Xanalyzer -analyzer-checker=debug.DumpCFG ...` inside `extract_ret_cfg()`, marked "Just for test", with a hard-coded `/home/cuilei/...` path; its call in `__main__` is commented out (`#extract_ret_cfg(sys.argv[1])`), so it never runs. `delete_funcs_from_file()` starts with `return`, so it does nothing.
+
+**Conclusion for the report:** the new definition (build + extract_cfg + extract_func) is the equivalent of the paper's extraction step: `extract_func` runs `clang -Xclang -ast-dump` on every source file, which is the AST pass the paper's Table VI measures, while build + `extract_cfg` is the CFG dump (`scan-build` with `debug.DumpCFG`). The old definition (build + extract_cfg) leaves out the AST pass and is kept only for comparison. Limit: our AST pass is made by the original authors' script with its include-retry loop (the loop re-runs clang up to 20 times for a file with missing headers), so its time includes those retries; the paper does not say whether its time does.
+
+### Session summary 2026-12-20 (A5)
+Done: `team/scripts/a5_timing.py` -> `team/results/a5_timing.csv` (timing table E4, ours vs paper, A0-new on the official run); `team/data/paper_timing.csv`; check of `extract_func.py` (it runs `clang -Xclang -ast-dump` through `search_include.py`), so build + extract_cfg + extract_func is the equivalent of the paper's extraction step; "compare two functions": mean is the main comparison (paper Sec. V-E: average), median secondary. Details in the three A5 sections above. Not done: nothing of A5 is open except the owner's OK to close it.
+Errors met and fixes (all in the script, no data changed): (1) `team/data/versions.txt` does not exist -> version list written in the script and checked against `team/data/cfg/` and `timing.csv`. (2) `a4_lib.staged_source` is case-sensitive but T lookup in `run_vd.py` is not (case-only twins such as `BN_GF2m_mod_inv`) -> wrapped in-process, `a4_lib.py` untouched. (3) `a4_lib.load_rec` reads the old `matrix/<config>`, not `matrix/kw27_o2/<config>` -> the script reads `matrix/<tag>/<config>`; the first run failed its own check (`tag None`, `time_s` mismatch) and gave a wrong WFG-pair count (64056 instead of 165883). (4) First draft of the log said `extract_func` was "our own splitting step, not an analysis" and later "the paper's numbers are not in the repo": both statements replaced after the check and after the owner typed the numbers. (5) `a4_diag.py a0` is hard-wired to the old first-5 matrix, so its logic was re-implemented for `kw27_o2` inside `a5_timing.py`.
+`run_vd.py` not rerun; `scores*.csv` not modified; `keywords.txt` sha1 90dee3c7... unchanged; `git status data/wfgs` clean.

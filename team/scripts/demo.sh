@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# demo.sh: A6 demo for CVE-2015-1792 (do_free_upto), cached results only (tag kw27_o2).
+# demo.sh: A6 demo for CVE-2015-1792 (do_free_upto), cached results only (tag kw27_o2; matrix JSON and WFG files from team/demo_data/).
 # Reads every number from files; writes no file in the repo; does not call run_vd.py.
 # Usage: demo.sh [--no-pause] [--brief]   (works from any directory; --brief = <= ~30 lines/screen, <= 110 columns)
 # Env overrides (for tests): DEMO_CVE, DEMO_TAG, DEMO_VERSIONS (comma list: vulnerable one first, patched one second)
@@ -40,7 +40,7 @@ need "$REPO/SimCompare/cfgcmp.py"
 need "$REPO/WFGParse/ast_feature.py"
 IFS=',' read -r -a VER_ARR <<< "$VERSIONS"
 for c in ASW_orig ASW_fix ASW_fix_diff; do
-  for v in "${VER_ARR[@]}"; do need "$TEAM/results/matrix/$TAG/$c/${CVE}__${v}.json"; done
+  for v in "${VER_ARR[@]}"; do need "$TEAM/demo_data/matrix/$TAG/$c/${CVE}__${v}.json"; done
 done
 if [ ! -d "$TEAM/results/person_c/figs" ] || [ -z "$(ls -A "$TEAM/results/person_c/figs" 2>/dev/null)" ]; then
   echo "MISSING: $TEAM/results/person_c/figs/* (figures)" >&2; missing=1
@@ -55,7 +55,8 @@ TEAM, SCREEN, CVE, TAG, VERS = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.a
 BRIEF = sys.argv[6] == '1'
 REPO = os.path.dirname(TEAM)
 DATA, RES = TEAM + '/data', TEAM + '/results'
-MATRIX = '%s/matrix/%s' % (RES, TAG)
+DEMO = TEAM + '/demo_data'   # verbatim copy of the matrix JSON and the WFG/source files they name (make_demo_data.py)
+MATRIX = '%s/matrix/%s' % (DEMO, TAG)
 CONFIGS = ['ASW_orig', 'ASW_fix', 'ASW_fix_diff']
 TTY = sys.stdout.isatty()
 WIDTH, MAXLINES = 110, 36
@@ -110,10 +111,28 @@ def csv_rows(p):
 _rec = {}
 
 
+def reroot(p):
+    """The JSON holds absolute paths of the machine that ran run_vd.py (<root>/team/...). Re-prefix them at read time
+    (the JSON file is not modified): wfg_cache and matrix -> team/demo_data, anything else under team/ -> this team/."""
+    m = re.match(r'^(/.*?)/team/(.*)$', p)
+    if not m:
+        return p
+    r = m.group(2)
+    for d in ('wfg_cache/', 'matrix/'):
+        if r.startswith('results/' + d):
+            return '%s/%s%s' % (DEMO, d, r[len('results/' + d):])
+    return TEAM + '/' + r
+
+
 def rec(config, ver):
     k = (config, ver)
     if k not in _rec:
-        _rec[k] = json.loads(rd('%s/%s/%s__%s.json' % (MATRIX, config, CVE, ver)))
+        r = json.loads(rd('%s/%s/%s__%s.json' % (MATRIX, config, CVE, ver)))
+        for key in ('T_wfg', 'V_wfg', 'P_wfg', 'V_wfg_all', 'P_wfg_all'):
+            if key in r:
+                r[key] = [reroot(x) for x in r[key]]
+        r['env'] = {a: (reroot(b) if isinstance(b, str) else b) for a, b in r['env'].items()}
+        _rec[k] = r
     return _rec[k]
 
 

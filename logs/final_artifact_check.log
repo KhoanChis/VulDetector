@@ -1,0 +1,36 @@
+aggregate check PASS: 12 config/rule groups match metrics.csv split=all
+Table III rows: 180
+
+Artifacts:
+logs/demo_table_IV_preflight.log (27 bytes)
+logs/figure9_parameter_sweep.log (230 bytes)
+logs/final_artifact_check.log (104 bytes)
+logs/preflight.txt (340 bytes)
+logs/table_III_generation.log (189 bytes)
+results/figure9_status.md (2210 bytes)
+results/table_III_by_cwe.csv (11852 bytes)
+results/table_III_by_cwe.md (17076 bytes)
+results/table_IV_status.md (1189 bytes)
+
+Safety inspection:
+SimCompare/cfgcmp.py:294:	commands.getoutput("rm *.plist")
+SimCompare/cfgcmp.py:364:		print "python cfgcmp.py <wfg_file1> <wfg_file2>"
+WFGParse/code2graph.py:230:		# VD_FIX_SLICING=1: slicing() expects a line number relative to the function file
+WFGParse/code2graph.py:231:		if os.environ.get('VD_FIX_SLICING') == '1':
+WFGParse/code2graph.py:439:	commands.getoutput("rm *.plist")
+WFGParse/code2graph.py:447:	if not os.path.isdir(config.WFG_DIR): os.makedirs(config.WFG_DIR) # VD_WFG_DIR may not exist yet
+config.py:25:#   VD_USE_WEIGHT, VD_PRED_DEPTH, VD_SUCC_DEPTH, VD_PRED_RATIO, VD_SUCC_RATIO, VD_WFG_DIR
+config.py:27:_VD_PARAM_ENVS = ('VD_PRED_DEPTH', 'VD_SUCC_DEPTH', 'VD_PRED_RATIO', 'VD_SUCC_RATIO')
+config.py:28:if os.environ.get('VD_USE_WEIGHT') is not None:
+config.py:29:	USE_WEIGHT = int(os.environ['VD_USE_WEIGHT'])
+config.py:32:WFG_DIR = os.environ.get('VD_WFG_DIR', '../data/wfgs/')
+config.py:89:		if os.environ.get('VD_PRED_DEPTH') is not None: GRAPH_PRED_DEPTH = int(os.environ['VD_PRED_DEPTH'])
+config.py:90:		if os.environ.get('VD_SUCC_DEPTH') is not None: GRAPH_SUCC_DEPTH = int(os.environ['VD_SUCC_DEPTH'])
+config.py:91:		if os.environ.get('VD_PRED_RATIO') is not None: WEIGHT_PRED_RATIO = float(os.environ['VD_PRED_RATIO'])
+config.py:92:		if os.environ.get('VD_SUCC_RATIO') is not None: WEIGHT_SUCC_RATIO = float(os.environ['VD_SUCC_RATIO'])
+team/scripts/parameter_sweep.py:103:            env.update({'VD_PRED_DEPTH': str(pd), 'VD_SUCC_DEPTH': str(sd),
+team/scripts/parameter_sweep.py:104:                        'VD_PRED_RATIO': str(pr), 'VD_SUCC_RATIO': str(sr),
+team/scripts/parameter_sweep.py:105:                        'VD_USE_WEIGHT': '1', 'VD_FIX_SLICING': '1',
+team/scripts/parameter_sweep.py:106:                        'VD_KEYWORDS': os.path.join(TEAM, 'data', 'keywords.txt'),
+team/scripts/parameter_sweep.py:107:                        'VD_WFG_DIR': generated + os.sep, 'PYTHONDONTWRITEBYTECODE': '1'})
+team/scripts/parameter_sweep.py:123:                    cmd = [py2, os.path.join(ROOT,'SimCompare','cfgcmp.py'), vf, pf]

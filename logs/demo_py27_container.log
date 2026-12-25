@@ -1,0 +1,115 @@
+== Preflight ==
+preflight OK: 40 files; scores.csv == matrix JSON == person_c/scores.csv (vd rows, 3 configs, 2 versions)
+sha1 keywords 90dee3c7 | labels b782142a | scores b6ea4d23 | metrics 7780ee54
+27 keywords | CVE-2015-1792 | T 1.0.1i, 1.0.1s | tag kw27_o2
+
+== Screen 1/5  The patch: V.c vs P.c ==
+  CVE-2015-1792  function do_free_upto in crypto/cms/cms_smime.c; V = 1.0.1a, P = fix commit dd90a91d87
+  >> -  while (f != upto);
+  >> +        while (f && f != upto);
+  (V line [144], P line [134]); the other 25 changed diff lines should be layout only (checked below)
+  Check (comments + whitespace removed, one string): V 133 chars, P 136 chars, 1 differing place(s)
+     insert '' -> '&&f' inside while(...): yes  [V ..}while(f!=upto);..  P ..}while(f&&f!=upto);..]
+     => real change: f != upto -> f && f != upto; all other diff lines are layout only (verified, not assumed)
+  T(1.0.1i) function text == V.c: yes | == P.c: no  | true label 1
+  T(1.0.1s) function text == V.c: no  | == P.c: yes | true label 0
+
+== Screen 2/5  One WFG: T 1.0.1i, root line, nodes, weights ASW_orig vs ASW_fix ==
+  T = 1.0.1i (label 1), root line 141 (first T WFG of the ASW_fix matrix JSON): BIO_free(f);   kw ['free']
+  WFG: demo_data/wfg_cache/ASW_orig_kw_90dee3c7_o2/T/1.0.1i/cms_smime.c#do_free_upto_141
+       demo_data/wfg_cache/ASW_fix_kw_90dee3c7_o2/T/1.0.1i/cms_smime.c#do_free_upto_141
+  subgraph after slicing: 7 nodes, 7 edges; same nodes, edges, lines, AST vectors in both configs: yes
+  edges: 2->0, 2->4, 3->2, 4->3, 5->3, 6->5, 7->6
+  node | code line(s)                 | AST vector                                   | w ASW_orig | w ASW_fix 
+  0    | (no code: ENTRY/EXIT/empty)  | (empty)                                      | 0.0000     | 0.0000    
+  2    | 144: while (f != upto);      | DeclRefExpr x2, BinaryOperator x1, Implic... | 0.0000     | 0.7837    
+  3    | 140: tbio = BIO_pop(f); ;... | DeclRefExpr x7, BinaryOperator x2, CallEx... | 0.0000     | 1.0000    
+  4    | (no code: ENTRY/EXIT/empty)  | (empty)                                      | 0.0000     | 0.0000    
+  5    | 137: BIO *tbio;              | DeclStmt x1                                  | 0.0000     | 0.6141    
+  6    | 135: if (upto)               | DeclRefExpr x1, ImplicitCastExpr x1, if x1   | 0.0000     | 0.5220    
+  7    | (no code: ENTRY/EXIT/empty)  | (empty)                                      | 0.0000     | 0.0000    
+  nodes with code and weight 0: ASW_orig 4 of 4, ASW_fix 0 of 4  (trap 11, fixed by VD_FIX_SLICING=1)
+
+  Scores (results/scores.csv, sim_v / sim_p): do they change when the weights change?
+     T=1.0.1i  ASW_orig 1.000 / 1.000   ASW_fix 1.000 / 1.000   blind 0/0
+     T=1.0.1s  ASW_orig 1.000 / 1.000   ASW_fix 1.000 / 1.000   blind 0/0
+  => same four scores in both configs: yes. WFG pair(s) behind each 1.000 (same cells in both):
+     T=1.0.1i sim_v = 1.000  <-  T141 x V141 and T147 x V147
+     T=1.0.1i sim_p = 1.000  <-  T147 x P136
+     T=1.0.1s sim_v = 1.000  <-  T136 x V147
+     T=1.0.1s sim_p = 1.000  <-  T131 x P131 and T136 x P136
+     Each pair: same node count, empty nodes, node AST vectors and edge vectors (checked on both configs)
+     => node/edge distance 0 for ANY weights (cost*(Wi+Wj)/2, cfgcmp.py:71); size, zero terms 0; sim 1.000.
+     Weights change other cells (6 of 16 T x V / T x P cells); none is a max cell (checked): scores stay.
+
+== Screen 3/5  ASW_fix: T x V and T x P matrices, the tie ==
+theta: F1-best per config, chosen in-sample on the same 139 pairs (eval.py best_threshold; b1/b2 csv)
+  --- ASW_fix, T = 1.0.1i, label 1  (scores.csv: sim_v=1.000 sim_p=1.000 blind=0; theta=0.5 from metrics.csv)
+     T x V  V141     V147         T x P  P131     P136
+     T141   1.000*   0.676        T141   0.794    0.676
+     T147   0.676    [1.000]      T147   0.000    [1.000]
+     [x] = the WFG pair that makes the tie, * = other cell at the maximum
+     BIO_free(f); = T141 V141 P131 ; BIO_free_all(f); = T147 V147 P136
+     cfgcmp.py T147 x V147 = 1.0 (stored 1.0) match | cfgcmp.py T147 x P136 = 1.0 (stored 1.0) match
+     V147 vs P136: vector+weight equal per node: yes; code differs on 1 node: 'if (upto)' vs 'if (upto) {'
+     sim_v >= theta: yes (1.000 >= 0.5) | sim_v > sim_p: no (1.000 > 1.000)
+     decision: TIE: cannot distinguish (withP gives 0) | label 1 | counted WRONG
+  --- ASW_fix, T = 1.0.1s, label 0  (scores.csv: sim_v=1.000 sim_p=1.000 blind=0; theta=0.5 from metrics.csv)
+     T x V  V141     V147         T x P  P131     P136
+     T131   0.794    0.000        T131   1.000*   0.000
+     T136   0.676    [1.000]      T136   0.000    [1.000]
+     [x] = the WFG pair that makes the tie, * = other cell at the maximum
+     BIO_free(f); = T131 V141 P131 ; BIO_free_all(f); = T136 V147 P136
+     cfgcmp.py T136 x V147 = 1.0 (stored 1.0) match | cfgcmp.py T136 x P136 = 1.0 (stored 1.0) match
+     V147 vs P136: vector+weight equal per node: yes; code differs on 1 node: 'if (upto)' vs 'if (upto) {'
+     sim_v >= theta: yes (1.000 >= 0.5) | sim_v > sim_p: no (1.000 > 1.000)
+     decision: TIE: cannot distinguish (withP gives 0) | label 0 | counted CORRECT by convention, not evidence
+
+== Screen 4/5  ASW_fix_diff: WFGs removed, sim_v, sim_p and the two conditions ==
+theta: F1-best per config, chosen in-sample on the same 139 pairs (eval.py best_threshold; b1/b2 csv)
+  ASW_fix_diff: copies = V/P WFG pairs with UNROUNDED sim >= 1 - eps; V'/P' = WFGs left without a copy
+  --- T = 1.0.1i, label 1  (scores.csv: sim_v=1.000 sim_p=0.794 blind=0; theta=0.79; eps=0.0)
+     REMOVED: V147 BIO_free_all(f); (copy of P136, unrounded sim [1.0]) ; P136 (copy of V147)
+     V' = V141   P' = P131   blind = 0 (1 would mean V' or P' was empty and the full sets were used)
+     T x V' V141         T x P' P131
+     T141   1.000*       T141   0.794*
+     T147   0.676        T147   0.000
+     sim_v >= theta: yes (1.000 >= 0.79) | sim_v > sim_p: yes (1.000 > 0.794)
+     decision: predicted vulnerable (1) | true label 1 | CORRECT
+  --- T = 1.0.1s, label 0  (scores.csv: sim_v=0.794 sim_p=1.000 blind=0; theta=0.79; eps=0.0)
+     REMOVED: V147 BIO_free_all(f); (copy of P136, unrounded sim [1.0]) ; P136 (copy of V147)
+     V' = V141   P' = P131   blind = 0 (1 would mean V' or P' was empty and the full sets were used)
+     T x V' V141         T x P' P131
+     T131   0.794*       T131   1.000*
+     T136   0.676        T136   0.000
+     sim_v >= theta: yes (0.794 >= 0.79) | sim_v > sim_p: no (0.794 > 1.000)
+     decision: predicted NOT vulnerable (0) | true label 0 | CORRECT
+
+== Screen 5/5  Token and vuddy baselines, metrics table ==
+theta: F1-best per config, chosen in-sample on the same 139 pairs (eval.py best_threshold; b1/b2 csv)
+  token baseline (person C): scores person_c/scores.csv; theta (metrics.csv, token/default, withP, all) = 0.83
+   1.0.1i: sim_v 1.0000 sim_p 0.9744 | >= theta: yes | > sim_p: yes | pred 1, label 1 CORRECT
+   1.0.1s: sim_v 0.9744 sim_p 1.0000 | >= theta: yes | > sim_p: no | pred 0, label 0 CORRECT
+  vuddy baseline (person C): scores person_c/scores.csv; theta (metrics.csv, vuddy/default, withP, all) = 0.5
+   1.0.1i: sim_v 1.0000 sim_p 0.0000 | >= theta: yes | > sim_p: yes | pred 1, label 1 CORRECT
+   1.0.1s: sim_v 0.0000 sim_p 1.0000 | >= theta: no | > sim_p: no | pred 0, label 0 CORRECT
+
+  Metrics, split=all, 139 pairs (results/person_c/metrics.csv). specificity = tn/(tn+fp).
+  method/config              rule   theta   TP   FP   TN   FN  prec   recall F1     acc    spec  
+  token/default              noP    0.85   100   27    8    4  0.787  0.962  0.866  0.777  0.229 
+  token/default              withP  0.83    97    1   34    7  0.990  0.933  0.960  0.942  0.971 
+  vuddy/default              noP    0.5     70    0   35   34  1.000  0.673  0.805  0.755  1.000 
+  vuddy/default              withP  0.5     70    0   35   34  1.000  0.673  0.805  0.755  1.000 
+  vd/A                       noP    0.77   101   27    8    3  0.789  0.971  0.871  0.784  0.229 
+  vd/A                       withP  0.5     87    1   34   17  0.989  0.837  0.906  0.871  0.971 
+  vd/ASW_fix                 noP    0.98   101   29    6    3  0.777  0.971  0.863  0.770  0.171 
+  vd/ASW_fix                 withP  0.5     13    0   35   91  1.000  0.125  0.222  0.345  1.000 
+  vd/ASW_fix_diff (*)        noP    0.99    94   17   18   10  0.847  0.904  0.874  0.806  0.514 
+  vd/ASW_fix_diff            withP  0.79    83    4   31   21  0.954  0.798  0.869  0.820  0.886 
+  always vulnerable          -      -      104   35    0    0  0.748  1.000  0.856  0.748  0.000 
+  always vulnerable: computed from labels.csv (139 pairs, 104 label 1, 35 label 0), every pair predicted 1
+  (*) V' is built using P, so this row is not patch-free
+
+  Figures (results/person_c/figs): e1_accuracy_by_version, e1_overall, e2_ablation (.pdf/.png)
+
+demo.sh: done (cached results only; no file written; run_vd.py not called)

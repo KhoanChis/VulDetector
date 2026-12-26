@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-22, end of the A6 session; B6 / A5 / B4 text of 2026-12-20; the A4 / B5 details below were written on 2026-12-15)
+# Progress (updated 2026-12-26, end of the Experiment 2 pilot session; previous: 2026-12-22, A6 session; B6 / A5 / B4 text of 2026-12-20; the A4 / B5 details below were written on 2026-12-15)
 
 ## Status by code (2026-12-22)
 - **Done:** A0, A1, A2 (7/7 versions PASS; the owner still has to say that A2 is fully closed), A3, A4 (runs finished 2026-12-15: three scores files of 834 rows), B1, B2, B3, B3b, B4, B5, **A5** (2026-12-20, waiting for the owner's OK to close), **B6 draft** (2026-12-20, see below; the owner has not yet read or approved it), **A6** (2026-12-22, `team/scripts/demo.sh`, waiting for the owner's OK to close).
@@ -93,6 +93,8 @@
   - Label dispute CVE-2015-0205 (3 pairs as label 1): `ASW_fix_diff` withP P 0.954 -> 0.989, F1 0.869 -> 0.887; the token baseline stays above every `vd` config.
   - The 6 CVE-2016-2105 pairs are TP in noP with no mechanism; without them F1 noP drops 0.005-0.008 in every config.
 
+- **Exp2 (2026-12-25/26, pilot of Section V-C, outside the repo in `~/vd_exp/exp2`): done.** 3379 target functions of OpenSSL 1.0.2, 24 V, methods token / vd/A / vd/ASW_fix (kw5, O2), ranked by `sim(T,V)`, top 20 per V. Answer key 32 CVE (NARROW 28 / WIDE 32). Found (NARROW / WIDE): token 10 / 20, A 10 / 20, ASW_fix 8 / 19; random 4.07 [1-8] / 9.42 [5-14]; same-budget random 3.57 / 3.25 / 2.72 (NARROW); the K longest functions find 14 (NARROW) and 25 (WIDE). CVE-2015-0290: found by A and ASW_fix, not by token. 81,096 rows per method, 0 failures, run 67 min. Gate checks: token 139/139 vs `person_c/scores.csv`, self-check 24/24. Details: `setup_log.md` section "Experiment 2 pilot"; files `~/vd_exp/exp2/{RULES.md,full/rank_output.txt,full/extra_output.txt}`.
+
 ## Open
 - **Status of the runs:** Phase 13 and Phase 15 finished on 2026-12-15 (`results/logs/phase15_driver.log` ends with `PHASE 15 DONE`, `DRIVER_EXIT=0`, 23:59); `scores.csv`, `scores_kw5_o2.csv`, `scores_kw5.csv` each have 834 rows (139 pairs x 6 configs) and the driver log shows the row check PASS for each (read 2026-12-17, not rerun since); `keywords.txt` sha1 still 90dee3c7...; `tmux ls`: no session (checked 2026-12-17). The morning-check list that was here is done. `eval.py` (C) is not run by this side.
 - **RULE: after Phase 15 there is no rerun with other parameters** (keywords, depth, decay, thresholds, tie rule, epsilon, `--dedup` choices). If a run fails for a reason with evidence (bug), report it to the owner before anything is rerun; the three scores files are the final set: `scores.csv` (keywords.txt + O2, official), `scores_kw5_o2.csv` and `scores_kw5.csv` (ablations).
@@ -102,6 +104,7 @@
 - **Tell C / owner (B6):** the 3 CVE-2015-0205 pairs (label 0 by hand) are 3 of the 4 FP of `ASW_fix_diff` withP; the advisory lists them as affected. Do not change labels, but the report should state it.
 - A2 condition (every present pair has CFG + func): OK (139 pairs, 0 missing); mark A2 fully done when the owner agrees. Open decision of the owner: which of eps = 0 / 0.01 is the main diff config (CLAUDE.md: eps = 0 main).
 - Known limits for the report: P is compiled with the flags of its own tree; 22-23% of the root lines are comment lines outside the CFG (whole-graph WFG); 6 case-only function-name twins in OpenSSL (none in the dataset); `keywords.txt` matching is case-sensitive.
+- **Open (Exp2):** the owner reads the NARROW hit table (analysis 3) for "same bug type"; decide whether Exp2 goes into the report as a pilot only (limits in `setup_log.md`); not run with `keywords.txt` (answer-key overlap with the B5 corpus); `README.md` (1-line typo fix) and `team/scripts/check_readme.py` are still uncommitted from the README session.
 
 ## Running in tmux
-- None (`tmux ls`: no server; no background process; checked 2026-12-22 at the end of the A6 session).
+- None (`tmux ls`: no server; the `exp2_full` session ended after `full/run.end`, 2026-12-26 00:04; checked 2026-12-26 at the end of the Experiment 2 session).

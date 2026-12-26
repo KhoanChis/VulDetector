@@ -1,6 +1,6 @@
 # VulDetector
 
-Đây là bản tái hiện học thuật củ.
+Đây là bản tái hiện học thuật.
 README của repo gốc được giữ nguyên ở [team/docs/README_original.md](team/docs/README_original.md).
 
 ## 1. Đề tài

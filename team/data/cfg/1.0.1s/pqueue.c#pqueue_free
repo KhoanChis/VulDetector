@@ -1,0 +1,65 @@
+void pqueue_free(pqueue_s *pq)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: DeclRefExpr 0x562f7fd914c8 <../../include/openssl/crypto.h:390:34> 'void (void *)' Function 0x562f7fccc200 'CRYPTO_free' 'void (void *)'
+CRYPTO_free
+   2: ImplicitCastExpr 0x562f7fd91518 <../../include/openssl/crypto.h:390:34> 'void (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562f7fd914c8 <col:34> 'void (void *)' Function 0x562f7fccc200 'CRYPTO_free' 'void (void *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(void *))
+   3: DeclRefExpr 0x562f7fd914f0 <pqueue.c:106:18> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+pq
+   4: ImplicitCastExpr 0x562f7fd91560 <pqueue.c:106:18> 'pqueue_s *' <LValueToRValue>
+`-DeclRefExpr 0x562f7fd914f0 <col:18> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, pqueue_s *)
+   5: ImplicitCastExpr 0x562f7fd91578 <pqueue.c:106:18> 'void *' <BitCast>
+`-ImplicitCastExpr 0x562f7fd91560 <col:18> 'pqueue_s *' <LValueToRValue>
+  `-DeclRefExpr 0x562f7fd914f0 <col:18> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+[B1.4] (ImplicitCastExpr, BitCast, void *)
+   6: CallExpr 0x562f7fd91530 <../../include/openssl/crypto.h:390:34, col:50> 'void'
+|-ImplicitCastExpr 0x562f7fd91518 <col:34> 'void (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562f7fd914c8 <col:34> 'void (void *)' Function 0x562f7fccc200 'CRYPTO_free' 'void (void *)'
+`-ImplicitCastExpr 0x562f7fd91578 <pqueue.c:106:18> 'void *' <BitCast>
+  `-ImplicitCastExpr 0x562f7fd91560 <col:18> 'pqueue_s *' <LValueToRValue>
+    `-DeclRefExpr 0x562f7fd914f0 <col:18> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+[B1.2]([B1.5])
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: ReturnStmt 0x562f7fd91478 <pqueue.c:104:9>
+return;
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x562f7fd91378 <pqueue.c:103:9> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+pq
+   2: ImplicitCastExpr 0x562f7fd91420 <pqueue.c:103:9> 'pqueue_s *' <LValueToRValue>
+`-DeclRefExpr 0x562f7fd91378 <col:9> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, pqueue_s *)
+   3: IntegerLiteral 0x562f7fd913a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x562f7fd913d8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x562f7fd913a0 <col:24> 'int' 0
+(void *)[B3.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x562f7fd91438 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'pqueue_s *' <BitCast>
+`-ParenExpr 0x562f7fd91400 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x562f7fd913d8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x562f7fd913a0 <col:24> 'int' 0
+([B3.4]) (ImplicitCastExpr, BitCast, pqueue_s *)
+   6: BinaryOperator 0x562f7fd91450 <pqueue.c:103:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x562f7fd91420 <pqueue.c:103:9> 'pqueue_s *' <LValueToRValue>
+| `-DeclRefExpr 0x562f7fd91378 <col:9> 'pqueue_s *' lvalue ParmVar 0x562f7fd91208 'pq' 'pqueue_s *'
+`-ImplicitCastExpr 0x562f7fd91438 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'pqueue_s *' <BitCast>
+  `-ParenExpr 0x562f7fd91400 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x562f7fd913d8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x562f7fd913a0 <col:24> 'int' 0
+[B3.2] == [B3.5]
+   T: if [B3.6]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

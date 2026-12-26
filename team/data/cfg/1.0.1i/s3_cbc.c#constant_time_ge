@@ -1,0 +1,113 @@
+static unsigned int constant_time_ge(unsigned int a, unsigned int b)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x55b8cfceebf8 <s3_cbc.c:89:2> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+a
+   2: DeclRefExpr 0x55b8cfceec20 <s3_cbc.c:89:7> 'unsigned int' lvalue ParmVar 0x55b8cfceeab0 'b' 'unsigned int'
+b
+   3: ImplicitCastExpr 0x55b8cfceec48 <s3_cbc.c:89:7> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x55b8cfceec20 <col:7> 'unsigned int' lvalue ParmVar 0x55b8cfceeab0 'b' 'unsigned int'
+[B1.2] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   4: CompoundAssignOperator 0x55b8cfceec60 <s3_cbc.c:89:2, col:7> 'unsigned int' '-=' ComputeLHSTy='unsigned int' ComputeResultTy='unsigned int'
+|-DeclRefExpr 0x55b8cfceebf8 <col:2> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+`-ImplicitCastExpr 0x55b8cfceec48 <col:7> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x55b8cfceec20 <col:7> 'unsigned int' lvalue ParmVar 0x55b8cfceeab0 'b' 'unsigned int'
+[B1.1] -= [B1.3]
+   5: DeclRefExpr 0x55b8cfceec98 <s3_cbc.c:90:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+a
+   6: ImplicitCastExpr 0x55b8cfceecc0 <s3_cbc.c:90:31> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x55b8cfceec98 <col:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+[B1.5] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   7: UnaryOperator 0x55b8cfceecd8 <s3_cbc.c:90:30, col:31> 'unsigned int' prefix '~'
+`-ImplicitCastExpr 0x55b8cfceecc0 <col:31> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x55b8cfceec98 <col:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+~[B1.6]
+   8: CStyleCastExpr 0x55b8cfceed60 <s3_cbc.c:76:47, col:54> 'int' <IntegralCast>
+`-ParenExpr 0x55b8cfceed40 <col:52, col:54> 'unsigned int'
+  `-UnaryOperator 0x55b8cfceecd8 <line:90:30, col:31> 'unsigned int' prefix '~'
+    `-ImplicitCastExpr 0x55b8cfceecc0 <col:31> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x55b8cfceec98 <col:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+(int)([B1.7]) (CStyleCastExpr, IntegralCast, int)
+   9: UnaryExprOrTypeTraitExpr 0x55b8cfceeda0 <s3_cbc.c:76:60, col:70> 'unsigned long' sizeof 'int'
+sizeof(int)
+  10: IntegerLiteral 0x55b8cfceedc0 <s3_cbc.c:76:72> 'int' 8
+8
+  11: ImplicitCastExpr 0x55b8cfceede0 <s3_cbc.c:76:72> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x55b8cfceedc0 <col:72> 'int' 8
+[B1.10] (ImplicitCastExpr, IntegralCast, unsigned long)
+  12: BinaryOperator 0x55b8cfceedf8 <s3_cbc.c:76:60, col:72> 'unsigned long' '*'
+|-UnaryExprOrTypeTraitExpr 0x55b8cfceeda0 <col:60, col:70> 'unsigned long' sizeof 'int'
+`-ImplicitCastExpr 0x55b8cfceede0 <col:72> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x55b8cfceedc0 <col:72> 'int' 8
+[B1.9] * [B1.11]
+  13: IntegerLiteral 0x55b8cfceee20 <s3_cbc.c:76:74> 'int' 1
+1
+  14: ImplicitCastExpr 0x55b8cfceee40 <s3_cbc.c:76:74> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x55b8cfceee20 <col:74> 'int' 1
+[B1.13] (ImplicitCastExpr, IntegralCast, unsigned long)
+  15: BinaryOperator 0x55b8cfceee58 <s3_cbc.c:76:60, col:74> 'unsigned long' '-'
+|-BinaryOperator 0x55b8cfceedf8 <col:60, col:72> 'unsigned long' '*'
+| |-UnaryExprOrTypeTraitExpr 0x55b8cfceeda0 <col:60, col:70> 'unsigned long' sizeof 'int'
+| `-ImplicitCastExpr 0x55b8cfceede0 <col:72> 'unsigned long' <IntegralCast>
+|   `-IntegerLiteral 0x55b8cfceedc0 <col:72> 'int' 8
+`-ImplicitCastExpr 0x55b8cfceee40 <col:74> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x55b8cfceee20 <col:74> 'int' 1
+[B1.12] - [B1.14]
+  16: BinaryOperator 0x55b8cfceeea0 <s3_cbc.c:76:47, col:75> 'int' '>>'
+|-CStyleCastExpr 0x55b8cfceed60 <col:47, col:54> 'int' <IntegralCast>
+| `-ParenExpr 0x55b8cfceed40 <col:52, col:54> 'unsigned int'
+|   `-UnaryOperator 0x55b8cfceecd8 <line:90:30, col:31> 'unsigned int' prefix '~'
+|     `-ImplicitCastExpr 0x55b8cfceecc0 <col:31> 'unsigned int' <LValueToRValue>
+|       `-DeclRefExpr 0x55b8cfceec98 <col:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+`-ParenExpr 0x55b8cfceee80 <line:76:59, col:75> 'unsigned long'
+  `-BinaryOperator 0x55b8cfceee58 <col:60, col:74> 'unsigned long' '-'
+    |-BinaryOperator 0x55b8cfceedf8 <col:60, col:72> 'unsigned long' '*'
+    | |-UnaryExprOrTypeTraitExpr 0x55b8cfceeda0 <col:60, col:70> 'unsigned long' sizeof 'int'
+    | `-ImplicitCastExpr 0x55b8cfceede0 <col:72> 'unsigned long' <IntegralCast>
+    |   `-IntegerLiteral 0x55b8cfceedc0 <col:72> 'int' 8
+    `-ImplicitCastExpr 0x55b8cfceee40 <col:74> 'unsigned long' <IntegralCast>
+      `-IntegerLiteral 0x55b8cfceee20 <col:74> 'int' 1
+[B1.8] >> ([B1.15])
+  17: CStyleCastExpr 0x55b8cfceef30 <s3_cbc.c:76:35, col:77> 'unsigned int' <IntegralCast>
+`-ParenExpr 0x55b8cfceef10 <col:45, col:77> 'int'
+  `-BinaryOperator 0x55b8cfceeea0 <col:47, col:75> 'int' '>>'
+    |-CStyleCastExpr 0x55b8cfceed60 <col:47, col:54> 'int' <IntegralCast>
+    | `-ParenExpr 0x55b8cfceed40 <col:52, col:54> 'unsigned int'
+    |   `-UnaryOperator 0x55b8cfceecd8 <line:90:30, col:31> 'unsigned int' prefix '~'
+    |     `-ImplicitCastExpr 0x55b8cfceecc0 <col:31> 'unsigned int' <LValueToRValue>
+    |       `-DeclRefExpr 0x55b8cfceec98 <col:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+    `-ParenExpr 0x55b8cfceee80 <line:76:59, col:75> 'unsigned long'
+      `-BinaryOperator 0x55b8cfceee58 <col:60, col:74> 'unsigned long' '-'
+        |-BinaryOperator 0x55b8cfceedf8 <col:60, col:72> 'unsigned long' '*'
+        | |-UnaryExprOrTypeTraitExpr 0x55b8cfceeda0 <col:60, col:70> 'unsigned long' sizeof 'int'
+        | `-ImplicitCastExpr 0x55b8cfceede0 <col:72> 'unsigned long' <IntegralCast>
+        |   `-IntegerLiteral 0x55b8cfceedc0 <col:72> 'int' 8
+        `-ImplicitCastExpr 0x55b8cfceee40 <col:74> 'unsigned long' <IntegralCast>
+          `-IntegerLiteral 0x55b8cfceee20 <col:74> 'int' 1
+(unsigned int)([B1.16]) (CStyleCastExpr, IntegralCast, unsigned int)
+  18: ReturnStmt 0x55b8cfceef78 <s3_cbc.c:90:2, line:76:79>
+`-ParenExpr 0x55b8cfceef58 <col:33, col:79> 'unsigned int'
+  `-CStyleCastExpr 0x55b8cfceef30 <col:35, col:77> 'unsigned int' <IntegralCast>
+    `-ParenExpr 0x55b8cfceef10 <col:45, col:77> 'int'
+      `-BinaryOperator 0x55b8cfceeea0 <col:47, col:75> 'int' '>>'
+        |-CStyleCastExpr 0x55b8cfceed60 <col:47, col:54> 'int' <IntegralCast>
+        | `-ParenExpr 0x55b8cfceed40 <col:52, col:54> 'unsigned int'
+        |   `-UnaryOperator 0x55b8cfceecd8 <line:90:30, col:31> 'unsigned int' prefix '~'
+        |     `-ImplicitCastExpr 0x55b8cfceecc0 <col:31> 'unsigned int' <LValueToRValue>
+        |       `-DeclRefExpr 0x55b8cfceec98 <col:31> 'unsigned int' lvalue ParmVar 0x55b8cfceea38 'a' 'unsigned int'
+        `-ParenExpr 0x55b8cfceee80 <line:76:59, col:75> 'unsigned long'
+          `-BinaryOperator 0x55b8cfceee58 <col:60, col:74> 'unsigned long' '-'
+            |-BinaryOperator 0x55b8cfceedf8 <col:60, col:72> 'unsigned long' '*'
+            | |-UnaryExprOrTypeTraitExpr 0x55b8cfceeda0 <col:60, col:70> 'unsigned long' sizeof 'int'
+            | `-ImplicitCastExpr 0x55b8cfceede0 <col:72> 'unsigned long' <IntegralCast>
+            |   `-IntegerLiteral 0x55b8cfceedc0 <col:72> 'int' 8
+            `-ImplicitCastExpr 0x55b8cfceee40 <col:74> 'unsigned long' <IntegralCast>
+              `-IntegerLiteral 0x55b8cfceee20 <col:74> 'int' 1
+return ([B1.17]);
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

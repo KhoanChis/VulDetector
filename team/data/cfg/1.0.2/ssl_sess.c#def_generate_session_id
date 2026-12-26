@@ -1,0 +1,229 @@
+static int def_generate_session_id(const SSL *ssl, unsigned char *id, unsigned int *id_len)
+ [B11 (ENTRY)]
+   Succs (1): B10
+
+ [B1]
+   1: IntegerLiteral 0x5623baa598e0 <ssl_sess.c:276:12> 'int' 0
+0
+   2: ReturnStmt 0x5623baa59900 <ssl_sess.c:276:5, col:12>
+`-IntegerLiteral 0x5623baa598e0 <col:12> 'int' 0
+return [B1.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x5623baa59870 <ssl_sess.c:266:16> 'int' 1
+1
+   2: ReturnStmt 0x5623baa59890 <ssl_sess.c:266:9, col:16>
+`-IntegerLiteral 0x5623baa59870 <col:16> 'int' 1
+return [B2.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x5623baa597d0 <ssl_sess.c:265:9> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+retry
+   2: ImplicitCastExpr 0x5623baa59818 <ssl_sess.c:265:9> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x5623baa597d0 <col:9> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+[B3.1] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   3: IntegerLiteral 0x5623baa597f8 <ssl_sess.c:255:30> 'int' 10
+10
+   4: ImplicitCastExpr 0x5623baa59830 <ssl_sess.c:255:30> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x5623baa597f8 <col:30> 'int' 10
+[B3.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: BinaryOperator 0x5623baa59848 <ssl_sess.c:265:9, line:255:30> 'int' '<'
+|-ImplicitCastExpr 0x5623baa59818 <line:265:9> 'unsigned int' <LValueToRValue>
+| `-DeclRefExpr 0x5623baa597d0 <col:9> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+`-ImplicitCastExpr 0x5623baa59830 <line:255:30> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x5623baa597f8 <col:30> 'int' 10
+[B3.2] < [B3.4]
+   T: if [B3.5]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+   1: BinaryOperator 0x5623baa59788 <ssl_sess.c:263:12, line:264:43> 'int' '&&'
+|-CallExpr 0x5623baa59620 <line:263:12, col:56> 'int'
+| |-ImplicitCastExpr 0x5623baa59608 <col:12> 'int (*)(const SSL *, const unsigned char *, unsigned int)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5623baa594d0 <col:12> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x5623ba9aa168 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+| |-ImplicitCastExpr 0x5623baa59660 <col:40> 'const SSL *' <LValueToRValue>
+| | `-DeclRefExpr 0x5623baa594f8 <col:40> 'const SSL *' lvalue ParmVar 0x5623baa58fc0 'ssl' 'const SSL *'
+| |-ImplicitCastExpr 0x5623baa59690 <col:45> 'const unsigned char *' <BitCast>
+| | `-ImplicitCastExpr 0x5623baa59678 <col:45> 'unsigned char *' <LValueToRValue>
+| |   `-DeclRefExpr 0x5623baa59520 <col:45> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+| `-ImplicitCastExpr 0x5623baa596a8 <col:49, col:50> 'unsigned int' <LValueToRValue>
+|   `-UnaryOperator 0x5623baa59588 <col:49, col:50> 'unsigned int' lvalue prefix '*'
+|     `-ImplicitCastExpr 0x5623baa59570 <col:50> 'unsigned int *' <LValueToRValue>
+|       `-DeclRefExpr 0x5623baa59548 <col:50> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+`-ParenExpr 0x5623baa59768 <line:264:12, col:43> 'int'
+  `-BinaryOperator 0x5623baa59740 <col:13, line:255:30> 'int' '<'
+    |-UnaryOperator 0x5623baa596e8 <line:264:13, col:15> 'unsigned int' prefix '++'
+    | `-DeclRefExpr 0x5623baa596c0 <col:15> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+    `-ImplicitCastExpr 0x5623baa59728 <line:255:30> 'unsigned int' <IntegralCast>
+      `-IntegerLiteral 0x5623baa59708 <col:30> 'int' 10
+[B6.12] && ([B5.5])
+   T: do ... while [B4.1]
+   Preds (2): B5 B6
+   Succs (2): B9 B3
+
+ [B5]
+   1: DeclRefExpr 0x5623baa596c0 <ssl_sess.c:264:15> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+retry
+   2: UnaryOperator 0x5623baa596e8 <ssl_sess.c:264:13, col:15> 'unsigned int' prefix '++'
+`-DeclRefExpr 0x5623baa596c0 <col:15> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+++[B5.1]
+   3: IntegerLiteral 0x5623baa59708 <ssl_sess.c:255:30> 'int' 10
+10
+   4: ImplicitCastExpr 0x5623baa59728 <ssl_sess.c:255:30> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x5623baa59708 <col:30> 'int' 10
+[B5.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: BinaryOperator 0x5623baa59740 <ssl_sess.c:264:13, line:255:30> 'int' '<'
+|-UnaryOperator 0x5623baa596e8 <line:264:13, col:15> 'unsigned int' prefix '++'
+| `-DeclRefExpr 0x5623baa596c0 <col:15> 'unsigned int' lvalue Var 0x5623baa59220 'retry' 'unsigned int'
+`-ImplicitCastExpr 0x5623baa59728 <line:255:30> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x5623baa59708 <col:30> 'int' 10
+[B5.2] < [B5.4]
+   Preds (1): B6
+   Succs (1): B4
+
+ [B6]
+   1: DeclRefExpr 0x5623baa594d0 <ssl_sess.c:263:12> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x5623ba9aa168 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+SSL_has_matching_session_id
+   2: ImplicitCastExpr 0x5623baa59608 <ssl_sess.c:263:12> 'int (*)(const SSL *, const unsigned char *, unsigned int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5623baa594d0 <col:12> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x5623ba9aa168 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const SSL *, const unsigned char *, unsigned int))
+   3: DeclRefExpr 0x5623baa594f8 <ssl_sess.c:263:40> 'const SSL *' lvalue ParmVar 0x5623baa58fc0 'ssl' 'const SSL *'
+ssl
+   4: ImplicitCastExpr 0x5623baa59660 <ssl_sess.c:263:40> 'const SSL *' <LValueToRValue>
+`-DeclRefExpr 0x5623baa594f8 <col:40> 'const SSL *' lvalue ParmVar 0x5623baa58fc0 'ssl' 'const SSL *'
+[B6.3] (ImplicitCastExpr, LValueToRValue, const SSL *)
+   5: DeclRefExpr 0x5623baa59520 <ssl_sess.c:263:45> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+id
+   6: ImplicitCastExpr 0x5623baa59678 <ssl_sess.c:263:45> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x5623baa59520 <col:45> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+[B6.5] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+   7: ImplicitCastExpr 0x5623baa59690 <ssl_sess.c:263:45> 'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x5623baa59678 <col:45> 'unsigned char *' <LValueToRValue>
+  `-DeclRefExpr 0x5623baa59520 <col:45> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+[B6.6] (ImplicitCastExpr, BitCast, const unsigned char *)
+   8: DeclRefExpr 0x5623baa59548 <ssl_sess.c:263:50> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+id_len
+   9: ImplicitCastExpr 0x5623baa59570 <ssl_sess.c:263:50> 'unsigned int *' <LValueToRValue>
+`-DeclRefExpr 0x5623baa59548 <col:50> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B6.8] (ImplicitCastExpr, LValueToRValue, unsigned int *)
+  10: UnaryOperator 0x5623baa59588 <ssl_sess.c:263:49, col:50> 'unsigned int' lvalue prefix '*'
+`-ImplicitCastExpr 0x5623baa59570 <col:50> 'unsigned int *' <LValueToRValue>
+  `-DeclRefExpr 0x5623baa59548 <col:50> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+*[B6.9]
+  11: ImplicitCastExpr 0x5623baa596a8 <ssl_sess.c:263:49, col:50> 'unsigned int' <LValueToRValue>
+`-UnaryOperator 0x5623baa59588 <col:49, col:50> 'unsigned int' lvalue prefix '*'
+  `-ImplicitCastExpr 0x5623baa59570 <col:50> 'unsigned int *' <LValueToRValue>
+    `-DeclRefExpr 0x5623baa59548 <col:50> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B6.10] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  12: CallExpr 0x5623baa59620 <ssl_sess.c:263:12, col:56> 'int'
+|-ImplicitCastExpr 0x5623baa59608 <col:12> 'int (*)(const SSL *, const unsigned char *, unsigned int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5623baa594d0 <col:12> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x5623ba9aa168 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+|-ImplicitCastExpr 0x5623baa59660 <col:40> 'const SSL *' <LValueToRValue>
+| `-DeclRefExpr 0x5623baa594f8 <col:40> 'const SSL *' lvalue ParmVar 0x5623baa58fc0 'ssl' 'const SSL *'
+|-ImplicitCastExpr 0x5623baa59690 <col:45> 'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x5623baa59678 <col:45> 'unsigned char *' <LValueToRValue>
+|   `-DeclRefExpr 0x5623baa59520 <col:45> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+`-ImplicitCastExpr 0x5623baa596a8 <col:49, col:50> 'unsigned int' <LValueToRValue>
+  `-UnaryOperator 0x5623baa59588 <col:49, col:50> 'unsigned int' lvalue prefix '*'
+    `-ImplicitCastExpr 0x5623baa59570 <col:50> 'unsigned int *' <LValueToRValue>
+      `-DeclRefExpr 0x5623baa59548 <col:50> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B6.2]([B6.4], [B6.7], [B6.11])
+   T: [B6.12] && ...
+   Preds (1): B8
+   Succs (2): B5 B4
+
+ [B7]
+   1: IntegerLiteral 0x5623baa59460 <ssl_sess.c:262:20> 'int' 0
+0
+   2: ReturnStmt 0x5623baa59480 <ssl_sess.c:262:13, col:20>
+`-IntegerLiteral 0x5623baa59460 <col:20> 'int' 0
+return [B7.1];
+   Preds (1): B8
+   Succs (1): B0
+
+ [B8]
+   1: DeclRefExpr 0x5623baa592d0 <ssl_sess.c:261:13> 'int (unsigned char *, int)' Function 0x5623ba444270 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+RAND_pseudo_bytes
+   2: ImplicitCastExpr 0x5623baa59380 <ssl_sess.c:261:13> 'int (*)(unsigned char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5623baa592d0 <col:13> 'int (unsigned char *, int)' Function 0x5623ba444270 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(unsigned char *, int))
+   3: DeclRefExpr 0x5623baa592f8 <ssl_sess.c:261:31> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+id
+   4: ImplicitCastExpr 0x5623baa593d0 <ssl_sess.c:261:31> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x5623baa592f8 <col:31> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+[B8.3] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+   5: DeclRefExpr 0x5623baa59320 <ssl_sess.c:261:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+id_len
+   6: ImplicitCastExpr 0x5623baa59348 <ssl_sess.c:261:36> 'unsigned int *' <LValueToRValue>
+`-DeclRefExpr 0x5623baa59320 <col:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B8.5] (ImplicitCastExpr, LValueToRValue, unsigned int *)
+   7: UnaryOperator 0x5623baa59360 <ssl_sess.c:261:35, col:36> 'unsigned int' lvalue prefix '*'
+`-ImplicitCastExpr 0x5623baa59348 <col:36> 'unsigned int *' <LValueToRValue>
+  `-DeclRefExpr 0x5623baa59320 <col:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+*[B8.6]
+   8: ImplicitCastExpr 0x5623baa593e8 <ssl_sess.c:261:35, col:36> 'unsigned int' <LValueToRValue>
+`-UnaryOperator 0x5623baa59360 <col:35, col:36> 'unsigned int' lvalue prefix '*'
+  `-ImplicitCastExpr 0x5623baa59348 <col:36> 'unsigned int *' <LValueToRValue>
+    `-DeclRefExpr 0x5623baa59320 <col:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B8.7] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   9: ImplicitCastExpr 0x5623baa59400 <ssl_sess.c:261:35, col:36> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x5623baa593e8 <col:35, col:36> 'unsigned int' <LValueToRValue>
+  `-UnaryOperator 0x5623baa59360 <col:35, col:36> 'unsigned int' lvalue prefix '*'
+    `-ImplicitCastExpr 0x5623baa59348 <col:36> 'unsigned int *' <LValueToRValue>
+      `-DeclRefExpr 0x5623baa59320 <col:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B8.8] (ImplicitCastExpr, IntegralCast, int)
+  10: CallExpr 0x5623baa59398 <ssl_sess.c:261:13, col:42> 'int'
+|-ImplicitCastExpr 0x5623baa59380 <col:13> 'int (*)(unsigned char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5623baa592d0 <col:13> 'int (unsigned char *, int)' Function 0x5623ba444270 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+|-ImplicitCastExpr 0x5623baa593d0 <col:31> 'unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x5623baa592f8 <col:31> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+`-ImplicitCastExpr 0x5623baa59400 <col:35, col:36> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x5623baa593e8 <col:35, col:36> 'unsigned int' <LValueToRValue>
+    `-UnaryOperator 0x5623baa59360 <col:35, col:36> 'unsigned int' lvalue prefix '*'
+      `-ImplicitCastExpr 0x5623baa59348 <col:36> 'unsigned int *' <LValueToRValue>
+        `-DeclRefExpr 0x5623baa59320 <col:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+[B8.2]([B8.4], [B8.9])
+  11: IntegerLiteral 0x5623baa59418 <ssl_sess.c:261:47> 'int' 0
+0
+  12: BinaryOperator 0x5623baa59438 <ssl_sess.c:261:13, col:47> 'int' '<='
+|-CallExpr 0x5623baa59398 <col:13, col:42> 'int'
+| |-ImplicitCastExpr 0x5623baa59380 <col:13> 'int (*)(unsigned char *, int)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5623baa592d0 <col:13> 'int (unsigned char *, int)' Function 0x5623ba444270 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+| |-ImplicitCastExpr 0x5623baa593d0 <col:31> 'unsigned char *' <LValueToRValue>
+| | `-DeclRefExpr 0x5623baa592f8 <col:31> 'unsigned char *' lvalue ParmVar 0x5623baa59038 'id' 'unsigned char *'
+| `-ImplicitCastExpr 0x5623baa59400 <col:35, col:36> 'int' <IntegralCast>
+|   `-ImplicitCastExpr 0x5623baa593e8 <col:35, col:36> 'unsigned int' <LValueToRValue>
+|     `-UnaryOperator 0x5623baa59360 <col:35, col:36> 'unsigned int' lvalue prefix '*'
+|       `-ImplicitCastExpr 0x5623baa59348 <col:36> 'unsigned int *' <LValueToRValue>
+|         `-DeclRefExpr 0x5623baa59320 <col:36> 'unsigned int *' lvalue ParmVar 0x5623baa590b0 'id_len' 'unsigned int *'
+`-IntegerLiteral 0x5623baa59418 <col:47> 'int' 0
+[B8.10] <= [B8.11]
+   T: if [B8.12]
+   Preds (2): B9 B10
+   Succs (2): B7 B6
+
+ [B9]
+   Preds (1): B4
+   Succs (1): B8
+
+ [B10]
+   1: IntegerLiteral 0x5623baa59280 <ssl_sess.c:259:26> 'int' 0
+0
+   2: ImplicitCastExpr 0x5623baa592a0 <ssl_sess.c:259:26> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x5623baa59280 <col:26> 'int' 0
+[B10.1] (ImplicitCastExpr, IntegralCast, unsigned int)
+   3: DeclStmt 0x5623baa592b8 <ssl_sess.c:259:5, col:27>col:18
+`-VarDecl 0x5623baa59220 <col:5, col:26> col:18 used retry 'unsigned int' cinit
+  `-ImplicitCastExpr 0x5623baa592a0 <col:26> 'unsigned int' <IntegralCast>
+    `-IntegerLiteral 0x5623baa59280 <col:26> 'int' 0
+unsigned int retry = 0;
+   Preds (1): B11
+   Succs (1): B8
+
+ [B0 (EXIT)]
+   Preds (3): B1 B2 B7

@@ -1,0 +1,52 @@
+int restore_rand()
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: IntegerLiteral 0x5649c28bec48 <ecdsatest.c:137:16> 'int' 1
+1
+   2: ReturnStmt 0x5649c28bec68 <ecdsatest.c:137:9, col:16>
+`-IntegerLiteral 0x5649c28bec48 <col:16> 'int' 1
+return [B1.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x5649c28bec10 <ecdsatest.c:135:16> 'int' 0
+0
+   2: ReturnStmt 0x5649c28bec30 <ecdsatest.c:135:9, col:16>
+`-IntegerLiteral 0x5649c28bec10 <col:16> 'int' 0
+return [B2.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x5649c28beb40 <ecdsatest.c:134:10> 'int (const RAND_METHOD *)' Function 0x5649c2789168 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+RAND_set_rand_method
+   2: ImplicitCastExpr 0x5649c28beb90 <ecdsatest.c:134:10> 'int (*)(const RAND_METHOD *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5649c28beb40 <col:10> 'int (const RAND_METHOD *)' Function 0x5649c2789168 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+[B3.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const RAND_METHOD *))
+   3: DeclRefExpr 0x5649c28beb68 <ecdsatest.c:134:31> 'const RAND_METHOD *' lvalue Var 0x5649c28bdd88 'old_rand' 'const RAND_METHOD *'
+old_rand
+   4: ImplicitCastExpr 0x5649c28bebd8 <ecdsatest.c:134:31> 'const RAND_METHOD *' <LValueToRValue>
+`-DeclRefExpr 0x5649c28beb68 <col:31> 'const RAND_METHOD *' lvalue Var 0x5649c28bdd88 'old_rand' 'const RAND_METHOD *'
+[B3.3] (ImplicitCastExpr, LValueToRValue, const RAND_METHOD *)
+   5: CallExpr 0x5649c28beba8 <ecdsatest.c:134:10, col:39> 'int'
+|-ImplicitCastExpr 0x5649c28beb90 <col:10> 'int (*)(const RAND_METHOD *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5649c28beb40 <col:10> 'int (const RAND_METHOD *)' Function 0x5649c2789168 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+`-ImplicitCastExpr 0x5649c28bebd8 <col:31> 'const RAND_METHOD *' <LValueToRValue>
+  `-DeclRefExpr 0x5649c28beb68 <col:31> 'const RAND_METHOD *' lvalue Var 0x5649c28bdd88 'old_rand' 'const RAND_METHOD *'
+[B3.2]([B3.4])
+   6: UnaryOperator 0x5649c28bebf0 <ecdsatest.c:134:9, col:39> 'int' prefix '!'
+`-CallExpr 0x5649c28beba8 <col:10, col:39> 'int'
+  |-ImplicitCastExpr 0x5649c28beb90 <col:10> 'int (*)(const RAND_METHOD *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5649c28beb40 <col:10> 'int (const RAND_METHOD *)' Function 0x5649c2789168 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+  `-ImplicitCastExpr 0x5649c28bebd8 <col:31> 'const RAND_METHOD *' <LValueToRValue>
+    `-DeclRefExpr 0x5649c28beb68 <col:31> 'const RAND_METHOD *' lvalue Var 0x5649c28bdd88 'old_rand' 'const RAND_METHOD *'
+![B3.5]
+   T: if [B3.6]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

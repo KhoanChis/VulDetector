@@ -1,0 +1,65 @@
+long CRYPTO_get_mem_debug_options()
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: IntegerLiteral 0x55cbb8074438 <mem.c:419:9> 'int' 0
+0
+   2: ImplicitCastExpr 0x55cbb8074458 <mem.c:419:9> 'long' <IntegralCast>
+`-IntegerLiteral 0x55cbb8074438 <col:9> 'int' 0
+[B1.1] (ImplicitCastExpr, IntegralCast, long)
+   3: ReturnStmt 0x55cbb8074470 <mem.c:419:2, col:9>
+`-ImplicitCastExpr 0x55cbb8074458 <col:9> 'long' <IntegralCast>
+  `-IntegerLiteral 0x55cbb8074438 <col:9> 'int' 0
+return [B1.2];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55cbb8074380 <mem.c:418:10> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+get_debug_options_func
+   2: ImplicitCastExpr 0x55cbb80743a8 <mem.c:418:10> 'long (*)(void)' <LValueToRValue>
+`-DeclRefExpr 0x55cbb8074380 <col:10> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+[B2.1] (ImplicitCastExpr, LValueToRValue, long (*)(void))
+   3: CallExpr 0x55cbb80743c0 <mem.c:418:10, col:33> 'long'
+`-ImplicitCastExpr 0x55cbb80743a8 <col:10> 'long (*)(void)' <LValueToRValue>
+  `-DeclRefExpr 0x55cbb8074380 <col:10> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+[B2.2]()
+   4: ReturnStmt 0x55cbb80743e8 <mem.c:418:3, col:33>
+`-CallExpr 0x55cbb80743c0 <col:10, col:33> 'long'
+  `-ImplicitCastExpr 0x55cbb80743a8 <col:10> 'long (*)(void)' <LValueToRValue>
+    `-DeclRefExpr 0x55cbb8074380 <col:10> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+return [B2.3];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x55cbb8074280 <mem.c:417:6> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+get_debug_options_func
+   2: ImplicitCastExpr 0x55cbb8074328 <mem.c:417:6> 'long (*)(void)' <LValueToRValue>
+`-DeclRefExpr 0x55cbb8074280 <col:6> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+[B3.1] (ImplicitCastExpr, LValueToRValue, long (*)(void))
+   3: IntegerLiteral 0x55cbb80742a8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x55cbb80742e0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55cbb80742a8 <col:24> 'int' 0
+(void *)[B3.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x55cbb8074340 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'long (*)(void)' <BitCast>
+`-ParenExpr 0x55cbb8074308 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55cbb80742e0 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55cbb80742a8 <col:24> 'int' 0
+([B3.4]) (ImplicitCastExpr, BitCast, long (*)(void))
+   6: BinaryOperator 0x55cbb8074358 <mem.c:417:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x55cbb8074328 <mem.c:417:6> 'long (*)(void)' <LValueToRValue>
+| `-DeclRefExpr 0x55cbb8074280 <col:6> 'long (*)(void)' lvalue Var 0x55cbb80657c0 'get_debug_options_func' 'long (*)(void)'
+`-ImplicitCastExpr 0x55cbb8074340 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'long (*)(void)' <BitCast>
+  `-ParenExpr 0x55cbb8074308 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55cbb80742e0 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55cbb80742a8 <col:24> 'int' 0
+[B3.2] != [B3.5]
+   T: if [B3.6]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

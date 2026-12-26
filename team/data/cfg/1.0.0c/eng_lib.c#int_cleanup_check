@@ -1,0 +1,112 @@
+static int int_cleanup_check(int create)
+ [B9 (ENTRY)]
+   Succs (1): B8
+
+ [B1]
+   1: ConditionalOperator 0x5638ec64fb20 <eng_lib.c:157:10, col:30> 'int'
+|-ImplicitCastExpr 0x5638ec64fb08 <col:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' <LValueToRValue>
+| `-DeclRefExpr 0x5638ec64faa0 <col:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+|-IntegerLiteral 0x5638ec64fac8 <col:26> 'int' 1
+`-IntegerLiteral 0x5638ec64fae8 <col:30> 'int' 0
+[B4.8] ? [B2.1] : [B3.1]
+   2: ReturnStmt 0x5638ec64fb70 <eng_lib.c:157:2, col:31>
+`-ParenExpr 0x5638ec64fb50 <col:9, col:31> 'int'
+  `-ConditionalOperator 0x5638ec64fb20 <col:10, col:30> 'int'
+    |-ImplicitCastExpr 0x5638ec64fb08 <col:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' <LValueToRValue>
+    | `-DeclRefExpr 0x5638ec64faa0 <col:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+    |-IntegerLiteral 0x5638ec64fac8 <col:26> 'int' 1
+    `-IntegerLiteral 0x5638ec64fae8 <col:30> 'int' 0
+return ([B1.1]);
+   Preds (2): B2 B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x5638ec64fac8 <eng_lib.c:157:26> 'int' 1
+1
+   Preds (1): B4
+   Succs (1): B1
+
+ [B3]
+   1: IntegerLiteral 0x5638ec64fae8 <eng_lib.c:157:30> 'int' 0
+0
+   Preds (1): B4
+   Succs (1): B1
+
+ [B4]
+   1: DeclRefExpr 0x5638ec64f940 <../../include/openssl/safestack.h:139:21> '_STACK *(void)' Function 0x5638ec0cc0e0 'sk_new_null' '_STACK *(void)'
+sk_new_null
+   2: ImplicitCastExpr 0x5638ec64f9c8 <../../include/openssl/safestack.h:139:21> '_STACK *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5638ec64f940 <col:21> '_STACK *(void)' Function 0x5638ec0cc0e0 'sk_new_null' '_STACK *(void)'
+[B4.1] (ImplicitCastExpr, FunctionToPointerDecay, _STACK *(*)(void))
+   3: CallExpr 0x5638ec64f9e0 <../../include/openssl/safestack.h:139:21, col:33> '_STACK *'
+`-ImplicitCastExpr 0x5638ec64f9c8 <col:21> '_STACK *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x5638ec64f940 <col:21> '_STACK *(void)' Function 0x5638ec0cc0e0 'sk_new_null' '_STACK *(void)'
+[B4.2]()
+   4: CStyleCastExpr 0x5638ec64fa30 <../../include/openssl/safestack.h:139:3, col:33> 'struct stack_st_ENGINE_CLEANUP_ITEM *' <BitCast>
+`-CallExpr 0x5638ec64f9e0 <col:21, col:33> '_STACK *'
+  `-ImplicitCastExpr 0x5638ec64f9c8 <col:21> '_STACK *(*)(void)' <FunctionToPointerDecay>
+    `-DeclRefExpr 0x5638ec64f940 <col:21> '_STACK *(void)' Function 0x5638ec0cc0e0 'sk_new_null' '_STACK *(void)'
+(struct stack_st_ENGINE_CLEANUP_ITEM *)[B4.3] (CStyleCastExpr, BitCast, struct stack_st_ENGINE_CLEANUP_ITEM *)
+   5: DeclRefExpr 0x5638ec64f918 <eng_lib.c:156:2> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+cleanup_stack
+   6: BinaryOperator 0x5638ec64fa78 <eng_lib.c:156:2, ../../include/openssl/safestack.h:139:34> 'struct stack_st_ENGINE_CLEANUP_ITEM *' '='
+|-DeclRefExpr 0x5638ec64f918 <eng_lib.c:156:2> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+`-ParenExpr 0x5638ec64fa58 <../../include/openssl/safestack.h:139:2, col:34> 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+  `-CStyleCastExpr 0x5638ec64fa30 <col:3, col:33> 'struct stack_st_ENGINE_CLEANUP_ITEM *' <BitCast>
+    `-CallExpr 0x5638ec64f9e0 <col:21, col:33> '_STACK *'
+      `-ImplicitCastExpr 0x5638ec64f9c8 <col:21> '_STACK *(*)(void)' <FunctionToPointerDecay>
+        `-DeclRefExpr 0x5638ec64f940 <col:21> '_STACK *(void)' Function 0x5638ec0cc0e0 'sk_new_null' '_STACK *(void)'
+[B4.5] = ([B4.4])
+   7: DeclRefExpr 0x5638ec64faa0 <eng_lib.c:157:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+cleanup_stack
+   8: ImplicitCastExpr 0x5638ec64fb08 <eng_lib.c:157:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' <LValueToRValue>
+`-DeclRefExpr 0x5638ec64faa0 <col:10> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+[B4.7] (ImplicitCastExpr, LValueToRValue, struct stack_st_ENGINE_CLEANUP_ITEM *)
+   T: [B4.8] ? ... : ...
+   Preds (1): B6
+   Succs (2): B2 B3
+
+ [B5]
+   1: IntegerLiteral 0x5638ec64f8a8 <eng_lib.c:155:21> 'int' 0
+0
+   2: ReturnStmt 0x5638ec64f8c8 <eng_lib.c:155:14, col:21>
+`-IntegerLiteral 0x5638ec64f8a8 <col:21> 'int' 0
+return [B5.1];
+   Preds (1): B6
+   Succs (1): B0
+
+ [B6]
+   1: DeclRefExpr 0x5638ec64f848 <eng_lib.c:155:6> 'int' lvalue ParmVar 0x5638ec64f660 'create' 'int'
+create
+   2: ImplicitCastExpr 0x5638ec64f870 <eng_lib.c:155:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5638ec64f848 <col:6> 'int' lvalue ParmVar 0x5638ec64f660 'create' 'int'
+[B6.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: UnaryOperator 0x5638ec64f888 <eng_lib.c:155:5, col:6> 'int' prefix '!'
+`-ImplicitCastExpr 0x5638ec64f870 <col:6> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x5638ec64f848 <col:6> 'int' lvalue ParmVar 0x5638ec64f660 'create' 'int'
+![B6.2]
+   T: if [B6.3]
+   Preds (1): B8
+   Succs (2): B5 B4
+
+ [B7]
+   1: IntegerLiteral 0x5638ec64f7d8 <eng_lib.c:154:27> 'int' 1
+1
+   2: ReturnStmt 0x5638ec64f7f8 <eng_lib.c:154:20, col:27>
+`-IntegerLiteral 0x5638ec64f7d8 <col:27> 'int' 1
+return [B7.1];
+   Preds (1): B8
+   Succs (1): B0
+
+ [B8]
+   1: DeclRefExpr 0x5638ec64f798 <eng_lib.c:154:5> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+cleanup_stack
+   2: ImplicitCastExpr 0x5638ec64f7c0 <eng_lib.c:154:5> 'struct stack_st_ENGINE_CLEANUP_ITEM *' <LValueToRValue>
+`-DeclRefExpr 0x5638ec64f798 <col:5> 'struct stack_st_ENGINE_CLEANUP_ITEM *' lvalue Var 0x5638ec64f550 'cleanup_stack' 'struct stack_st_ENGINE_CLEANUP_ITEM *'
+[B8.1] (ImplicitCastExpr, LValueToRValue, struct stack_st_ENGINE_CLEANUP_ITEM *)
+   T: if [B8.2]
+   Preds (1): B9
+   Succs (2): B7 B6
+
+ [B0 (EXIT)]
+   Preds (3): B1 B5 B7

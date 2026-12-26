@@ -1,0 +1,139 @@
+int dtls1_is_timer_expired(SSL *s)
+ [B7 (ENTRY)]
+   Succs (1): B6
+
+ [B1]
+   1: IntegerLiteral 0x55dd015e69e0 <d1_lib.c:380:9> 'int' 1
+1
+   2: ReturnStmt 0x55dd015e6a00 <d1_lib.c:380:2, col:9>
+`-IntegerLiteral 0x55dd015e69e0 <col:9> 'int' 1
+return [B1.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x55dd015e6958 <d1_lib.c:376:10> 'int' 0
+0
+   2: ReturnStmt 0x55dd015e6978 <d1_lib.c:376:3, col:10>
+`-IntegerLiteral 0x55dd015e6958 <col:10> 'int' 0
+return [B2.1];
+   Preds (2): B3 B4
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x55dd015e6858 <d1_lib.c:374:29> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+timeleft
+   2: MemberExpr 0x55dd015e6880 <d1_lib.c:374:29, col:38> '__suseconds_t':'long' lvalue .tv_usec 0x55dd00e92f50
+`-DeclRefExpr 0x55dd015e6858 <col:29> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+[B3.1].tv_usec
+   3: ImplicitCastExpr 0x55dd015e68d8 <d1_lib.c:374:29, col:38> '__suseconds_t':'long' <LValueToRValue>
+`-MemberExpr 0x55dd015e6880 <col:29, col:38> '__suseconds_t':'long' lvalue .tv_usec 0x55dd00e92f50
+  `-DeclRefExpr 0x55dd015e6858 <col:29> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+[B3.2] (ImplicitCastExpr, LValueToRValue, __suseconds_t)
+   4: IntegerLiteral 0x55dd015e68b8 <d1_lib.c:374:48> 'int' 0
+0
+   5: ImplicitCastExpr 0x55dd015e68f0 <d1_lib.c:374:48> 'long' <IntegralCast>
+`-IntegerLiteral 0x55dd015e68b8 <col:48> 'int' 0
+[B3.4] (ImplicitCastExpr, IntegralCast, long)
+   6: BinaryOperator 0x55dd015e6908 <d1_lib.c:374:29, col:48> 'int' '>'
+|-ImplicitCastExpr 0x55dd015e68d8 <col:29, col:38> '__suseconds_t':'long' <LValueToRValue>
+| `-MemberExpr 0x55dd015e6880 <col:29, col:38> '__suseconds_t':'long' lvalue .tv_usec 0x55dd00e92f50
+|   `-DeclRefExpr 0x55dd015e6858 <col:29> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+`-ImplicitCastExpr 0x55dd015e68f0 <col:48> 'long' <IntegralCast>
+  `-IntegerLiteral 0x55dd015e68b8 <col:48> 'int' 0
+[B3.3] > [B3.5]
+   T: if [B4.6] || [B3.6]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+   1: DeclRefExpr 0x55dd015e6780 <d1_lib.c:374:6> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+timeleft
+   2: MemberExpr 0x55dd015e67a8 <d1_lib.c:374:6, col:15> '__time_t':'long' lvalue .tv_sec 0x55dd00e92ed0
+`-DeclRefExpr 0x55dd015e6780 <col:6> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+[B4.1].tv_sec
+   3: ImplicitCastExpr 0x55dd015e6800 <d1_lib.c:374:6, col:15> '__time_t':'long' <LValueToRValue>
+`-MemberExpr 0x55dd015e67a8 <col:6, col:15> '__time_t':'long' lvalue .tv_sec 0x55dd00e92ed0
+  `-DeclRefExpr 0x55dd015e6780 <col:6> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+[B4.2] (ImplicitCastExpr, LValueToRValue, __time_t)
+   4: IntegerLiteral 0x55dd015e67e0 <d1_lib.c:374:24> 'int' 0
+0
+   5: ImplicitCastExpr 0x55dd015e6818 <d1_lib.c:374:24> 'long' <IntegralCast>
+`-IntegerLiteral 0x55dd015e67e0 <col:24> 'int' 0
+[B4.4] (ImplicitCastExpr, IntegralCast, long)
+   6: BinaryOperator 0x55dd015e6830 <d1_lib.c:374:6, col:24> 'int' '>'
+|-ImplicitCastExpr 0x55dd015e6800 <col:6, col:15> '__time_t':'long' <LValueToRValue>
+| `-MemberExpr 0x55dd015e67a8 <col:6, col:15> '__time_t':'long' lvalue .tv_sec 0x55dd00e92ed0
+|   `-DeclRefExpr 0x55dd015e6780 <col:6> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+`-ImplicitCastExpr 0x55dd015e6818 <col:24> 'long' <IntegralCast>
+  `-IntegerLiteral 0x55dd015e67e0 <col:24> 'int' 0
+[B4.3] > [B4.5]
+   T: [B4.6] || ...
+   Preds (1): B6
+   Succs (2): B2 B3
+
+ [B5]
+   1: IntegerLiteral 0x55dd015e66f8 <d1_lib.c:370:10> 'int' 0
+0
+   2: ReturnStmt 0x55dd015e6718 <d1_lib.c:370:3, col:10>
+`-IntegerLiteral 0x55dd015e66f8 <col:10> 'int' 0
+return [B5.1];
+   Preds (1): B6
+   Succs (1): B0
+
+ [B6]
+   1: DeclStmt 0x55dd015e6520 <d1_lib.c:365:2, col:25>col:17
+`-VarDecl 0x55dd015e64c0 <col:2, col:17> col:17 used timeleft 'struct timeval':'struct timeval'
+struct timeval timeleft;
+   2: DeclRefExpr 0x55dd015e6538 <d1_lib.c:368:6> 'struct timeval *(SSL *, struct timeval *)' Function 0x55dd015e3578 'dtls1_get_timeout' 'struct timeval *(SSL *, struct timeval *)'
+dtls1_get_timeout
+   3: ImplicitCastExpr 0x55dd015e65d0 <d1_lib.c:368:6> 'struct timeval *(*)(SSL *, struct timeval *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55dd015e6538 <col:6> 'struct timeval *(SSL *, struct timeval *)' Function 0x55dd015e3578 'dtls1_get_timeout' 'struct timeval *(SSL *, struct timeval *)'
+[B6.2] (ImplicitCastExpr, FunctionToPointerDecay, struct timeval *(*)(SSL *, struct timeval *))
+   4: DeclRefExpr 0x55dd015e6560 <d1_lib.c:368:24> 'SSL *' lvalue ParmVar 0x55dd015e6368 's' 'SSL *'
+s
+   5: ImplicitCastExpr 0x55dd015e6620 <d1_lib.c:368:24> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55dd015e6560 <col:24> 'SSL *' lvalue ParmVar 0x55dd015e6368 's' 'SSL *'
+[B6.4] (ImplicitCastExpr, LValueToRValue, SSL *)
+   6: DeclRefExpr 0x55dd015e6588 <d1_lib.c:368:28> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+timeleft
+   7: UnaryOperator 0x55dd015e65b0 <d1_lib.c:368:27, col:28> 'struct timeval *' prefix '&'
+`-DeclRefExpr 0x55dd015e6588 <col:28> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+&[B6.6]
+   8: CallExpr 0x55dd015e65e8 <d1_lib.c:368:6, col:36> 'struct timeval *'
+|-ImplicitCastExpr 0x55dd015e65d0 <col:6> 'struct timeval *(*)(SSL *, struct timeval *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55dd015e6538 <col:6> 'struct timeval *(SSL *, struct timeval *)' Function 0x55dd015e3578 'dtls1_get_timeout' 'struct timeval *(SSL *, struct timeval *)'
+|-ImplicitCastExpr 0x55dd015e6620 <col:24> 'SSL *' <LValueToRValue>
+| `-DeclRefExpr 0x55dd015e6560 <col:24> 'SSL *' lvalue ParmVar 0x55dd015e6368 's' 'SSL *'
+`-UnaryOperator 0x55dd015e65b0 <col:27, col:28> 'struct timeval *' prefix '&'
+  `-DeclRefExpr 0x55dd015e6588 <col:28> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+[B6.3]([B6.5], [B6.7])
+   9: IntegerLiteral 0x55dd015e6638 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  10: CStyleCastExpr 0x55dd015e6670 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55dd015e6638 <col:24> 'int' 0
+(void *)[B6.9] (CStyleCastExpr, NullToPointer, void *)
+  11: ImplicitCastExpr 0x55dd015e66b8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'struct timeval *' <BitCast>
+`-ParenExpr 0x55dd015e6698 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55dd015e6670 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55dd015e6638 <col:24> 'int' 0
+([B6.10]) (ImplicitCastExpr, BitCast, struct timeval *)
+  12: BinaryOperator 0x55dd015e66d0 <d1_lib.c:368:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-CallExpr 0x55dd015e65e8 <d1_lib.c:368:6, col:36> 'struct timeval *'
+| |-ImplicitCastExpr 0x55dd015e65d0 <col:6> 'struct timeval *(*)(SSL *, struct timeval *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x55dd015e6538 <col:6> 'struct timeval *(SSL *, struct timeval *)' Function 0x55dd015e3578 'dtls1_get_timeout' 'struct timeval *(SSL *, struct timeval *)'
+| |-ImplicitCastExpr 0x55dd015e6620 <col:24> 'SSL *' <LValueToRValue>
+| | `-DeclRefExpr 0x55dd015e6560 <col:24> 'SSL *' lvalue ParmVar 0x55dd015e6368 's' 'SSL *'
+| `-UnaryOperator 0x55dd015e65b0 <col:27, col:28> 'struct timeval *' prefix '&'
+|   `-DeclRefExpr 0x55dd015e6588 <col:28> 'struct timeval':'struct timeval' lvalue Var 0x55dd015e64c0 'timeleft' 'struct timeval':'struct timeval'
+`-ImplicitCastExpr 0x55dd015e66b8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'struct timeval *' <BitCast>
+  `-ParenExpr 0x55dd015e6698 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55dd015e6670 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55dd015e6638 <col:24> 'int' 0
+[B6.8] == [B6.11]
+   T: if [B6.12]
+   Preds (1): B7
+   Succs (2): B5 B4
+
+ [B0 (EXIT)]
+   Preds (3): B1 B2 B5

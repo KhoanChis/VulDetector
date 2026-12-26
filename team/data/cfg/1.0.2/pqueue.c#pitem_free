@@ -1,0 +1,65 @@
+void pitem_free(pitem *item)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: DeclRefExpr 0x555934dca380 <../../include/openssl/crypto.h:390:34> 'void (void *)' Function 0x555934d17e30 'CRYPTO_free' 'void (void *)'
+CRYPTO_free
+   2: ImplicitCastExpr 0x555934dca3d0 <../../include/openssl/crypto.h:390:34> 'void (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x555934dca380 <col:34> 'void (void *)' Function 0x555934d17e30 'CRYPTO_free' 'void (void *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(void *))
+   3: DeclRefExpr 0x555934dca3a8 <pqueue.c:88:18> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+item
+   4: ImplicitCastExpr 0x555934dca418 <pqueue.c:88:18> 'pitem *' <LValueToRValue>
+`-DeclRefExpr 0x555934dca3a8 <col:18> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, pitem *)
+   5: ImplicitCastExpr 0x555934dca430 <pqueue.c:88:18> 'void *' <BitCast>
+`-ImplicitCastExpr 0x555934dca418 <col:18> 'pitem *' <LValueToRValue>
+  `-DeclRefExpr 0x555934dca3a8 <col:18> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+[B1.4] (ImplicitCastExpr, BitCast, void *)
+   6: CallExpr 0x555934dca3e8 <../../include/openssl/crypto.h:390:34, col:50> 'void'
+|-ImplicitCastExpr 0x555934dca3d0 <col:34> 'void (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x555934dca380 <col:34> 'void (void *)' Function 0x555934d17e30 'CRYPTO_free' 'void (void *)'
+`-ImplicitCastExpr 0x555934dca430 <pqueue.c:88:18> 'void *' <BitCast>
+  `-ImplicitCastExpr 0x555934dca418 <col:18> 'pitem *' <LValueToRValue>
+    `-DeclRefExpr 0x555934dca3a8 <col:18> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+[B1.2]([B1.5])
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: ReturnStmt 0x555934dca330 <pqueue.c:86:9>
+return;
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x555934dca230 <pqueue.c:85:9> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+item
+   2: ImplicitCastExpr 0x555934dca2d8 <pqueue.c:85:9> 'pitem *' <LValueToRValue>
+`-DeclRefExpr 0x555934dca230 <col:9> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, pitem *)
+   3: IntegerLiteral 0x555934dca258 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x555934dca290 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x555934dca258 <col:24> 'int' 0
+(void *)[B3.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x555934dca2f0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'pitem *' <BitCast>
+`-ParenExpr 0x555934dca2b8 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x555934dca290 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x555934dca258 <col:24> 'int' 0
+([B3.4]) (ImplicitCastExpr, BitCast, pitem *)
+   6: BinaryOperator 0x555934dca308 <pqueue.c:85:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x555934dca2d8 <pqueue.c:85:9> 'pitem *' <LValueToRValue>
+| `-DeclRefExpr 0x555934dca230 <col:9> 'pitem *' lvalue ParmVar 0x555934dca100 'item' 'pitem *'
+`-ImplicitCastExpr 0x555934dca2f0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'pitem *' <BitCast>
+  `-ParenExpr 0x555934dca2b8 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x555934dca290 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x555934dca258 <col:24> 'int' 0
+[B3.2] == [B3.5]
+   T: if [B3.6]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

@@ -1,0 +1,83 @@
+void tls1_free(SSL *s)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: DeclRefExpr 0x55e5cf129f70 <t1_lib.c:165:2> 'void (SSL *)' Function 0x55e5cf112128 'ssl3_free' 'void (SSL *)'
+ssl3_free
+   2: ImplicitCastExpr 0x55e5cf129fe8 <t1_lib.c:165:2> 'void (*)(SSL *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55e5cf129f70 <col:2> 'void (SSL *)' Function 0x55e5cf112128 'ssl3_free' 'void (SSL *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(SSL *))
+   3: DeclRefExpr 0x55e5cf129f98 <t1_lib.c:165:12> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x55e5cf12a030 <t1_lib.c:165:12> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e5cf129f98 <col:12> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: CallExpr 0x55e5cf12a000 <t1_lib.c:165:2, col:13> 'void'
+|-ImplicitCastExpr 0x55e5cf129fe8 <col:2> 'void (*)(SSL *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55e5cf129f70 <col:2> 'void (SSL *)' Function 0x55e5cf112128 'ssl3_free' 'void (SSL *)'
+`-ImplicitCastExpr 0x55e5cf12a030 <col:12> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e5cf129f98 <col:12> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B1.2]([B1.4])
+   Preds (2): B2 B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55e5cf129e08 <../include/openssl/crypto.h:377:28> 'void (void *)' Function 0x55e5ce9d1f00 'CRYPTO_free' 'void (void *)'
+CRYPTO_free
+   2: ImplicitCastExpr 0x55e5cf129ea8 <../include/openssl/crypto.h:377:28> 'void (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55e5cf129e08 <col:28> 'void (void *)' Function 0x55e5ce9d1f00 'CRYPTO_free' 'void (void *)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(void *))
+   3: DeclRefExpr 0x55e5cf129e30 <t1_lib.c:162:16> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x55e5cf129e58 <t1_lib.c:162:16> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e5cf129e30 <col:16> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: MemberExpr 0x55e5cf129e70 <t1_lib.c:162:16, col:19> 'TLS_SESSION_TICKET_EXT *' lvalue ->tlsext_session_ticket 0x55e5cf016d38
+`-ImplicitCastExpr 0x55e5cf129e58 <col:16> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e5cf129e30 <col:16> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B2.4]->tlsext_session_ticket
+   6: ImplicitCastExpr 0x55e5cf129ef0 <t1_lib.c:162:16, col:19> 'TLS_SESSION_TICKET_EXT *' <LValueToRValue>
+`-MemberExpr 0x55e5cf129e70 <col:16, col:19> 'TLS_SESSION_TICKET_EXT *' lvalue ->tlsext_session_ticket 0x55e5cf016d38
+  `-ImplicitCastExpr 0x55e5cf129e58 <col:16> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55e5cf129e30 <col:16> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B2.5] (ImplicitCastExpr, LValueToRValue, TLS_SESSION_TICKET_EXT *)
+   7: ImplicitCastExpr 0x55e5cf129f08 <t1_lib.c:162:16, col:19> 'void *' <BitCast>
+`-ImplicitCastExpr 0x55e5cf129ef0 <col:16, col:19> 'TLS_SESSION_TICKET_EXT *' <LValueToRValue>
+  `-MemberExpr 0x55e5cf129e70 <col:16, col:19> 'TLS_SESSION_TICKET_EXT *' lvalue ->tlsext_session_ticket 0x55e5cf016d38
+    `-ImplicitCastExpr 0x55e5cf129e58 <col:16> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x55e5cf129e30 <col:16> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B2.6] (ImplicitCastExpr, BitCast, void *)
+   8: CallExpr 0x55e5cf129ec0 <../include/openssl/crypto.h:377:28, col:44> 'void'
+|-ImplicitCastExpr 0x55e5cf129ea8 <col:28> 'void (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55e5cf129e08 <col:28> 'void (void *)' Function 0x55e5ce9d1f00 'CRYPTO_free' 'void (void *)'
+`-ImplicitCastExpr 0x55e5cf129f08 <t1_lib.c:162:16, col:19> 'void *' <BitCast>
+  `-ImplicitCastExpr 0x55e5cf129ef0 <col:16, col:19> 'TLS_SESSION_TICKET_EXT *' <LValueToRValue>
+    `-MemberExpr 0x55e5cf129e70 <col:16, col:19> 'TLS_SESSION_TICKET_EXT *' lvalue ->tlsext_session_ticket 0x55e5cf016d38
+      `-ImplicitCastExpr 0x55e5cf129e58 <col:16> 'SSL *' <LValueToRValue>
+        `-DeclRefExpr 0x55e5cf129e30 <col:16> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B2.2]([B2.7])
+   Preds (1): B3
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x55e5cf129d78 <t1_lib.c:160:6> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+s
+   2: ImplicitCastExpr 0x55e5cf129da0 <t1_lib.c:160:6> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e5cf129d78 <col:6> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, SSL *)
+   3: MemberExpr 0x55e5cf129db8 <t1_lib.c:160:6, col:9> 'TLS_SESSION_TICKET_EXT *' lvalue ->tlsext_session_ticket 0x55e5cf016d38
+`-ImplicitCastExpr 0x55e5cf129da0 <col:6> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e5cf129d78 <col:6> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B3.2]->tlsext_session_ticket
+   4: ImplicitCastExpr 0x55e5cf129df0 <t1_lib.c:160:6, col:9> 'TLS_SESSION_TICKET_EXT *' <LValueToRValue>
+`-MemberExpr 0x55e5cf129db8 <col:6, col:9> 'TLS_SESSION_TICKET_EXT *' lvalue ->tlsext_session_ticket 0x55e5cf016d38
+  `-ImplicitCastExpr 0x55e5cf129da0 <col:6> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55e5cf129d78 <col:6> 'SSL *' lvalue ParmVar 0x55e5cf129c48 's' 'SSL *'
+[B3.3] (ImplicitCastExpr, LValueToRValue, TLS_SESSION_TICKET_EXT *)
+   T: if [B3.4]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (1): B1

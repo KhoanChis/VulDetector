@@ -1,0 +1,1798 @@
+static void print_leak_doall_arg(const MEM *m, MEM_LEAK *l)
+ [B18 (ENTRY)]
+   Succs (1): B17
+
+ [B1]
+   1: BinaryOperator 0x55b64a1039a0 <mem_dbg.c:743:8, col:57> 'int' '&&'
+|-ImplicitCastExpr 0x55b64a103988 <col:8> 'APP_INFO *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a1037b8 <col:8> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-UnaryOperator 0x55b64a103968 <col:16, col:57> 'int' prefix '!'
+  `-CallExpr 0x55b64a103900 <col:17, col:57> 'int'
+    |-ImplicitCastExpr 0x55b64a1038e8 <col:17> 'int (*)(const CRYPTO_THREADID *, const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55b64a1037e0 <col:17> 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313418 'CRYPTO_THREADID_cmp' 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+    |-ImplicitCastExpr 0x55b64a103938 <col:37, col:44> 'const CRYPTO_THREADID *' <BitCast>
+    | `-UnaryOperator 0x55b64a103880 <col:37, col:44> 'CRYPTO_THREADID *' prefix '&'
+    |   `-MemberExpr 0x55b64a103848 <col:38, col:44> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+    |     `-ImplicitCastExpr 0x55b64a103830 <col:38> 'APP_INFO *' <LValueToRValue>
+    |       `-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+    `-ImplicitCastExpr 0x55b64a103950 <col:54, col:55> 'const CRYPTO_THREADID *' <BitCast>
+      `-UnaryOperator 0x55b64a1038c8 <col:54, col:55> 'CRYPTO_THREADID *' prefix '&'
+        `-DeclRefExpr 0x55b64a1038a0 <col:55> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+[B3.2] && [B2.12]
+   T: do ... while [B1.1]
+   Preds (2): B2 B3
+   Succs (2): B8 B0
+
+ [B2]
+   1: DeclRefExpr 0x55b64a1037e0 <mem_dbg.c:743:17> 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313418 'CRYPTO_THREADID_cmp' 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+CRYPTO_THREADID_cmp
+   2: ImplicitCastExpr 0x55b64a1038e8 <mem_dbg.c:743:17> 'int (*)(const CRYPTO_THREADID *, const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a1037e0 <col:17> 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313418 'CRYPTO_THREADID_cmp' 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const CRYPTO_THREADID *, const CRYPTO_THREADID *))
+   3: DeclRefExpr 0x55b64a103808 <mem_dbg.c:743:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+   4: ImplicitCastExpr 0x55b64a103830 <mem_dbg.c:743:38> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+   5: MemberExpr 0x55b64a103848 <mem_dbg.c:743:38, col:44> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+`-ImplicitCastExpr 0x55b64a103830 <col:38> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B2.4]->threadid
+   6: UnaryOperator 0x55b64a103880 <mem_dbg.c:743:37, col:44> 'CRYPTO_THREADID *' prefix '&'
+`-MemberExpr 0x55b64a103848 <col:38, col:44> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+  `-ImplicitCastExpr 0x55b64a103830 <col:38> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+&[B2.5]
+   7: ImplicitCastExpr 0x55b64a103938 <mem_dbg.c:743:37, col:44> 'const CRYPTO_THREADID *' <BitCast>
+`-UnaryOperator 0x55b64a103880 <col:37, col:44> 'CRYPTO_THREADID *' prefix '&'
+  `-MemberExpr 0x55b64a103848 <col:38, col:44> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+    `-ImplicitCastExpr 0x55b64a103830 <col:38> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B2.6] (ImplicitCastExpr, BitCast, const CRYPTO_THREADID *)
+   8: DeclRefExpr 0x55b64a1038a0 <mem_dbg.c:743:55> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+ti
+   9: UnaryOperator 0x55b64a1038c8 <mem_dbg.c:743:54, col:55> 'CRYPTO_THREADID *' prefix '&'
+`-DeclRefExpr 0x55b64a1038a0 <col:55> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+&[B2.8]
+  10: ImplicitCastExpr 0x55b64a103950 <mem_dbg.c:743:54, col:55> 'const CRYPTO_THREADID *' <BitCast>
+`-UnaryOperator 0x55b64a1038c8 <col:54, col:55> 'CRYPTO_THREADID *' prefix '&'
+  `-DeclRefExpr 0x55b64a1038a0 <col:55> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+[B2.9] (ImplicitCastExpr, BitCast, const CRYPTO_THREADID *)
+  11: CallExpr 0x55b64a103900 <mem_dbg.c:743:17, col:57> 'int'
+|-ImplicitCastExpr 0x55b64a1038e8 <col:17> 'int (*)(const CRYPTO_THREADID *, const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a1037e0 <col:17> 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313418 'CRYPTO_THREADID_cmp' 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+|-ImplicitCastExpr 0x55b64a103938 <col:37, col:44> 'const CRYPTO_THREADID *' <BitCast>
+| `-UnaryOperator 0x55b64a103880 <col:37, col:44> 'CRYPTO_THREADID *' prefix '&'
+|   `-MemberExpr 0x55b64a103848 <col:38, col:44> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+|     `-ImplicitCastExpr 0x55b64a103830 <col:38> 'APP_INFO *' <LValueToRValue>
+|       `-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-ImplicitCastExpr 0x55b64a103950 <col:54, col:55> 'const CRYPTO_THREADID *' <BitCast>
+  `-UnaryOperator 0x55b64a1038c8 <col:54, col:55> 'CRYPTO_THREADID *' prefix '&'
+    `-DeclRefExpr 0x55b64a1038a0 <col:55> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+[B2.2]([B2.7], [B2.10])
+  12: UnaryOperator 0x55b64a103968 <mem_dbg.c:743:16, col:57> 'int' prefix '!'
+`-CallExpr 0x55b64a103900 <col:17, col:57> 'int'
+  |-ImplicitCastExpr 0x55b64a1038e8 <col:17> 'int (*)(const CRYPTO_THREADID *, const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a1037e0 <col:17> 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313418 'CRYPTO_THREADID_cmp' 'int (const CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+  |-ImplicitCastExpr 0x55b64a103938 <col:37, col:44> 'const CRYPTO_THREADID *' <BitCast>
+  | `-UnaryOperator 0x55b64a103880 <col:37, col:44> 'CRYPTO_THREADID *' prefix '&'
+  |   `-MemberExpr 0x55b64a103848 <col:38, col:44> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+  |     `-ImplicitCastExpr 0x55b64a103830 <col:38> 'APP_INFO *' <LValueToRValue>
+  |       `-DeclRefExpr 0x55b64a103808 <col:38> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+  `-ImplicitCastExpr 0x55b64a103950 <col:54, col:55> 'const CRYPTO_THREADID *' <BitCast>
+    `-UnaryOperator 0x55b64a1038c8 <col:54, col:55> 'CRYPTO_THREADID *' prefix '&'
+      `-DeclRefExpr 0x55b64a1038a0 <col:55> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+![B2.11]
+   Preds (1): B3
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x55b64a1037b8 <mem_dbg.c:743:8> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+   2: ImplicitCastExpr 0x55b64a103988 <mem_dbg.c:743:8> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1037b8 <col:8> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+   T: [B3.2] && ...
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+   1: DeclRefExpr 0x55b64a103288 <mem_dbg.c:737:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+   2: ImplicitCastExpr 0x55b64a103488 <mem_dbg.c:737:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a103288 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B4.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+   3: DeclRefExpr 0x55b64a1032b0 <mem_dbg.c:737:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   4: ImplicitCastExpr 0x55b64a103300 <mem_dbg.c:737:16> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a1032b0 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B4.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: DeclRefExpr 0x55b64a1032d8 <mem_dbg.c:737:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+   6: ImplicitCastExpr 0x55b64a103318 <mem_dbg.c:737:22> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1032d8 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B4.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: BinaryOperator 0x55b64a103330 <mem_dbg.c:737:16, col:22> 'char *' '+'
+|-ImplicitCastExpr 0x55b64a103300 <col:16> 'char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x55b64a1032b0 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a103318 <col:22> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1032d8 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B4.4] + [B4.6]
+   8: UnaryExprOrTypeTraitExpr 0x55b64a103380 <mem_dbg.c:737:31, col:38> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a103358 <col:38> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+   9: DeclRefExpr 0x55b64a1033a0 <mem_dbg.c:737:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  10: ImplicitCastExpr 0x55b64a1033c8 <mem_dbg.c:737:44> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1033a0 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B4.9] (ImplicitCastExpr, LValueToRValue, int)
+  11: ImplicitCastExpr 0x55b64a1033e0 <mem_dbg.c:737:44> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55b64a1033c8 <col:44> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1033a0 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B4.10] (ImplicitCastExpr, IntegralCast, unsigned long)
+  12: BinaryOperator 0x55b64a1033f8 <mem_dbg.c:737:31, col:44> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a103380 <col:31, col:38> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a103358 <col:38> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a1033e0 <col:44> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x55b64a1033c8 <col:44> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a1033a0 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B4.8] - [B4.11]
+  13: StringLiteral 0x55b64a103458 <mem_dbg.c:737:53> 'char [3]' lvalue "\"\n"
+"\"\n"
+  14: ImplicitCastExpr 0x55b64a1034e0 <mem_dbg.c:737:53> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b64a103458 <col:53> 'char [3]' lvalue "\"\n"
+[B4.13] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  15: ImplicitCastExpr 0x55b64a1034f8 <mem_dbg.c:737:53> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a1034e0 <col:53> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b64a103458 <col:53> 'char [3]' lvalue "\"\n"
+[B4.14] (ImplicitCastExpr, BitCast, const char *)
+  16: CallExpr 0x55b64a1034a0 <mem_dbg.c:737:3, col:59> 'int'
+|-ImplicitCastExpr 0x55b64a103488 <col:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a103288 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-BinaryOperator 0x55b64a103330 <col:16, col:22> 'char *' '+'
+| |-ImplicitCastExpr 0x55b64a103300 <col:16> 'char *' <ArrayToPointerDecay>
+| | `-DeclRefExpr 0x55b64a1032b0 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+| `-ImplicitCastExpr 0x55b64a103318 <col:22> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x55b64a1032d8 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+|-BinaryOperator 0x55b64a1033f8 <col:31, col:44> 'unsigned long' '-'
+| |-UnaryExprOrTypeTraitExpr 0x55b64a103380 <col:31, col:38> 'unsigned long' sizeof
+| | `-DeclRefExpr 0x55b64a103358 <col:38> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+| `-ImplicitCastExpr 0x55b64a1033e0 <col:44> 'unsigned long' <IntegralCast>
+|   `-ImplicitCastExpr 0x55b64a1033c8 <col:44> 'int' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a1033a0 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+`-ImplicitCastExpr 0x55b64a1034f8 <col:53> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a1034e0 <col:53> 'char *' <ArrayToPointerDecay>
+    `-StringLiteral 0x55b64a103458 <col:53> 'char [3]' lvalue "\"\n"
+[B4.2]([B4.7], [B4.12], [B4.15])
+  17: DeclRefExpr 0x55b64a103510 <mem_dbg.c:739:3> 'int (BIO *, const char *)' Function 0x55b64a354198 'BIO_puts' 'int (BIO *, const char *)'
+BIO_puts
+  18: ImplicitCastExpr 0x55b64a1035d8 <mem_dbg.c:739:3> 'int (*)(BIO *, const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a103510 <col:3> 'int (BIO *, const char *)' Function 0x55b64a354198 'BIO_puts' 'int (BIO *, const char *)'
+[B4.17] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIO *, const char *))
+  19: DeclRefExpr 0x55b64a103538 <mem_dbg.c:739:12> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+l
+  20: ImplicitCastExpr 0x55b64a103560 <mem_dbg.c:739:12> 'MEM_LEAK *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a103538 <col:12> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B4.19] (ImplicitCastExpr, LValueToRValue, MEM_LEAK *)
+  21: MemberExpr 0x55b64a103578 <mem_dbg.c:739:12, col:15> 'BIO *' lvalue ->bio 0x55b64a0fda30
+`-ImplicitCastExpr 0x55b64a103560 <col:12> 'MEM_LEAK *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a103538 <col:12> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B4.20]->bio
+  22: ImplicitCastExpr 0x55b64a103628 <mem_dbg.c:739:12, col:15> 'BIO *' <LValueToRValue>
+`-MemberExpr 0x55b64a103578 <col:12, col:15> 'BIO *' lvalue ->bio 0x55b64a0fda30
+  `-ImplicitCastExpr 0x55b64a103560 <col:12> 'MEM_LEAK *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a103538 <col:12> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B4.21] (ImplicitCastExpr, LValueToRValue, BIO *)
+  23: DeclRefExpr 0x55b64a1035b0 <mem_dbg.c:739:19> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+  24: ImplicitCastExpr 0x55b64a103640 <mem_dbg.c:739:19> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a1035b0 <col:19> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B4.23] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  25: ImplicitCastExpr 0x55b64a103658 <mem_dbg.c:739:19> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a103640 <col:19> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a1035b0 <col:19> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B4.24] (ImplicitCastExpr, BitCast, const char *)
+  26: CallExpr 0x55b64a1035f0 <mem_dbg.c:739:3, col:22> 'int'
+|-ImplicitCastExpr 0x55b64a1035d8 <col:3> 'int (*)(BIO *, const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a103510 <col:3> 'int (BIO *, const char *)' Function 0x55b64a354198 'BIO_puts' 'int (BIO *, const char *)'
+|-ImplicitCastExpr 0x55b64a103628 <col:12, col:15> 'BIO *' <LValueToRValue>
+| `-MemberExpr 0x55b64a103578 <col:12, col:15> 'BIO *' lvalue ->bio 0x55b64a0fda30
+|   `-ImplicitCastExpr 0x55b64a103560 <col:12> 'MEM_LEAK *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a103538 <col:12> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+`-ImplicitCastExpr 0x55b64a103658 <col:19> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a103640 <col:19> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x55b64a1035b0 <col:19> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B4.18]([B4.22], [B4.25])
+  27: DeclRefExpr 0x55b64a103698 <mem_dbg.c:741:10> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  28: ImplicitCastExpr 0x55b64a1036c0 <mem_dbg.c:741:10> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a103698 <col:10> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B4.27] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  29: MemberExpr 0x55b64a1036d8 <mem_dbg.c:741:10, col:16> 'struct app_mem_info_st *' lvalue ->next 0x55b64a39af40
+`-ImplicitCastExpr 0x55b64a1036c0 <col:10> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a103698 <col:10> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B4.28]->next
+  30: ImplicitCastExpr 0x55b64a103710 <mem_dbg.c:741:10, col:16> 'struct app_mem_info_st *' <LValueToRValue>
+`-MemberExpr 0x55b64a1036d8 <col:10, col:16> 'struct app_mem_info_st *' lvalue ->next 0x55b64a39af40
+  `-ImplicitCastExpr 0x55b64a1036c0 <col:10> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a103698 <col:10> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B4.29] (ImplicitCastExpr, LValueToRValue, struct app_mem_info_st *)
+  31: DeclRefExpr 0x55b64a103670 <mem_dbg.c:741:3> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  32: BinaryOperator 0x55b64a103728 <mem_dbg.c:741:3, col:16> 'APP_INFO *' '='
+|-DeclRefExpr 0x55b64a103670 <col:3> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-ImplicitCastExpr 0x55b64a103710 <col:10, col:16> 'struct app_mem_info_st *' <LValueToRValue>
+  `-MemberExpr 0x55b64a1036d8 <col:10, col:16> 'struct app_mem_info_st *' lvalue ->next 0x55b64a39af40
+    `-ImplicitCastExpr 0x55b64a1036c0 <col:10> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a103698 <col:10> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B4.31] = [B4.30]
+   Preds (2): B5 B6
+   Succs (1): B3
+
+ [B5]
+   1: DeclRefExpr 0x55b64a102e08 <mem_dbg.c:733:4> 'size_t (char *, const char *, size_t)' Function 0x55b64a329bd0 'BUF_strlcpy' 'size_t (char *, const char *, size_t)'
+BUF_strlcpy
+   2: ImplicitCastExpr 0x55b64a103078 <mem_dbg.c:733:4> 'size_t (*)(char *, const char *, size_t)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a102e08 <col:4> 'size_t (char *, const char *, size_t)' Function 0x55b64a329bd0 'BUF_strlcpy' 'size_t (char *, const char *, size_t)'
+[B5.1] (ImplicitCastExpr, FunctionToPointerDecay, size_t (*)(char *, const char *, size_t))
+   3: DeclRefExpr 0x55b64a102e30 <mem_dbg.c:733:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   4: ImplicitCastExpr 0x55b64a102e80 <mem_dbg.c:733:16> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a102e30 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B5.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: DeclRefExpr 0x55b64a102e58 <mem_dbg.c:733:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+   6: ImplicitCastExpr 0x55b64a102e98 <mem_dbg.c:733:22> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102e58 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B5.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: BinaryOperator 0x55b64a102eb0 <mem_dbg.c:733:16, col:22> 'char *' '+'
+|-ImplicitCastExpr 0x55b64a102e80 <col:16> 'char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x55b64a102e30 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a102e98 <col:22> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102e58 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B5.4] + [B5.6]
+   8: DeclRefExpr 0x55b64a102ed8 <mem_dbg.c:733:31> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+   9: ImplicitCastExpr 0x55b64a102f00 <mem_dbg.c:733:31> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102ed8 <col:31> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B5.8] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  10: MemberExpr 0x55b64a102f18 <mem_dbg.c:733:31, col:37> 'const char *' lvalue ->info 0x55b64a39ae40
+`-ImplicitCastExpr 0x55b64a102f00 <col:31> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102ed8 <col:31> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B5.9]->info
+  11: ImplicitCastExpr 0x55b64a1030d0 <mem_dbg.c:733:31, col:37> 'const char *' <LValueToRValue>
+`-MemberExpr 0x55b64a102f18 <col:31, col:37> 'const char *' lvalue ->info 0x55b64a39ae40
+  `-ImplicitCastExpr 0x55b64a102f00 <col:31> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102ed8 <col:31> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B5.10] (ImplicitCastExpr, LValueToRValue, const char *)
+  12: UnaryExprOrTypeTraitExpr 0x55b64a102f78 <mem_dbg.c:734:9, col:16> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a102f50 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+  13: DeclRefExpr 0x55b64a102f98 <mem_dbg.c:734:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  14: ImplicitCastExpr 0x55b64a102fc0 <mem_dbg.c:734:22> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102f98 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B5.13] (ImplicitCastExpr, LValueToRValue, int)
+  15: ImplicitCastExpr 0x55b64a102fd8 <mem_dbg.c:734:22> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55b64a102fc0 <col:22> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102f98 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B5.14] (ImplicitCastExpr, IntegralCast, unsigned long)
+  16: BinaryOperator 0x55b64a102ff0 <mem_dbg.c:734:9, col:22> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a102f78 <col:9, col:16> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a102f50 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a102fd8 <col:22> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x55b64a102fc0 <col:22> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102f98 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B5.12] - [B5.15]
+  17: CallExpr 0x55b64a103090 <mem_dbg.c:733:4, line:734:29> 'size_t':'unsigned long'
+|-ImplicitCastExpr 0x55b64a103078 <line:733:4> 'size_t (*)(char *, const char *, size_t)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a102e08 <col:4> 'size_t (char *, const char *, size_t)' Function 0x55b64a329bd0 'BUF_strlcpy' 'size_t (char *, const char *, size_t)'
+|-BinaryOperator 0x55b64a102eb0 <col:16, col:22> 'char *' '+'
+| |-ImplicitCastExpr 0x55b64a102e80 <col:16> 'char *' <ArrayToPointerDecay>
+| | `-DeclRefExpr 0x55b64a102e30 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+| `-ImplicitCastExpr 0x55b64a102e98 <col:22> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x55b64a102e58 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+|-ImplicitCastExpr 0x55b64a1030d0 <col:31, col:37> 'const char *' <LValueToRValue>
+| `-MemberExpr 0x55b64a102f18 <col:31, col:37> 'const char *' lvalue ->info 0x55b64a39ae40
+|   `-ImplicitCastExpr 0x55b64a102f00 <col:31> 'APP_INFO *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a102ed8 <col:31> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-BinaryOperator 0x55b64a102ff0 <line:734:9, col:22> 'unsigned long' '-'
+  |-UnaryExprOrTypeTraitExpr 0x55b64a102f78 <col:9, col:16> 'unsigned long' sizeof
+  | `-DeclRefExpr 0x55b64a102f50 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+  `-ImplicitCastExpr 0x55b64a102fd8 <col:22> 'unsigned long' <IntegralCast>
+    `-ImplicitCastExpr 0x55b64a102fc0 <col:22> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a102f98 <col:22> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B5.2]([B5.7], [B5.11], [B5.16])
+  18: DeclRefExpr 0x55b64a103110 <mem_dbg.c:735:14> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  19: ImplicitCastExpr 0x55b64a103178 <mem_dbg.c:735:14> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a103110 <col:14> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B5.18] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  20: DeclRefExpr 0x55b64a103138 <mem_dbg.c:735:21> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+  21: ImplicitCastExpr 0x55b64a1031c0 <mem_dbg.c:735:21> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a103138 <col:21> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B5.20] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  22: ImplicitCastExpr 0x55b64a1031d8 <mem_dbg.c:735:21> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a1031c0 <col:21> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a103138 <col:21> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B5.21] (ImplicitCastExpr, BitCast, const char *)
+  23: CallExpr 0x55b64a103190 <mem_dbg.c:735:14, col:24> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a103178 <col:14> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a103110 <col:14> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a1031d8 <col:21> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a1031c0 <col:21> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x55b64a103138 <col:21> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B5.19]([B5.22])
+  24: ImplicitCastExpr 0x55b64a1031f0 <mem_dbg.c:735:14, col:24> 'int' <IntegralCast>
+`-CallExpr 0x55b64a103190 <col:14, col:24> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a103178 <col:14> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a103110 <col:14> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a1031d8 <col:21> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a1031c0 <col:21> 'char *' <ArrayToPointerDecay>
+      `-DeclRefExpr 0x55b64a103138 <col:21> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B5.23] (ImplicitCastExpr, IntegralCast, int)
+  25: DeclRefExpr 0x55b64a1030e8 <mem_dbg.c:735:4> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  26: BinaryOperator 0x55b64a103208 <mem_dbg.c:735:4, col:24> 'int' '='
+|-DeclRefExpr 0x55b64a1030e8 <col:4> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+`-ImplicitCastExpr 0x55b64a1031f0 <col:14, col:24> 'int' <IntegralCast>
+  `-CallExpr 0x55b64a103190 <col:14, col:24> 'unsigned long'
+    |-ImplicitCastExpr 0x55b64a103178 <col:14> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55b64a103110 <col:14> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+    `-ImplicitCastExpr 0x55b64a1031d8 <col:21> 'const char *' <BitCast>
+      `-ImplicitCastExpr 0x55b64a1031c0 <col:21> 'char *' <ArrayToPointerDecay>
+        `-DeclRefExpr 0x55b64a103138 <col:21> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B5.25] = [B5.24]
+   Preds (1): B7
+   Succs (1): B4
+
+ [B6]
+   1: DeclRefExpr 0x55b64a1029f8 <mem_dbg.c:728:4> 'void *(void *, const void *, unsigned long)' Function 0x55b64a122870 'memcpy' 'void *(void *, const void *, unsigned long)'
+memcpy
+   2: ImplicitCastExpr 0x55b64a102c78 <mem_dbg.c:728:4> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a1029f8 <col:4> 'void *(void *, const void *, unsigned long)' Function 0x55b64a122870 'memcpy' 'void *(void *, const void *, unsigned long)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, const void *, unsigned long))
+   3: DeclRefExpr 0x55b64a102a20 <mem_dbg.c:728:11> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   4: ImplicitCastExpr 0x55b64a102a70 <mem_dbg.c:728:11> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a102a20 <col:11> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B6.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: DeclRefExpr 0x55b64a102a48 <mem_dbg.c:728:17> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+   6: ImplicitCastExpr 0x55b64a102a88 <mem_dbg.c:728:17> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102a48 <col:17> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B6.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: BinaryOperator 0x55b64a102aa0 <mem_dbg.c:728:11, col:17> 'char *' '+'
+|-ImplicitCastExpr 0x55b64a102a70 <col:11> 'char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x55b64a102a20 <col:11> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a102a88 <col:17> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102a48 <col:17> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B6.4] + [B6.6]
+   8: ImplicitCastExpr 0x55b64a102cd0 <mem_dbg.c:728:11, col:17> 'void *' <BitCast>
+`-BinaryOperator 0x55b64a102aa0 <col:11, col:17> 'char *' '+'
+  |-ImplicitCastExpr 0x55b64a102a70 <col:11> 'char *' <ArrayToPointerDecay>
+  | `-DeclRefExpr 0x55b64a102a20 <col:11> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+  `-ImplicitCastExpr 0x55b64a102a88 <col:17> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102a48 <col:17> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B6.7] (ImplicitCastExpr, BitCast, void *)
+   9: DeclRefExpr 0x55b64a102ac8 <mem_dbg.c:728:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  10: ImplicitCastExpr 0x55b64a102af0 <mem_dbg.c:728:26> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102ac8 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B6.9] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  11: MemberExpr 0x55b64a102b08 <mem_dbg.c:728:26, col:32> 'const char *' lvalue ->info 0x55b64a39ae40
+`-ImplicitCastExpr 0x55b64a102af0 <col:26> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102ac8 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B6.10]->info
+  12: ImplicitCastExpr 0x55b64a102ce8 <mem_dbg.c:728:26, col:32> 'const char *' <LValueToRValue>
+`-MemberExpr 0x55b64a102b08 <col:26, col:32> 'const char *' lvalue ->info 0x55b64a39ae40
+  `-ImplicitCastExpr 0x55b64a102af0 <col:26> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102ac8 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B6.11] (ImplicitCastExpr, LValueToRValue, const char *)
+  13: ImplicitCastExpr 0x55b64a102d00 <mem_dbg.c:728:26, col:32> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x55b64a102ce8 <col:26, col:32> 'const char *' <LValueToRValue>
+  `-MemberExpr 0x55b64a102b08 <col:26, col:32> 'const char *' lvalue ->info 0x55b64a39ae40
+    `-ImplicitCastExpr 0x55b64a102af0 <col:26> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a102ac8 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B6.12] (ImplicitCastExpr, BitCast, const void *)
+  14: IntegerLiteral 0x55b64a102b40 <mem_dbg.c:728:38> 'int' 128
+128
+  15: DeclRefExpr 0x55b64a102b80 <mem_dbg.c:728:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  16: ImplicitCastExpr 0x55b64a102ba8 <mem_dbg.c:728:44> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102b80 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B6.15] (ImplicitCastExpr, LValueToRValue, int)
+  17: BinaryOperator 0x55b64a102bc0 <mem_dbg.c:728:38, col:44> 'int' '-'
+|-IntegerLiteral 0x55b64a102b40 <col:38> 'int' 128
+`-ImplicitCastExpr 0x55b64a102ba8 <col:44> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102b80 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B6.14] - [B6.16]
+  18: IntegerLiteral 0x55b64a102be8 <mem_dbg.c:728:54> 'int' 3
+3
+  19: BinaryOperator 0x55b64a102c08 <mem_dbg.c:728:38, col:54> 'int' '-'
+|-BinaryOperator 0x55b64a102bc0 <col:38, col:44> 'int' '-'
+| |-IntegerLiteral 0x55b64a102b40 <col:38> 'int' 128
+| `-ImplicitCastExpr 0x55b64a102ba8 <col:44> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x55b64a102b80 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+`-IntegerLiteral 0x55b64a102be8 <col:54> 'int' 3
+[B6.17] - [B6.18]
+  20: ImplicitCastExpr 0x55b64a102d18 <mem_dbg.c:728:38, col:54> 'unsigned long' <IntegralCast>
+`-BinaryOperator 0x55b64a102c08 <col:38, col:54> 'int' '-'
+  |-BinaryOperator 0x55b64a102bc0 <col:38, col:44> 'int' '-'
+  | |-IntegerLiteral 0x55b64a102b40 <col:38> 'int' 128
+  | `-ImplicitCastExpr 0x55b64a102ba8 <col:44> 'int' <LValueToRValue>
+  |   `-DeclRefExpr 0x55b64a102b80 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+  `-IntegerLiteral 0x55b64a102be8 <col:54> 'int' 3
+[B6.19] (ImplicitCastExpr, IntegralCast, unsigned long)
+  21: CallExpr 0x55b64a102c90 <mem_dbg.c:728:4, col:55> 'void *'
+|-ImplicitCastExpr 0x55b64a102c78 <col:4> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a1029f8 <col:4> 'void *(void *, const void *, unsigned long)' Function 0x55b64a122870 'memcpy' 'void *(void *, const void *, unsigned long)'
+|-ImplicitCastExpr 0x55b64a102cd0 <col:11, col:17> 'void *' <BitCast>
+| `-BinaryOperator 0x55b64a102aa0 <col:11, col:17> 'char *' '+'
+|   |-ImplicitCastExpr 0x55b64a102a70 <col:11> 'char *' <ArrayToPointerDecay>
+|   | `-DeclRefExpr 0x55b64a102a20 <col:11> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|   `-ImplicitCastExpr 0x55b64a102a88 <col:17> 'int' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a102a48 <col:17> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+|-ImplicitCastExpr 0x55b64a102d00 <col:26, col:32> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a102ce8 <col:26, col:32> 'const char *' <LValueToRValue>
+|   `-MemberExpr 0x55b64a102b08 <col:26, col:32> 'const char *' lvalue ->info 0x55b64a39ae40
+|     `-ImplicitCastExpr 0x55b64a102af0 <col:26> 'APP_INFO *' <LValueToRValue>
+|       `-DeclRefExpr 0x55b64a102ac8 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-ImplicitCastExpr 0x55b64a102d18 <col:38, col:54> 'unsigned long' <IntegralCast>
+  `-BinaryOperator 0x55b64a102c08 <col:38, col:54> 'int' '-'
+    |-BinaryOperator 0x55b64a102bc0 <col:38, col:44> 'int' '-'
+    | |-IntegerLiteral 0x55b64a102b40 <col:38> 'int' 128
+    | `-ImplicitCastExpr 0x55b64a102ba8 <col:44> 'int' <LValueToRValue>
+    |   `-DeclRefExpr 0x55b64a102b80 <col:44> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+    `-IntegerLiteral 0x55b64a102be8 <col:54> 'int' 3
+[B6.2]([B6.8], [B6.13], [B6.20])
+  22: IntegerLiteral 0x55b64a102d58 <mem_dbg.c:729:14> 'int' 128
+128
+  23: IntegerLiteral 0x55b64a102d78 <mem_dbg.c:729:20> 'int' 3
+3
+  24: BinaryOperator 0x55b64a102d98 <mem_dbg.c:729:14, col:20> 'int' '-'
+|-IntegerLiteral 0x55b64a102d58 <col:14> 'int' 128
+`-IntegerLiteral 0x55b64a102d78 <col:20> 'int' 3
+[B6.22] - [B6.23]
+  25: DeclRefExpr 0x55b64a102d30 <mem_dbg.c:729:4> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  26: BinaryOperator 0x55b64a102dc0 <mem_dbg.c:729:4, col:20> 'int' '='
+|-DeclRefExpr 0x55b64a102d30 <col:4> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+`-BinaryOperator 0x55b64a102d98 <col:14, col:20> 'int' '-'
+  |-IntegerLiteral 0x55b64a102d58 <col:14> 'int' 128
+  `-IntegerLiteral 0x55b64a102d78 <col:20> 'int' 3
+[B6.25] = [B6.24]
+   Preds (1): B7
+   Succs (1): B4
+
+ [B7]
+   1: DeclStmt 0x55b64a101e88 <mem_dbg.c:715:3, col:14>col:7
+`-VarDecl 0x55b64a101e28 <col:3, col:7> col:7 used buf_len 'int'
+int buf_len;
+   2: DeclStmt 0x55b64a101f18 <mem_dbg.c:716:3, col:15>col:7
+`-VarDecl 0x55b64a101eb8 <col:3, col:7> col:7 used info_len 'int'
+int info_len;
+   3: DeclRefExpr 0x55b64a101f30 <mem_dbg.c:718:3> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+ami_cnt
+   4: UnaryOperator 0x55b64a101f58 <mem_dbg.c:718:3, col:10> 'int' postfix '++'
+`-DeclRefExpr 0x55b64a101f30 <col:3> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.3]++
+   5: DeclRefExpr 0x55b64a101f78 <mem_dbg.c:719:3> 'void *(void *, int, unsigned long)' Function 0x55b64a1248c0 'memset' 'void *(void *, int, unsigned long)'
+memset
+   6: ImplicitCastExpr 0x55b64a102038 <mem_dbg.c:719:3> 'void *(*)(void *, int, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a101f78 <col:3> 'void *(void *, int, unsigned long)' Function 0x55b64a1248c0 'memset' 'void *(void *, int, unsigned long)'
+[B7.5] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, int, unsigned long))
+   7: DeclRefExpr 0x55b64a101fa0 <mem_dbg.c:719:10> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   8: ImplicitCastExpr 0x55b64a102090 <mem_dbg.c:719:10> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a101fa0 <col:10> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.7] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   9: ImplicitCastExpr 0x55b64a1020a8 <mem_dbg.c:719:10> 'void *' <BitCast>
+`-ImplicitCastExpr 0x55b64a102090 <col:10> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a101fa0 <col:10> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.8] (ImplicitCastExpr, BitCast, void *)
+  10: CharacterLiteral 0x55b64a101fc8 <mem_dbg.c:719:14> 'int' 62
+'>'
+  11: DeclRefExpr 0x55b64a101fe0 <mem_dbg.c:719:18> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+ami_cnt
+  12: ImplicitCastExpr 0x55b64a1020c0 <mem_dbg.c:719:18> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101fe0 <col:18> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.11] (ImplicitCastExpr, LValueToRValue, int)
+  13: ImplicitCastExpr 0x55b64a1020d8 <mem_dbg.c:719:18> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55b64a1020c0 <col:18> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101fe0 <col:18> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.12] (ImplicitCastExpr, IntegralCast, unsigned long)
+  14: CallExpr 0x55b64a102050 <mem_dbg.c:719:3, col:25> 'void *'
+|-ImplicitCastExpr 0x55b64a102038 <col:3> 'void *(*)(void *, int, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a101f78 <col:3> 'void *(void *, int, unsigned long)' Function 0x55b64a1248c0 'memset' 'void *(void *, int, unsigned long)'
+|-ImplicitCastExpr 0x55b64a1020a8 <col:10> 'void *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a102090 <col:10> 'char *' <ArrayToPointerDecay>
+|   `-DeclRefExpr 0x55b64a101fa0 <col:10> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|-CharacterLiteral 0x55b64a101fc8 <col:14> 'int' 62
+`-ImplicitCastExpr 0x55b64a1020d8 <col:18> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x55b64a1020c0 <col:18> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a101fe0 <col:18> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.6]([B7.9], [B7.10], [B7.13])
+  15: DeclRefExpr 0x55b64a1020f0 <mem_dbg.c:720:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+  16: ImplicitCastExpr 0x55b64a102528 <mem_dbg.c:720:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a1020f0 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B7.15] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+  17: DeclRefExpr 0x55b64a102118 <mem_dbg.c:720:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+  18: ImplicitCastExpr 0x55b64a102168 <mem_dbg.c:720:16> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a102118 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.17] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  19: DeclRefExpr 0x55b64a102140 <mem_dbg.c:720:22> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+ami_cnt
+  20: ImplicitCastExpr 0x55b64a102180 <mem_dbg.c:720:22> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102140 <col:22> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.19] (ImplicitCastExpr, LValueToRValue, int)
+  21: BinaryOperator 0x55b64a102198 <mem_dbg.c:720:16, col:22> 'char *' '+'
+|-ImplicitCastExpr 0x55b64a102168 <col:16> 'char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x55b64a102118 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a102180 <col:22> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102140 <col:22> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.18] + [B7.20]
+  22: UnaryExprOrTypeTraitExpr 0x55b64a1021e8 <mem_dbg.c:720:31, col:38> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a1021c0 <col:38> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+  23: DeclRefExpr 0x55b64a102208 <mem_dbg.c:720:44> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+ami_cnt
+  24: ImplicitCastExpr 0x55b64a102230 <mem_dbg.c:720:44> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102208 <col:44> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.23] (ImplicitCastExpr, LValueToRValue, int)
+  25: ImplicitCastExpr 0x55b64a102248 <mem_dbg.c:720:44> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55b64a102230 <col:44> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102208 <col:44> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.24] (ImplicitCastExpr, IntegralCast, unsigned long)
+  26: BinaryOperator 0x55b64a102260 <mem_dbg.c:720:31, col:44> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a1021e8 <col:31, col:38> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a1021c0 <col:38> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-ImplicitCastExpr 0x55b64a102248 <col:44> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x55b64a102230 <col:44> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102208 <col:44> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+[B7.22] - [B7.25]
+  27: StringLiteral 0x55b64a1022c8 <mem_dbg.c:721:4> 'char [38]' lvalue " thread=%lu, file=%s, line=%d, info=\""
+" thread=%lu, file=%s, line=%d, info=\""
+  28: ImplicitCastExpr 0x55b64a102598 <mem_dbg.c:721:4> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b64a1022c8 <col:4> 'char [38]' lvalue " thread=%lu, file=%s, line=%d, info=\""
+[B7.27] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  29: ImplicitCastExpr 0x55b64a1025b0 <mem_dbg.c:721:4> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a102598 <col:4> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b64a1022c8 <col:4> 'char [38]' lvalue " thread=%lu, file=%s, line=%d, info=\""
+[B7.28] (ImplicitCastExpr, BitCast, const char *)
+  30: DeclRefExpr 0x55b64a102318 <mem_dbg.c:722:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+CRYPTO_THREADID_hash
+  31: ImplicitCastExpr 0x55b64a1023d8 <mem_dbg.c:722:4> 'unsigned long (*)(const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a102318 <col:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+[B7.30] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const CRYPTO_THREADID *))
+  32: DeclRefExpr 0x55b64a102340 <mem_dbg.c:722:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  33: ImplicitCastExpr 0x55b64a102368 <mem_dbg.c:722:26> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102340 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.32] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  34: MemberExpr 0x55b64a102380 <mem_dbg.c:722:26, col:32> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+`-ImplicitCastExpr 0x55b64a102368 <col:26> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102340 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.33]->threadid
+  35: UnaryOperator 0x55b64a1023b8 <mem_dbg.c:722:25, col:32> 'CRYPTO_THREADID *' prefix '&'
+`-MemberExpr 0x55b64a102380 <col:26, col:32> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+  `-ImplicitCastExpr 0x55b64a102368 <col:26> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102340 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+&[B7.34]
+  36: ImplicitCastExpr 0x55b64a102420 <mem_dbg.c:722:25, col:32> 'const CRYPTO_THREADID *' <BitCast>
+`-UnaryOperator 0x55b64a1023b8 <col:25, col:32> 'CRYPTO_THREADID *' prefix '&'
+  `-MemberExpr 0x55b64a102380 <col:26, col:32> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+    `-ImplicitCastExpr 0x55b64a102368 <col:26> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a102340 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.35] (ImplicitCastExpr, BitCast, const CRYPTO_THREADID *)
+  37: CallExpr 0x55b64a1023f0 <mem_dbg.c:722:4, col:40> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a1023d8 <col:4> 'unsigned long (*)(const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a102318 <col:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+`-ImplicitCastExpr 0x55b64a102420 <col:25, col:32> 'const CRYPTO_THREADID *' <BitCast>
+  `-UnaryOperator 0x55b64a1023b8 <col:25, col:32> 'CRYPTO_THREADID *' prefix '&'
+    `-MemberExpr 0x55b64a102380 <col:26, col:32> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+      `-ImplicitCastExpr 0x55b64a102368 <col:26> 'APP_INFO *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a102340 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.31]([B7.36])
+  38: DeclRefExpr 0x55b64a102438 <mem_dbg.c:722:43> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  39: ImplicitCastExpr 0x55b64a102460 <mem_dbg.c:722:43> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102438 <col:43> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.38] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  40: MemberExpr 0x55b64a102478 <mem_dbg.c:722:43, col:49> 'const char *' lvalue ->file 0x55b64a39ad80
+`-ImplicitCastExpr 0x55b64a102460 <col:43> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102438 <col:43> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.39]->file
+  41: ImplicitCastExpr 0x55b64a1025c8 <mem_dbg.c:722:43, col:49> 'const char *' <LValueToRValue>
+`-MemberExpr 0x55b64a102478 <col:43, col:49> 'const char *' lvalue ->file 0x55b64a39ad80
+  `-ImplicitCastExpr 0x55b64a102460 <col:43> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102438 <col:43> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.40] (ImplicitCastExpr, LValueToRValue, const char *)
+  42: DeclRefExpr 0x55b64a1024b0 <mem_dbg.c:723:4> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  43: ImplicitCastExpr 0x55b64a1024d8 <mem_dbg.c:723:4> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1024b0 <col:4> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.42] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  44: MemberExpr 0x55b64a1024f0 <mem_dbg.c:723:4, col:10> 'int' lvalue ->line 0x55b64a39ade0
+`-ImplicitCastExpr 0x55b64a1024d8 <col:4> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1024b0 <col:4> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.43]->line
+  45: ImplicitCastExpr 0x55b64a1025e0 <mem_dbg.c:723:4, col:10> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a1024f0 <col:4, col:10> 'int' lvalue ->line 0x55b64a39ade0
+  `-ImplicitCastExpr 0x55b64a1024d8 <col:4> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a1024b0 <col:4> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.44] (ImplicitCastExpr, LValueToRValue, int)
+  46: CallExpr 0x55b64a102540 <mem_dbg.c:720:3, line:723:14> 'int'
+|-ImplicitCastExpr 0x55b64a102528 <line:720:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a1020f0 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-BinaryOperator 0x55b64a102198 <col:16, col:22> 'char *' '+'
+| |-ImplicitCastExpr 0x55b64a102168 <col:16> 'char *' <ArrayToPointerDecay>
+| | `-DeclRefExpr 0x55b64a102118 <col:16> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+| `-ImplicitCastExpr 0x55b64a102180 <col:22> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x55b64a102140 <col:22> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+|-BinaryOperator 0x55b64a102260 <col:31, col:44> 'unsigned long' '-'
+| |-UnaryExprOrTypeTraitExpr 0x55b64a1021e8 <col:31, col:38> 'unsigned long' sizeof
+| | `-DeclRefExpr 0x55b64a1021c0 <col:38> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+| `-ImplicitCastExpr 0x55b64a102248 <col:44> 'unsigned long' <IntegralCast>
+|   `-ImplicitCastExpr 0x55b64a102230 <col:44> 'int' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a102208 <col:44> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+|-ImplicitCastExpr 0x55b64a1025b0 <line:721:4> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a102598 <col:4> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b64a1022c8 <col:4> 'char [38]' lvalue " thread=%lu, file=%s, line=%d, info=\""
+|-CallExpr 0x55b64a1023f0 <line:722:4, col:40> 'unsigned long'
+| |-ImplicitCastExpr 0x55b64a1023d8 <col:4> 'unsigned long (*)(const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x55b64a102318 <col:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+| `-ImplicitCastExpr 0x55b64a102420 <col:25, col:32> 'const CRYPTO_THREADID *' <BitCast>
+|   `-UnaryOperator 0x55b64a1023b8 <col:25, col:32> 'CRYPTO_THREADID *' prefix '&'
+|     `-MemberExpr 0x55b64a102380 <col:26, col:32> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+|       `-ImplicitCastExpr 0x55b64a102368 <col:26> 'APP_INFO *' <LValueToRValue>
+|         `-DeclRefExpr 0x55b64a102340 <col:26> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+|-ImplicitCastExpr 0x55b64a1025c8 <col:43, col:49> 'const char *' <LValueToRValue>
+| `-MemberExpr 0x55b64a102478 <col:43, col:49> 'const char *' lvalue ->file 0x55b64a39ad80
+|   `-ImplicitCastExpr 0x55b64a102460 <col:43> 'APP_INFO *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a102438 <col:43> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-ImplicitCastExpr 0x55b64a1025e0 <line:723:4, col:10> 'int' <LValueToRValue>
+  `-MemberExpr 0x55b64a1024f0 <col:4, col:10> 'int' lvalue ->line 0x55b64a39ade0
+    `-ImplicitCastExpr 0x55b64a1024d8 <col:4> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a1024b0 <col:4> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.16]([B7.21], [B7.26], [B7.29], [B7.37], [B7.41], [B7.45])
+  47: DeclRefExpr 0x55b64a102620 <mem_dbg.c:724:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  48: ImplicitCastExpr 0x55b64a102688 <mem_dbg.c:724:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a102620 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B7.47] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  49: DeclRefExpr 0x55b64a102648 <mem_dbg.c:724:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+  50: ImplicitCastExpr 0x55b64a1026d0 <mem_dbg.c:724:18> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a102648 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.49] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  51: ImplicitCastExpr 0x55b64a1026e8 <mem_dbg.c:724:18> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a1026d0 <col:18> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a102648 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.50] (ImplicitCastExpr, BitCast, const char *)
+  52: CallExpr 0x55b64a1026a0 <mem_dbg.c:724:11, col:21> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a102688 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a102620 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a1026e8 <col:18> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a1026d0 <col:18> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x55b64a102648 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.48]([B7.51])
+  53: ImplicitCastExpr 0x55b64a102700 <mem_dbg.c:724:11, col:21> 'int' <IntegralCast>
+`-CallExpr 0x55b64a1026a0 <col:11, col:21> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a102688 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a102620 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a1026e8 <col:18> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a1026d0 <col:18> 'char *' <ArrayToPointerDecay>
+      `-DeclRefExpr 0x55b64a102648 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.52] (ImplicitCastExpr, IntegralCast, int)
+  54: DeclRefExpr 0x55b64a1025f8 <mem_dbg.c:724:3> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  55: BinaryOperator 0x55b64a102718 <mem_dbg.c:724:3, col:21> 'int' '='
+|-DeclRefExpr 0x55b64a1025f8 <col:3> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+`-ImplicitCastExpr 0x55b64a102700 <col:11, col:21> 'int' <IntegralCast>
+  `-CallExpr 0x55b64a1026a0 <col:11, col:21> 'unsigned long'
+    |-ImplicitCastExpr 0x55b64a102688 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55b64a102620 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+    `-ImplicitCastExpr 0x55b64a1026e8 <col:18> 'const char *' <BitCast>
+      `-ImplicitCastExpr 0x55b64a1026d0 <col:18> 'char *' <ArrayToPointerDecay>
+        `-DeclRefExpr 0x55b64a102648 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B7.54] = [B7.53]
+  56: DeclRefExpr 0x55b64a102768 <mem_dbg.c:725:12> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  57: ImplicitCastExpr 0x55b64a102820 <mem_dbg.c:725:12> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a102768 <col:12> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B7.56] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  58: DeclRefExpr 0x55b64a102790 <mem_dbg.c:725:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  59: ImplicitCastExpr 0x55b64a1027b8 <mem_dbg.c:725:19> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102790 <col:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.58] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  60: MemberExpr 0x55b64a1027d0 <mem_dbg.c:725:19, col:25> 'const char *' lvalue ->info 0x55b64a39ae40
+`-ImplicitCastExpr 0x55b64a1027b8 <col:19> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102790 <col:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.59]->info
+  61: ImplicitCastExpr 0x55b64a102868 <mem_dbg.c:725:19, col:25> 'const char *' <LValueToRValue>
+`-MemberExpr 0x55b64a1027d0 <col:19, col:25> 'const char *' lvalue ->info 0x55b64a39ae40
+  `-ImplicitCastExpr 0x55b64a1027b8 <col:19> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a102790 <col:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.60] (ImplicitCastExpr, LValueToRValue, const char *)
+  62: CallExpr 0x55b64a102838 <mem_dbg.c:725:12, col:29> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a102820 <col:12> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a102768 <col:12> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a102868 <col:19, col:25> 'const char *' <LValueToRValue>
+  `-MemberExpr 0x55b64a1027d0 <col:19, col:25> 'const char *' lvalue ->info 0x55b64a39ae40
+    `-ImplicitCastExpr 0x55b64a1027b8 <col:19> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a102790 <col:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.57]([B7.61])
+  63: ImplicitCastExpr 0x55b64a102880 <mem_dbg.c:725:12, col:29> 'int' <IntegralCast>
+`-CallExpr 0x55b64a102838 <col:12, col:29> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a102820 <col:12> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a102768 <col:12> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a102868 <col:19, col:25> 'const char *' <LValueToRValue>
+    `-MemberExpr 0x55b64a1027d0 <col:19, col:25> 'const char *' lvalue ->info 0x55b64a39ae40
+      `-ImplicitCastExpr 0x55b64a1027b8 <col:19> 'APP_INFO *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a102790 <col:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.62] (ImplicitCastExpr, IntegralCast, int)
+  64: DeclRefExpr 0x55b64a102740 <mem_dbg.c:725:3> 'int' lvalue Var 0x55b64a101eb8 'info_len' 'int'
+info_len
+  65: BinaryOperator 0x55b64a102898 <mem_dbg.c:725:3, col:29> 'int' '='
+|-DeclRefExpr 0x55b64a102740 <col:3> 'int' lvalue Var 0x55b64a101eb8 'info_len' 'int'
+`-ImplicitCastExpr 0x55b64a102880 <col:12, col:29> 'int' <IntegralCast>
+  `-CallExpr 0x55b64a102838 <col:12, col:29> 'unsigned long'
+    |-ImplicitCastExpr 0x55b64a102820 <col:12> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55b64a102768 <col:12> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+    `-ImplicitCastExpr 0x55b64a102868 <col:19, col:25> 'const char *' <LValueToRValue>
+      `-MemberExpr 0x55b64a1027d0 <col:19, col:25> 'const char *' lvalue ->info 0x55b64a39ae40
+        `-ImplicitCastExpr 0x55b64a1027b8 <col:19> 'APP_INFO *' <LValueToRValue>
+          `-DeclRefExpr 0x55b64a102790 <col:19> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B7.64] = [B7.63]
+  66: IntegerLiteral 0x55b64a1028c0 <mem_dbg.c:726:7> 'int' 128
+128
+  67: DeclRefExpr 0x55b64a1028e0 <mem_dbg.c:726:13> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+buf_len
+  68: ImplicitCastExpr 0x55b64a102908 <mem_dbg.c:726:13> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1028e0 <col:13> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B7.67] (ImplicitCastExpr, LValueToRValue, int)
+  69: BinaryOperator 0x55b64a102920 <mem_dbg.c:726:7, col:13> 'int' '-'
+|-IntegerLiteral 0x55b64a1028c0 <col:7> 'int' 128
+`-ImplicitCastExpr 0x55b64a102908 <col:13> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1028e0 <col:13> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+[B7.66] - [B7.68]
+  70: IntegerLiteral 0x55b64a102948 <mem_dbg.c:726:23> 'int' 3
+3
+  71: BinaryOperator 0x55b64a102968 <mem_dbg.c:726:7, col:23> 'int' '-'
+|-BinaryOperator 0x55b64a102920 <col:7, col:13> 'int' '-'
+| |-IntegerLiteral 0x55b64a1028c0 <col:7> 'int' 128
+| `-ImplicitCastExpr 0x55b64a102908 <col:13> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x55b64a1028e0 <col:13> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+`-IntegerLiteral 0x55b64a102948 <col:23> 'int' 3
+[B7.69] - [B7.70]
+  72: DeclRefExpr 0x55b64a102990 <mem_dbg.c:726:27> 'int' lvalue Var 0x55b64a101eb8 'info_len' 'int'
+info_len
+  73: ImplicitCastExpr 0x55b64a1029b8 <mem_dbg.c:726:27> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55b64a102990 <col:27> 'int' lvalue Var 0x55b64a101eb8 'info_len' 'int'
+[B7.72] (ImplicitCastExpr, LValueToRValue, int)
+  74: BinaryOperator 0x55b64a1029d0 <mem_dbg.c:726:7, col:27> 'int' '<'
+|-BinaryOperator 0x55b64a102968 <col:7, col:23> 'int' '-'
+| |-BinaryOperator 0x55b64a102920 <col:7, col:13> 'int' '-'
+| | |-IntegerLiteral 0x55b64a1028c0 <col:7> 'int' 128
+| | `-ImplicitCastExpr 0x55b64a102908 <col:13> 'int' <LValueToRValue>
+| |   `-DeclRefExpr 0x55b64a1028e0 <col:13> 'int' lvalue Var 0x55b64a101e28 'buf_len' 'int'
+| `-IntegerLiteral 0x55b64a102948 <col:23> 'int' 3
+`-ImplicitCastExpr 0x55b64a1029b8 <col:27> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a102990 <col:27> 'int' lvalue Var 0x55b64a101eb8 'info_len' 'int'
+[B7.71] < [B7.73]
+   T: if [B7.74]
+   Preds (2): B8 B9
+   Succs (2): B6 B5
+
+ [B8]
+   Preds (1): B1
+   Succs (1): B7
+
+ [B9]
+   1: DeclRefExpr 0x55b64a101ca0 <mem_dbg.c:711:2> 'void (CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313690 'CRYPTO_THREADID_cpy' 'void (CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+CRYPTO_THREADID_cpy
+   2: ImplicitCastExpr 0x55b64a101da8 <mem_dbg.c:711:2> 'void (*)(CRYPTO_THREADID *, const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a101ca0 <col:2> 'void (CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313690 'CRYPTO_THREADID_cpy' 'void (CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+[B9.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(CRYPTO_THREADID *, const CRYPTO_THREADID *))
+   3: DeclRefExpr 0x55b64a101cc8 <mem_dbg.c:711:23> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+ti
+   4: UnaryOperator 0x55b64a101cf0 <mem_dbg.c:711:22, col:23> 'CRYPTO_THREADID *' prefix '&'
+`-DeclRefExpr 0x55b64a101cc8 <col:23> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+&[B9.3]
+   5: DeclRefExpr 0x55b64a101d10 <mem_dbg.c:711:28> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+   6: ImplicitCastExpr 0x55b64a101d38 <mem_dbg.c:711:28> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101d10 <col:28> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B9.5] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+   7: MemberExpr 0x55b64a101d50 <mem_dbg.c:711:28, col:34> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+`-ImplicitCastExpr 0x55b64a101d38 <col:28> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101d10 <col:28> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B9.6]->threadid
+   8: UnaryOperator 0x55b64a101d88 <mem_dbg.c:711:27, col:34> 'CRYPTO_THREADID *' prefix '&'
+`-MemberExpr 0x55b64a101d50 <col:28, col:34> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+  `-ImplicitCastExpr 0x55b64a101d38 <col:28> 'APP_INFO *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a101d10 <col:28> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+&[B9.7]
+   9: ImplicitCastExpr 0x55b64a101df8 <mem_dbg.c:711:27, col:34> 'const CRYPTO_THREADID *' <BitCast>
+`-UnaryOperator 0x55b64a101d88 <col:27, col:34> 'CRYPTO_THREADID *' prefix '&'
+  `-MemberExpr 0x55b64a101d50 <col:28, col:34> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+    `-ImplicitCastExpr 0x55b64a101d38 <col:28> 'APP_INFO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a101d10 <col:28> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B9.8] (ImplicitCastExpr, BitCast, const CRYPTO_THREADID *)
+  10: CallExpr 0x55b64a101dc0 <mem_dbg.c:711:2, col:42> 'void'
+|-ImplicitCastExpr 0x55b64a101da8 <col:2> 'void (*)(CRYPTO_THREADID *, const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a101ca0 <col:2> 'void (CRYPTO_THREADID *, const CRYPTO_THREADID *)' Function 0x55b64a313690 'CRYPTO_THREADID_cpy' 'void (CRYPTO_THREADID *, const CRYPTO_THREADID *)'
+|-UnaryOperator 0x55b64a101cf0 <col:22, col:23> 'CRYPTO_THREADID *' prefix '&'
+| `-DeclRefExpr 0x55b64a101cc8 <col:23> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue Var 0x55b64a0fe2e0 'ti' 'CRYPTO_THREADID':'struct crypto_threadid_st'
+`-ImplicitCastExpr 0x55b64a101df8 <col:27, col:34> 'const CRYPTO_THREADID *' <BitCast>
+  `-UnaryOperator 0x55b64a101d88 <col:27, col:34> 'CRYPTO_THREADID *' prefix '&'
+    `-MemberExpr 0x55b64a101d50 <col:28, col:34> 'CRYPTO_THREADID':'struct crypto_threadid_st' lvalue ->threadid 0x55b64a39ad20
+      `-ImplicitCastExpr 0x55b64a101d38 <col:28> 'APP_INFO *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a101d10 <col:28> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B9.2]([B9.4], [B9.9])
+   Preds (1): B11
+   Succs (1): B7
+
+ [B10]
+   1: ReturnStmt 0x55b64a101c50 <mem_dbg.c:710:3>
+return;
+   Preds (1): B11
+   Succs (1): B0
+
+ [B11]
+   1: DeclRefExpr 0x55b64a101138 <mem_dbg.c:698:2> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+   2: ImplicitCastExpr 0x55b64a101518 <mem_dbg.c:698:2> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a101138 <col:2> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B11.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+   3: DeclRefExpr 0x55b64a101160 <mem_dbg.c:698:15> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+   4: ImplicitCastExpr 0x55b64a101580 <mem_dbg.c:698:15> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101160 <col:15> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B11.3] (ImplicitCastExpr, LValueToRValue, char *)
+   5: UnaryExprOrTypeTraitExpr 0x55b64a1011b0 <mem_dbg.c:673:21, col:28> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a101188 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+   6: DeclRefExpr 0x55b64a1011d0 <mem_dbg.c:673:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+   7: ImplicitCastExpr 0x55b64a101220 <mem_dbg.c:673:43> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1011d0 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B11.6] (ImplicitCastExpr, LValueToRValue, char *)
+   8: DeclRefExpr 0x55b64a1011f8 <mem_dbg.c:673:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   9: ImplicitCastExpr 0x55b64a101238 <mem_dbg.c:673:50> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a1011f8 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B11.8] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  10: BinaryOperator 0x55b64a101250 <mem_dbg.c:673:43, col:50> 'long' '-'
+|-ImplicitCastExpr 0x55b64a101220 <col:43> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a1011d0 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-ImplicitCastExpr 0x55b64a101238 <col:50> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a1011f8 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B11.7] - [B11.9]
+  11: CStyleCastExpr 0x55b64a1012d8 <mem_dbg.c:673:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+`-ParenExpr 0x55b64a1012b8 <col:42, col:53> 'long'
+  `-BinaryOperator 0x55b64a101250 <col:43, col:50> 'long' '-'
+    |-ImplicitCastExpr 0x55b64a101220 <col:43> 'char *' <LValueToRValue>
+    | `-DeclRefExpr 0x55b64a1011d0 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+    `-ImplicitCastExpr 0x55b64a101238 <col:50> 'char *' <ArrayToPointerDecay>
+      `-DeclRefExpr 0x55b64a1011f8 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+(size_t)([B11.10]) (CStyleCastExpr, IntegralCast, size_t)
+  12: BinaryOperator 0x55b64a101300 <mem_dbg.c:673:21, col:53> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a1011b0 <col:21, col:28> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a101188 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-CStyleCastExpr 0x55b64a1012d8 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+  `-ParenExpr 0x55b64a1012b8 <col:42, col:53> 'long'
+    `-BinaryOperator 0x55b64a101250 <col:43, col:50> 'long' '-'
+      |-ImplicitCastExpr 0x55b64a101220 <col:43> 'char *' <LValueToRValue>
+      | `-DeclRefExpr 0x55b64a1011d0 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+      `-ImplicitCastExpr 0x55b64a101238 <col:50> 'char *' <ArrayToPointerDecay>
+        `-DeclRefExpr 0x55b64a1011f8 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B11.5] - [B11.11]
+  13: StringLiteral 0x55b64a101388 <mem_dbg.c:698:33> 'char [26]' lvalue "number=%d, address=%08lX\n"
+"number=%d, address=%08lX\n"
+  14: ImplicitCastExpr 0x55b64a101598 <mem_dbg.c:698:33> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b64a101388 <col:33> 'char [26]' lvalue "number=%d, address=%08lX\n"
+[B11.13] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  15: ImplicitCastExpr 0x55b64a1015b0 <mem_dbg.c:698:33> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a101598 <col:33> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b64a101388 <col:33> 'char [26]' lvalue "number=%d, address=%08lX\n"
+[B11.14] (ImplicitCastExpr, BitCast, const char *)
+  16: DeclRefExpr 0x55b64a1013d0 <mem_dbg.c:699:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  17: ImplicitCastExpr 0x55b64a1013f8 <mem_dbg.c:699:3> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1013d0 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.16] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  18: MemberExpr 0x55b64a101410 <mem_dbg.c:699:3, col:6> 'const int' lvalue ->num 0x55b64a39b658
+`-ImplicitCastExpr 0x55b64a1013f8 <col:3> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1013d0 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.17]->num
+  19: ImplicitCastExpr 0x55b64a1015c8 <mem_dbg.c:699:3, col:6> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a101410 <col:3, col:6> 'const int' lvalue ->num 0x55b64a39b658
+  `-ImplicitCastExpr 0x55b64a1013f8 <col:3> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a1013d0 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.18] (ImplicitCastExpr, LValueToRValue, int)
+  20: DeclRefExpr 0x55b64a101448 <mem_dbg.c:699:25> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  21: ImplicitCastExpr 0x55b64a101470 <mem_dbg.c:699:25> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101448 <col:25> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.20] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  22: MemberExpr 0x55b64a101488 <mem_dbg.c:699:25, col:28> 'void *const' lvalue ->addr 0x55b64a39b5f8
+`-ImplicitCastExpr 0x55b64a101470 <col:25> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101448 <col:25> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.21]->addr
+  23: ImplicitCastExpr 0x55b64a1014d8 <mem_dbg.c:699:25, col:28> 'void *' <LValueToRValue>
+`-MemberExpr 0x55b64a101488 <col:25, col:28> 'void *const' lvalue ->addr 0x55b64a39b5f8
+  `-ImplicitCastExpr 0x55b64a101470 <col:25> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a101448 <col:25> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.22] (ImplicitCastExpr, LValueToRValue, void *)
+  24: CStyleCastExpr 0x55b64a1014f0 <mem_dbg.c:699:10, col:28> 'unsigned long' <PointerToIntegral>
+`-ImplicitCastExpr 0x55b64a1014d8 <col:25, col:28> 'void *' <LValueToRValue>
+  `-MemberExpr 0x55b64a101488 <col:25, col:28> 'void *const' lvalue ->addr 0x55b64a39b5f8
+    `-ImplicitCastExpr 0x55b64a101470 <col:25> 'const MEM *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a101448 <col:25> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+(unsigned long)[B11.23] (CStyleCastExpr, PointerToIntegral, unsigned long)
+  25: CallExpr 0x55b64a101530 <mem_dbg.c:698:2, line:699:32> 'int'
+|-ImplicitCastExpr 0x55b64a101518 <line:698:2> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a101138 <col:2> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-ImplicitCastExpr 0x55b64a101580 <col:15> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a101160 <col:15> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|-ParenExpr 0x55b64a101328 <line:673:20, col:54> 'unsigned long'
+| `-BinaryOperator 0x55b64a101300 <col:21, col:53> 'unsigned long' '-'
+|   |-UnaryExprOrTypeTraitExpr 0x55b64a1011b0 <col:21, col:28> 'unsigned long' sizeof
+|   | `-DeclRefExpr 0x55b64a101188 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|   `-CStyleCastExpr 0x55b64a1012d8 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+|     `-ParenExpr 0x55b64a1012b8 <col:42, col:53> 'long'
+|       `-BinaryOperator 0x55b64a101250 <col:43, col:50> 'long' '-'
+|         |-ImplicitCastExpr 0x55b64a101220 <col:43> 'char *' <LValueToRValue>
+|         | `-DeclRefExpr 0x55b64a1011d0 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|         `-ImplicitCastExpr 0x55b64a101238 <col:50> 'char *' <ArrayToPointerDecay>
+|           `-DeclRefExpr 0x55b64a1011f8 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|-ImplicitCastExpr 0x55b64a1015b0 <line:698:33> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a101598 <col:33> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b64a101388 <col:33> 'char [26]' lvalue "number=%d, address=%08lX\n"
+|-ImplicitCastExpr 0x55b64a1015c8 <line:699:3, col:6> 'int' <LValueToRValue>
+| `-MemberExpr 0x55b64a101410 <col:3, col:6> 'const int' lvalue ->num 0x55b64a39b658
+|   `-ImplicitCastExpr 0x55b64a1013f8 <col:3> 'const MEM *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a1013d0 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+`-CStyleCastExpr 0x55b64a1014f0 <col:10, col:28> 'unsigned long' <PointerToIntegral>
+  `-ImplicitCastExpr 0x55b64a1014d8 <col:25, col:28> 'void *' <LValueToRValue>
+    `-MemberExpr 0x55b64a101488 <col:25, col:28> 'void *const' lvalue ->addr 0x55b64a39b5f8
+      `-ImplicitCastExpr 0x55b64a101470 <col:25> 'const MEM *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a101448 <col:25> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.2]([B11.4], ([B11.12]), [B11.15], [B11.19], [B11.24])
+  26: DeclRefExpr 0x55b64a1015e0 <mem_dbg.c:700:2> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  27: DeclRefExpr 0x55b64a101608 <mem_dbg.c:700:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  28: ImplicitCastExpr 0x55b64a101670 <mem_dbg.c:700:10> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a101608 <col:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B11.27] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  29: DeclRefExpr 0x55b64a101630 <mem_dbg.c:700:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  30: ImplicitCastExpr 0x55b64a1016b8 <mem_dbg.c:700:17> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101630 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B11.29] (ImplicitCastExpr, LValueToRValue, char *)
+  31: ImplicitCastExpr 0x55b64a1016d0 <mem_dbg.c:700:17> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a1016b8 <col:17> 'char *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101630 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B11.30] (ImplicitCastExpr, BitCast, const char *)
+  32: CallExpr 0x55b64a101688 <mem_dbg.c:700:10, col:21> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a101670 <col:10> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a101608 <col:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a1016d0 <col:17> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a1016b8 <col:17> 'char *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a101630 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B11.28]([B11.31])
+  33: CompoundAssignOperator 0x55b64a1016e8 <mem_dbg.c:700:2, col:21> 'char *' '+=' ComputeLHSTy='char *' ComputeResultTy='char *'
+|-DeclRefExpr 0x55b64a1015e0 <col:2> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-CallExpr 0x55b64a101688 <col:10, col:21> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a101670 <col:10> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a101608 <col:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a1016d0 <col:17> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a1016b8 <col:17> 'char *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a101630 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B11.26] += [B11.32]
+  34: DeclRefExpr 0x55b64a101720 <mem_dbg.c:702:2> 'int (BIO *, const char *)' Function 0x55b64a354198 'BIO_puts' 'int (BIO *, const char *)'
+BIO_puts
+  35: ImplicitCastExpr 0x55b64a101818 <mem_dbg.c:702:2> 'int (*)(BIO *, const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a101720 <col:2> 'int (BIO *, const char *)' Function 0x55b64a354198 'BIO_puts' 'int (BIO *, const char *)'
+[B11.34] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIO *, const char *))
+  36: DeclRefExpr 0x55b64a101748 <mem_dbg.c:702:11> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+l
+  37: ImplicitCastExpr 0x55b64a101770 <mem_dbg.c:702:11> 'MEM_LEAK *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101748 <col:11> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.36] (ImplicitCastExpr, LValueToRValue, MEM_LEAK *)
+  38: MemberExpr 0x55b64a101788 <mem_dbg.c:702:11, col:14> 'BIO *' lvalue ->bio 0x55b64a0fda30
+`-ImplicitCastExpr 0x55b64a101770 <col:11> 'MEM_LEAK *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101748 <col:11> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.37]->bio
+  39: ImplicitCastExpr 0x55b64a101868 <mem_dbg.c:702:11, col:14> 'BIO *' <LValueToRValue>
+`-MemberExpr 0x55b64a101788 <col:11, col:14> 'BIO *' lvalue ->bio 0x55b64a0fda30
+  `-ImplicitCastExpr 0x55b64a101770 <col:11> 'MEM_LEAK *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a101748 <col:11> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.38] (ImplicitCastExpr, LValueToRValue, BIO *)
+  40: DeclRefExpr 0x55b64a1017c0 <mem_dbg.c:702:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+  41: ImplicitCastExpr 0x55b64a101880 <mem_dbg.c:702:18> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a1017c0 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B11.40] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  42: ImplicitCastExpr 0x55b64a101898 <mem_dbg.c:702:18> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a101880 <col:18> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a1017c0 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B11.41] (ImplicitCastExpr, BitCast, const char *)
+  43: CallExpr 0x55b64a101830 <mem_dbg.c:702:2, col:21> 'int'
+|-ImplicitCastExpr 0x55b64a101818 <col:2> 'int (*)(BIO *, const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a101720 <col:2> 'int (BIO *, const char *)' Function 0x55b64a354198 'BIO_puts' 'int (BIO *, const char *)'
+|-ImplicitCastExpr 0x55b64a101868 <col:11, col:14> 'BIO *' <LValueToRValue>
+| `-MemberExpr 0x55b64a101788 <col:11, col:14> 'BIO *' lvalue ->bio 0x55b64a0fda30
+|   `-ImplicitCastExpr 0x55b64a101770 <col:11> 'MEM_LEAK *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a101748 <col:11> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+`-ImplicitCastExpr 0x55b64a101898 <col:18> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a101880 <col:18> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x55b64a1017c0 <col:18> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B11.35]([B11.39], [B11.42])
+  44: DeclRefExpr 0x55b64a1018b0 <mem_dbg.c:704:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+l
+  45: ImplicitCastExpr 0x55b64a1018d8 <mem_dbg.c:704:2> 'MEM_LEAK *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1018b0 <col:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.44] (ImplicitCastExpr, LValueToRValue, MEM_LEAK *)
+  46: MemberExpr 0x55b64a1018f0 <mem_dbg.c:704:2, col:5> 'int' lvalue ->chunks 0x55b64a0fda90
+`-ImplicitCastExpr 0x55b64a1018d8 <col:2> 'MEM_LEAK *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1018b0 <col:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.45]->chunks
+  47: UnaryOperator 0x55b64a101928 <mem_dbg.c:704:2, col:11> 'int' postfix '++'
+`-MemberExpr 0x55b64a1018f0 <col:2, col:5> 'int' lvalue ->chunks 0x55b64a0fda90
+  `-ImplicitCastExpr 0x55b64a1018d8 <col:2> 'MEM_LEAK *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a1018b0 <col:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.46]++
+  48: DeclRefExpr 0x55b64a101948 <mem_dbg.c:705:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+l
+  49: ImplicitCastExpr 0x55b64a101970 <mem_dbg.c:705:2> 'MEM_LEAK *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101948 <col:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.48] (ImplicitCastExpr, LValueToRValue, MEM_LEAK *)
+  50: MemberExpr 0x55b64a101988 <mem_dbg.c:705:2, col:5> 'long' lvalue ->bytes 0x55b64a0fdaf0
+`-ImplicitCastExpr 0x55b64a101970 <col:2> 'MEM_LEAK *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101948 <col:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B11.49]->bytes
+  51: DeclRefExpr 0x55b64a1019c0 <mem_dbg.c:705:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  52: ImplicitCastExpr 0x55b64a1019e8 <mem_dbg.c:705:12> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a1019c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.51] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  53: MemberExpr 0x55b64a101a00 <mem_dbg.c:705:12, col:15> 'const int' lvalue ->num 0x55b64a39b658
+`-ImplicitCastExpr 0x55b64a1019e8 <col:12> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a1019c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.52]->num
+  54: ImplicitCastExpr 0x55b64a101a38 <mem_dbg.c:705:12, col:15> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a101a00 <col:12, col:15> 'const int' lvalue ->num 0x55b64a39b658
+  `-ImplicitCastExpr 0x55b64a1019e8 <col:12> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a1019c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.53] (ImplicitCastExpr, LValueToRValue, int)
+  55: ImplicitCastExpr 0x55b64a101a50 <mem_dbg.c:705:12, col:15> 'long' <IntegralCast>
+`-ImplicitCastExpr 0x55b64a101a38 <col:12, col:15> 'int' <LValueToRValue>
+  `-MemberExpr 0x55b64a101a00 <col:12, col:15> 'const int' lvalue ->num 0x55b64a39b658
+    `-ImplicitCastExpr 0x55b64a1019e8 <col:12> 'const MEM *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a1019c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.54] (ImplicitCastExpr, IntegralCast, long)
+  56: CompoundAssignOperator 0x55b64a101a68 <mem_dbg.c:705:2, col:15> 'long' '+=' ComputeLHSTy='long' ComputeResultTy='long'
+|-MemberExpr 0x55b64a101988 <col:2, col:5> 'long' lvalue ->bytes 0x55b64a0fdaf0
+| `-ImplicitCastExpr 0x55b64a101970 <col:2> 'MEM_LEAK *' <LValueToRValue>
+|   `-DeclRefExpr 0x55b64a101948 <col:2> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+`-ImplicitCastExpr 0x55b64a101a50 <col:12, col:15> 'long' <IntegralCast>
+  `-ImplicitCastExpr 0x55b64a101a38 <col:12, col:15> 'int' <LValueToRValue>
+    `-MemberExpr 0x55b64a101a00 <col:12, col:15> 'const int' lvalue ->num 0x55b64a39b658
+      `-ImplicitCastExpr 0x55b64a1019e8 <col:12> 'const MEM *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a1019c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.50] += [B11.55]
+  57: DeclRefExpr 0x55b64a101ac8 <mem_dbg.c:707:7> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  58: ImplicitCastExpr 0x55b64a101af0 <mem_dbg.c:707:7> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101ac8 <col:7> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.57] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  59: MemberExpr 0x55b64a101b08 <mem_dbg.c:707:7, col:10> 'APP_INFO *const' lvalue ->app_info 0x55b64a39b880
+`-ImplicitCastExpr 0x55b64a101af0 <col:7> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101ac8 <col:7> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.58]->app_info
+  60: ImplicitCastExpr 0x55b64a101b40 <mem_dbg.c:707:7, col:10> 'APP_INFO *' <LValueToRValue>
+`-MemberExpr 0x55b64a101b08 <col:7, col:10> 'APP_INFO *const' lvalue ->app_info 0x55b64a39b880
+  `-ImplicitCastExpr 0x55b64a101af0 <col:7> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a101ac8 <col:7> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.59] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  61: DeclRefExpr 0x55b64a101aa0 <mem_dbg.c:707:2> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  62: BinaryOperator 0x55b64a101b58 <mem_dbg.c:707:2, col:10> 'APP_INFO *' '='
+|-DeclRefExpr 0x55b64a101aa0 <col:2> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+`-ImplicitCastExpr 0x55b64a101b40 <col:7, col:10> 'APP_INFO *' <LValueToRValue>
+  `-MemberExpr 0x55b64a101b08 <col:7, col:10> 'APP_INFO *const' lvalue ->app_info 0x55b64a39b880
+    `-ImplicitCastExpr 0x55b64a101af0 <col:7> 'const MEM *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a101ac8 <col:7> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B11.61] = [B11.60]
+  63: IntegerLiteral 0x55b64a101ba8 <mem_dbg.c:708:10> 'int' 0
+0
+  64: DeclRefExpr 0x55b64a101b80 <mem_dbg.c:708:2> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+ami_cnt
+  65: BinaryOperator 0x55b64a101bc8 <mem_dbg.c:708:2, col:10> 'int' '='
+|-DeclRefExpr 0x55b64a101b80 <col:2> 'int' lvalue Var 0x55b64a0fe120 'ami_cnt' 'int'
+`-IntegerLiteral 0x55b64a101ba8 <col:10> 'int' 0
+[B11.64] = [B11.63]
+  66: DeclRefExpr 0x55b64a101bf0 <mem_dbg.c:709:7> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+amip
+  67: ImplicitCastExpr 0x55b64a101c18 <mem_dbg.c:709:7> 'APP_INFO *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a101bf0 <col:7> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+[B11.66] (ImplicitCastExpr, LValueToRValue, APP_INFO *)
+  68: UnaryOperator 0x55b64a101c30 <mem_dbg.c:709:6, col:7> 'int' prefix '!'
+`-ImplicitCastExpr 0x55b64a101c18 <col:7> 'APP_INFO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a101bf0 <col:7> 'APP_INFO *' lvalue Var 0x55b64a0fe090 'amip' 'APP_INFO *'
+![B11.67]
+   T: if [B11.68]
+   Preds (2): B12 B13
+   Succs (2): B10 B9
+
+ [B12]
+   1: DeclRefExpr 0x55b64a100b70 <mem_dbg.c:693:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+   2: ImplicitCastExpr 0x55b64a100ef8 <mem_dbg.c:693:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a100b70 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B12.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+   3: DeclRefExpr 0x55b64a100b98 <mem_dbg.c:693:16> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+   4: ImplicitCastExpr 0x55b64a100f58 <mem_dbg.c:693:16> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a100b98 <col:16> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B12.3] (ImplicitCastExpr, LValueToRValue, char *)
+   5: UnaryExprOrTypeTraitExpr 0x55b64a100be8 <mem_dbg.c:673:21, col:28> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a100bc0 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+   6: DeclRefExpr 0x55b64a100c08 <mem_dbg.c:673:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+   7: ImplicitCastExpr 0x55b64a100c58 <mem_dbg.c:673:43> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a100c08 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B12.6] (ImplicitCastExpr, LValueToRValue, char *)
+   8: DeclRefExpr 0x55b64a100c30 <mem_dbg.c:673:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   9: ImplicitCastExpr 0x55b64a100c70 <mem_dbg.c:673:50> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a100c30 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B12.8] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  10: BinaryOperator 0x55b64a100c88 <mem_dbg.c:673:43, col:50> 'long' '-'
+|-ImplicitCastExpr 0x55b64a100c58 <col:43> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a100c08 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-ImplicitCastExpr 0x55b64a100c70 <col:50> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a100c30 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B12.7] - [B12.9]
+  11: CStyleCastExpr 0x55b64a100d10 <mem_dbg.c:673:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+`-ParenExpr 0x55b64a100cf0 <col:42, col:53> 'long'
+  `-BinaryOperator 0x55b64a100c88 <col:43, col:50> 'long' '-'
+    |-ImplicitCastExpr 0x55b64a100c58 <col:43> 'char *' <LValueToRValue>
+    | `-DeclRefExpr 0x55b64a100c08 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+    `-ImplicitCastExpr 0x55b64a100c70 <col:50> 'char *' <ArrayToPointerDecay>
+      `-DeclRefExpr 0x55b64a100c30 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+(size_t)([B12.10]) (CStyleCastExpr, IntegralCast, size_t)
+  12: BinaryOperator 0x55b64a100d38 <mem_dbg.c:673:21, col:53> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a100be8 <col:21, col:28> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a100bc0 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-CStyleCastExpr 0x55b64a100d10 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+  `-ParenExpr 0x55b64a100cf0 <col:42, col:53> 'long'
+    `-BinaryOperator 0x55b64a100c88 <col:43, col:50> 'long' '-'
+      |-ImplicitCastExpr 0x55b64a100c58 <col:43> 'char *' <LValueToRValue>
+      | `-DeclRefExpr 0x55b64a100c08 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+      `-ImplicitCastExpr 0x55b64a100c70 <col:50> 'char *' <ArrayToPointerDecay>
+        `-DeclRefExpr 0x55b64a100c30 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B12.5] - [B12.11]
+  13: StringLiteral 0x55b64a100db8 <mem_dbg.c:693:34> 'char [13]' lvalue "thread=%lu, "
+"thread=%lu, "
+  14: ImplicitCastExpr 0x55b64a100f70 <mem_dbg.c:693:34> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b64a100db8 <col:34> 'char [13]' lvalue "thread=%lu, "
+[B12.13] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  15: ImplicitCastExpr 0x55b64a100f88 <mem_dbg.c:693:34> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a100f70 <col:34> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b64a100db8 <col:34> 'char [13]' lvalue "thread=%lu, "
+[B12.14] (ImplicitCastExpr, BitCast, const char *)
+  16: DeclRefExpr 0x55b64a100df0 <mem_dbg.c:694:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+CRYPTO_THREADID_hash
+  17: ImplicitCastExpr 0x55b64a100eb0 <mem_dbg.c:694:4> 'unsigned long (*)(const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a100df0 <col:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+[B12.16] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const CRYPTO_THREADID *))
+  18: DeclRefExpr 0x55b64a100e18 <mem_dbg.c:694:26> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  19: ImplicitCastExpr 0x55b64a100e40 <mem_dbg.c:694:26> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a100e18 <col:26> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B12.18] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  20: MemberExpr 0x55b64a100e58 <mem_dbg.c:694:26, col:29> 'const CRYPTO_THREADID':'const struct crypto_threadid_st' lvalue ->threadid 0x55b64a39b770
+`-ImplicitCastExpr 0x55b64a100e40 <col:26> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a100e18 <col:26> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B12.19]->threadid
+  21: UnaryOperator 0x55b64a100e90 <mem_dbg.c:694:25, col:29> 'const CRYPTO_THREADID *' prefix '&'
+`-MemberExpr 0x55b64a100e58 <col:26, col:29> 'const CRYPTO_THREADID':'const struct crypto_threadid_st' lvalue ->threadid 0x55b64a39b770
+  `-ImplicitCastExpr 0x55b64a100e40 <col:26> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a100e18 <col:26> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+&[B12.20]
+  22: CallExpr 0x55b64a100ec8 <mem_dbg.c:694:4, col:37> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a100eb0 <col:4> 'unsigned long (*)(const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a100df0 <col:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+`-UnaryOperator 0x55b64a100e90 <col:25, col:29> 'const CRYPTO_THREADID *' prefix '&'
+  `-MemberExpr 0x55b64a100e58 <col:26, col:29> 'const CRYPTO_THREADID':'const struct crypto_threadid_st' lvalue ->threadid 0x55b64a39b770
+    `-ImplicitCastExpr 0x55b64a100e40 <col:26> 'const MEM *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a100e18 <col:26> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B12.17]([B12.21])
+  23: CallExpr 0x55b64a100f10 <mem_dbg.c:693:3, line:694:38> 'int'
+|-ImplicitCastExpr 0x55b64a100ef8 <line:693:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a100b70 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-ImplicitCastExpr 0x55b64a100f58 <col:16> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a100b98 <col:16> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|-ParenExpr 0x55b64a100d60 <line:673:20, col:54> 'unsigned long'
+| `-BinaryOperator 0x55b64a100d38 <col:21, col:53> 'unsigned long' '-'
+|   |-UnaryExprOrTypeTraitExpr 0x55b64a100be8 <col:21, col:28> 'unsigned long' sizeof
+|   | `-DeclRefExpr 0x55b64a100bc0 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|   `-CStyleCastExpr 0x55b64a100d10 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+|     `-ParenExpr 0x55b64a100cf0 <col:42, col:53> 'long'
+|       `-BinaryOperator 0x55b64a100c88 <col:43, col:50> 'long' '-'
+|         |-ImplicitCastExpr 0x55b64a100c58 <col:43> 'char *' <LValueToRValue>
+|         | `-DeclRefExpr 0x55b64a100c08 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|         `-ImplicitCastExpr 0x55b64a100c70 <col:50> 'char *' <ArrayToPointerDecay>
+|           `-DeclRefExpr 0x55b64a100c30 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|-ImplicitCastExpr 0x55b64a100f88 <line:693:34> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a100f70 <col:34> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b64a100db8 <col:34> 'char [13]' lvalue "thread=%lu, "
+`-CallExpr 0x55b64a100ec8 <line:694:4, col:37> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a100eb0 <col:4> 'unsigned long (*)(const CRYPTO_THREADID *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a100df0 <col:4> 'unsigned long (const CRYPTO_THREADID *)' Function 0x55b64a313858 'CRYPTO_THREADID_hash' 'unsigned long (const CRYPTO_THREADID *)'
+  `-UnaryOperator 0x55b64a100e90 <col:25, col:29> 'const CRYPTO_THREADID *' prefix '&'
+    `-MemberExpr 0x55b64a100e58 <col:26, col:29> 'const CRYPTO_THREADID':'const struct crypto_threadid_st' lvalue ->threadid 0x55b64a39b770
+      `-ImplicitCastExpr 0x55b64a100e40 <col:26> 'const MEM *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a100e18 <col:26> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B12.2]([B12.4], ([B12.12]), [B12.15], [B12.22])
+  24: DeclRefExpr 0x55b64a100fa0 <mem_dbg.c:695:3> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  25: DeclRefExpr 0x55b64a100fc8 <mem_dbg.c:695:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  26: ImplicitCastExpr 0x55b64a101030 <mem_dbg.c:695:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a100fc8 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B12.25] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  27: DeclRefExpr 0x55b64a100ff0 <mem_dbg.c:695:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  28: ImplicitCastExpr 0x55b64a101078 <mem_dbg.c:695:18> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a100ff0 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B12.27] (ImplicitCastExpr, LValueToRValue, char *)
+  29: ImplicitCastExpr 0x55b64a101090 <mem_dbg.c:695:18> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a101078 <col:18> 'char *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a100ff0 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B12.28] (ImplicitCastExpr, BitCast, const char *)
+  30: CallExpr 0x55b64a101048 <mem_dbg.c:695:11, col:22> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a101030 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a100fc8 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a101090 <col:18> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a101078 <col:18> 'char *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a100ff0 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B12.26]([B12.29])
+  31: CompoundAssignOperator 0x55b64a1010a8 <mem_dbg.c:695:3, col:22> 'char *' '+=' ComputeLHSTy='char *' ComputeResultTy='char *'
+|-DeclRefExpr 0x55b64a100fa0 <col:3> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-CallExpr 0x55b64a101048 <col:11, col:22> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a101030 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a100fc8 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a101090 <col:18> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a101078 <col:18> 'char *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a100ff0 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B12.24] += [B12.30]
+   Preds (1): B13
+   Succs (1): B11
+
+ [B13]
+   1: DeclRefExpr 0x55b64a0feeb8 <mem_dbg.c:687:2> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+   2: ImplicitCastExpr 0x55b64a0ff2b0 <mem_dbg.c:687:2> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a0feeb8 <col:2> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B13.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+   3: DeclRefExpr 0x55b64a0feee0 <mem_dbg.c:687:15> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+   4: ImplicitCastExpr 0x55b64a0ff320 <mem_dbg.c:687:15> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0feee0 <col:15> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B13.3] (ImplicitCastExpr, LValueToRValue, char *)
+   5: UnaryExprOrTypeTraitExpr 0x55b64a0fef30 <mem_dbg.c:673:21, col:28> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a0fef08 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+   6: DeclRefExpr 0x55b64a0fef50 <mem_dbg.c:673:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+   7: ImplicitCastExpr 0x55b64a0fefa0 <mem_dbg.c:673:43> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fef50 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B13.6] (ImplicitCastExpr, LValueToRValue, char *)
+   8: DeclRefExpr 0x55b64a0fef78 <mem_dbg.c:673:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   9: ImplicitCastExpr 0x55b64a0fefb8 <mem_dbg.c:673:50> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a0fef78 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B13.8] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  10: BinaryOperator 0x55b64a0fefd0 <mem_dbg.c:673:43, col:50> 'long' '-'
+|-ImplicitCastExpr 0x55b64a0fefa0 <col:43> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a0fef50 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-ImplicitCastExpr 0x55b64a0fefb8 <col:50> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a0fef78 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B13.7] - [B13.9]
+  11: CStyleCastExpr 0x55b64a0ff058 <mem_dbg.c:673:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+`-ParenExpr 0x55b64a0ff038 <col:42, col:53> 'long'
+  `-BinaryOperator 0x55b64a0fefd0 <col:43, col:50> 'long' '-'
+    |-ImplicitCastExpr 0x55b64a0fefa0 <col:43> 'char *' <LValueToRValue>
+    | `-DeclRefExpr 0x55b64a0fef50 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+    `-ImplicitCastExpr 0x55b64a0fefb8 <col:50> 'char *' <ArrayToPointerDecay>
+      `-DeclRefExpr 0x55b64a0fef78 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+(size_t)([B13.10]) (CStyleCastExpr, IntegralCast, size_t)
+  12: BinaryOperator 0x55b64a0ff080 <mem_dbg.c:673:21, col:53> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a0fef30 <col:21, col:28> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a0fef08 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-CStyleCastExpr 0x55b64a0ff058 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+  `-ParenExpr 0x55b64a0ff038 <col:42, col:53> 'long'
+    `-BinaryOperator 0x55b64a0fefd0 <col:43, col:50> 'long' '-'
+      |-ImplicitCastExpr 0x55b64a0fefa0 <col:43> 'char *' <LValueToRValue>
+      | `-DeclRefExpr 0x55b64a0fef50 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+      `-ImplicitCastExpr 0x55b64a0fefb8 <col:50> 'char *' <ArrayToPointerDecay>
+        `-DeclRefExpr 0x55b64a0fef78 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B13.5] - [B13.11]
+  13: StringLiteral 0x55b64a0ff108 <mem_dbg.c:687:33> 'char [24]' lvalue "%5lu file=%s, line=%d, "
+"%5lu file=%s, line=%d, "
+  14: ImplicitCastExpr 0x55b64a0ff338 <mem_dbg.c:687:33> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b64a0ff108 <col:33> 'char [24]' lvalue "%5lu file=%s, line=%d, "
+[B13.13] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  15: ImplicitCastExpr 0x55b64a0ff350 <mem_dbg.c:687:33> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a0ff338 <col:33> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b64a0ff108 <col:33> 'char [24]' lvalue "%5lu file=%s, line=%d, "
+[B13.14] (ImplicitCastExpr, BitCast, const char *)
+  16: DeclRefExpr 0x55b64a0ff148 <mem_dbg.c:688:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  17: ImplicitCastExpr 0x55b64a0ff170 <mem_dbg.c:688:3> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0ff148 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.16] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  18: MemberExpr 0x55b64a0ff188 <mem_dbg.c:688:3, col:6> 'const unsigned long' lvalue ->order 0x55b64a39b7d0
+`-ImplicitCastExpr 0x55b64a0ff170 <col:3> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0ff148 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.17]->order
+  19: ImplicitCastExpr 0x55b64a0ff368 <mem_dbg.c:688:3, col:6> 'unsigned long' <LValueToRValue>
+`-MemberExpr 0x55b64a0ff188 <col:3, col:6> 'const unsigned long' lvalue ->order 0x55b64a39b7d0
+  `-ImplicitCastExpr 0x55b64a0ff170 <col:3> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0ff148 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.18] (ImplicitCastExpr, LValueToRValue, unsigned long)
+  20: DeclRefExpr 0x55b64a0ff1c0 <mem_dbg.c:688:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  21: ImplicitCastExpr 0x55b64a0ff1e8 <mem_dbg.c:688:12> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0ff1c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.20] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  22: MemberExpr 0x55b64a0ff200 <mem_dbg.c:688:12, col:15> 'const char *const' lvalue ->file 0x55b64a39b6b8
+`-ImplicitCastExpr 0x55b64a0ff1e8 <col:12> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0ff1c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.21]->file
+  23: ImplicitCastExpr 0x55b64a0ff380 <mem_dbg.c:688:12, col:15> 'const char *' <LValueToRValue>
+`-MemberExpr 0x55b64a0ff200 <col:12, col:15> 'const char *const' lvalue ->file 0x55b64a39b6b8
+  `-ImplicitCastExpr 0x55b64a0ff1e8 <col:12> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0ff1c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.22] (ImplicitCastExpr, LValueToRValue, const char *)
+  24: DeclRefExpr 0x55b64a0ff238 <mem_dbg.c:688:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  25: ImplicitCastExpr 0x55b64a0ff260 <mem_dbg.c:688:20> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0ff238 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.24] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  26: MemberExpr 0x55b64a0ff278 <mem_dbg.c:688:20, col:23> 'const int' lvalue ->line 0x55b64a39b718
+`-ImplicitCastExpr 0x55b64a0ff260 <col:20> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0ff238 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.25]->line
+  27: ImplicitCastExpr 0x55b64a0ff398 <mem_dbg.c:688:20, col:23> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a0ff278 <col:20, col:23> 'const int' lvalue ->line 0x55b64a39b718
+  `-ImplicitCastExpr 0x55b64a0ff260 <col:20> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0ff238 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.26] (ImplicitCastExpr, LValueToRValue, int)
+  28: CallExpr 0x55b64a0ff2c8 <mem_dbg.c:687:2, line:688:27> 'int'
+|-ImplicitCastExpr 0x55b64a0ff2b0 <line:687:2> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a0feeb8 <col:2> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-ImplicitCastExpr 0x55b64a0ff320 <col:15> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a0feee0 <col:15> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|-ParenExpr 0x55b64a0ff0a8 <line:673:20, col:54> 'unsigned long'
+| `-BinaryOperator 0x55b64a0ff080 <col:21, col:53> 'unsigned long' '-'
+|   |-UnaryExprOrTypeTraitExpr 0x55b64a0fef30 <col:21, col:28> 'unsigned long' sizeof
+|   | `-DeclRefExpr 0x55b64a0fef08 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|   `-CStyleCastExpr 0x55b64a0ff058 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+|     `-ParenExpr 0x55b64a0ff038 <col:42, col:53> 'long'
+|       `-BinaryOperator 0x55b64a0fefd0 <col:43, col:50> 'long' '-'
+|         |-ImplicitCastExpr 0x55b64a0fefa0 <col:43> 'char *' <LValueToRValue>
+|         | `-DeclRefExpr 0x55b64a0fef50 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|         `-ImplicitCastExpr 0x55b64a0fefb8 <col:50> 'char *' <ArrayToPointerDecay>
+|           `-DeclRefExpr 0x55b64a0fef78 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|-ImplicitCastExpr 0x55b64a0ff350 <line:687:33> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a0ff338 <col:33> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b64a0ff108 <col:33> 'char [24]' lvalue "%5lu file=%s, line=%d, "
+|-ImplicitCastExpr 0x55b64a0ff368 <line:688:3, col:6> 'unsigned long' <LValueToRValue>
+| `-MemberExpr 0x55b64a0ff188 <col:3, col:6> 'const unsigned long' lvalue ->order 0x55b64a39b7d0
+|   `-ImplicitCastExpr 0x55b64a0ff170 <col:3> 'const MEM *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a0ff148 <col:3> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+|-ImplicitCastExpr 0x55b64a0ff380 <col:12, col:15> 'const char *' <LValueToRValue>
+| `-MemberExpr 0x55b64a0ff200 <col:12, col:15> 'const char *const' lvalue ->file 0x55b64a39b6b8
+|   `-ImplicitCastExpr 0x55b64a0ff1e8 <col:12> 'const MEM *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a0ff1c0 <col:12> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+`-ImplicitCastExpr 0x55b64a0ff398 <col:20, col:23> 'int' <LValueToRValue>
+  `-MemberExpr 0x55b64a0ff278 <col:20, col:23> 'const int' lvalue ->line 0x55b64a39b718
+    `-ImplicitCastExpr 0x55b64a0ff260 <col:20> 'const MEM *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a0ff238 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B13.2]([B13.4], ([B13.12]), [B13.15], [B13.19], [B13.23], [B13.27])
+  29: DeclRefExpr 0x55b64a0ff3b0 <mem_dbg.c:689:2> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  30: DeclRefExpr 0x55b64a0ff3d8 <mem_dbg.c:689:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  31: ImplicitCastExpr 0x55b64a0ff440 <mem_dbg.c:689:10> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a0ff3d8 <col:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B13.30] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  32: DeclRefExpr 0x55b64a0ff400 <mem_dbg.c:689:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  33: ImplicitCastExpr 0x55b64a0ff488 <mem_dbg.c:689:17> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0ff400 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B13.32] (ImplicitCastExpr, LValueToRValue, char *)
+  34: ImplicitCastExpr 0x55b64a0ff4a0 <mem_dbg.c:689:17> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a0ff488 <col:17> 'char *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0ff400 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B13.33] (ImplicitCastExpr, BitCast, const char *)
+  35: CallExpr 0x55b64a0ff458 <mem_dbg.c:689:10, col:21> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a0ff440 <col:10> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a0ff3d8 <col:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a0ff4a0 <col:17> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a0ff488 <col:17> 'char *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0ff400 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B13.31]([B13.34])
+  36: CompoundAssignOperator 0x55b64a0ff4b8 <mem_dbg.c:689:2, col:21> 'char *' '+=' ComputeLHSTy='char *' ComputeResultTy='char *'
+|-DeclRefExpr 0x55b64a0ff3b0 <col:2> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-CallExpr 0x55b64a0ff458 <col:10, col:21> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a0ff440 <col:10> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a0ff3d8 <col:10> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a0ff4a0 <col:17> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a0ff488 <col:17> 'char *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a0ff400 <col:17> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B13.29] += [B13.35]
+  37: DeclRefExpr 0x55b64a0ff4f0 <mem_dbg.c:691:6> 'long' lvalue Var 0x55b64a39b9a8 'options' 'long'
+options
+  38: ImplicitCastExpr 0x55b64a0ff538 <mem_dbg.c:691:6> 'long' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0ff4f0 <col:6> 'long' lvalue Var 0x55b64a39b9a8 'options' 'long'
+[B13.37] (ImplicitCastExpr, LValueToRValue, long)
+  39: IntegerLiteral 0x55b64a0ff518 <../include/openssl/crypto.h:277:32> 'int' 2
+2
+  40: ImplicitCastExpr 0x55b64a0ff550 <../include/openssl/crypto.h:277:32> 'long' <IntegralCast>
+`-IntegerLiteral 0x55b64a0ff518 <col:32> 'int' 2
+[B13.39] (ImplicitCastExpr, IntegralCast, long)
+  41: BinaryOperator 0x55b64a0ff568 <mem_dbg.c:691:6, ../include/openssl/crypto.h:277:32> 'long' '&'
+|-ImplicitCastExpr 0x55b64a0ff538 <mem_dbg.c:691:6> 'long' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a0ff4f0 <col:6> 'long' lvalue Var 0x55b64a39b9a8 'options' 'long'
+`-ImplicitCastExpr 0x55b64a0ff550 <../include/openssl/crypto.h:277:32> 'long' <IntegralCast>
+  `-IntegerLiteral 0x55b64a0ff518 <col:32> 'int' 2
+[B13.38] & [B13.40]
+   T: if [B13.41]
+   Preds (2): B14 B15
+   Succs (2): B12 B11
+
+ [B14]
+   1: DeclRefExpr 0x55b64a0fe610 <mem_dbg.c:680:9> 'struct tm *(const time_t *)' Function 0x55b64a11a628 'localtime' 'struct tm *(const time_t *)'
+localtime
+   2: ImplicitCastExpr 0x55b64a0fe728 <mem_dbg.c:680:9> 'struct tm *(*)(const time_t *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a0fe610 <col:9> 'struct tm *(const time_t *)' Function 0x55b64a11a628 'localtime' 'struct tm *(const time_t *)'
+[B14.1] (ImplicitCastExpr, FunctionToPointerDecay, struct tm *(*)(const time_t *))
+   3: DeclRefExpr 0x55b64a0fe638 <mem_dbg.c:680:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+   4: ImplicitCastExpr 0x55b64a0fe660 <mem_dbg.c:680:20> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fe638 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B14.3] (ImplicitCastExpr, LValueToRValue, const MEM *)
+   5: MemberExpr 0x55b64a0fe678 <mem_dbg.c:680:20, col:23> 'const time_t':'const long' lvalue ->time 0x55b64a39b828
+`-ImplicitCastExpr 0x55b64a0fe660 <col:20> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0fe638 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B14.4]->time
+   6: UnaryOperator 0x55b64a0fe6b0 <mem_dbg.c:680:19, col:23> 'const time_t *' prefix '&'
+`-MemberExpr 0x55b64a0fe678 <col:20, col:23> 'const time_t':'const long' lvalue ->time 0x55b64a39b828
+  `-ImplicitCastExpr 0x55b64a0fe660 <col:20> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0fe638 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+&[B14.5]
+   7: CallExpr 0x55b64a0fe740 <mem_dbg.c:680:9, col:27> 'struct tm *'
+|-ImplicitCastExpr 0x55b64a0fe728 <col:9> 'struct tm *(*)(const time_t *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a0fe610 <col:9> 'struct tm *(const time_t *)' Function 0x55b64a11a628 'localtime' 'struct tm *(const time_t *)'
+`-UnaryOperator 0x55b64a0fe6b0 <col:19, col:23> 'const time_t *' prefix '&'
+  `-MemberExpr 0x55b64a0fe678 <col:20, col:23> 'const time_t':'const long' lvalue ->time 0x55b64a39b828
+    `-ImplicitCastExpr 0x55b64a0fe660 <col:20> 'const MEM *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a0fe638 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B14.2]([B14.6])
+   8: DeclRefExpr 0x55b64a0fe5e8 <mem_dbg.c:680:3> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+lcl
+   9: BinaryOperator 0x55b64a0fe770 <mem_dbg.c:680:3, col:27> 'struct tm *' '='
+|-DeclRefExpr 0x55b64a0fe5e8 <col:3> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+`-CallExpr 0x55b64a0fe740 <col:9, col:27> 'struct tm *'
+  |-ImplicitCastExpr 0x55b64a0fe728 <col:9> 'struct tm *(*)(const time_t *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a0fe610 <col:9> 'struct tm *(const time_t *)' Function 0x55b64a11a628 'localtime' 'struct tm *(const time_t *)'
+  `-UnaryOperator 0x55b64a0fe6b0 <col:19, col:23> 'const time_t *' prefix '&'
+    `-MemberExpr 0x55b64a0fe678 <col:20, col:23> 'const time_t':'const long' lvalue ->time 0x55b64a39b828
+      `-ImplicitCastExpr 0x55b64a0fe660 <col:20> 'const MEM *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a0fe638 <col:20> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B14.8] = [B14.7]
+  10: DeclRefExpr 0x55b64a0fe798 <mem_dbg.c:682:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+  11: ImplicitCastExpr 0x55b64a0febe8 <mem_dbg.c:682:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a0fe798 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B14.10] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+  12: DeclRefExpr 0x55b64a0fe7c0 <mem_dbg.c:682:16> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  13: ImplicitCastExpr 0x55b64a0fec58 <mem_dbg.c:682:16> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fe7c0 <col:16> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B14.12] (ImplicitCastExpr, LValueToRValue, char *)
+  14: UnaryExprOrTypeTraitExpr 0x55b64a0fe810 <mem_dbg.c:673:21, col:28> 'unsigned long' sizeof
+`-DeclRefExpr 0x55b64a0fe7e8 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+sizeof buf
+  15: DeclRefExpr 0x55b64a0fe830 <mem_dbg.c:673:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  16: ImplicitCastExpr 0x55b64a0fe880 <mem_dbg.c:673:43> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fe830 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B14.15] (ImplicitCastExpr, LValueToRValue, char *)
+  17: DeclRefExpr 0x55b64a0fe858 <mem_dbg.c:673:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+  18: ImplicitCastExpr 0x55b64a0fe898 <mem_dbg.c:673:50> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a0fe858 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B14.17] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  19: BinaryOperator 0x55b64a0fe8b0 <mem_dbg.c:673:43, col:50> 'long' '-'
+|-ImplicitCastExpr 0x55b64a0fe880 <col:43> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a0fe830 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-ImplicitCastExpr 0x55b64a0fe898 <col:50> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55b64a0fe858 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B14.16] - [B14.18]
+  20: CStyleCastExpr 0x55b64a0fe938 <mem_dbg.c:673:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+`-ParenExpr 0x55b64a0fe918 <col:42, col:53> 'long'
+  `-BinaryOperator 0x55b64a0fe8b0 <col:43, col:50> 'long' '-'
+    |-ImplicitCastExpr 0x55b64a0fe880 <col:43> 'char *' <LValueToRValue>
+    | `-DeclRefExpr 0x55b64a0fe830 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+    `-ImplicitCastExpr 0x55b64a0fe898 <col:50> 'char *' <ArrayToPointerDecay>
+      `-DeclRefExpr 0x55b64a0fe858 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+(size_t)([B14.19]) (CStyleCastExpr, IntegralCast, size_t)
+  21: BinaryOperator 0x55b64a0fe960 <mem_dbg.c:673:21, col:53> 'unsigned long' '-'
+|-UnaryExprOrTypeTraitExpr 0x55b64a0fe810 <col:21, col:28> 'unsigned long' sizeof
+| `-DeclRefExpr 0x55b64a0fe7e8 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+`-CStyleCastExpr 0x55b64a0fe938 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+  `-ParenExpr 0x55b64a0fe918 <col:42, col:53> 'long'
+    `-BinaryOperator 0x55b64a0fe8b0 <col:43, col:50> 'long' '-'
+      |-ImplicitCastExpr 0x55b64a0fe880 <col:43> 'char *' <LValueToRValue>
+      | `-DeclRefExpr 0x55b64a0fe830 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+      `-ImplicitCastExpr 0x55b64a0fe898 <col:50> 'char *' <ArrayToPointerDecay>
+        `-DeclRefExpr 0x55b64a0fe858 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B14.14] - [B14.20]
+  22: StringLiteral 0x55b64a0fe9e8 <mem_dbg.c:682:34> 'char [18]' lvalue "[%02d:%02d:%02d] "
+"[%02d:%02d:%02d] "
+  23: ImplicitCastExpr 0x55b64a0fec70 <mem_dbg.c:682:34> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b64a0fe9e8 <col:34> 'char [18]' lvalue "[%02d:%02d:%02d] "
+[B14.22] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  24: ImplicitCastExpr 0x55b64a0fec88 <mem_dbg.c:682:34> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a0fec70 <col:34> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b64a0fe9e8 <col:34> 'char [18]' lvalue "[%02d:%02d:%02d] "
+[B14.23] (ImplicitCastExpr, BitCast, const char *)
+  25: DeclRefExpr 0x55b64a0fea28 <mem_dbg.c:683:4> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+lcl
+  26: ImplicitCastExpr 0x55b64a0fea50 <mem_dbg.c:683:4> 'struct tm *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fea28 <col:4> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.25] (ImplicitCastExpr, LValueToRValue, struct tm *)
+  27: MemberExpr 0x55b64a0fea68 <mem_dbg.c:683:4, col:9> 'int' lvalue ->tm_hour 0x55b64a10f5b8
+`-ImplicitCastExpr 0x55b64a0fea50 <col:4> 'struct tm *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0fea28 <col:4> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.26]->tm_hour
+  28: ImplicitCastExpr 0x55b64a0feca0 <mem_dbg.c:683:4, col:9> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a0fea68 <col:4, col:9> 'int' lvalue ->tm_hour 0x55b64a10f5b8
+  `-ImplicitCastExpr 0x55b64a0fea50 <col:4> 'struct tm *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0fea28 <col:4> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.27] (ImplicitCastExpr, LValueToRValue, int)
+  29: DeclRefExpr 0x55b64a0feaa0 <mem_dbg.c:683:17> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+lcl
+  30: ImplicitCastExpr 0x55b64a0feac8 <mem_dbg.c:683:17> 'struct tm *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0feaa0 <col:17> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.29] (ImplicitCastExpr, LValueToRValue, struct tm *)
+  31: MemberExpr 0x55b64a0feae0 <mem_dbg.c:683:17, col:22> 'int' lvalue ->tm_min 0x55b64a10f558
+`-ImplicitCastExpr 0x55b64a0feac8 <col:17> 'struct tm *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0feaa0 <col:17> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.30]->tm_min
+  32: ImplicitCastExpr 0x55b64a0fecb8 <mem_dbg.c:683:17, col:22> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a0feae0 <col:17, col:22> 'int' lvalue ->tm_min 0x55b64a10f558
+  `-ImplicitCastExpr 0x55b64a0feac8 <col:17> 'struct tm *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0feaa0 <col:17> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.31] (ImplicitCastExpr, LValueToRValue, int)
+  33: DeclRefExpr 0x55b64a0feb18 <mem_dbg.c:683:29> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+lcl
+  34: ImplicitCastExpr 0x55b64a0feb40 <mem_dbg.c:683:29> 'struct tm *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0feb18 <col:29> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.33] (ImplicitCastExpr, LValueToRValue, struct tm *)
+  35: MemberExpr 0x55b64a0feb58 <mem_dbg.c:683:29, col:34> 'int' lvalue ->tm_sec 0x55b64a10f4f8
+`-ImplicitCastExpr 0x55b64a0feb40 <col:29> 'struct tm *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0feb18 <col:29> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.34]->tm_sec
+  36: ImplicitCastExpr 0x55b64a0fecd0 <mem_dbg.c:683:29, col:34> 'int' <LValueToRValue>
+`-MemberExpr 0x55b64a0feb58 <col:29, col:34> 'int' lvalue ->tm_sec 0x55b64a10f4f8
+  `-ImplicitCastExpr 0x55b64a0feb40 <col:29> 'struct tm *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0feb18 <col:29> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.35] (ImplicitCastExpr, LValueToRValue, int)
+  37: CallExpr 0x55b64a0fec00 <mem_dbg.c:682:3, line:683:40> 'int'
+|-ImplicitCastExpr 0x55b64a0febe8 <line:682:3> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a0fe798 <col:3> 'int (char *, size_t, const char *, ...)' Function 0x55b64a35cfd8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-ImplicitCastExpr 0x55b64a0fec58 <col:16> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a0fe7c0 <col:16> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|-ParenExpr 0x55b64a0fe988 <line:673:20, col:54> 'unsigned long'
+| `-BinaryOperator 0x55b64a0fe960 <col:21, col:53> 'unsigned long' '-'
+|   |-UnaryExprOrTypeTraitExpr 0x55b64a0fe810 <col:21, col:28> 'unsigned long' sizeof
+|   | `-DeclRefExpr 0x55b64a0fe7e8 <col:28> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|   `-CStyleCastExpr 0x55b64a0fe938 <col:34, col:53> 'size_t':'unsigned long' <IntegralCast>
+|     `-ParenExpr 0x55b64a0fe918 <col:42, col:53> 'long'
+|       `-BinaryOperator 0x55b64a0fe8b0 <col:43, col:50> 'long' '-'
+|         |-ImplicitCastExpr 0x55b64a0fe880 <col:43> 'char *' <LValueToRValue>
+|         | `-DeclRefExpr 0x55b64a0fe830 <col:43> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+|         `-ImplicitCastExpr 0x55b64a0fe898 <col:50> 'char *' <ArrayToPointerDecay>
+|           `-DeclRefExpr 0x55b64a0fe858 <col:50> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+|-ImplicitCastExpr 0x55b64a0fec88 <line:682:34> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b64a0fec70 <col:34> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b64a0fe9e8 <col:34> 'char [18]' lvalue "[%02d:%02d:%02d] "
+|-ImplicitCastExpr 0x55b64a0feca0 <line:683:4, col:9> 'int' <LValueToRValue>
+| `-MemberExpr 0x55b64a0fea68 <col:4, col:9> 'int' lvalue ->tm_hour 0x55b64a10f5b8
+|   `-ImplicitCastExpr 0x55b64a0fea50 <col:4> 'struct tm *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a0fea28 <col:4> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+|-ImplicitCastExpr 0x55b64a0fecb8 <col:17, col:22> 'int' <LValueToRValue>
+| `-MemberExpr 0x55b64a0feae0 <col:17, col:22> 'int' lvalue ->tm_min 0x55b64a10f558
+|   `-ImplicitCastExpr 0x55b64a0feac8 <col:17> 'struct tm *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a0feaa0 <col:17> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+`-ImplicitCastExpr 0x55b64a0fecd0 <col:29, col:34> 'int' <LValueToRValue>
+  `-MemberExpr 0x55b64a0feb58 <col:29, col:34> 'int' lvalue ->tm_sec 0x55b64a10f4f8
+    `-ImplicitCastExpr 0x55b64a0feb40 <col:29> 'struct tm *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a0feb18 <col:29> 'struct tm *' lvalue Var 0x55b64a0fe1c0 'lcl' 'struct tm *'
+[B14.11]([B14.13], ([B14.21]), [B14.24], [B14.28], [B14.32], [B14.36])
+  38: DeclRefExpr 0x55b64a0fece8 <mem_dbg.c:684:3> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  39: DeclRefExpr 0x55b64a0fed10 <mem_dbg.c:684:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+strlen
+  40: ImplicitCastExpr 0x55b64a0feda8 <mem_dbg.c:684:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b64a0fed10 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+[B14.39] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  41: DeclRefExpr 0x55b64a0fed38 <mem_dbg.c:684:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+bufp
+  42: ImplicitCastExpr 0x55b64a0fedf0 <mem_dbg.c:684:18> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fed38 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B14.41] (ImplicitCastExpr, LValueToRValue, char *)
+  43: ImplicitCastExpr 0x55b64a0fee08 <mem_dbg.c:684:18> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a0fedf0 <col:18> 'char *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0fed38 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B14.42] (ImplicitCastExpr, BitCast, const char *)
+  44: CallExpr 0x55b64a0fedc0 <mem_dbg.c:684:11, col:22> 'unsigned long'
+|-ImplicitCastExpr 0x55b64a0feda8 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b64a0fed10 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x55b64a0fee08 <col:18> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a0fedf0 <col:18> 'char *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0fed38 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B14.40]([B14.43])
+  45: CompoundAssignOperator 0x55b64a0fee20 <mem_dbg.c:684:3, col:22> 'char *' '+=' ComputeLHSTy='char *' ComputeResultTy='char *'
+|-DeclRefExpr 0x55b64a0fece8 <col:3> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+`-CallExpr 0x55b64a0fedc0 <col:11, col:22> 'unsigned long'
+  |-ImplicitCastExpr 0x55b64a0feda8 <col:11> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b64a0fed10 <col:11> 'unsigned long (const char *)' Function 0x55b64a12af68 'strlen' 'unsigned long (const char *)'
+  `-ImplicitCastExpr 0x55b64a0fee08 <col:18> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a0fedf0 <col:18> 'char *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a0fed38 <col:18> 'char *' lvalue Var 0x55b64a0fdfc8 'bufp' 'char *'
+[B14.38] += [B14.44]
+   Preds (1): B15
+   Succs (1): B13
+
+ [B15]
+   1: DeclRefExpr 0x55b64a0fe548 <mem_dbg.c:678:6> 'long' lvalue Var 0x55b64a39b9a8 'options' 'long'
+options
+   2: ImplicitCastExpr 0x55b64a0fe590 <mem_dbg.c:678:6> 'long' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fe548 <col:6> 'long' lvalue Var 0x55b64a39b9a8 'options' 'long'
+[B15.1] (ImplicitCastExpr, LValueToRValue, long)
+   3: IntegerLiteral 0x55b64a0fe570 <../include/openssl/crypto.h:275:30> 'int' 1
+1
+   4: ImplicitCastExpr 0x55b64a0fe5a8 <../include/openssl/crypto.h:275:30> 'long' <IntegralCast>
+`-IntegerLiteral 0x55b64a0fe570 <col:30> 'int' 1
+[B15.3] (ImplicitCastExpr, IntegralCast, long)
+   5: BinaryOperator 0x55b64a0fe5c0 <mem_dbg.c:678:6, ../include/openssl/crypto.h:275:30> 'long' '&'
+|-ImplicitCastExpr 0x55b64a0fe590 <mem_dbg.c:678:6> 'long' <LValueToRValue>
+| `-DeclRefExpr 0x55b64a0fe548 <col:6> 'long' lvalue Var 0x55b64a39b9a8 'options' 'long'
+`-ImplicitCastExpr 0x55b64a0fe5a8 <../include/openssl/crypto.h:275:30> 'long' <IntegralCast>
+  `-IntegerLiteral 0x55b64a0fe570 <col:30> 'int' 1
+[B15.2] & [B15.4]
+   T: if [B15.5]
+   Preds (1): B17
+   Succs (2): B14 B13
+
+ [B16]
+   1: ReturnStmt 0x55b64a0fe4f8 <mem_dbg.c:676:6>
+return;
+   Preds (1): B17
+   Succs (1): B0
+
+ [B17]
+   1: DeclStmt 0x55b64a0fdf98 <mem_dbg.c:666:2, col:16>col:7
+`-VarDecl 0x55b64a0fdf38 <col:2, col:15> col:7 used buf 'char [1024]'
+char buf[1024];
+   2: DeclRefExpr 0x55b64a0fe028 <mem_dbg.c:667:15> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+buf
+   3: ImplicitCastExpr 0x55b64a0fe050 <mem_dbg.c:667:15> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55b64a0fe028 <col:15> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+[B17.2] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   4: DeclStmt 0x55b64a0fe068 <mem_dbg.c:667:2, col:18>col:8
+`-VarDecl 0x55b64a0fdfc8 <col:2, col:15> col:8 used bufp 'char *' cinit
+  `-ImplicitCastExpr 0x55b64a0fe050 <col:15> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x55b64a0fe028 <col:15> 'char [1024]' lvalue Var 0x55b64a0fdf38 'buf' 'char [1024]'
+char *bufp = buf;
+   5: DeclStmt 0x55b64a0fe0f0 <mem_dbg.c:668:2, col:16>col:12
+`-VarDecl 0x55b64a0fe090 <col:2, col:12> col:12 used amip 'APP_INFO *'
+APP_INFO *amip;
+   6: DeclStmt 0x55b64a0fe180 <mem_dbg.c:669:2, col:13>col:6
+`-VarDecl 0x55b64a0fe120 <col:2, col:6> col:6 used ami_cnt 'int'
+int ami_cnt;
+   7: IntegerLiteral 0x55b64a0fe220 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   8: CStyleCastExpr 0x55b64a0fe258 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55b64a0fe220 <col:24> 'int' 0
+(void *)[B17.7] (CStyleCastExpr, NullToPointer, void *)
+   9: ImplicitCastExpr 0x55b64a0fe2a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'struct tm *' <NullToPointer>
+`-ParenExpr 0x55b64a0fe280 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55b64a0fe258 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55b64a0fe220 <col:24> 'int' 0
+([B17.8]) (ImplicitCastExpr, NullToPointer, struct tm *)
+  10: DeclStmt 0x55b64a0fe2b8 <mem_dbg.c:670:2, col:23>col:13
+`-VarDecl 0x55b64a0fe1c0 <col:2, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> mem_dbg.c:670:13 used lcl 'struct tm *' cinit
+  `-ImplicitCastExpr 0x55b64a0fe2a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'struct tm *' <NullToPointer>
+    `-ParenExpr 0x55b64a0fe280 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55b64a0fe258 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55b64a0fe220 <col:24> 'int' 0
+struct tm *lcl = ((void *)0);
+  11: DeclStmt 0x55b64a0fe340 <mem_dbg.c:671:2, col:20>col:18
+`-VarDecl 0x55b64a0fe2e0 <col:2, col:18> col:18 used ti 'CRYPTO_THREADID':'struct crypto_threadid_st'
+CRYPTO_THREADID ti;
+  12: DeclRefExpr 0x55b64a0fe358 <mem_dbg.c:675:5> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+m
+  13: ImplicitCastExpr 0x55b64a0fe380 <mem_dbg.c:675:5> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fe358 <col:5> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B17.12] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  14: MemberExpr 0x55b64a0fe398 <mem_dbg.c:675:5, col:8> 'void *const' lvalue ->addr 0x55b64a39b5f8
+`-ImplicitCastExpr 0x55b64a0fe380 <col:5> 'const MEM *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0fe358 <col:5> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B17.13]->addr
+  15: ImplicitCastExpr 0x55b64a0fe4a0 <mem_dbg.c:675:5, col:8> 'void *' <LValueToRValue>
+`-MemberExpr 0x55b64a0fe398 <col:5, col:8> 'void *const' lvalue ->addr 0x55b64a39b5f8
+  `-ImplicitCastExpr 0x55b64a0fe380 <col:5> 'const MEM *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0fe358 <col:5> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+[B17.14] (ImplicitCastExpr, LValueToRValue, void *)
+  16: DeclRefExpr 0x55b64a0fe3d0 <mem_dbg.c:675:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+l
+  17: ImplicitCastExpr 0x55b64a0fe3f8 <mem_dbg.c:675:24> 'MEM_LEAK *' <LValueToRValue>
+`-DeclRefExpr 0x55b64a0fe3d0 <col:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B17.16] (ImplicitCastExpr, LValueToRValue, MEM_LEAK *)
+  18: MemberExpr 0x55b64a0fe410 <mem_dbg.c:675:24, col:27> 'BIO *' lvalue ->bio 0x55b64a0fda30
+`-ImplicitCastExpr 0x55b64a0fe3f8 <col:24> 'MEM_LEAK *' <LValueToRValue>
+  `-DeclRefExpr 0x55b64a0fe3d0 <col:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B17.17]->bio
+  19: ImplicitCastExpr 0x55b64a0fe460 <mem_dbg.c:675:24, col:27> 'BIO *' <LValueToRValue>
+`-MemberExpr 0x55b64a0fe410 <col:24, col:27> 'BIO *' lvalue ->bio 0x55b64a0fda30
+  `-ImplicitCastExpr 0x55b64a0fe3f8 <col:24> 'MEM_LEAK *' <LValueToRValue>
+    `-DeclRefExpr 0x55b64a0fe3d0 <col:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B17.18] (ImplicitCastExpr, LValueToRValue, BIO *)
+  20: CStyleCastExpr 0x55b64a0fe478 <mem_dbg.c:675:16, col:27> 'char *' <BitCast>
+`-ImplicitCastExpr 0x55b64a0fe460 <col:24, col:27> 'BIO *' <LValueToRValue>
+  `-MemberExpr 0x55b64a0fe410 <col:24, col:27> 'BIO *' lvalue ->bio 0x55b64a0fda30
+    `-ImplicitCastExpr 0x55b64a0fe3f8 <col:24> 'MEM_LEAK *' <LValueToRValue>
+      `-DeclRefExpr 0x55b64a0fe3d0 <col:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+(char *)[B17.19] (CStyleCastExpr, BitCast, char *)
+  21: ImplicitCastExpr 0x55b64a0fe4b8 <mem_dbg.c:675:16, col:27> 'void *' <BitCast>
+`-CStyleCastExpr 0x55b64a0fe478 <col:16, col:27> 'char *' <BitCast>
+  `-ImplicitCastExpr 0x55b64a0fe460 <col:24, col:27> 'BIO *' <LValueToRValue>
+    `-MemberExpr 0x55b64a0fe410 <col:24, col:27> 'BIO *' lvalue ->bio 0x55b64a0fda30
+      `-ImplicitCastExpr 0x55b64a0fe3f8 <col:24> 'MEM_LEAK *' <LValueToRValue>
+        `-DeclRefExpr 0x55b64a0fe3d0 <col:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B17.20] (ImplicitCastExpr, BitCast, void *)
+  22: BinaryOperator 0x55b64a0fe4d0 <mem_dbg.c:675:5, col:27> 'int' '=='
+|-ImplicitCastExpr 0x55b64a0fe4a0 <col:5, col:8> 'void *' <LValueToRValue>
+| `-MemberExpr 0x55b64a0fe398 <col:5, col:8> 'void *const' lvalue ->addr 0x55b64a39b5f8
+|   `-ImplicitCastExpr 0x55b64a0fe380 <col:5> 'const MEM *' <LValueToRValue>
+|     `-DeclRefExpr 0x55b64a0fe358 <col:5> 'const MEM *' lvalue ParmVar 0x55b64a0fdc10 'm' 'const MEM *'
+`-ImplicitCastExpr 0x55b64a0fe4b8 <col:16, col:27> 'void *' <BitCast>
+  `-CStyleCastExpr 0x55b64a0fe478 <col:16, col:27> 'char *' <BitCast>
+    `-ImplicitCastExpr 0x55b64a0fe460 <col:24, col:27> 'BIO *' <LValueToRValue>
+      `-MemberExpr 0x55b64a0fe410 <col:24, col:27> 'BIO *' lvalue ->bio 0x55b64a0fda30
+        `-ImplicitCastExpr 0x55b64a0fe3f8 <col:24> 'MEM_LEAK *' <LValueToRValue>
+          `-DeclRefExpr 0x55b64a0fe3d0 <col:24> 'MEM_LEAK *' lvalue ParmVar 0x55b64a0fdcf8 'l' 'MEM_LEAK *'
+[B17.15] == [B17.21]
+   T: if [B17.22]
+   Preds (1): B18
+   Succs (2): B16 B15
+
+ [B0 (EXIT)]
+   Preds (3): B1 B10 B16

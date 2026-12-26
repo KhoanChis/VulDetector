@@ -1,0 +1,64 @@
+static const SSL_METHOD *ssl3_get_client_method(int ver)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: IntegerLiteral 0x560516652b40 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   2: CStyleCastExpr 0x560516652b78 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x560516652b40 <col:24> 'int' 0
+(void *)[B1.1] (CStyleCastExpr, NullToPointer, void *)
+   3: ImplicitCastExpr 0x560516652be0 <s3_clnt.c:181:16, col:21> 'const SSL_METHOD *' <NullToPointer>
+`-ParenExpr 0x560516652bc0 <col:16, col:21> 'void *'
+  `-ParenExpr 0x560516652ba0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+    `-CStyleCastExpr 0x560516652b78 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x560516652b40 <col:24> 'int' 0
+(([B1.2])) (ImplicitCastExpr, NullToPointer, const SSL_METHOD *)
+   4: ReturnStmt 0x560516652bf8 <s3_clnt.c:181:9, col:21>
+`-ImplicitCastExpr 0x560516652be0 <col:16, col:21> 'const SSL_METHOD *' <NullToPointer>
+  `-ParenExpr 0x560516652bc0 <col:16, col:21> 'void *'
+    `-ParenExpr 0x560516652ba0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+      `-CStyleCastExpr 0x560516652b78 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x560516652b40 <col:24> 'int' 0
+return [B1.3];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x560516652a40 <s3_clnt.c:179:17> 'const SSL_METHOD *(void)' Function 0x560516595550 'SSLv3_client_method' 'const SSL_METHOD *(void)'
+SSLv3_client_method
+   2: ImplicitCastExpr 0x560516652ac8 <s3_clnt.c:179:17> 'const SSL_METHOD *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x560516652a40 <col:17> 'const SSL_METHOD *(void)' Function 0x560516595550 'SSLv3_client_method' 'const SSL_METHOD *(void)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, const SSL_METHOD *(*)(void))
+   3: CallExpr 0x560516652ae0 <s3_clnt.c:179:17, col:37> 'const SSL_METHOD *'
+`-ImplicitCastExpr 0x560516652ac8 <col:17> 'const SSL_METHOD *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x560516652a40 <col:17> 'const SSL_METHOD *(void)' Function 0x560516595550 'SSLv3_client_method' 'const SSL_METHOD *(void)'
+[B2.2]()
+   4: ReturnStmt 0x560516652b28 <s3_clnt.c:179:9, col:38>
+`-ParenExpr 0x560516652b08 <col:16, col:38> 'const SSL_METHOD *'
+  `-CallExpr 0x560516652ae0 <col:17, col:37> 'const SSL_METHOD *'
+    `-ImplicitCastExpr 0x560516652ac8 <col:17> 'const SSL_METHOD *(*)(void)' <FunctionToPointerDecay>
+      `-DeclRefExpr 0x560516652a40 <col:17> 'const SSL_METHOD *(void)' Function 0x560516595550 'SSLv3_client_method' 'const SSL_METHOD *(void)'
+return ([B2.3]);
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x5605166529b8 <s3_clnt.c:178:9> 'int' lvalue ParmVar 0x560516652848 'ver' 'int'
+ver
+   2: ImplicitCastExpr 0x560516652a00 <s3_clnt.c:178:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5605166529b8 <col:9> 'int' lvalue ParmVar 0x560516652848 'ver' 'int'
+[B3.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5605166529e0 <../include/openssl/ssl3.h:337:42> 'int' 768
+768
+   4: BinaryOperator 0x560516652a18 <s3_clnt.c:178:9, ../include/openssl/ssl3.h:337:42> 'int' '=='
+|-ImplicitCastExpr 0x560516652a00 <s3_clnt.c:178:9> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5605166529b8 <col:9> 'int' lvalue ParmVar 0x560516652848 'ver' 'int'
+`-IntegerLiteral 0x5605166529e0 <../include/openssl/ssl3.h:337:42> 'int' 768
+[B3.2] == [B3.3]
+   T: if [B3.4]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

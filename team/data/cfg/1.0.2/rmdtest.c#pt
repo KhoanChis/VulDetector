@@ -1,0 +1,181 @@
+static char *pt(unsigned char *md)
+ [B8 (ENTRY)]
+   Succs (1): B7
+
+ [B1]
+   1: DeclRefExpr 0x55c8e9d795f8 <rmdtest.c:141:13> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+buf
+   2: ImplicitCastExpr 0x55c8e9d79640 <rmdtest.c:141:12, col:16> 'char *' <ArrayToPointerDecay>
+`-ParenExpr 0x55c8e9d79620 <col:12, col:16> 'char [80]' lvalue
+  `-DeclRefExpr 0x55c8e9d795f8 <col:13> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+([B1.1]) (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   3: ReturnStmt 0x55c8e9d79658 <rmdtest.c:141:5, col:16>
+`-ImplicitCastExpr 0x55c8e9d79640 <col:12, col:16> 'char *' <ArrayToPointerDecay>
+  `-ParenExpr 0x55c8e9d79620 <col:12, col:16> 'char [80]' lvalue
+    `-DeclRefExpr 0x55c8e9d795f8 <col:13> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+return [B1.2];
+   Preds (1): B4
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55c8e9d79228 <rmdtest.c:139:46> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+i
+   2: UnaryOperator 0x55c8e9d79250 <rmdtest.c:139:46, col:47> 'int' postfix '++'
+`-DeclRefExpr 0x55c8e9d79228 <col:46> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B2.1]++
+   Preds (1): B3
+   Succs (1): B4
+
+ [B3]
+   1: DeclRefExpr 0x55c8e9d79270 <rmdtest.c:140:9> 'int (char *, const char *, ...)' Function 0x55c8e9872af0 'sprintf' 'int (char *, const char *, ...)'
+sprintf
+   2: ImplicitCastExpr 0x55c8e9d79508 <rmdtest.c:140:9> 'int (*)(char *, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55c8e9d79270 <col:9> 'int (char *, const char *, ...)' Function 0x55c8e9872af0 'sprintf' 'int (char *, const char *, ...)'
+[B3.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, const char *, ...))
+   3: DeclRefExpr 0x55c8e9d79298 <rmdtest.c:140:19> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+buf
+   4: ImplicitCastExpr 0x55c8e9d79348 <rmdtest.c:140:19> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55c8e9d79298 <col:19> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+[B3.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: DeclRefExpr 0x55c8e9d792c0 <rmdtest.c:140:23> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+i
+   6: ImplicitCastExpr 0x55c8e9d79308 <rmdtest.c:140:23> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55c8e9d792c0 <col:23> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B3.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: IntegerLiteral 0x55c8e9d792e8 <rmdtest.c:140:27> 'int' 2
+2
+   8: BinaryOperator 0x55c8e9d79320 <rmdtest.c:140:23, col:27> 'int' '*'
+|-ImplicitCastExpr 0x55c8e9d79308 <col:23> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55c8e9d792c0 <col:23> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+`-IntegerLiteral 0x55c8e9d792e8 <col:27> 'int' 2
+[B3.6] * [B3.7]
+   9: ArraySubscriptExpr 0x55c8e9d79360 <rmdtest.c:140:19, col:28> 'char' lvalue
+|-ImplicitCastExpr 0x55c8e9d79348 <col:19> 'char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x55c8e9d79298 <col:19> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+`-BinaryOperator 0x55c8e9d79320 <col:23, col:27> 'int' '*'
+  |-ImplicitCastExpr 0x55c8e9d79308 <col:23> 'int' <LValueToRValue>
+  | `-DeclRefExpr 0x55c8e9d792c0 <col:23> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+  `-IntegerLiteral 0x55c8e9d792e8 <col:27> 'int' 2
+[B3.4][[B3.8]]
+  10: UnaryOperator 0x55c8e9d793a8 <rmdtest.c:140:17, col:29> 'char *' prefix '&'
+`-ParenExpr 0x55c8e9d79388 <col:18, col:29> 'char' lvalue
+  `-ArraySubscriptExpr 0x55c8e9d79360 <col:19, col:28> 'char' lvalue
+    |-ImplicitCastExpr 0x55c8e9d79348 <col:19> 'char *' <ArrayToPointerDecay>
+    | `-DeclRefExpr 0x55c8e9d79298 <col:19> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+    `-BinaryOperator 0x55c8e9d79320 <col:23, col:27> 'int' '*'
+      |-ImplicitCastExpr 0x55c8e9d79308 <col:23> 'int' <LValueToRValue>
+      | `-DeclRefExpr 0x55c8e9d792c0 <col:23> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+      `-IntegerLiteral 0x55c8e9d792e8 <col:27> 'int' 2
+&([B3.9])
+  11: StringLiteral 0x55c8e9d79408 <rmdtest.c:140:32> 'char [5]' lvalue "%02x"
+"%02x"
+  12: ImplicitCastExpr 0x55c8e9d79560 <rmdtest.c:140:32> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55c8e9d79408 <col:32> 'char [5]' lvalue "%02x"
+[B3.11] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  13: ImplicitCastExpr 0x55c8e9d79578 <rmdtest.c:140:32> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55c8e9d79560 <col:32> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55c8e9d79408 <col:32> 'char [5]' lvalue "%02x"
+[B3.12] (ImplicitCastExpr, BitCast, const char *)
+  14: DeclRefExpr 0x55c8e9d79438 <rmdtest.c:140:40> 'unsigned char *' lvalue ParmVar 0x55c8e9d78e78 'md' 'unsigned char *'
+md
+  15: ImplicitCastExpr 0x55c8e9d79488 <rmdtest.c:140:40> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x55c8e9d79438 <col:40> 'unsigned char *' lvalue ParmVar 0x55c8e9d78e78 'md' 'unsigned char *'
+[B3.14] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+  16: DeclRefExpr 0x55c8e9d79460 <rmdtest.c:140:43> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+i
+  17: ImplicitCastExpr 0x55c8e9d794a0 <rmdtest.c:140:43> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55c8e9d79460 <col:43> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B3.16] (ImplicitCastExpr, LValueToRValue, int)
+  18: ArraySubscriptExpr 0x55c8e9d794b8 <rmdtest.c:140:40, col:44> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x55c8e9d79488 <col:40> 'unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x55c8e9d79438 <col:40> 'unsigned char *' lvalue ParmVar 0x55c8e9d78e78 'md' 'unsigned char *'
+`-ImplicitCastExpr 0x55c8e9d794a0 <col:43> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55c8e9d79460 <col:43> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B3.15][[B3.17]]
+  19: ImplicitCastExpr 0x55c8e9d79590 <rmdtest.c:140:40, col:44> 'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x55c8e9d794b8 <col:40, col:44> 'unsigned char' lvalue
+  |-ImplicitCastExpr 0x55c8e9d79488 <col:40> 'unsigned char *' <LValueToRValue>
+  | `-DeclRefExpr 0x55c8e9d79438 <col:40> 'unsigned char *' lvalue ParmVar 0x55c8e9d78e78 'md' 'unsigned char *'
+  `-ImplicitCastExpr 0x55c8e9d794a0 <col:43> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55c8e9d79460 <col:43> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B3.18] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  20: ImplicitCastExpr 0x55c8e9d795a8 <rmdtest.c:140:40, col:44> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x55c8e9d79590 <col:40, col:44> 'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x55c8e9d794b8 <col:40, col:44> 'unsigned char' lvalue
+    |-ImplicitCastExpr 0x55c8e9d79488 <col:40> 'unsigned char *' <LValueToRValue>
+    | `-DeclRefExpr 0x55c8e9d79438 <col:40> 'unsigned char *' lvalue ParmVar 0x55c8e9d78e78 'md' 'unsigned char *'
+    `-ImplicitCastExpr 0x55c8e9d794a0 <col:43> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x55c8e9d79460 <col:43> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B3.19] (ImplicitCastExpr, IntegralCast, int)
+  21: CallExpr 0x55c8e9d79520 <rmdtest.c:140:9, col:45> 'int'
+|-ImplicitCastExpr 0x55c8e9d79508 <col:9> 'int (*)(char *, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55c8e9d79270 <col:9> 'int (char *, const char *, ...)' Function 0x55c8e9872af0 'sprintf' 'int (char *, const char *, ...)'
+|-UnaryOperator 0x55c8e9d793a8 <col:17, col:29> 'char *' prefix '&'
+| `-ParenExpr 0x55c8e9d79388 <col:18, col:29> 'char' lvalue
+|   `-ArraySubscriptExpr 0x55c8e9d79360 <col:19, col:28> 'char' lvalue
+|     |-ImplicitCastExpr 0x55c8e9d79348 <col:19> 'char *' <ArrayToPointerDecay>
+|     | `-DeclRefExpr 0x55c8e9d79298 <col:19> 'char [80]' lvalue Var 0x55c8e9d790b8 'buf' 'char [80]'
+|     `-BinaryOperator 0x55c8e9d79320 <col:23, col:27> 'int' '*'
+|       |-ImplicitCastExpr 0x55c8e9d79308 <col:23> 'int' <LValueToRValue>
+|       | `-DeclRefExpr 0x55c8e9d792c0 <col:23> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+|       `-IntegerLiteral 0x55c8e9d792e8 <col:27> 'int' 2
+|-ImplicitCastExpr 0x55c8e9d79578 <col:32> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55c8e9d79560 <col:32> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55c8e9d79408 <col:32> 'char [5]' lvalue "%02x"
+`-ImplicitCastExpr 0x55c8e9d795a8 <col:40, col:44> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x55c8e9d79590 <col:40, col:44> 'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x55c8e9d794b8 <col:40, col:44> 'unsigned char' lvalue
+      |-ImplicitCastExpr 0x55c8e9d79488 <col:40> 'unsigned char *' <LValueToRValue>
+      | `-DeclRefExpr 0x55c8e9d79438 <col:40> 'unsigned char *' lvalue ParmVar 0x55c8e9d78e78 'md' 'unsigned char *'
+      `-ImplicitCastExpr 0x55c8e9d794a0 <col:43> 'int' <LValueToRValue>
+        `-DeclRefExpr 0x55c8e9d79460 <col:43> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B3.2]([B3.10], [B3.13], [B3.20])
+   Preds (1): B4
+   Succs (1): B2
+
+ [B4]
+   1: DeclRefExpr 0x55c8e9d791a0 <rmdtest.c:139:17> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+i
+   2: ImplicitCastExpr 0x55c8e9d791e8 <rmdtest.c:139:17> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55c8e9d791a0 <col:17> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+[B4.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55c8e9d791c8 <../include/openssl/ripemd.h:84:34> 'int' 20
+20
+   4: BinaryOperator 0x55c8e9d79200 <rmdtest.c:139:17, ../include/openssl/ripemd.h:84:34> 'int' '<'
+|-ImplicitCastExpr 0x55c8e9d791e8 <rmdtest.c:139:17> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55c8e9d791a0 <col:17> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+`-IntegerLiteral 0x55c8e9d791c8 <../include/openssl/ripemd.h:84:34> 'int' 20
+[B4.2] < [B4.3]
+   T: for (...; [B4.4]; ...)
+   Preds (2): B2 B5
+   Succs (2): B3 B1
+
+ [B5]
+   1: IntegerLiteral 0x55c8e9d79158 <rmdtest.c:139:14> 'int' 0
+0
+   2: DeclRefExpr 0x55c8e9d79130 <rmdtest.c:139:10> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+i
+   3: BinaryOperator 0x55c8e9d79178 <rmdtest.c:139:10, col:14> 'int' '='
+|-DeclRefExpr 0x55c8e9d79130 <col:10> 'int' lvalue Var 0x55c8e9d78fc8 'i' 'int'
+`-IntegerLiteral 0x55c8e9d79158 <col:14> 'int' 0
+[B5.2] = [B5.1]
+   Preds (2): B6 B7
+   Succs (1): B4
+
+ [B6]
+   1: DeclStmt 0x55c8e9d79118 <rmdtest.c:137:5, col:24>col:17
+`-VarDecl 0x55c8e9d790b8 <col:5, col:23> col:17 used buf 'char [80]' static
+static char buf[80];
+   Preds (1): B7
+   Succs (1): B5
+
+ [B7]
+   1: DeclStmt 0x55c8e9d79028 <rmdtest.c:136:5, col:10>col:9
+`-VarDecl 0x55c8e9d78fc8 <col:5, col:9> col:9 used i 'int'
+int i;
+   T: static init buf
+   Preds (1): B8
+   Succs (2): B5 B6
+
+ [B0 (EXIT)]
+   Preds (1): B1

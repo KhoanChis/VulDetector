@@ -1,0 +1,43 @@
+long tls1_default_timeout()
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: IntegerLiteral 0x5601ee9490d8 <t1_lib.c:149:13> 'int' 60
+60
+   2: IntegerLiteral 0x5601ee9490f8 <t1_lib.c:149:18> 'int' 60
+60
+   3: BinaryOperator 0x5601ee949118 <t1_lib.c:149:13, col:18> 'int' '*'
+|-IntegerLiteral 0x5601ee9490d8 <col:13> 'int' 60
+`-IntegerLiteral 0x5601ee9490f8 <col:18> 'int' 60
+[B1.1] * [B1.2]
+   4: IntegerLiteral 0x5601ee949140 <t1_lib.c:149:23> 'int' 2
+2
+   5: BinaryOperator 0x5601ee949160 <t1_lib.c:149:13, col:23> 'int' '*'
+|-BinaryOperator 0x5601ee949118 <col:13, col:18> 'int' '*'
+| |-IntegerLiteral 0x5601ee9490d8 <col:13> 'int' 60
+| `-IntegerLiteral 0x5601ee9490f8 <col:18> 'int' 60
+`-IntegerLiteral 0x5601ee949140 <col:23> 'int' 2
+[B1.3] * [B1.4]
+   6: ImplicitCastExpr 0x5601ee9491a8 <t1_lib.c:149:12, col:24> 'long' <IntegralCast>
+`-ParenExpr 0x5601ee949188 <col:12, col:24> 'int'
+  `-BinaryOperator 0x5601ee949160 <col:13, col:23> 'int' '*'
+    |-BinaryOperator 0x5601ee949118 <col:13, col:18> 'int' '*'
+    | |-IntegerLiteral 0x5601ee9490d8 <col:13> 'int' 60
+    | `-IntegerLiteral 0x5601ee9490f8 <col:18> 'int' 60
+    `-IntegerLiteral 0x5601ee949140 <col:23> 'int' 2
+([B1.5]) (ImplicitCastExpr, IntegralCast, long)
+   7: ReturnStmt 0x5601ee9491c0 <t1_lib.c:149:5, col:24>
+`-ImplicitCastExpr 0x5601ee9491a8 <col:12, col:24> 'long' <IntegralCast>
+  `-ParenExpr 0x5601ee949188 <col:12, col:24> 'int'
+    `-BinaryOperator 0x5601ee949160 <col:13, col:23> 'int' '*'
+      |-BinaryOperator 0x5601ee949118 <col:13, col:18> 'int' '*'
+      | |-IntegerLiteral 0x5601ee9490d8 <col:13> 'int' 60
+      | `-IntegerLiteral 0x5601ee9490f8 <col:18> 'int' 60
+      `-IntegerLiteral 0x5601ee949140 <col:23> 'int' 2
+return [B1.6];
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

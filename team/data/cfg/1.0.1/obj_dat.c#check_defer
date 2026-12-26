@@ -1,0 +1,49 @@
+void check_defer(int nid)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: IntegerLiteral 0x55a0d68d2440 <obj_dat.c:219:24> 'int' 1
+1
+   2: DeclRefExpr 0x55a0d68d2418 <obj_dat.c:219:4> 'int' lvalue Var 0x55a0d68d2140 'obj_cleanup_defer' 'int'
+obj_cleanup_defer
+   3: BinaryOperator 0x55a0d68d2460 <obj_dat.c:219:4, col:24> 'int' '='
+|-DeclRefExpr 0x55a0d68d2418 <col:4> 'int' lvalue Var 0x55a0d68d2140 'obj_cleanup_defer' 'int'
+`-IntegerLiteral 0x55a0d68d2440 <col:24> 'int' 1
+[B1.2] = [B1.1]
+   Preds (1): B2
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55a0d68d2368 <obj_dat.c:218:28> 'int' lvalue ParmVar 0x55a0d68d21d8 'nid' 'int'
+nid
+   2: ImplicitCastExpr 0x55a0d68d23b0 <obj_dat.c:218:28> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55a0d68d2368 <col:28> 'int' lvalue ParmVar 0x55a0d68d21d8 'nid' 'int'
+[B2.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55a0d68d2390 <./obj_dat.h:65:17> 'int' 920
+920
+   4: BinaryOperator 0x55a0d68d23c8 <obj_dat.c:218:28, ./obj_dat.h:65:17> 'int' '>='
+|-ImplicitCastExpr 0x55a0d68d23b0 <obj_dat.c:218:28> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55a0d68d2368 <col:28> 'int' lvalue ParmVar 0x55a0d68d21d8 'nid' 'int'
+`-IntegerLiteral 0x55a0d68d2390 <./obj_dat.h:65:17> 'int' 920
+[B2.2] >= [B2.3]
+   T: if [B3.3] && [B2.4]
+   Preds (1): B3
+   Succs (2): B1 B0
+
+ [B3]
+   1: DeclRefExpr 0x55a0d68d2308 <obj_dat.c:218:7> 'int' lvalue Var 0x55a0d68d2140 'obj_cleanup_defer' 'int'
+obj_cleanup_defer
+   2: ImplicitCastExpr 0x55a0d68d2330 <obj_dat.c:218:7> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55a0d68d2308 <col:7> 'int' lvalue Var 0x55a0d68d2140 'obj_cleanup_defer' 'int'
+[B3.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: UnaryOperator 0x55a0d68d2348 <obj_dat.c:218:6, col:7> 'int' prefix '!'
+`-ImplicitCastExpr 0x55a0d68d2330 <col:7> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55a0d68d2308 <col:7> 'int' lvalue Var 0x55a0d68d2140 'obj_cleanup_defer' 'int'
+![B3.2]
+   T: [B3.3] && ...
+   Preds (1): B4
+   Succs (2): B2 B0
+
+ [B0 (EXIT)]
+   Preds (3): B1 B2 B3

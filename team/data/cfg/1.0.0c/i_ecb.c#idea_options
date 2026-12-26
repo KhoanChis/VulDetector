@@ -1,0 +1,61 @@
+const char *idea_options()
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: StringLiteral 0x55aa3b58d208 <i_ecb.c:70:10> 'char [12]' lvalue "idea(short)"
+"idea(short)"
+   2: ImplicitCastExpr 0x55aa3b58d260 <i_ecb.c:70:9, col:23> 'char *' <ArrayToPointerDecay>
+`-ParenExpr 0x55aa3b58d240 <col:9, col:23> 'char [12]' lvalue
+  `-StringLiteral 0x55aa3b58d208 <col:10> 'char [12]' lvalue "idea(short)"
+([B1.1]) (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   3: ImplicitCastExpr 0x55aa3b58d278 <i_ecb.c:70:9, col:23> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55aa3b58d260 <col:9, col:23> 'char *' <ArrayToPointerDecay>
+  `-ParenExpr 0x55aa3b58d240 <col:9, col:23> 'char [12]' lvalue
+    `-StringLiteral 0x55aa3b58d208 <col:10> 'char [12]' lvalue "idea(short)"
+[B1.2] (ImplicitCastExpr, BitCast, const char *)
+   4: ReturnStmt 0x55aa3b58d290 <i_ecb.c:70:3, col:23>
+`-ImplicitCastExpr 0x55aa3b58d278 <col:9, col:23> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55aa3b58d260 <col:9, col:23> 'char *' <ArrayToPointerDecay>
+    `-ParenExpr 0x55aa3b58d240 <col:9, col:23> 'char [12]' lvalue
+      `-StringLiteral 0x55aa3b58d208 <col:10> 'char [12]' lvalue "idea(short)"
+return [B1.3];
+   Preds (1): B3(Unreachable)
+   Succs (1): B0
+
+ [B2]
+   1: StringLiteral 0x55aa3b58d128 <i_ecb.c:68:10> 'char [10]' lvalue "idea(int)"
+"idea(int)"
+   2: ImplicitCastExpr 0x55aa3b58d180 <i_ecb.c:68:9, col:21> 'char *' <ArrayToPointerDecay>
+`-ParenExpr 0x55aa3b58d160 <col:9, col:21> 'char [10]' lvalue
+  `-StringLiteral 0x55aa3b58d128 <col:10> 'char [10]' lvalue "idea(int)"
+([B2.1]) (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   3: ImplicitCastExpr 0x55aa3b58d198 <i_ecb.c:68:9, col:21> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55aa3b58d180 <col:9, col:21> 'char *' <ArrayToPointerDecay>
+  `-ParenExpr 0x55aa3b58d160 <col:9, col:21> 'char [10]' lvalue
+    `-StringLiteral 0x55aa3b58d128 <col:10> 'char [10]' lvalue "idea(int)"
+[B2.2] (ImplicitCastExpr, BitCast, const char *)
+   4: ReturnStmt 0x55aa3b58d1b0 <i_ecb.c:68:3, col:21>
+`-ImplicitCastExpr 0x55aa3b58d198 <col:9, col:21> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55aa3b58d180 <col:9, col:21> 'char *' <ArrayToPointerDecay>
+    `-ParenExpr 0x55aa3b58d160 <col:9, col:21> 'char [10]' lvalue
+      `-StringLiteral 0x55aa3b58d128 <col:10> 'char [10]' lvalue "idea(int)"
+return [B2.3];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: UnaryExprOrTypeTraitExpr 0x55aa3b58d068 <i_ecb.c:67:6, col:18> 'unsigned long' sizeof 'short'
+sizeof(short)
+   2: UnaryExprOrTypeTraitExpr 0x55aa3b58d0a0 <i_ecb.c:67:23, col:38> 'unsigned long' sizeof 'unsigned int'
+sizeof(unsigned int)
+   3: BinaryOperator 0x55aa3b58d0c0 <i_ecb.c:67:6, col:38> 'int' '!='
+|-UnaryExprOrTypeTraitExpr 0x55aa3b58d068 <col:6, col:18> 'unsigned long' sizeof 'short'
+`-UnaryExprOrTypeTraitExpr 0x55aa3b58d0a0 <col:23, col:38> 'unsigned long' sizeof 'unsigned int'
+[B3.1] != [B3.2]
+   T: if [B3.3]
+   Preds (1): B4
+   Succs (2): B2 B1(Unreachable)
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

@@ -1,0 +1,63 @@
+static void print_leak_LHASH_DOALL_ARG(void *arg1, void *arg2)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x55b33b2bae70 <../include/openssl/lhash.h:133:15> 'void *' lvalue ParmVar 0x55b33b2bac48 'arg1' 'void *'
+arg1
+   2: ImplicitCastExpr 0x55b33b2bae98 <../include/openssl/lhash.h:133:15> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x55b33b2bae70 <col:15> 'void *' lvalue ParmVar 0x55b33b2bac48 'arg1' 'void *'
+[B1.1] (ImplicitCastExpr, LValueToRValue, void *)
+   3: ImplicitCastExpr 0x55b33b2baeb0 <../include/openssl/lhash.h:133:15> 'const MEM *' <BitCast>
+`-ImplicitCastExpr 0x55b33b2bae98 <col:15> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x55b33b2bae70 <col:15> 'void *' lvalue ParmVar 0x55b33b2bac48 'arg1' 'void *'
+[B1.2] (ImplicitCastExpr, BitCast, const MEM *)
+   4: DeclStmt 0x55b33b2baec8 <mem_dbg.c:754:49, ../include/openssl/lhash.h:133:19>col:11
+`-VarDecl 0x55b33b2bae10 <mem_dbg.c:754:49, ../include/openssl/lhash.h:133:15> col:11 used a 'const MEM *' cinit
+  `-ImplicitCastExpr 0x55b33b2baeb0 <col:15> 'const MEM *' <BitCast>
+    `-ImplicitCastExpr 0x55b33b2bae98 <col:15> 'void *' <LValueToRValue>
+      `-DeclRefExpr 0x55b33b2bae70 <col:15> 'void *' lvalue ParmVar 0x55b33b2bac48 'arg1' 'void *'
+const MEM *a = arg1;
+   5: DeclRefExpr 0x55b33b2baf50 <../include/openssl/lhash.h:134:15> 'void *' lvalue ParmVar 0x55b33b2bacc0 'arg2' 'void *'
+arg2
+   6: ImplicitCastExpr 0x55b33b2baf78 <../include/openssl/lhash.h:134:15> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x55b33b2baf50 <col:15> 'void *' lvalue ParmVar 0x55b33b2bacc0 'arg2' 'void *'
+[B1.5] (ImplicitCastExpr, LValueToRValue, void *)
+   7: ImplicitCastExpr 0x55b33b2baf90 <../include/openssl/lhash.h:134:15> 'MEM_LEAK *' <BitCast>
+`-ImplicitCastExpr 0x55b33b2baf78 <col:15> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x55b33b2baf50 <col:15> 'void *' lvalue ParmVar 0x55b33b2bacc0 'arg2' 'void *'
+[B1.6] (ImplicitCastExpr, BitCast, MEM_LEAK *)
+   8: DeclStmt 0x55b33b2bafa8 <mem_dbg.c:754:60, ../include/openssl/lhash.h:134:19>col:11
+`-VarDecl 0x55b33b2baef0 <mem_dbg.c:754:60, ../include/openssl/lhash.h:134:15> col:11 used b 'MEM_LEAK *' cinit
+  `-ImplicitCastExpr 0x55b33b2baf90 <col:15> 'MEM_LEAK *' <BitCast>
+    `-ImplicitCastExpr 0x55b33b2baf78 <col:15> 'void *' <LValueToRValue>
+      `-DeclRefExpr 0x55b33b2baf50 <col:15> 'void *' lvalue ParmVar 0x55b33b2bacc0 'arg2' 'void *'
+MEM_LEAK *b = arg2;
+   9: DeclRefExpr 0x55b33b2bafc0 <<scratch space>:133:1> 'void (const MEM *, MEM_LEAK *)' Function 0x55b33b2b4fa0 'print_leak_doall_arg' 'void (const MEM *, MEM_LEAK *)'
+print_leak_doall_arg
+  10: ImplicitCastExpr 0x55b33b2bb098 <<scratch space>:133:1> 'void (*)(const MEM *, MEM_LEAK *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b33b2bafc0 <col:1> 'void (const MEM *, MEM_LEAK *)' Function 0x55b33b2b4fa0 'print_leak_doall_arg' 'void (const MEM *, MEM_LEAK *)'
+[B1.9] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const MEM *, MEM_LEAK *))
+  11: DeclRefExpr 0x55b33b2bafe8 <../include/openssl/lhash.h:135:20> 'const MEM *' lvalue Var 0x55b33b2bae10 'a' 'const MEM *'
+a
+  12: ImplicitCastExpr 0x55b33b2bb0e8 <../include/openssl/lhash.h:135:20> 'const MEM *' <LValueToRValue>
+`-DeclRefExpr 0x55b33b2bafe8 <col:20> 'const MEM *' lvalue Var 0x55b33b2bae10 'a' 'const MEM *'
+[B1.11] (ImplicitCastExpr, LValueToRValue, const MEM *)
+  13: DeclRefExpr 0x55b33b2bb010 <../include/openssl/lhash.h:135:23> 'MEM_LEAK *' lvalue Var 0x55b33b2baef0 'b' 'MEM_LEAK *'
+b
+  14: ImplicitCastExpr 0x55b33b2bb100 <../include/openssl/lhash.h:135:23> 'MEM_LEAK *' <LValueToRValue>
+`-DeclRefExpr 0x55b33b2bb010 <col:23> 'MEM_LEAK *' lvalue Var 0x55b33b2baef0 'b' 'MEM_LEAK *'
+[B1.13] (ImplicitCastExpr, LValueToRValue, MEM_LEAK *)
+  15: CallExpr 0x55b33b2bb0b0 <<scratch space>:133:1, ../include/openssl/lhash.h:135:24> 'void'
+|-ImplicitCastExpr 0x55b33b2bb098 <<scratch space>:133:1> 'void (*)(const MEM *, MEM_LEAK *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b33b2bafc0 <col:1> 'void (const MEM *, MEM_LEAK *)' Function 0x55b33b2b4fa0 'print_leak_doall_arg' 'void (const MEM *, MEM_LEAK *)'
+|-ImplicitCastExpr 0x55b33b2bb0e8 <../include/openssl/lhash.h:135:20> 'const MEM *' <LValueToRValue>
+| `-DeclRefExpr 0x55b33b2bafe8 <col:20> 'const MEM *' lvalue Var 0x55b33b2bae10 'a' 'const MEM *'
+`-ImplicitCastExpr 0x55b33b2bb100 <col:23> 'MEM_LEAK *' <LValueToRValue>
+  `-DeclRefExpr 0x55b33b2bb010 <col:23> 'MEM_LEAK *' lvalue Var 0x55b33b2baef0 'b' 'MEM_LEAK *'
+[B1.10]([B1.12], [B1.14])
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

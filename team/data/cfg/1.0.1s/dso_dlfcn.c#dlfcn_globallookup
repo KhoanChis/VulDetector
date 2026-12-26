@@ -1,0 +1,132 @@
+static void *dlfcn_globallookup(const char *name)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: DeclRefExpr 0x563836ddd458 <dso_dlfcn.c:463:12> 'void *' lvalue Var 0x563836ddcf10 'ret' 'void *'
+ret
+   2: ImplicitCastExpr 0x563836ddd480 <dso_dlfcn.c:463:12> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x563836ddd458 <col:12> 'void *' lvalue Var 0x563836ddcf10 'ret' 'void *'
+[B1.1] (ImplicitCastExpr, LValueToRValue, void *)
+   3: ReturnStmt 0x563836ddd498 <dso_dlfcn.c:463:5, col:12>
+`-ImplicitCastExpr 0x563836ddd480 <col:12> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x563836ddd458 <col:12> 'void *' lvalue Var 0x563836ddcf10 'ret' 'void *'
+return [B1.2];
+   Preds (2): B2 B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x563836ddd230 <dso_dlfcn.c:459:15> 'void *(void *__restrict, const char *__restrict)' Function 0x56383708ee48 'dlsym' 'void *(void *__restrict, const char *__restrict)'
+dlsym
+   2: ImplicitCastExpr 0x563836ddd2a8 <dso_dlfcn.c:459:15> 'void *(*)(void *__restrict, const char *__restrict)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x563836ddd230 <col:15> 'void *(void *__restrict, const char *__restrict)' Function 0x56383708ee48 'dlsym' 'void *(void *__restrict, const char *__restrict)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *__restrict, const char *__restrict))
+   3: DeclRefExpr 0x563836ddd258 <dso_dlfcn.c:459:21> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+handle
+   4: ImplicitCastExpr 0x563836ddd2f8 <dso_dlfcn.c:459:21> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x563836ddd258 <col:21> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, void *)
+   5: DeclRefExpr 0x563836ddd280 <dso_dlfcn.c:459:29> 'const char *' lvalue ParmVar 0x563836ddcdc0 'name' 'const char *'
+name
+   6: ImplicitCastExpr 0x563836ddd310 <dso_dlfcn.c:459:29> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x563836ddd280 <col:29> 'const char *' lvalue ParmVar 0x563836ddcdc0 'name' 'const char *'
+[B2.5] (ImplicitCastExpr, LValueToRValue, const char *)
+   7: CallExpr 0x563836ddd2c0 <dso_dlfcn.c:459:15, col:33> 'void *'
+|-ImplicitCastExpr 0x563836ddd2a8 <col:15> 'void *(*)(void *__restrict, const char *__restrict)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x563836ddd230 <col:15> 'void *(void *__restrict, const char *__restrict)' Function 0x56383708ee48 'dlsym' 'void *(void *__restrict, const char *__restrict)'
+|-ImplicitCastExpr 0x563836ddd2f8 <col:21> 'void *' <LValueToRValue>
+| `-DeclRefExpr 0x563836ddd258 <col:21> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+`-ImplicitCastExpr 0x563836ddd310 <col:29> 'const char *' <LValueToRValue>
+  `-DeclRefExpr 0x563836ddd280 <col:29> 'const char *' lvalue ParmVar 0x563836ddcdc0 'name' 'const char *'
+[B2.2]([B2.4], [B2.6])
+   8: DeclRefExpr 0x563836ddd208 <dso_dlfcn.c:459:9> 'void *' lvalue Var 0x563836ddcf10 'ret' 'void *'
+ret
+   9: BinaryOperator 0x563836ddd328 <dso_dlfcn.c:459:9, col:33> 'void *' '='
+|-DeclRefExpr 0x563836ddd208 <col:9> 'void *' lvalue Var 0x563836ddcf10 'ret' 'void *'
+`-CallExpr 0x563836ddd2c0 <col:15, col:33> 'void *'
+  |-ImplicitCastExpr 0x563836ddd2a8 <col:15> 'void *(*)(void *__restrict, const char *__restrict)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x563836ddd230 <col:15> 'void *(void *__restrict, const char *__restrict)' Function 0x56383708ee48 'dlsym' 'void *(void *__restrict, const char *__restrict)'
+  |-ImplicitCastExpr 0x563836ddd2f8 <col:21> 'void *' <LValueToRValue>
+  | `-DeclRefExpr 0x563836ddd258 <col:21> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+  `-ImplicitCastExpr 0x563836ddd310 <col:29> 'const char *' <LValueToRValue>
+    `-DeclRefExpr 0x563836ddd280 <col:29> 'const char *' lvalue ParmVar 0x563836ddcdc0 'name' 'const char *'
+[B2.8] = [B2.7]
+  10: DeclRefExpr 0x563836ddd350 <dso_dlfcn.c:460:9> 'int (void *)' Function 0x56383708eb68 'dlclose' 'int (void *)'
+dlclose
+  11: ImplicitCastExpr 0x563836ddd3a0 <dso_dlfcn.c:460:9> 'int (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x563836ddd350 <col:9> 'int (void *)' Function 0x56383708eb68 'dlclose' 'int (void *)'
+[B2.10] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(void *))
+  12: DeclRefExpr 0x563836ddd378 <dso_dlfcn.c:460:17> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+handle
+  13: ImplicitCastExpr 0x563836ddd3e8 <dso_dlfcn.c:460:17> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x563836ddd378 <col:17> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+[B2.12] (ImplicitCastExpr, LValueToRValue, void *)
+  14: CallExpr 0x563836ddd3b8 <dso_dlfcn.c:460:9, col:23> 'int'
+|-ImplicitCastExpr 0x563836ddd3a0 <col:9> 'int (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x563836ddd350 <col:9> 'int (void *)' Function 0x56383708eb68 'dlclose' 'int (void *)'
+`-ImplicitCastExpr 0x563836ddd3e8 <col:17> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x563836ddd378 <col:17> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+[B2.11]([B2.13])
+   Preds (1): B3
+   Succs (1): B1
+
+ [B3]
+   1: IntegerLiteral 0x563836ddcf70 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   2: CStyleCastExpr 0x563836ddcfa8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x563836ddcf70 <col:24> 'int' 0
+(void *)[B3.1] (CStyleCastExpr, NullToPointer, void *)
+   3: DeclStmt 0x5638370c4448 <dso_dlfcn.c:456:11, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25>dso_dlfcn.c:456:11
+`-VarDecl 0x563836ddcf10 <col:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> dso_dlfcn.c:456:11 used ret 'void *' cinit
+  `-ParenExpr 0x563836ddcfd0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+    `-CStyleCastExpr 0x563836ddcfa8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x563836ddcf70 <col:24> 'int' 0
+void *ret = ((void *)0);
+   4: DeclRefExpr 0x563836ddd068 <dso_dlfcn.c:456:33> 'void *(const char *, int)' Function 0x56383708e9a8 'dlopen' 'void *(const char *, int)'
+dlopen
+   5: ImplicitCastExpr 0x563836ddd130 <dso_dlfcn.c:456:33> 'void *(*)(const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x563836ddd068 <col:33> 'void *(const char *, int)' Function 0x56383708e9a8 'dlopen' 'void *(const char *, int)'
+[B3.4] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(const char *, int))
+   6: IntegerLiteral 0x563836ddd090 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   7: CStyleCastExpr 0x563836ddd0c8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x563836ddd090 <col:24> 'int' 0
+(void *)[B3.6] (CStyleCastExpr, NullToPointer, void *)
+   8: ImplicitCastExpr 0x563836ddd180 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <NullToPointer>
+`-ParenExpr 0x563836ddd0f0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x563836ddd0c8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x563836ddd090 <col:24> 'int' 0
+([B3.7]) (ImplicitCastExpr, NullToPointer, const char *)
+   9: IntegerLiteral 0x563836ddd110 </usr/include/x86_64-linux-gnu/bits/dlfcn.h:24:19> 'int' 1
+1
+  10: CallExpr 0x563836ddd148 <dso_dlfcn.c:456:33, col:55> 'void *'
+|-ImplicitCastExpr 0x563836ddd130 <col:33> 'void *(*)(const char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x563836ddd068 <col:33> 'void *(const char *, int)' Function 0x56383708e9a8 'dlopen' 'void *(const char *, int)'
+|-ImplicitCastExpr 0x563836ddd180 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <NullToPointer>
+| `-ParenExpr 0x563836ddd0f0 <col:16, col:25> 'void *'
+|   `-CStyleCastExpr 0x563836ddd0c8 <col:17, col:24> 'void *' <NullToPointer>
+|     `-IntegerLiteral 0x563836ddd090 <col:24> 'int' 0
+`-IntegerLiteral 0x563836ddd110 </usr/include/x86_64-linux-gnu/bits/dlfcn.h:24:19> 'int' 1
+[B3.5]([B3.8], [B3.9])
+  11: DeclStmt 0x5638370c42b0 <dso_dlfcn.c:456:24, col:55>col:24
+`-VarDecl 0x563836ddd008 <col:5, col:55> col:24 used handle 'void *' cinit
+  `-CallExpr 0x563836ddd148 <col:33, col:55> 'void *'
+    |-ImplicitCastExpr 0x563836ddd130 <col:33> 'void *(*)(const char *, int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x563836ddd068 <col:33> 'void *(const char *, int)' Function 0x56383708e9a8 'dlopen' 'void *(const char *, int)'
+    |-ImplicitCastExpr 0x563836ddd180 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <NullToPointer>
+    | `-ParenExpr 0x563836ddd0f0 <col:16, col:25> 'void *'
+    |   `-CStyleCastExpr 0x563836ddd0c8 <col:17, col:24> 'void *' <NullToPointer>
+    |     `-IntegerLiteral 0x563836ddd090 <col:24> 'int' 0
+    `-IntegerLiteral 0x563836ddd110 </usr/include/x86_64-linux-gnu/bits/dlfcn.h:24:19> 'int' 1
+void *handle = dlopen(((void *)0), 1);
+  12: DeclRefExpr 0x563836ddd1c8 <dso_dlfcn.c:458:9> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+handle
+  13: ImplicitCastExpr 0x563836ddd1f0 <dso_dlfcn.c:458:9> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x563836ddd1c8 <col:9> 'void *' lvalue Var 0x563836ddd008 'handle' 'void *'
+[B3.12] (ImplicitCastExpr, LValueToRValue, void *)
+   T: if [B3.13]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (1): B1

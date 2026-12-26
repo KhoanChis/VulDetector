@@ -1,0 +1,81 @@
+static const SSL_METHOD *dtls1_get_client_method(int ver)
+ [B5 (ENTRY)]
+   Succs (1): B4
+
+ [B1]
+   1: IntegerLiteral 0x55df64c54670 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   2: CStyleCastExpr 0x55df64c546a8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55df64c54670 <col:24> 'int' 0
+(void *)[B1.1] (CStyleCastExpr, NullToPointer, void *)
+   3: ImplicitCastExpr 0x55df64c54710 <d1_clnt.c:139:9, col:14> 'const SSL_METHOD *' <NullToPointer>
+`-ParenExpr 0x55df64c546f0 <col:9, col:14> 'void *'
+  `-ParenExpr 0x55df64c546d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55df64c546a8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55df64c54670 <col:24> 'int' 0
+(([B1.2])) (ImplicitCastExpr, NullToPointer, const SSL_METHOD *)
+   4: ReturnStmt 0x55df64c54728 <d1_clnt.c:139:3, col:14>
+`-ImplicitCastExpr 0x55df64c54710 <col:9, col:14> 'const SSL_METHOD *' <NullToPointer>
+  `-ParenExpr 0x55df64c546f0 <col:9, col:14> 'void *'
+    `-ParenExpr 0x55df64c546d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55df64c546a8 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55df64c54670 <col:24> 'int' 0
+return [B1.3];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55df64c54570 <d1_clnt.c:137:10> 'const SSL_METHOD *(void)' Function 0x55df64bcc170 'DTLSv1_client_method' 'const SSL_METHOD *(void)'
+DTLSv1_client_method
+   2: ImplicitCastExpr 0x55df64c545f8 <d1_clnt.c:137:10> 'const SSL_METHOD *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55df64c54570 <col:10> 'const SSL_METHOD *(void)' Function 0x55df64bcc170 'DTLSv1_client_method' 'const SSL_METHOD *(void)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, const SSL_METHOD *(*)(void))
+   3: CallExpr 0x55df64c54610 <d1_clnt.c:137:10, col:31> 'const SSL_METHOD *'
+`-ImplicitCastExpr 0x55df64c545f8 <col:10> 'const SSL_METHOD *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x55df64c54570 <col:10> 'const SSL_METHOD *(void)' Function 0x55df64bcc170 'DTLSv1_client_method' 'const SSL_METHOD *(void)'
+[B2.2]()
+   4: ReturnStmt 0x55df64c54658 <d1_clnt.c:137:3, col:32>
+`-ParenExpr 0x55df64c54638 <col:9, col:32> 'const SSL_METHOD *'
+  `-CallExpr 0x55df64c54610 <col:10, col:31> 'const SSL_METHOD *'
+    `-ImplicitCastExpr 0x55df64c545f8 <col:10> 'const SSL_METHOD *(*)(void)' <FunctionToPointerDecay>
+      `-DeclRefExpr 0x55df64c54570 <col:10> 'const SSL_METHOD *(void)' Function 0x55df64bcc170 'DTLSv1_client_method' 'const SSL_METHOD *(void)'
+return ([B2.3]);
+   Preds (2): B3 B4
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x55df64c544c0 <d1_clnt.c:136:30> 'int' lvalue ParmVar 0x55df64c54308 'ver' 'int'
+ver
+   2: ImplicitCastExpr 0x55df64c54508 <d1_clnt.c:136:30> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55df64c544c0 <col:30> 'int' lvalue ParmVar 0x55df64c54308 'ver' 'int'
+[B3.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55df64c544e8 <../include/openssl/dtls1.h:83:25> 'int' 256
+256
+   4: BinaryOperator 0x55df64c54520 <d1_clnt.c:136:30, ../include/openssl/dtls1.h:83:25> 'int' '=='
+|-ImplicitCastExpr 0x55df64c54508 <d1_clnt.c:136:30> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55df64c544c0 <col:30> 'int' lvalue ParmVar 0x55df64c54308 'ver' 'int'
+`-IntegerLiteral 0x55df64c544e8 <../include/openssl/dtls1.h:83:25> 'int' 256
+[B3.2] == [B3.3]
+   T: if [B4.4] || [B3.4]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+   1: DeclRefExpr 0x55df64c54438 <d1_clnt.c:136:6> 'int' lvalue ParmVar 0x55df64c54308 'ver' 'int'
+ver
+   2: ImplicitCastExpr 0x55df64c54480 <d1_clnt.c:136:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55df64c54438 <col:6> 'int' lvalue ParmVar 0x55df64c54308 'ver' 'int'
+[B4.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55df64c54460 <../include/openssl/dtls1.h:82:25> 'int' 65279
+65279
+   4: BinaryOperator 0x55df64c54498 <d1_clnt.c:136:6, ../include/openssl/dtls1.h:82:25> 'int' '=='
+|-ImplicitCastExpr 0x55df64c54480 <d1_clnt.c:136:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55df64c54438 <col:6> 'int' lvalue ParmVar 0x55df64c54308 'ver' 'int'
+`-IntegerLiteral 0x55df64c54460 <../include/openssl/dtls1.h:82:25> 'int' 65279
+[B4.2] == [B4.3]
+   T: [B4.4] || ...
+   Preds (1): B5
+   Succs (2): B2 B3
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

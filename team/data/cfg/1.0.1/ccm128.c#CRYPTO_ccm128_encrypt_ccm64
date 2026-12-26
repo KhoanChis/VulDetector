@@ -1,0 +1,2031 @@
+int CRYPTO_ccm128_encrypt_ccm64(CCM128_CONTEXT *ctx, const unsigned char *inp, unsigned char *out, size_t len, ccm128_f stream)
+ [B28 (ENTRY)]
+   Succs (1): B27
+
+ [B1]
+   1: DeclRefExpr 0x559196a6f958 <ccm128.c:372:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+block
+   2: ImplicitCastExpr 0x559196a6f980 <ccm128.c:372:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f958 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+[B1.1] (ImplicitCastExpr, LValueToRValue, block128_f)
+   3: UnaryOperator 0x559196a6f998 <ccm128.c:372:3, col:4> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+`-ImplicitCastExpr 0x559196a6f980 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f958 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+*[B1.2]
+   4: ImplicitCastExpr 0x559196a6fb10 <ccm128.c:372:2, col:9> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+`-ParenExpr 0x559196a6f9b8 <col:2, col:9> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+  `-UnaryOperator 0x559196a6f998 <col:3, col:4> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+    `-ImplicitCastExpr 0x559196a6f980 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6f958 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+([B1.3]) (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const unsigned char *, unsigned char *, const void *))
+   5: DeclRefExpr 0x559196a6f9d8 <ccm128.c:372:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   6: ImplicitCastExpr 0x559196a6fa00 <ccm128.c:372:11> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f9d8 <col:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.5] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   7: MemberExpr 0x559196a6fa18 <ccm128.c:372:11, col:16> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6fa00 <col:11> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f9d8 <col:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.6]->nonce
+   8: MemberExpr 0x559196a6fa50 <ccm128.c:372:11, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6fa18 <col:11, col:16> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6fa00 <col:11> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6f9d8 <col:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.7].c
+   9: ImplicitCastExpr 0x559196a6fb68 <ccm128.c:372:11, col:22> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6fa50 <col:11, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6fa18 <col:11, col:16> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6fa00 <col:11> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6f9d8 <col:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.8] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  10: ImplicitCastExpr 0x559196a6fb80 <ccm128.c:372:11, col:22> 'const unsigned char *':'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x559196a6fb68 <col:11, col:22> 'u8 *' <ArrayToPointerDecay>
+  `-MemberExpr 0x559196a6fa50 <col:11, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+    `-MemberExpr 0x559196a6fa18 <col:11, col:16> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      `-ImplicitCastExpr 0x559196a6fa00 <col:11> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6f9d8 <col:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.9] (ImplicitCastExpr, BitCast, const unsigned char *)
+  11: DeclRefExpr 0x559196a6fa88 <ccm128.c:372:24> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+scratch
+  12: MemberExpr 0x559196a6fab0 <ccm128.c:372:24, col:32> 'u8 [16]' lvalue .c 0x559196a6c468
+`-DeclRefExpr 0x559196a6fa88 <col:24> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B1.11].c
+  13: ImplicitCastExpr 0x559196a6fb98 <ccm128.c:372:24, col:32> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6fab0 <col:24, col:32> 'u8 [16]' lvalue .c 0x559196a6c468
+  `-DeclRefExpr 0x559196a6fa88 <col:24> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B1.12] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  14: DeclRefExpr 0x559196a6fae8 <ccm128.c:372:34> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+key
+  15: ImplicitCastExpr 0x559196a6fbb0 <ccm128.c:372:34> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6fae8 <col:34> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B1.14] (ImplicitCastExpr, LValueToRValue, void *)
+  16: ImplicitCastExpr 0x559196a6fbc8 <ccm128.c:372:34> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x559196a6fbb0 <col:34> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6fae8 <col:34> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B1.15] (ImplicitCastExpr, BitCast, const void *)
+  17: CallExpr 0x559196a6fb28 <ccm128.c:372:2, col:37> 'void'
+|-ImplicitCastExpr 0x559196a6fb10 <col:2, col:9> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+| `-ParenExpr 0x559196a6f9b8 <col:2, col:9> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+|   `-UnaryOperator 0x559196a6f998 <col:3, col:4> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+|     `-ImplicitCastExpr 0x559196a6f980 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6f958 <col:4> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+|-ImplicitCastExpr 0x559196a6fb80 <col:11, col:22> 'const unsigned char *':'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x559196a6fb68 <col:11, col:22> 'u8 *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x559196a6fa50 <col:11, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+|     `-MemberExpr 0x559196a6fa18 <col:11, col:16> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|       `-ImplicitCastExpr 0x559196a6fa00 <col:11> 'CCM128_CONTEXT *' <LValueToRValue>
+|         `-DeclRefExpr 0x559196a6f9d8 <col:11> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+|-ImplicitCastExpr 0x559196a6fb98 <col:24, col:32> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6fab0 <col:24, col:32> 'u8 [16]' lvalue .c 0x559196a6c468
+|   `-DeclRefExpr 0x559196a6fa88 <col:24> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+`-ImplicitCastExpr 0x559196a6fbc8 <col:34> 'const void *' <BitCast>
+  `-ImplicitCastExpr 0x559196a6fbb0 <col:34> 'void *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6fae8 <col:34> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B1.4]([B1.10], [B1.13], [B1.16])
+  18: DeclRefExpr 0x559196a6fbe0 <ccm128.c:373:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  19: ImplicitCastExpr 0x559196a6fc08 <ccm128.c:373:2> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6fbe0 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.18] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  20: MemberExpr 0x559196a6fc20 <ccm128.c:373:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6fc08 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6fbe0 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.19]->cmac
+  21: MemberExpr 0x559196a6fc58 <ccm128.c:373:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+`-MemberExpr 0x559196a6fc20 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6fc08 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6fbe0 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.20].u
+  22: ImplicitCastExpr 0x559196a6fcb0 <ccm128.c:373:2, col:12> 'u64 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6fc58 <col:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+  `-MemberExpr 0x559196a6fc20 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6fc08 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6fbe0 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.21] (ImplicitCastExpr, ArrayToPointerDecay, u64 *)
+  23: IntegerLiteral 0x559196a6fc90 <ccm128.c:373:14> 'int' 0
+0
+  24: ArraySubscriptExpr 0x559196a6fcc8 <ccm128.c:373:2, col:15> 'u64':'unsigned long long' lvalue
+|-ImplicitCastExpr 0x559196a6fcb0 <col:2, col:12> 'u64 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6fc58 <col:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+|   `-MemberExpr 0x559196a6fc20 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+|     `-ImplicitCastExpr 0x559196a6fc08 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6fbe0 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a6fc90 <col:14> 'int' 0
+[B1.22][[B1.23]]
+  25: DeclRefExpr 0x559196a6fcf0 <ccm128.c:373:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+scratch
+  26: MemberExpr 0x559196a6fd18 <ccm128.c:373:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+`-DeclRefExpr 0x559196a6fcf0 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B1.25].u
+  27: ImplicitCastExpr 0x559196a6fd70 <ccm128.c:373:20, col:28> 'u64 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6fd18 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+  `-DeclRefExpr 0x559196a6fcf0 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B1.26] (ImplicitCastExpr, ArrayToPointerDecay, u64 *)
+  28: IntegerLiteral 0x559196a6fd50 <ccm128.c:373:30> 'int' 0
+0
+  29: ArraySubscriptExpr 0x559196a6fd88 <ccm128.c:373:20, col:31> 'u64':'unsigned long long' lvalue
+|-ImplicitCastExpr 0x559196a6fd70 <col:20, col:28> 'u64 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6fd18 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+|   `-DeclRefExpr 0x559196a6fcf0 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+`-IntegerLiteral 0x559196a6fd50 <col:30> 'int' 0
+[B1.27][[B1.28]]
+  30: ImplicitCastExpr 0x559196a6fdb0 <ccm128.c:373:20, col:31> 'u64':'unsigned long long' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6fd88 <col:20, col:31> 'u64':'unsigned long long' lvalue
+  |-ImplicitCastExpr 0x559196a6fd70 <col:20, col:28> 'u64 *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x559196a6fd18 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+  |   `-DeclRefExpr 0x559196a6fcf0 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+  `-IntegerLiteral 0x559196a6fd50 <col:30> 'int' 0
+[B1.29] (ImplicitCastExpr, LValueToRValue, u64)
+  31: CompoundAssignOperator 0x559196a6fdc8 <ccm128.c:373:2, col:31> 'u64':'unsigned long long' '^=' ComputeLHSTy='unsigned long long' ComputeResultTy='unsigned long long'
+|-ArraySubscriptExpr 0x559196a6fcc8 <col:2, col:15> 'u64':'unsigned long long' lvalue
+| |-ImplicitCastExpr 0x559196a6fcb0 <col:2, col:12> 'u64 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6fc58 <col:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+| |   `-MemberExpr 0x559196a6fc20 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+| |     `-ImplicitCastExpr 0x559196a6fc08 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6fbe0 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-IntegerLiteral 0x559196a6fc90 <col:14> 'int' 0
+`-ImplicitCastExpr 0x559196a6fdb0 <col:20, col:31> 'u64':'unsigned long long' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6fd88 <col:20, col:31> 'u64':'unsigned long long' lvalue
+    |-ImplicitCastExpr 0x559196a6fd70 <col:20, col:28> 'u64 *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x559196a6fd18 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+    |   `-DeclRefExpr 0x559196a6fcf0 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+    `-IntegerLiteral 0x559196a6fd50 <col:30> 'int' 0
+[B1.24] ^= [B1.30]
+  32: DeclRefExpr 0x559196a6fe00 <ccm128.c:374:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  33: ImplicitCastExpr 0x559196a6fe28 <ccm128.c:374:2> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6fe00 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.32] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  34: MemberExpr 0x559196a6fe40 <ccm128.c:374:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6fe28 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6fe00 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.33]->cmac
+  35: MemberExpr 0x559196a6fe78 <ccm128.c:374:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+`-MemberExpr 0x559196a6fe40 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6fe28 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6fe00 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.34].u
+  36: ImplicitCastExpr 0x559196a6fed0 <ccm128.c:374:2, col:12> 'u64 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6fe78 <col:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+  `-MemberExpr 0x559196a6fe40 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6fe28 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6fe00 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.35] (ImplicitCastExpr, ArrayToPointerDecay, u64 *)
+  37: IntegerLiteral 0x559196a6feb0 <ccm128.c:374:14> 'int' 1
+1
+  38: ArraySubscriptExpr 0x559196a6fee8 <ccm128.c:374:2, col:15> 'u64':'unsigned long long' lvalue
+|-ImplicitCastExpr 0x559196a6fed0 <col:2, col:12> 'u64 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6fe78 <col:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+|   `-MemberExpr 0x559196a6fe40 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+|     `-ImplicitCastExpr 0x559196a6fe28 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6fe00 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a6feb0 <col:14> 'int' 1
+[B1.36][[B1.37]]
+  39: DeclRefExpr 0x559196a6ff10 <ccm128.c:374:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+scratch
+  40: MemberExpr 0x559196a6ff38 <ccm128.c:374:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+`-DeclRefExpr 0x559196a6ff10 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B1.39].u
+  41: ImplicitCastExpr 0x559196a6ff90 <ccm128.c:374:20, col:28> 'u64 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6ff38 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+  `-DeclRefExpr 0x559196a6ff10 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B1.40] (ImplicitCastExpr, ArrayToPointerDecay, u64 *)
+  42: IntegerLiteral 0x559196a6ff70 <ccm128.c:374:30> 'int' 1
+1
+  43: ArraySubscriptExpr 0x559196a6ffa8 <ccm128.c:374:20, col:31> 'u64':'unsigned long long' lvalue
+|-ImplicitCastExpr 0x559196a6ff90 <col:20, col:28> 'u64 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6ff38 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+|   `-DeclRefExpr 0x559196a6ff10 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+`-IntegerLiteral 0x559196a6ff70 <col:30> 'int' 1
+[B1.41][[B1.42]]
+  44: ImplicitCastExpr 0x559196a6ffd0 <ccm128.c:374:20, col:31> 'u64':'unsigned long long' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6ffa8 <col:20, col:31> 'u64':'unsigned long long' lvalue
+  |-ImplicitCastExpr 0x559196a6ff90 <col:20, col:28> 'u64 *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x559196a6ff38 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+  |   `-DeclRefExpr 0x559196a6ff10 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+  `-IntegerLiteral 0x559196a6ff70 <col:30> 'int' 1
+[B1.43] (ImplicitCastExpr, LValueToRValue, u64)
+  45: CompoundAssignOperator 0x559196a6ffe8 <ccm128.c:374:2, col:31> 'u64':'unsigned long long' '^=' ComputeLHSTy='unsigned long long' ComputeResultTy='unsigned long long'
+|-ArraySubscriptExpr 0x559196a6fee8 <col:2, col:15> 'u64':'unsigned long long' lvalue
+| |-ImplicitCastExpr 0x559196a6fed0 <col:2, col:12> 'u64 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6fe78 <col:2, col:12> 'u64 [2]' lvalue .u 0x559196a43450
+| |   `-MemberExpr 0x559196a6fe40 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+| |     `-ImplicitCastExpr 0x559196a6fe28 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6fe00 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-IntegerLiteral 0x559196a6feb0 <col:14> 'int' 1
+`-ImplicitCastExpr 0x559196a6ffd0 <col:20, col:31> 'u64':'unsigned long long' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6ffa8 <col:20, col:31> 'u64':'unsigned long long' lvalue
+    |-ImplicitCastExpr 0x559196a6ff90 <col:20, col:28> 'u64 *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x559196a6ff38 <col:20, col:28> 'u64 [2]' lvalue .u 0x559196a6c3e0
+    |   `-DeclRefExpr 0x559196a6ff10 <col:20> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+    `-IntegerLiteral 0x559196a6ff70 <col:30> 'int' 1
+[B1.38] ^= [B1.44]
+  46: DeclRefExpr 0x559196a70130 <ccm128.c:376:20> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+flags0
+  47: ImplicitCastExpr 0x559196a70158 <ccm128.c:376:20> 'unsigned char' <LValueToRValue>
+`-DeclRefExpr 0x559196a70130 <col:20> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+[B1.46] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  48: DeclRefExpr 0x559196a70020 <ccm128.c:376:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  49: ImplicitCastExpr 0x559196a70048 <ccm128.c:376:2> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a70020 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.48] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  50: MemberExpr 0x559196a70060 <ccm128.c:376:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a70048 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a70020 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.49]->nonce
+  51: MemberExpr 0x559196a70098 <ccm128.c:376:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a70060 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a70048 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a70020 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.50].c
+  52: ImplicitCastExpr 0x559196a700f0 <ccm128.c:376:2, col:13> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a70098 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a70060 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a70048 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a70020 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B1.51] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  53: IntegerLiteral 0x559196a700d0 <ccm128.c:376:15> 'int' 0
+0
+  54: ArraySubscriptExpr 0x559196a70108 <ccm128.c:376:2, col:16> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a700f0 <col:2, col:13> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a70098 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a70060 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a70048 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a70020 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a700d0 <col:15> 'int' 0
+[B1.52][[B1.53]]
+  55: BinaryOperator 0x559196a70170 <ccm128.c:376:2, col:20> 'u8':'unsigned char' '='
+|-ArraySubscriptExpr 0x559196a70108 <col:2, col:16> 'u8':'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a700f0 <col:2, col:13> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a70098 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a70060 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+| |     `-ImplicitCastExpr 0x559196a70048 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a70020 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-IntegerLiteral 0x559196a700d0 <col:15> 'int' 0
+`-ImplicitCastExpr 0x559196a70158 <col:20> 'unsigned char' <LValueToRValue>
+  `-DeclRefExpr 0x559196a70130 <col:20> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+[B1.54] = [B1.47]
+  56: IntegerLiteral 0x559196a70198 <ccm128.c:378:9> 'int' 0
+0
+  57: ReturnStmt 0x559196a701b8 <ccm128.c:378:2, col:9>
+`-IntegerLiteral 0x559196a70198 <col:9> 'int' 0
+return [B1.56];
+   Preds (1): B4
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x559196a6f748 <ccm128.c:369:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: UnaryOperator 0x559196a6f770 <ccm128.c:369:19, col:21> 'unsigned int' prefix '++'
+`-DeclRefExpr 0x559196a6f748 <col:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+++[B2.1]
+   Preds (1): B3
+   Succs (1): B4
+
+ [B3]
+   1: IntegerLiteral 0x559196a6f8c0 <ccm128.c:370:19> 'int' 0
+0
+   2: ImplicitCastExpr 0x559196a6f8e0 <ccm128.c:370:19> 'u8':'unsigned char' <IntegralCast>
+`-IntegerLiteral 0x559196a6f8c0 <col:19> 'int' 0
+[B3.1] (ImplicitCastExpr, IntegralCast, u8)
+   3: DeclRefExpr 0x559196a6f790 <ccm128.c:370:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   4: ImplicitCastExpr 0x559196a6f7b8 <ccm128.c:370:3> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f790 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B3.3] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   5: MemberExpr 0x559196a6f7d0 <ccm128.c:370:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6f7b8 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f790 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B3.4]->nonce
+   6: MemberExpr 0x559196a6f808 <ccm128.c:370:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6f7d0 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6f7b8 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6f790 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B3.5].c
+   7: ImplicitCastExpr 0x559196a6f868 <ccm128.c:370:3, col:14> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6f808 <col:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6f7d0 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6f7b8 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6f790 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B3.6] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   8: DeclRefExpr 0x559196a6f840 <ccm128.c:370:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   9: ImplicitCastExpr 0x559196a6f880 <ccm128.c:370:16> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f840 <col:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B3.8] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  10: ArraySubscriptExpr 0x559196a6f898 <ccm128.c:370:3, col:17> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6f868 <col:3, col:14> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6f808 <col:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6f7d0 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6f7b8 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6f790 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6f880 <col:16> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f840 <col:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B3.7][[B3.9]]
+  11: BinaryOperator 0x559196a6f8f8 <ccm128.c:370:3, col:19> 'u8':'unsigned char' '='
+|-ArraySubscriptExpr 0x559196a6f898 <col:3, col:17> 'u8':'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a6f868 <col:3, col:14> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6f808 <col:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a6f7d0 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+| |     `-ImplicitCastExpr 0x559196a6f7b8 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6f790 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-ImplicitCastExpr 0x559196a6f880 <col:16> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6f840 <col:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6f8e0 <col:19> 'u8':'unsigned char' <IntegralCast>
+  `-IntegerLiteral 0x559196a6f8c0 <col:19> 'int' 0
+[B3.10] = [B3.2]
+   Preds (1): B4
+   Succs (1): B2
+
+ [B4]
+   1: DeclRefExpr 0x559196a6f6a8 <ccm128.c:369:14> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: ImplicitCastExpr 0x559196a6f6f0 <ccm128.c:369:14> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f6a8 <col:14> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B4.1] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   3: IntegerLiteral 0x559196a6f6d0 <ccm128.c:369:16> 'int' 16
+16
+   4: ImplicitCastExpr 0x559196a6f708 <ccm128.c:369:16> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x559196a6f6d0 <col:16> 'int' 16
+[B4.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: BinaryOperator 0x559196a6f720 <ccm128.c:369:14, col:16> 'int' '<'
+|-ImplicitCastExpr 0x559196a6f6f0 <col:14> 'unsigned int' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6f6a8 <col:14> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6f708 <col:16> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x559196a6f6d0 <col:16> 'int' 16
+[B4.2] < [B4.4]
+   T: for (...; [B4.5]; ...)
+   Preds (2): B2 B5
+   Succs (2): B3 B1
+
+ [B5]
+   1: IntegerLiteral 0x559196a6f5e0 <ccm128.c:369:9> 'int' 15
+15
+   2: ImplicitCastExpr 0x559196a6f640 <ccm128.c:369:9> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x559196a6f5e0 <col:9> 'int' 15
+[B5.1] (ImplicitCastExpr, IntegralCast, unsigned int)
+   3: DeclRefExpr 0x559196a6f600 <ccm128.c:369:12> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+L
+   4: ImplicitCastExpr 0x559196a6f628 <ccm128.c:369:12> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f600 <col:12> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+[B5.3] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   5: BinaryOperator 0x559196a6f658 <ccm128.c:369:9, col:12> 'unsigned int' '-'
+|-ImplicitCastExpr 0x559196a6f640 <col:9> 'unsigned int' <IntegralCast>
+| `-IntegerLiteral 0x559196a6f5e0 <col:9> 'int' 15
+`-ImplicitCastExpr 0x559196a6f628 <col:12> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f600 <col:12> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+[B5.2] - [B5.4]
+   6: DeclRefExpr 0x559196a6f5b8 <ccm128.c:369:7> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   7: BinaryOperator 0x559196a6f680 <ccm128.c:369:7, col:12> 'unsigned int' '='
+|-DeclRefExpr 0x559196a6f5b8 <col:7> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-BinaryOperator 0x559196a6f658 <col:9, col:12> 'unsigned int' '-'
+  |-ImplicitCastExpr 0x559196a6f640 <col:9> 'unsigned int' <IntegralCast>
+  | `-IntegerLiteral 0x559196a6f5e0 <col:9> 'int' 15
+  `-ImplicitCastExpr 0x559196a6f628 <col:12> 'unsigned int' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6f600 <col:12> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+[B5.6] = [B5.5]
+   Preds (2): B8 B14
+   Succs (1): B4
+
+ [B6]
+   1: DeclRefExpr 0x559196a6f170 <ccm128.c:366:22> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: UnaryOperator 0x559196a6f198 <ccm128.c:366:20, col:22> 'unsigned int' prefix '++'
+`-DeclRefExpr 0x559196a6f170 <col:22> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+++[B6.1]
+   Preds (1): B7
+   Succs (1): B8
+
+ [B7]
+   1: DeclRefExpr 0x559196a6f278 <ccm128.c:366:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+scratch
+   2: MemberExpr 0x559196a6f2a0 <ccm128.c:366:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+`-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B7.1].c
+   3: ImplicitCastExpr 0x559196a6f300 <ccm128.c:366:34, col:42> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+  `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B7.2] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   4: DeclRefExpr 0x559196a6f2d8 <ccm128.c:366:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   5: ImplicitCastExpr 0x559196a6f318 <ccm128.c:366:44> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.4] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   6: ArraySubscriptExpr 0x559196a6f330 <ccm128.c:366:34, col:45> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6f300 <col:34, col:42> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+|   `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+`-ImplicitCastExpr 0x559196a6f318 <col:44> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.3][[B7.5]]
+   7: ImplicitCastExpr 0x559196a6f400 <ccm128.c:366:34, col:45> 'u8':'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6f330 <col:34, col:45> 'u8':'unsigned char' lvalue
+  |-ImplicitCastExpr 0x559196a6f300 <col:34, col:42> 'u8 *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+  |   `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+  `-ImplicitCastExpr 0x559196a6f318 <col:44> 'unsigned int' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.6] (ImplicitCastExpr, LValueToRValue, u8)
+   8: ImplicitCastExpr 0x559196a6f418 <ccm128.c:366:34, col:45> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6f400 <col:34, col:45> 'u8':'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6f330 <col:34, col:45> 'u8':'unsigned char' lvalue
+    |-ImplicitCastExpr 0x559196a6f300 <col:34, col:42> 'u8 *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+    |   `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+    `-ImplicitCastExpr 0x559196a6f318 <col:44> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.7] (ImplicitCastExpr, IntegralCast, int)
+   9: DeclRefExpr 0x559196a6f358 <ccm128.c:366:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+inp
+  10: ImplicitCastExpr 0x559196a6f3a8 <ccm128.c:366:47> 'const unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+[B7.9] (ImplicitCastExpr, LValueToRValue, const unsigned char *)
+  11: DeclRefExpr 0x559196a6f380 <ccm128.c:366:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+  12: ImplicitCastExpr 0x559196a6f3c0 <ccm128.c:366:51> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.11] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  13: ArraySubscriptExpr 0x559196a6f3d8 <ccm128.c:366:47, col:52> 'const unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6f3a8 <col:47> 'const unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+`-ImplicitCastExpr 0x559196a6f3c0 <col:51> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.10][[B7.12]]
+  14: ImplicitCastExpr 0x559196a6f430 <ccm128.c:366:47, col:52> 'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6f3d8 <col:47, col:52> 'const unsigned char' lvalue
+  |-ImplicitCastExpr 0x559196a6f3a8 <col:47> 'const unsigned char *' <LValueToRValue>
+  | `-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+  `-ImplicitCastExpr 0x559196a6f3c0 <col:51> 'unsigned int' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.13] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  15: ImplicitCastExpr 0x559196a6f448 <ccm128.c:366:47, col:52> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6f430 <col:47, col:52> 'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6f3d8 <col:47, col:52> 'const unsigned char' lvalue
+    |-ImplicitCastExpr 0x559196a6f3a8 <col:47> 'const unsigned char *' <LValueToRValue>
+    | `-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+    `-ImplicitCastExpr 0x559196a6f3c0 <col:51> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.14] (ImplicitCastExpr, IntegralCast, int)
+  16: BinaryOperator 0x559196a6f460 <ccm128.c:366:34, col:52> 'int' '^'
+|-ImplicitCastExpr 0x559196a6f418 <col:34, col:45> 'int' <IntegralCast>
+| `-ImplicitCastExpr 0x559196a6f400 <col:34, col:45> 'u8':'unsigned char' <LValueToRValue>
+|   `-ArraySubscriptExpr 0x559196a6f330 <col:34, col:45> 'u8':'unsigned char' lvalue
+|     |-ImplicitCastExpr 0x559196a6f300 <col:34, col:42> 'u8 *' <ArrayToPointerDecay>
+|     | `-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+|     |   `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+|     `-ImplicitCastExpr 0x559196a6f318 <col:44> 'unsigned int' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6f448 <col:47, col:52> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x559196a6f430 <col:47, col:52> 'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x559196a6f3d8 <col:47, col:52> 'const unsigned char' lvalue
+      |-ImplicitCastExpr 0x559196a6f3a8 <col:47> 'const unsigned char *' <LValueToRValue>
+      | `-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+      `-ImplicitCastExpr 0x559196a6f3c0 <col:51> 'unsigned int' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.8] ^ [B7.15]
+  17: ImplicitCastExpr 0x559196a6f488 <ccm128.c:366:34, col:52> 'unsigned char' <IntegralCast>
+`-BinaryOperator 0x559196a6f460 <col:34, col:52> 'int' '^'
+  |-ImplicitCastExpr 0x559196a6f418 <col:34, col:45> 'int' <IntegralCast>
+  | `-ImplicitCastExpr 0x559196a6f400 <col:34, col:45> 'u8':'unsigned char' <LValueToRValue>
+  |   `-ArraySubscriptExpr 0x559196a6f330 <col:34, col:45> 'u8':'unsigned char' lvalue
+  |     |-ImplicitCastExpr 0x559196a6f300 <col:34, col:42> 'u8 *' <ArrayToPointerDecay>
+  |     | `-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+  |     |   `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+  |     `-ImplicitCastExpr 0x559196a6f318 <col:44> 'unsigned int' <LValueToRValue>
+  |       `-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+  `-ImplicitCastExpr 0x559196a6f448 <col:47, col:52> 'int' <IntegralCast>
+    `-ImplicitCastExpr 0x559196a6f430 <col:47, col:52> 'unsigned char' <LValueToRValue>
+      `-ArraySubscriptExpr 0x559196a6f3d8 <col:47, col:52> 'const unsigned char' lvalue
+        |-ImplicitCastExpr 0x559196a6f3a8 <col:47> 'const unsigned char *' <LValueToRValue>
+        | `-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+        `-ImplicitCastExpr 0x559196a6f3c0 <col:51> 'unsigned int' <LValueToRValue>
+          `-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.16] (ImplicitCastExpr, IntegralCast, unsigned char)
+  18: DeclRefExpr 0x559196a6f1b8 <ccm128.c:366:25> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+out
+  19: ImplicitCastExpr 0x559196a6f220 <ccm128.c:366:25> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f1b8 <col:25> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+[B7.18] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+  20: DeclRefExpr 0x559196a6f1e0 <ccm128.c:366:29> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+  21: ImplicitCastExpr 0x559196a6f238 <ccm128.c:366:29> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f1e0 <col:29> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.20] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  22: ArraySubscriptExpr 0x559196a6f250 <ccm128.c:366:25, col:30> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6f220 <col:25> 'unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6f1b8 <col:25> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+`-ImplicitCastExpr 0x559196a6f238 <col:29> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f1e0 <col:29> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.19][[B7.21]]
+  23: BinaryOperator 0x559196a6f4a0 <ccm128.c:366:25, col:52> 'unsigned char' '='
+|-ArraySubscriptExpr 0x559196a6f250 <col:25, col:30> 'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a6f220 <col:25> 'unsigned char *' <LValueToRValue>
+| | `-DeclRefExpr 0x559196a6f1b8 <col:25> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+| `-ImplicitCastExpr 0x559196a6f238 <col:29> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6f1e0 <col:29> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6f488 <col:34, col:52> 'unsigned char' <IntegralCast>
+  `-BinaryOperator 0x559196a6f460 <col:34, col:52> 'int' '^'
+    |-ImplicitCastExpr 0x559196a6f418 <col:34, col:45> 'int' <IntegralCast>
+    | `-ImplicitCastExpr 0x559196a6f400 <col:34, col:45> 'u8':'unsigned char' <LValueToRValue>
+    |   `-ArraySubscriptExpr 0x559196a6f330 <col:34, col:45> 'u8':'unsigned char' lvalue
+    |     |-ImplicitCastExpr 0x559196a6f300 <col:34, col:42> 'u8 *' <ArrayToPointerDecay>
+    |     | `-MemberExpr 0x559196a6f2a0 <col:34, col:42> 'u8 [16]' lvalue .c 0x559196a6c468
+    |     |   `-DeclRefExpr 0x559196a6f278 <col:34> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+    |     `-ImplicitCastExpr 0x559196a6f318 <col:44> 'unsigned int' <LValueToRValue>
+    |       `-DeclRefExpr 0x559196a6f2d8 <col:44> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+    `-ImplicitCastExpr 0x559196a6f448 <col:47, col:52> 'int' <IntegralCast>
+      `-ImplicitCastExpr 0x559196a6f430 <col:47, col:52> 'unsigned char' <LValueToRValue>
+        `-ArraySubscriptExpr 0x559196a6f3d8 <col:47, col:52> 'const unsigned char' lvalue
+          |-ImplicitCastExpr 0x559196a6f3a8 <col:47> 'const unsigned char *' <LValueToRValue>
+          | `-DeclRefExpr 0x559196a6f358 <col:47> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+          `-ImplicitCastExpr 0x559196a6f3c0 <col:51> 'unsigned int' <LValueToRValue>
+            `-DeclRefExpr 0x559196a6f380 <col:51> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B7.22] = [B7.17]
+   Preds (1): B8
+   Succs (1): B6
+
+ [B8]
+   1: DeclRefExpr 0x559196a6f0b0 <ccm128.c:366:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: ImplicitCastExpr 0x559196a6f100 <ccm128.c:366:13> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f0b0 <col:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B8.1] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   3: ImplicitCastExpr 0x559196a6f130 <ccm128.c:366:13> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6f100 <col:13> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f0b0 <col:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B8.2] (ImplicitCastExpr, IntegralCast, unsigned long)
+   4: DeclRefExpr 0x559196a6f0d8 <ccm128.c:366:15> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+   5: ImplicitCastExpr 0x559196a6f118 <ccm128.c:366:15> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6f0d8 <col:15> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B8.4] (ImplicitCastExpr, LValueToRValue, size_t)
+   6: BinaryOperator 0x559196a6f148 <ccm128.c:366:13, col:15> 'int' '<'
+|-ImplicitCastExpr 0x559196a6f130 <col:13> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x559196a6f100 <col:13> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6f0b0 <col:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6f118 <col:15> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6f0d8 <col:15> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B8.3] < [B8.5]
+   T: for (...; [B8.6]; ...)
+   Preds (2): B6 B9
+   Succs (2): B7 B5
+
+ [B9]
+   1: DeclRefExpr 0x559196a6eac8 <ccm128.c:364:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+block
+   2: ImplicitCastExpr 0x559196a6eaf0 <ccm128.c:364:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+`-DeclRefExpr 0x559196a6eac8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+[B9.1] (ImplicitCastExpr, LValueToRValue, block128_f)
+   3: UnaryOperator 0x559196a6eb08 <ccm128.c:364:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+`-ImplicitCastExpr 0x559196a6eaf0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6eac8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+*[B9.2]
+   4: ImplicitCastExpr 0x559196a6ecd0 <ccm128.c:364:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+`-ParenExpr 0x559196a6eb28 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+  `-UnaryOperator 0x559196a6eb08 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+    `-ImplicitCastExpr 0x559196a6eaf0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6eac8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+([B9.3]) (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const unsigned char *, unsigned char *, const void *))
+   5: DeclRefExpr 0x559196a6eb48 <ccm128.c:364:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   6: ImplicitCastExpr 0x559196a6eb70 <ccm128.c:364:12> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6eb48 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.5] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   7: MemberExpr 0x559196a6eb88 <ccm128.c:364:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6eb70 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6eb48 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.6]->cmac
+   8: MemberExpr 0x559196a6ebc0 <ccm128.c:364:12, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6eb88 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6eb70 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6eb48 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.7].c
+   9: ImplicitCastExpr 0x559196a6ed28 <ccm128.c:364:12, col:22> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6ebc0 <col:12, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6eb88 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6eb70 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6eb48 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.8] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  10: ImplicitCastExpr 0x559196a6ed40 <ccm128.c:364:12, col:22> 'const unsigned char *':'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x559196a6ed28 <col:12, col:22> 'u8 *' <ArrayToPointerDecay>
+  `-MemberExpr 0x559196a6ebc0 <col:12, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+    `-MemberExpr 0x559196a6eb88 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+      `-ImplicitCastExpr 0x559196a6eb70 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6eb48 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.9] (ImplicitCastExpr, BitCast, const unsigned char *)
+  11: DeclRefExpr 0x559196a6ebf8 <ccm128.c:364:24> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  12: ImplicitCastExpr 0x559196a6ec20 <ccm128.c:364:24> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ebf8 <col:24> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.11] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  13: MemberExpr 0x559196a6ec38 <ccm128.c:364:24, col:29> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6ec20 <col:24> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6ebf8 <col:24> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.12]->cmac
+  14: MemberExpr 0x559196a6ec70 <ccm128.c:364:24, col:34> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6ec38 <col:24, col:29> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6ec20 <col:24> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6ebf8 <col:24> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.13].c
+  15: ImplicitCastExpr 0x559196a6ed58 <ccm128.c:364:24, col:34> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6ec70 <col:24, col:34> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6ec38 <col:24, col:29> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6ec20 <col:24> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6ebf8 <col:24> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.14] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  16: DeclRefExpr 0x559196a6eca8 <ccm128.c:364:36> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+key
+  17: ImplicitCastExpr 0x559196a6ed70 <ccm128.c:364:36> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6eca8 <col:36> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B9.16] (ImplicitCastExpr, LValueToRValue, void *)
+  18: ImplicitCastExpr 0x559196a6ed88 <ccm128.c:364:36> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x559196a6ed70 <col:36> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6eca8 <col:36> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B9.17] (ImplicitCastExpr, BitCast, const void *)
+  19: CallExpr 0x559196a6ece8 <ccm128.c:364:3, col:39> 'void'
+|-ImplicitCastExpr 0x559196a6ecd0 <col:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+| `-ParenExpr 0x559196a6eb28 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+|   `-UnaryOperator 0x559196a6eb08 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+|     `-ImplicitCastExpr 0x559196a6eaf0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6eac8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+|-ImplicitCastExpr 0x559196a6ed40 <col:12, col:22> 'const unsigned char *':'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x559196a6ed28 <col:12, col:22> 'u8 *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x559196a6ebc0 <col:12, col:22> 'u8 [16]' lvalue .c 0x559196a434d8
+|     `-MemberExpr 0x559196a6eb88 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+|       `-ImplicitCastExpr 0x559196a6eb70 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+|         `-DeclRefExpr 0x559196a6eb48 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+|-ImplicitCastExpr 0x559196a6ed58 <col:24, col:34> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6ec70 <col:24, col:34> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6ec38 <col:24, col:29> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+|     `-ImplicitCastExpr 0x559196a6ec20 <col:24> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6ebf8 <col:24> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6ed88 <col:36> 'const void *' <BitCast>
+  `-ImplicitCastExpr 0x559196a6ed70 <col:36> 'void *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6eca8 <col:36> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B9.4]([B9.10], [B9.15], [B9.18])
+  20: DeclRefExpr 0x559196a6eda0 <ccm128.c:365:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+block
+  21: ImplicitCastExpr 0x559196a6edc8 <ccm128.c:365:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+`-DeclRefExpr 0x559196a6eda0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+[B9.20] (ImplicitCastExpr, LValueToRValue, block128_f)
+  22: UnaryOperator 0x559196a6ede0 <ccm128.c:365:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+`-ImplicitCastExpr 0x559196a6edc8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6eda0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+*[B9.21]
+  23: ImplicitCastExpr 0x559196a6ef58 <ccm128.c:365:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+`-ParenExpr 0x559196a6ee00 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+  `-UnaryOperator 0x559196a6ede0 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+    `-ImplicitCastExpr 0x559196a6edc8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6eda0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+([B9.22]) (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const unsigned char *, unsigned char *, const void *))
+  24: DeclRefExpr 0x559196a6ee20 <ccm128.c:365:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  25: ImplicitCastExpr 0x559196a6ee48 <ccm128.c:365:12> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ee20 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.24] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  26: MemberExpr 0x559196a6ee60 <ccm128.c:365:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6ee48 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6ee20 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.25]->nonce
+  27: MemberExpr 0x559196a6ee98 <ccm128.c:365:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6ee60 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6ee48 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6ee20 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.26].c
+  28: ImplicitCastExpr 0x559196a6efb0 <ccm128.c:365:12, col:23> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6ee98 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6ee60 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6ee48 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6ee20 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.27] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  29: ImplicitCastExpr 0x559196a6efc8 <ccm128.c:365:12, col:23> 'const unsigned char *':'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x559196a6efb0 <col:12, col:23> 'u8 *' <ArrayToPointerDecay>
+  `-MemberExpr 0x559196a6ee98 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+    `-MemberExpr 0x559196a6ee60 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      `-ImplicitCastExpr 0x559196a6ee48 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6ee20 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B9.28] (ImplicitCastExpr, BitCast, const unsigned char *)
+  30: DeclRefExpr 0x559196a6eed0 <ccm128.c:365:25> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+scratch
+  31: MemberExpr 0x559196a6eef8 <ccm128.c:365:25, col:33> 'u8 [16]' lvalue .c 0x559196a6c468
+`-DeclRefExpr 0x559196a6eed0 <col:25> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B9.30].c
+  32: ImplicitCastExpr 0x559196a6efe0 <ccm128.c:365:25, col:33> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6eef8 <col:25, col:33> 'u8 [16]' lvalue .c 0x559196a6c468
+  `-DeclRefExpr 0x559196a6eed0 <col:25> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+[B9.31] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  33: DeclRefExpr 0x559196a6ef30 <ccm128.c:365:35> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+key
+  34: ImplicitCastExpr 0x559196a6eff8 <ccm128.c:365:35> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ef30 <col:35> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B9.33] (ImplicitCastExpr, LValueToRValue, void *)
+  35: ImplicitCastExpr 0x559196a6f010 <ccm128.c:365:35> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x559196a6eff8 <col:35> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6ef30 <col:35> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B9.34] (ImplicitCastExpr, BitCast, const void *)
+  36: CallExpr 0x559196a6ef70 <ccm128.c:365:3, col:38> 'void'
+|-ImplicitCastExpr 0x559196a6ef58 <col:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+| `-ParenExpr 0x559196a6ee00 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+|   `-UnaryOperator 0x559196a6ede0 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+|     `-ImplicitCastExpr 0x559196a6edc8 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6eda0 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+|-ImplicitCastExpr 0x559196a6efc8 <col:12, col:23> 'const unsigned char *':'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x559196a6efb0 <col:12, col:23> 'u8 *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x559196a6ee98 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+|     `-MemberExpr 0x559196a6ee60 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|       `-ImplicitCastExpr 0x559196a6ee48 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+|         `-DeclRefExpr 0x559196a6ee20 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+|-ImplicitCastExpr 0x559196a6efe0 <col:25, col:33> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6eef8 <col:25, col:33> 'u8 [16]' lvalue .c 0x559196a6c468
+|   `-DeclRefExpr 0x559196a6eed0 <col:25> 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)' lvalue Var 0x559196a6c500 'scratch' 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+`-ImplicitCastExpr 0x559196a6f010 <col:35> 'const void *' <BitCast>
+  `-ImplicitCastExpr 0x559196a6eff8 <col:35> 'void *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6ef30 <col:35> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B9.23]([B9.29], [B9.32], [B9.35])
+  37: IntegerLiteral 0x559196a6f050 <ccm128.c:366:10> 'int' 0
+0
+  38: ImplicitCastExpr 0x559196a6f070 <ccm128.c:366:10> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x559196a6f050 <col:10> 'int' 0
+[B9.37] (ImplicitCastExpr, IntegralCast, unsigned int)
+  39: DeclRefExpr 0x559196a6f028 <ccm128.c:366:8> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+  40: BinaryOperator 0x559196a6f088 <ccm128.c:366:8, col:10> 'unsigned int' '='
+|-DeclRefExpr 0x559196a6f028 <col:8> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6f070 <col:10> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x559196a6f050 <col:10> 'int' 0
+[B9.39] = [B9.38]
+   Preds (1): B12
+   Succs (1): B8
+
+ [B10]
+   1: DeclRefExpr 0x559196a6e808 <ccm128.c:363:22> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: UnaryOperator 0x559196a6e830 <ccm128.c:363:20, col:22> 'unsigned int' prefix '++'
+`-DeclRefExpr 0x559196a6e808 <col:22> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+++[B10.1]
+   Preds (1): B11
+   Succs (1): B12
+
+ [B11]
+   1: DeclRefExpr 0x559196a6e850 <ccm128.c:363:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   2: ImplicitCastExpr 0x559196a6e878 <ccm128.c:363:25> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e850 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B11.1] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   3: MemberExpr 0x559196a6e890 <ccm128.c:363:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6e878 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e850 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B11.2]->cmac
+   4: MemberExpr 0x559196a6e8c8 <ccm128.c:363:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6e890 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6e878 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6e850 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B11.3].c
+   5: ImplicitCastExpr 0x559196a6e928 <ccm128.c:363:25, col:35> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6e8c8 <col:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6e890 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6e878 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6e850 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B11.4] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   6: DeclRefExpr 0x559196a6e900 <ccm128.c:363:37> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   7: ImplicitCastExpr 0x559196a6e940 <ccm128.c:363:37> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e900 <col:37> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.6] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   8: ArraySubscriptExpr 0x559196a6e958 <ccm128.c:363:25, col:38> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6e928 <col:25, col:35> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6e8c8 <col:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6e890 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+|     `-ImplicitCastExpr 0x559196a6e878 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6e850 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6e940 <col:37> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e900 <col:37> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.5][[B11.7]]
+   9: DeclRefExpr 0x559196a6e980 <ccm128.c:363:43> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+inp
+  10: ImplicitCastExpr 0x559196a6e9d0 <ccm128.c:363:43> 'const unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e980 <col:43> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+[B11.9] (ImplicitCastExpr, LValueToRValue, const unsigned char *)
+  11: DeclRefExpr 0x559196a6e9a8 <ccm128.c:363:47> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+  12: ImplicitCastExpr 0x559196a6e9e8 <ccm128.c:363:47> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e9a8 <col:47> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.11] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  13: ArraySubscriptExpr 0x559196a6ea00 <ccm128.c:363:43, col:48> 'const unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6e9d0 <col:43> 'const unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6e980 <col:43> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+`-ImplicitCastExpr 0x559196a6e9e8 <col:47> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e9a8 <col:47> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.10][[B11.12]]
+  14: ImplicitCastExpr 0x559196a6ea28 <ccm128.c:363:43, col:48> 'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6ea00 <col:43, col:48> 'const unsigned char' lvalue
+  |-ImplicitCastExpr 0x559196a6e9d0 <col:43> 'const unsigned char *' <LValueToRValue>
+  | `-DeclRefExpr 0x559196a6e980 <col:43> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+  `-ImplicitCastExpr 0x559196a6e9e8 <col:47> 'unsigned int' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6e9a8 <col:47> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.13] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  15: ImplicitCastExpr 0x559196a6ea40 <ccm128.c:363:43, col:48> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6ea28 <col:43, col:48> 'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6ea00 <col:43, col:48> 'const unsigned char' lvalue
+    |-ImplicitCastExpr 0x559196a6e9d0 <col:43> 'const unsigned char *' <LValueToRValue>
+    | `-DeclRefExpr 0x559196a6e980 <col:43> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+    `-ImplicitCastExpr 0x559196a6e9e8 <col:47> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6e9a8 <col:47> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.14] (ImplicitCastExpr, IntegralCast, int)
+  16: CompoundAssignOperator 0x559196a6ea58 <ccm128.c:363:25, col:48> 'u8':'unsigned char' '^=' ComputeLHSTy='int' ComputeResultTy='int'
+|-ArraySubscriptExpr 0x559196a6e958 <col:25, col:38> 'u8':'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a6e928 <col:25, col:35> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6e8c8 <col:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a6e890 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+| |     `-ImplicitCastExpr 0x559196a6e878 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6e850 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-ImplicitCastExpr 0x559196a6e940 <col:37> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6e900 <col:37> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6ea40 <col:43, col:48> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x559196a6ea28 <col:43, col:48> 'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x559196a6ea00 <col:43, col:48> 'const unsigned char' lvalue
+      |-ImplicitCastExpr 0x559196a6e9d0 <col:43> 'const unsigned char *' <LValueToRValue>
+      | `-DeclRefExpr 0x559196a6e980 <col:43> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+      `-ImplicitCastExpr 0x559196a6e9e8 <col:47> 'unsigned int' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6e9a8 <col:47> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B11.8] ^= [B11.15]
+   Preds (1): B12
+   Succs (1): B10
+
+ [B12]
+   1: DeclRefExpr 0x559196a6e748 <ccm128.c:363:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: ImplicitCastExpr 0x559196a6e798 <ccm128.c:363:13> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e748 <col:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B12.1] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   3: ImplicitCastExpr 0x559196a6e7c8 <ccm128.c:363:13> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6e798 <col:13> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e748 <col:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B12.2] (ImplicitCastExpr, IntegralCast, unsigned long)
+   4: DeclRefExpr 0x559196a6e770 <ccm128.c:363:15> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+   5: ImplicitCastExpr 0x559196a6e7b0 <ccm128.c:363:15> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e770 <col:15> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B12.4] (ImplicitCastExpr, LValueToRValue, size_t)
+   6: BinaryOperator 0x559196a6e7e0 <ccm128.c:363:13, col:15> 'int' '<'
+|-ImplicitCastExpr 0x559196a6e7c8 <col:13> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x559196a6e798 <col:13> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6e748 <col:13> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6e7b0 <col:15> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e770 <col:15> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B12.3] < [B12.5]
+   T: for (...; [B12.6]; ...)
+   Preds (2): B10 B13
+   Succs (2): B11 B9
+
+ [B13]
+   1: IntegerLiteral 0x559196a6e6e8 <ccm128.c:363:10> 'int' 0
+0
+   2: ImplicitCastExpr 0x559196a6e708 <ccm128.c:363:10> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x559196a6e6e8 <col:10> 'int' 0
+[B13.1] (ImplicitCastExpr, IntegralCast, unsigned int)
+   3: DeclRefExpr 0x559196a6e6c0 <ccm128.c:363:8> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   4: BinaryOperator 0x559196a6e720 <ccm128.c:363:8, col:10> 'unsigned int' '='
+|-DeclRefExpr 0x559196a6e6c0 <col:8> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6e708 <col:10> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x559196a6e6e8 <col:10> 'int' 0
+[B13.3] = [B13.2]
+   Preds (1): B14
+   Succs (1): B12
+
+ [B14]
+   1: DeclRefExpr 0x559196a6e680 <ccm128.c:362:6> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+   2: ImplicitCastExpr 0x559196a6e6a8 <ccm128.c:362:6> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e680 <col:6> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B14.1] (ImplicitCastExpr, LValueToRValue, size_t)
+   T: if [B14.2]
+   Preds (3): B15 B16 B17
+   Succs (2): B13 B5
+
+ [B15]
+   1: DeclRefExpr 0x559196a6e390 <ccm128.c:359:12> 'void (unsigned char *, size_t)' Function 0x559196a6b090 'ctr64_add' 'void (unsigned char *, size_t)'
+ctr64_add
+   2: ImplicitCastExpr 0x559196a6e568 <ccm128.c:359:12> 'void (*)(unsigned char *, size_t)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x559196a6e390 <col:12> 'void (unsigned char *, size_t)' Function 0x559196a6b090 'ctr64_add' 'void (unsigned char *, size_t)'
+[B15.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(unsigned char *, size_t))
+   3: DeclRefExpr 0x559196a6e3b8 <ccm128.c:359:22> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   4: ImplicitCastExpr 0x559196a6e3e0 <ccm128.c:359:22> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e3b8 <col:22> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B15.3] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   5: MemberExpr 0x559196a6e3f8 <ccm128.c:359:22, col:27> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6e3e0 <col:22> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e3b8 <col:22> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B15.4]->nonce
+   6: MemberExpr 0x559196a6e430 <ccm128.c:359:22, col:33> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6e3f8 <col:22, col:27> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6e3e0 <col:22> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6e3b8 <col:22> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B15.5].c
+   7: ImplicitCastExpr 0x559196a6e5b8 <ccm128.c:359:22, col:33> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6e430 <col:22, col:33> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6e3f8 <col:22, col:27> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6e3e0 <col:22> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6e3b8 <col:22> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B15.6] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   8: DeclRefExpr 0x559196a6e468 <ccm128.c:359:35> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+   9: ImplicitCastExpr 0x559196a6e4b0 <ccm128.c:359:35> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e468 <col:35> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B15.8] (ImplicitCastExpr, LValueToRValue, size_t)
+  10: IntegerLiteral 0x559196a6e490 <ccm128.c:359:37> 'int' 16
+16
+  11: ImplicitCastExpr 0x559196a6e4c8 <ccm128.c:359:37> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x559196a6e490 <col:37> 'int' 16
+[B15.10] (ImplicitCastExpr, IntegralCast, unsigned long)
+  12: BinaryOperator 0x559196a6e4e0 <ccm128.c:359:35, col:37> 'unsigned long' '/'
+|-ImplicitCastExpr 0x559196a6e4b0 <col:35> 'size_t':'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6e468 <col:35> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6e4c8 <col:37> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x559196a6e490 <col:37> 'int' 16
+[B15.9] / [B15.11]
+  13: CallExpr 0x559196a6e580 <ccm128.c:359:12, col:39> 'void'
+|-ImplicitCastExpr 0x559196a6e568 <col:12> 'void (*)(unsigned char *, size_t)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x559196a6e390 <col:12> 'void (unsigned char *, size_t)' Function 0x559196a6b090 'ctr64_add' 'void (unsigned char *, size_t)'
+|-ImplicitCastExpr 0x559196a6e5b8 <col:22, col:33> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6e430 <col:22, col:33> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6e3f8 <col:22, col:27> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6e3e0 <col:22> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6e3b8 <col:22> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-BinaryOperator 0x559196a6e4e0 <col:35, col:37> 'unsigned long' '/'
+  |-ImplicitCastExpr 0x559196a6e4b0 <col:35> 'size_t':'unsigned long' <LValueToRValue>
+  | `-DeclRefExpr 0x559196a6e468 <col:35> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+  `-ImplicitCastExpr 0x559196a6e4c8 <col:37> 'unsigned long' <IntegralCast>
+    `-IntegerLiteral 0x559196a6e490 <col:37> 'int' 16
+[B15.2]([B15.7], [B15.12])
+   Preds (1): B16
+   Succs (1): B14
+
+ [B16]
+   1: DeclRefExpr 0x559196a6dcf8 <ccm128.c:354:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' lvalue ParmVar 0x559196a6bbc8 'stream' 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+stream
+   2: ImplicitCastExpr 0x559196a6dd20 <ccm128.c:354:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' <LValueToRValue>
+`-DeclRefExpr 0x559196a6dcf8 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' lvalue ParmVar 0x559196a6bbc8 'stream' 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+[B16.1] (ImplicitCastExpr, LValueToRValue, ccm128_f)
+   3: UnaryOperator 0x559196a6dd38 <ccm128.c:354:4, col:5> 'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)':'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' prefix '*'
+`-ImplicitCastExpr 0x559196a6dd20 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6dcf8 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' lvalue ParmVar 0x559196a6bbc8 'stream' 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+*[B16.2]
+   4: ImplicitCastExpr 0x559196a6df78 <ccm128.c:354:3, col:11> 'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' <FunctionToPointerDecay>
+`-ParenExpr 0x559196a6dd58 <col:3, col:11> 'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)':'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+  `-UnaryOperator 0x559196a6dd38 <col:4, col:5> 'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)':'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' prefix '*'
+    `-ImplicitCastExpr 0x559196a6dd20 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6dcf8 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' lvalue ParmVar 0x559196a6bbc8 'stream' 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+([B16.3]) (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *))
+   5: DeclRefExpr 0x559196a6dd78 <ccm128.c:354:13> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+inp
+   6: ImplicitCastExpr 0x559196a6dfe8 <ccm128.c:354:13> 'const unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6dd78 <col:13> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+[B16.5] (ImplicitCastExpr, LValueToRValue, const unsigned char *)
+   7: DeclRefExpr 0x559196a6dda0 <ccm128.c:354:17> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+out
+   8: ImplicitCastExpr 0x559196a6e000 <ccm128.c:354:17> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6dda0 <col:17> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+[B16.7] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+   9: DeclRefExpr 0x559196a6ddc8 <ccm128.c:354:21> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  10: ImplicitCastExpr 0x559196a6e018 <ccm128.c:354:21> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ddc8 <col:21> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.9] (ImplicitCastExpr, LValueToRValue, size_t)
+  11: DeclRefExpr 0x559196a6ddf0 <ccm128.c:354:23> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+key
+  12: ImplicitCastExpr 0x559196a6e030 <ccm128.c:354:23> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ddf0 <col:23> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B16.11] (ImplicitCastExpr, LValueToRValue, void *)
+  13: ImplicitCastExpr 0x559196a6e048 <ccm128.c:354:23> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x559196a6e030 <col:23> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6ddf0 <col:23> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B16.12] (ImplicitCastExpr, BitCast, const void *)
+  14: DeclRefExpr 0x559196a6de18 <ccm128.c:354:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  15: ImplicitCastExpr 0x559196a6de40 <ccm128.c:354:27> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6de18 <col:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.14] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  16: MemberExpr 0x559196a6de58 <ccm128.c:354:27, col:32> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6de40 <col:27> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6de18 <col:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.15]->nonce
+  17: MemberExpr 0x559196a6de90 <ccm128.c:354:27, col:38> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6de58 <col:27, col:32> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6de40 <col:27> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6de18 <col:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.16].c
+  18: ImplicitCastExpr 0x559196a6e060 <ccm128.c:354:27, col:38> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6de90 <col:27, col:38> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6de58 <col:27, col:32> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6de40 <col:27> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6de18 <col:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.17] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  19: ImplicitCastExpr 0x559196a6e078 <ccm128.c:354:27, col:38> 'const unsigned char *':'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x559196a6e060 <col:27, col:38> 'u8 *' <ArrayToPointerDecay>
+  `-MemberExpr 0x559196a6de90 <col:27, col:38> 'u8 [16]' lvalue .c 0x559196a434d8
+    `-MemberExpr 0x559196a6de58 <col:27, col:32> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      `-ImplicitCastExpr 0x559196a6de40 <col:27> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6de18 <col:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.18] (ImplicitCastExpr, BitCast, const unsigned char *)
+  20: DeclRefExpr 0x559196a6dec8 <ccm128.c:354:40> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  21: ImplicitCastExpr 0x559196a6def0 <ccm128.c:354:40> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6dec8 <col:40> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.20] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  22: MemberExpr 0x559196a6df08 <ccm128.c:354:40, col:45> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6def0 <col:40> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6dec8 <col:40> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.21]->cmac
+  23: MemberExpr 0x559196a6df40 <ccm128.c:354:40, col:50> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6df08 <col:40, col:45> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6def0 <col:40> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6dec8 <col:40> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.22].c
+  24: ImplicitCastExpr 0x559196a6e090 <ccm128.c:354:40, col:50> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6df40 <col:40, col:50> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6df08 <col:40, col:45> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6def0 <col:40> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6dec8 <col:40> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.23] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  25: CallExpr 0x559196a6df90 <ccm128.c:354:3, col:51> 'void'
+|-ImplicitCastExpr 0x559196a6df78 <col:3, col:11> 'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' <FunctionToPointerDecay>
+| `-ParenExpr 0x559196a6dd58 <col:3, col:11> 'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)':'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+|   `-UnaryOperator 0x559196a6dd38 <col:4, col:5> 'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)':'void (const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' prefix '*'
+|     `-ImplicitCastExpr 0x559196a6dd20 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6dcf8 <col:5> 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)' lvalue ParmVar 0x559196a6bbc8 'stream' 'ccm128_f':'void (*)(const unsigned char *, unsigned char *, size_t, const void *, const unsigned char *, unsigned char *)'
+|-ImplicitCastExpr 0x559196a6dfe8 <col:13> 'const unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6dd78 <col:13> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+|-ImplicitCastExpr 0x559196a6e000 <col:17> 'unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6dda0 <col:17> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+|-ImplicitCastExpr 0x559196a6e018 <col:21> 'size_t':'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6ddc8 <col:21> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+|-ImplicitCastExpr 0x559196a6e048 <col:23> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x559196a6e030 <col:23> 'void *' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6ddf0 <col:23> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+|-ImplicitCastExpr 0x559196a6e078 <col:27, col:38> 'const unsigned char *':'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x559196a6e060 <col:27, col:38> 'u8 *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x559196a6de90 <col:27, col:38> 'u8 [16]' lvalue .c 0x559196a434d8
+|     `-MemberExpr 0x559196a6de58 <col:27, col:32> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|       `-ImplicitCastExpr 0x559196a6de40 <col:27> 'CCM128_CONTEXT *' <LValueToRValue>
+|         `-DeclRefExpr 0x559196a6de18 <col:27> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6e090 <col:40, col:50> 'u8 *' <ArrayToPointerDecay>
+  `-MemberExpr 0x559196a6df40 <col:40, col:50> 'u8 [16]' lvalue .c 0x559196a434d8
+    `-MemberExpr 0x559196a6df08 <col:40, col:45> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+      `-ImplicitCastExpr 0x559196a6def0 <col:40> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6dec8 <col:40> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B16.4]([B16.6], [B16.8], [B16.10], [B16.13], [B16.19], [B16.24])
+  26: DeclRefExpr 0x559196a6e0a8 <ccm128.c:355:3> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  27: IntegerLiteral 0x559196a6e0d0 <ccm128.c:355:10> 'int' 16
+16
+  28: ImplicitCastExpr 0x559196a6e0f0 <ccm128.c:355:10> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x559196a6e0d0 <col:10> 'int' 16
+[B16.27] (ImplicitCastExpr, IntegralCast, unsigned long)
+  29: CompoundAssignOperator 0x559196a6e108 <ccm128.c:355:3, col:10> 'size_t':'unsigned long' '*=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x559196a6e0a8 <col:3> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6e0f0 <col:10> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x559196a6e0d0 <col:10> 'int' 16
+[B16.26] *= [B16.28]
+  30: DeclRefExpr 0x559196a6e140 <ccm128.c:356:3> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+inp
+  31: DeclRefExpr 0x559196a6e168 <ccm128.c:356:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  32: ImplicitCastExpr 0x559196a6e190 <ccm128.c:356:10> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e168 <col:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.31] (ImplicitCastExpr, LValueToRValue, size_t)
+  33: CompoundAssignOperator 0x559196a6e1a8 <ccm128.c:356:3, col:10> 'const unsigned char *' '+=' ComputeLHSTy='const unsigned char *' ComputeResultTy='const unsigned char *'
+|-DeclRefExpr 0x559196a6e140 <col:3> 'const unsigned char *' lvalue ParmVar 0x559196a6ba70 'inp' 'const unsigned char *'
+`-ImplicitCastExpr 0x559196a6e190 <col:10> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e168 <col:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.30] += [B16.32]
+  34: DeclRefExpr 0x559196a6e210 <ccm128.c:357:3> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+out
+  35: DeclRefExpr 0x559196a6e238 <ccm128.c:357:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  36: ImplicitCastExpr 0x559196a6e260 <ccm128.c:357:10> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e238 <col:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.35] (ImplicitCastExpr, LValueToRValue, size_t)
+  37: CompoundAssignOperator 0x559196a6e278 <ccm128.c:357:3, col:10> 'unsigned char *' '+=' ComputeLHSTy='unsigned char *' ComputeResultTy='unsigned char *'
+|-DeclRefExpr 0x559196a6e210 <col:3> 'unsigned char *' lvalue ParmVar 0x559196a6bae8 'out' 'unsigned char *'
+`-ImplicitCastExpr 0x559196a6e260 <col:10> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e238 <col:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.34] += [B16.36]
+  38: DeclRefExpr 0x559196a6e2b0 <ccm128.c:358:3> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+  39: DeclRefExpr 0x559196a6e2d8 <ccm128.c:358:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  40: ImplicitCastExpr 0x559196a6e300 <ccm128.c:358:10> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e2d8 <col:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.39] (ImplicitCastExpr, LValueToRValue, size_t)
+  41: CompoundAssignOperator 0x559196a6e318 <ccm128.c:358:3, col:10> 'size_t':'unsigned long' '-=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x559196a6e2b0 <col:3> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6e300 <col:10> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6e2d8 <col:10> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B16.38] -= [B16.40]
+  42: DeclRefExpr 0x559196a6e350 <ccm128.c:359:7> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+  43: ImplicitCastExpr 0x559196a6e378 <ccm128.c:359:7> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6e350 <col:7> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B16.42] (ImplicitCastExpr, LValueToRValue, size_t)
+   T: if [B16.43]
+   Preds (1): B17
+   Succs (2): B15 B14
+
+ [B17]
+   1: DeclRefExpr 0x559196a6dc10 <ccm128.c:353:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+   2: ImplicitCastExpr 0x559196a6dc58 <ccm128.c:353:9> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6dc10 <col:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B17.1] (ImplicitCastExpr, LValueToRValue, size_t)
+   3: IntegerLiteral 0x559196a6dc38 <ccm128.c:353:13> 'int' 16
+16
+   4: ImplicitCastExpr 0x559196a6dc70 <ccm128.c:353:13> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x559196a6dc38 <col:13> 'int' 16
+[B17.3] (ImplicitCastExpr, IntegralCast, unsigned long)
+   5: BinaryOperator 0x559196a6dc88 <ccm128.c:353:9, col:13> 'unsigned long' '/'
+|-ImplicitCastExpr 0x559196a6dc58 <col:9> 'size_t':'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6dc10 <col:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6dc70 <col:13> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x559196a6dc38 <col:13> 'int' 16
+[B17.2] / [B17.4]
+   6: DeclRefExpr 0x559196a6dbe8 <ccm128.c:353:7> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+   7: BinaryOperator 0x559196a6dcb0 <ccm128.c:353:7, col:13> 'size_t':'unsigned long' '='
+|-DeclRefExpr 0x559196a6dbe8 <col:7> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-BinaryOperator 0x559196a6dc88 <col:9, col:13> 'unsigned long' '/'
+  |-ImplicitCastExpr 0x559196a6dc58 <col:9> 'size_t':'unsigned long' <LValueToRValue>
+  | `-DeclRefExpr 0x559196a6dc10 <col:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+  `-ImplicitCastExpr 0x559196a6dc70 <col:13> 'unsigned long' <IntegralCast>
+    `-IntegerLiteral 0x559196a6dc38 <col:13> 'int' 16
+[B17.6] = [B17.5]
+   T: if ([B17.7])
+   Preds (1): B19
+   Succs (2): B16 B14
+
+ [B18]
+   1: IntegerLiteral 0x559196a6db58 <ccm128.c:351:42> 'int' 2
+2
+   2: UnaryOperator 0x559196a6db78 <ccm128.c:351:41, col:42> 'int' prefix '-'
+`-IntegerLiteral 0x559196a6db58 <col:42> 'int' 2
+-[B18.1]
+   3: ReturnStmt 0x559196a6db98 <ccm128.c:351:34, col:42>
+`-UnaryOperator 0x559196a6db78 <col:41, col:42> 'int' prefix '-'
+  `-IntegerLiteral 0x559196a6db58 <col:42> 'int' 2
+return [B18.2];
+   Preds (1): B19
+   Succs (1): B0
+
+ [B19]
+   1: DeclRefExpr 0x559196a6d7c8 <ccm128.c:350:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   2: ImplicitCastExpr 0x559196a6d7f0 <ccm128.c:350:2> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d7c8 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B19.1] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   3: MemberExpr 0x559196a6d808 <ccm128.c:350:2, col:7> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+`-ImplicitCastExpr 0x559196a6d7f0 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6d7c8 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B19.2]->blocks
+   4: DeclRefExpr 0x559196a6d840 <ccm128.c:350:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+   5: ImplicitCastExpr 0x559196a6d888 <ccm128.c:350:19> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d840 <col:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B19.4] (ImplicitCastExpr, LValueToRValue, size_t)
+   6: IntegerLiteral 0x559196a6d868 <ccm128.c:350:23> 'int' 15
+15
+   7: ImplicitCastExpr 0x559196a6d8a0 <ccm128.c:350:23> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x559196a6d868 <col:23> 'int' 15
+[B19.6] (ImplicitCastExpr, IntegralCast, unsigned long)
+   8: BinaryOperator 0x559196a6d8b8 <ccm128.c:350:19, col:23> 'unsigned long' '+'
+|-ImplicitCastExpr 0x559196a6d888 <col:19> 'size_t':'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6d840 <col:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6d8a0 <col:23> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x559196a6d868 <col:23> 'int' 15
+[B19.5] + [B19.7]
+   9: IntegerLiteral 0x559196a6d900 <ccm128.c:350:28> 'int' 3
+3
+  10: BinaryOperator 0x559196a6d920 <ccm128.c:350:18, col:28> 'unsigned long' '>>'
+|-ParenExpr 0x559196a6d8e0 <col:18, col:25> 'unsigned long'
+| `-BinaryOperator 0x559196a6d8b8 <col:19, col:23> 'unsigned long' '+'
+|   |-ImplicitCastExpr 0x559196a6d888 <col:19> 'size_t':'unsigned long' <LValueToRValue>
+|   | `-DeclRefExpr 0x559196a6d840 <col:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+|   `-ImplicitCastExpr 0x559196a6d8a0 <col:23> 'unsigned long' <IntegralCast>
+|     `-IntegerLiteral 0x559196a6d868 <col:23> 'int' 15
+`-IntegerLiteral 0x559196a6d900 <col:28> 'int' 3
+([B19.8]) >> [B19.9]
+  11: IntegerLiteral 0x559196a6d968 <ccm128.c:350:31> 'int' 1
+1
+  12: ImplicitCastExpr 0x559196a6d988 <ccm128.c:350:31> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x559196a6d968 <col:31> 'int' 1
+[B19.11] (ImplicitCastExpr, IntegralCast, unsigned long)
+  13: BinaryOperator 0x559196a6d9a0 <ccm128.c:350:17, col:31> 'unsigned long' '|'
+|-ParenExpr 0x559196a6d948 <col:17, col:29> 'unsigned long'
+| `-BinaryOperator 0x559196a6d920 <col:18, col:28> 'unsigned long' '>>'
+|   |-ParenExpr 0x559196a6d8e0 <col:18, col:25> 'unsigned long'
+|   | `-BinaryOperator 0x559196a6d8b8 <col:19, col:23> 'unsigned long' '+'
+|   |   |-ImplicitCastExpr 0x559196a6d888 <col:19> 'size_t':'unsigned long' <LValueToRValue>
+|   |   | `-DeclRefExpr 0x559196a6d840 <col:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+|   |   `-ImplicitCastExpr 0x559196a6d8a0 <col:23> 'unsigned long' <IntegralCast>
+|   |     `-IntegerLiteral 0x559196a6d868 <col:23> 'int' 15
+|   `-IntegerLiteral 0x559196a6d900 <col:28> 'int' 3
+`-ImplicitCastExpr 0x559196a6d988 <col:31> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x559196a6d968 <col:31> 'int' 1
+([B19.10]) | [B19.12]
+  14: ImplicitCastExpr 0x559196a6d9c8 <ccm128.c:350:17, col:31> 'unsigned long long' <IntegralCast>
+`-BinaryOperator 0x559196a6d9a0 <col:17, col:31> 'unsigned long' '|'
+  |-ParenExpr 0x559196a6d948 <col:17, col:29> 'unsigned long'
+  | `-BinaryOperator 0x559196a6d920 <col:18, col:28> 'unsigned long' '>>'
+  |   |-ParenExpr 0x559196a6d8e0 <col:18, col:25> 'unsigned long'
+  |   | `-BinaryOperator 0x559196a6d8b8 <col:19, col:23> 'unsigned long' '+'
+  |   |   |-ImplicitCastExpr 0x559196a6d888 <col:19> 'size_t':'unsigned long' <LValueToRValue>
+  |   |   | `-DeclRefExpr 0x559196a6d840 <col:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+  |   |   `-ImplicitCastExpr 0x559196a6d8a0 <col:23> 'unsigned long' <IntegralCast>
+  |   |     `-IntegerLiteral 0x559196a6d868 <col:23> 'int' 15
+  |   `-IntegerLiteral 0x559196a6d900 <col:28> 'int' 3
+  `-ImplicitCastExpr 0x559196a6d988 <col:31> 'unsigned long' <IntegralCast>
+    `-IntegerLiteral 0x559196a6d968 <col:31> 'int' 1
+[B19.13] (ImplicitCastExpr, IntegralCast, unsigned long long)
+  15: CompoundAssignOperator 0x559196a6d9e0 <ccm128.c:350:2, col:31> 'u64':'unsigned long long' '+=' ComputeLHSTy='unsigned long long' ComputeResultTy='unsigned long long'
+|-MemberExpr 0x559196a6d808 <col:2, col:7> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+| `-ImplicitCastExpr 0x559196a6d7f0 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6d7c8 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6d9c8 <col:17, col:31> 'unsigned long long' <IntegralCast>
+  `-BinaryOperator 0x559196a6d9a0 <col:17, col:31> 'unsigned long' '|'
+    |-ParenExpr 0x559196a6d948 <col:17, col:29> 'unsigned long'
+    | `-BinaryOperator 0x559196a6d920 <col:18, col:28> 'unsigned long' '>>'
+    |   |-ParenExpr 0x559196a6d8e0 <col:18, col:25> 'unsigned long'
+    |   | `-BinaryOperator 0x559196a6d8b8 <col:19, col:23> 'unsigned long' '+'
+    |   |   |-ImplicitCastExpr 0x559196a6d888 <col:19> 'size_t':'unsigned long' <LValueToRValue>
+    |   |   | `-DeclRefExpr 0x559196a6d840 <col:19> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+    |   |   `-ImplicitCastExpr 0x559196a6d8a0 <col:23> 'unsigned long' <IntegralCast>
+    |   |     `-IntegerLiteral 0x559196a6d868 <col:23> 'int' 15
+    |   `-IntegerLiteral 0x559196a6d900 <col:28> 'int' 3
+    `-ImplicitCastExpr 0x559196a6d988 <col:31> 'unsigned long' <IntegralCast>
+      `-IntegerLiteral 0x559196a6d968 <col:31> 'int' 1
+[B19.3] += [B19.14]
+  16: DeclRefExpr 0x559196a6da18 <ccm128.c:351:6> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  17: ImplicitCastExpr 0x559196a6da40 <ccm128.c:351:6> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6da18 <col:6> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B19.16] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  18: MemberExpr 0x559196a6da58 <ccm128.c:351:6, col:11> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+`-ImplicitCastExpr 0x559196a6da40 <col:6> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6da18 <col:6> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B19.17]->blocks
+  19: ImplicitCastExpr 0x559196a6db18 <ccm128.c:351:6, col:11> 'u64':'unsigned long long' <LValueToRValue>
+`-MemberExpr 0x559196a6da58 <col:6, col:11> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+  `-ImplicitCastExpr 0x559196a6da40 <col:6> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6da18 <col:6> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B19.18] (ImplicitCastExpr, LValueToRValue, u64)
+  20: IntegerLiteral 0x559196a6da90 <<scratch space>:77:1> 'unsigned long long' 1
+1ULL
+  21: IntegerLiteral 0x559196a6dab0 <ccm128.c:351:29> 'int' 61
+61
+  22: BinaryOperator 0x559196a6dad0 <<scratch space>:77:1, ccm128.c:351:29> 'unsigned long long' '<<'
+|-IntegerLiteral 0x559196a6da90 <<scratch space>:77:1> 'unsigned long long' 1
+`-IntegerLiteral 0x559196a6dab0 <ccm128.c:351:29> 'int' 61
+[B19.20] << [B19.21]
+  23: BinaryOperator 0x559196a6db30 <ccm128.c:351:6, col:31> 'int' '>'
+|-ImplicitCastExpr 0x559196a6db18 <col:6, col:11> 'u64':'unsigned long long' <LValueToRValue>
+| `-MemberExpr 0x559196a6da58 <col:6, col:11> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+|   `-ImplicitCastExpr 0x559196a6da40 <col:6> 'CCM128_CONTEXT *' <LValueToRValue>
+|     `-DeclRefExpr 0x559196a6da18 <col:6> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ParenExpr 0x559196a6daf8 <col:20, col:31> 'unsigned long long'
+  `-BinaryOperator 0x559196a6dad0 <<scratch space>:77:1, ccm128.c:351:29> 'unsigned long long' '<<'
+    |-IntegerLiteral 0x559196a6da90 <<scratch space>:77:1> 'unsigned long long' 1
+    `-IntegerLiteral 0x559196a6dab0 <ccm128.c:351:29> 'int' 61
+[B19.19] > ([B19.22])
+   T: if [B19.23]
+   Preds (1): B21
+   Succs (2): B18 B17
+
+ [B20]
+   1: IntegerLiteral 0x559196a6d738 <ccm128.c:348:22> 'int' 1
+1
+   2: UnaryOperator 0x559196a6d758 <ccm128.c:348:21, col:22> 'int' prefix '-'
+`-IntegerLiteral 0x559196a6d738 <col:22> 'int' 1
+-[B20.1]
+   3: ReturnStmt 0x559196a6d778 <ccm128.c:348:14, col:22>
+`-UnaryOperator 0x559196a6d758 <col:21, col:22> 'int' prefix '-'
+  `-IntegerLiteral 0x559196a6d738 <col:22> 'int' 1
+return [B20.2];
+   Preds (1): B21
+   Succs (1): B0
+
+ [B21]
+   1: DeclRefExpr 0x559196a6d380 <ccm128.c:345:2> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+   2: DeclRefExpr 0x559196a6d3a8 <ccm128.c:345:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   3: ImplicitCastExpr 0x559196a6d3d0 <ccm128.c:345:7> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.2] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   4: MemberExpr 0x559196a6d3e8 <ccm128.c:345:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.3]->nonce
+   5: MemberExpr 0x559196a6d420 <ccm128.c:345:7, col:18> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6d3e8 <col:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.4].c
+   6: ImplicitCastExpr 0x559196a6d478 <ccm128.c:345:7, col:18> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6d420 <col:7, col:18> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6d3e8 <col:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.5] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   7: IntegerLiteral 0x559196a6d458 <ccm128.c:345:20> 'int' 15
+15
+   8: ArraySubscriptExpr 0x559196a6d490 <ccm128.c:345:7, col:22> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6d478 <col:7, col:18> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6d420 <col:7, col:18> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6d3e8 <col:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a6d458 <col:20> 'int' 15
+[B21.6][[B21.7]]
+   9: ImplicitCastExpr 0x559196a6d4b8 <ccm128.c:345:7, col:22> 'u8':'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6d490 <col:7, col:22> 'u8':'unsigned char' lvalue
+  |-ImplicitCastExpr 0x559196a6d478 <col:7, col:18> 'u8 *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x559196a6d420 <col:7, col:18> 'u8 [16]' lvalue .c 0x559196a434d8
+  |   `-MemberExpr 0x559196a6d3e8 <col:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  |     `-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+  |       `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+  `-IntegerLiteral 0x559196a6d458 <col:20> 'int' 15
+[B21.8] (ImplicitCastExpr, LValueToRValue, u8)
+  10: ImplicitCastExpr 0x559196a6d4d0 <ccm128.c:345:7, col:22> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6d4b8 <col:7, col:22> 'u8':'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6d490 <col:7, col:22> 'u8':'unsigned char' lvalue
+    |-ImplicitCastExpr 0x559196a6d478 <col:7, col:18> 'u8 *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x559196a6d420 <col:7, col:18> 'u8 [16]' lvalue .c 0x559196a434d8
+    |   `-MemberExpr 0x559196a6d3e8 <col:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    |     `-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+    |       `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+    `-IntegerLiteral 0x559196a6d458 <col:20> 'int' 15
+[B21.9] (ImplicitCastExpr, IntegralCast, unsigned long)
+  11: CompoundAssignOperator 0x559196a6d4e8 <ccm128.c:345:2, col:22> 'size_t':'unsigned long' '|=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x559196a6d380 <col:2> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6d4d0 <col:7, col:22> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x559196a6d4b8 <col:7, col:22> 'u8':'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x559196a6d490 <col:7, col:22> 'u8':'unsigned char' lvalue
+      |-ImplicitCastExpr 0x559196a6d478 <col:7, col:18> 'u8 *' <ArrayToPointerDecay>
+      | `-MemberExpr 0x559196a6d420 <col:7, col:18> 'u8 [16]' lvalue .c 0x559196a434d8
+      |   `-MemberExpr 0x559196a6d3e8 <col:7, col:12> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      |     `-ImplicitCastExpr 0x559196a6d3d0 <col:7> 'CCM128_CONTEXT *' <LValueToRValue>
+      |       `-DeclRefExpr 0x559196a6d3a8 <col:7> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+      `-IntegerLiteral 0x559196a6d458 <col:20> 'int' 15
+[B21.1] |= [B21.10]
+  12: IntegerLiteral 0x559196a6d630 <ccm128.c:346:19> 'int' 1
+1
+  13: ImplicitCastExpr 0x559196a6d650 <ccm128.c:346:19> 'u8':'unsigned char' <IntegralCast>
+`-IntegerLiteral 0x559196a6d630 <col:19> 'int' 1
+[B21.12] (ImplicitCastExpr, IntegralCast, u8)
+  14: DeclRefExpr 0x559196a6d520 <ccm128.c:346:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  15: ImplicitCastExpr 0x559196a6d548 <ccm128.c:346:2> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d520 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.14] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  16: MemberExpr 0x559196a6d560 <ccm128.c:346:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6d548 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6d520 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.15]->nonce
+  17: MemberExpr 0x559196a6d598 <ccm128.c:346:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6d560 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6d548 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6d520 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.16].c
+  18: ImplicitCastExpr 0x559196a6d5f0 <ccm128.c:346:2, col:13> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6d598 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6d560 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6d548 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6d520 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B21.17] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  19: IntegerLiteral 0x559196a6d5d0 <ccm128.c:346:15> 'int' 15
+15
+  20: ArraySubscriptExpr 0x559196a6d608 <ccm128.c:346:2, col:17> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6d5f0 <col:2, col:13> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6d598 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6d560 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6d548 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6d520 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a6d5d0 <col:15> 'int' 15
+[B21.18][[B21.19]]
+  21: BinaryOperator 0x559196a6d668 <ccm128.c:346:2, col:19> 'u8':'unsigned char' '='
+|-ArraySubscriptExpr 0x559196a6d608 <col:2, col:17> 'u8':'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a6d5f0 <col:2, col:13> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6d598 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a6d560 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+| |     `-ImplicitCastExpr 0x559196a6d548 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6d520 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-IntegerLiteral 0x559196a6d5d0 <col:15> 'int' 15
+`-ImplicitCastExpr 0x559196a6d650 <col:19> 'u8':'unsigned char' <IntegralCast>
+  `-IntegerLiteral 0x559196a6d630 <col:19> 'int' 1
+[B21.20] = [B21.13]
+  22: DeclRefExpr 0x559196a6d690 <ccm128.c:348:6> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  23: ImplicitCastExpr 0x559196a6d6e0 <ccm128.c:348:6> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d690 <col:6> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+[B21.22] (ImplicitCastExpr, LValueToRValue, size_t)
+  24: DeclRefExpr 0x559196a6d6b8 <ccm128.c:348:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+len
+  25: ImplicitCastExpr 0x559196a6d6f8 <ccm128.c:348:9> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d6b8 <col:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B21.24] (ImplicitCastExpr, LValueToRValue, size_t)
+  26: BinaryOperator 0x559196a6d710 <ccm128.c:348:6, col:9> 'int' '!='
+|-ImplicitCastExpr 0x559196a6d6e0 <col:6> 'size_t':'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6d690 <col:6> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6d6f8 <col:9> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6d6b8 <col:9> 'size_t':'unsigned long' lvalue ParmVar 0x559196a6bb58 'len' 'size_t':'unsigned long'
+[B21.23] != [B21.25]
+   T: if [B21.26]
+   Preds (1): B24
+   Succs (2): B20 B19
+
+ [B22]
+   1: DeclRefExpr 0x559196a6ced8 <ccm128.c:340:25> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: UnaryOperator 0x559196a6cf00 <ccm128.c:340:23, col:25> 'unsigned int' prefix '++'
+`-DeclRefExpr 0x559196a6ced8 <col:25> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+++[B22.1]
+   Preds (1): B23
+   Succs (1): B24
+
+ [B23]
+   1: DeclRefExpr 0x559196a6cf20 <ccm128.c:341:3> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+   2: DeclRefExpr 0x559196a6cf48 <ccm128.c:341:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   3: ImplicitCastExpr 0x559196a6cf70 <ccm128.c:341:8> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.2] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   4: MemberExpr 0x559196a6cf88 <ccm128.c:341:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.3]->nonce
+   5: MemberExpr 0x559196a6cfc0 <ccm128.c:341:8, col:19> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6cf88 <col:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.4].c
+   6: ImplicitCastExpr 0x559196a6d020 <ccm128.c:341:8, col:19> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6cfc0 <col:8, col:19> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6cf88 <col:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.5] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   7: DeclRefExpr 0x559196a6cff8 <ccm128.c:341:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   8: ImplicitCastExpr 0x559196a6d038 <ccm128.c:341:21> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6cff8 <col:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.7] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   9: ArraySubscriptExpr 0x559196a6d050 <ccm128.c:341:8, col:22> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6d020 <col:8, col:19> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6cfc0 <col:8, col:19> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6cf88 <col:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6d038 <col:21> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6cff8 <col:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.6][[B23.8]]
+  10: ImplicitCastExpr 0x559196a6d078 <ccm128.c:341:8, col:22> 'u8':'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6d050 <col:8, col:22> 'u8':'unsigned char' lvalue
+  |-ImplicitCastExpr 0x559196a6d020 <col:8, col:19> 'u8 *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x559196a6cfc0 <col:8, col:19> 'u8 [16]' lvalue .c 0x559196a434d8
+  |   `-MemberExpr 0x559196a6cf88 <col:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  |     `-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+  |       `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+  `-ImplicitCastExpr 0x559196a6d038 <col:21> 'unsigned int' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6cff8 <col:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.9] (ImplicitCastExpr, LValueToRValue, u8)
+  11: ImplicitCastExpr 0x559196a6d090 <ccm128.c:341:8, col:22> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6d078 <col:8, col:22> 'u8':'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x559196a6d050 <col:8, col:22> 'u8':'unsigned char' lvalue
+    |-ImplicitCastExpr 0x559196a6d020 <col:8, col:19> 'u8 *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x559196a6cfc0 <col:8, col:19> 'u8 [16]' lvalue .c 0x559196a434d8
+    |   `-MemberExpr 0x559196a6cf88 <col:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    |     `-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+    |       `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+    `-ImplicitCastExpr 0x559196a6d038 <col:21> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6cff8 <col:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.10] (ImplicitCastExpr, IntegralCast, unsigned long)
+  12: CompoundAssignOperator 0x559196a6d0a8 <ccm128.c:341:3, col:22> 'size_t':'unsigned long' '|=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x559196a6cf20 <col:3> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6d090 <col:8, col:22> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x559196a6d078 <col:8, col:22> 'u8':'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x559196a6d050 <col:8, col:22> 'u8':'unsigned char' lvalue
+      |-ImplicitCastExpr 0x559196a6d020 <col:8, col:19> 'u8 *' <ArrayToPointerDecay>
+      | `-MemberExpr 0x559196a6cfc0 <col:8, col:19> 'u8 [16]' lvalue .c 0x559196a434d8
+      |   `-MemberExpr 0x559196a6cf88 <col:8, col:13> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      |     `-ImplicitCastExpr 0x559196a6cf70 <col:8> 'CCM128_CONTEXT *' <LValueToRValue>
+      |       `-DeclRefExpr 0x559196a6cf48 <col:8> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+      `-ImplicitCastExpr 0x559196a6d038 <col:21> 'unsigned int' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6cff8 <col:21> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.1] |= [B23.11]
+  13: IntegerLiteral 0x559196a6d228 <ccm128.c:342:19> 'int' 0
+0
+  14: ImplicitCastExpr 0x559196a6d248 <ccm128.c:342:19> 'u8':'unsigned char' <IntegralCast>
+`-IntegerLiteral 0x559196a6d228 <col:19> 'int' 0
+[B23.13] (ImplicitCastExpr, IntegralCast, u8)
+  15: DeclRefExpr 0x559196a6d0e0 <ccm128.c:342:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  16: ImplicitCastExpr 0x559196a6d108 <ccm128.c:342:3> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d0e0 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.15] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  17: MemberExpr 0x559196a6d120 <ccm128.c:342:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6d108 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6d0e0 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.16]->nonce
+  18: MemberExpr 0x559196a6d158 <ccm128.c:342:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6d120 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6d108 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6d0e0 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.17].c
+  19: ImplicitCastExpr 0x559196a6d1b8 <ccm128.c:342:3, col:14> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6d158 <col:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6d120 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6d108 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6d0e0 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B23.18] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  20: DeclRefExpr 0x559196a6d190 <ccm128.c:342:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+  21: ImplicitCastExpr 0x559196a6d1d0 <ccm128.c:342:16> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6d190 <col:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.20] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  22: ArraySubscriptExpr 0x559196a6d200 <ccm128.c:342:3, col:17> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6d1b8 <col:3, col:14> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6d158 <col:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6d120 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6d108 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6d0e0 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6d1d0 <col:16> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6d190 <col:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B23.19][[B23.21]]
+  23: BinaryOperator 0x559196a6d260 <ccm128.c:342:3, col:19> 'u8':'unsigned char' '='
+|-ArraySubscriptExpr 0x559196a6d200 <col:3, col:17> 'u8':'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a6d1b8 <col:3, col:14> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6d158 <col:3, col:14> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a6d120 <col:3, col:8> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+| |     `-ImplicitCastExpr 0x559196a6d108 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6d0e0 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-ImplicitCastExpr 0x559196a6d1d0 <col:16> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6d190 <col:16> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6d248 <col:19> 'u8':'unsigned char' <IntegralCast>
+  `-IntegerLiteral 0x559196a6d228 <col:19> 'int' 0
+[B23.22] = [B23.14]
+  24: DeclRefExpr 0x559196a6d288 <ccm128.c:343:3> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  25: IntegerLiteral 0x559196a6d2b0 <ccm128.c:343:9> 'int' 8
+8
+  26: CompoundAssignOperator 0x559196a6d2e8 <ccm128.c:343:3, col:9> 'size_t':'unsigned long' '<<=' ComputeLHSTy='size_t':'unsigned long' ComputeResultTy='size_t':'unsigned long'
+|-DeclRefExpr 0x559196a6d288 <col:3> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-IntegerLiteral 0x559196a6d2b0 <col:9> 'int' 8
+[B23.24] <<= [B23.25]
+   Preds (1): B24
+   Succs (1): B22
+
+ [B24]
+   1: DeclRefExpr 0x559196a6ce38 <ccm128.c:340:18> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+   2: ImplicitCastExpr 0x559196a6ce80 <ccm128.c:340:18> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ce38 <col:18> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+[B24.1] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   3: IntegerLiteral 0x559196a6ce60 <ccm128.c:340:20> 'int' 15
+15
+   4: ImplicitCastExpr 0x559196a6ce98 <ccm128.c:340:20> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x559196a6ce60 <col:20> 'int' 15
+[B24.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: BinaryOperator 0x559196a6ceb0 <ccm128.c:340:18, col:20> 'int' '<'
+|-ImplicitCastExpr 0x559196a6ce80 <col:18> 'unsigned int' <LValueToRValue>
+| `-DeclRefExpr 0x559196a6ce38 <col:18> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6ce98 <col:20> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x559196a6ce60 <col:20> 'int' 15
+[B24.2] < [B24.4]
+   T: for (...; [B24.5]; ...)
+   Preds (2): B22 B25
+   Succs (2): B23 B21
+
+ [B25]
+   1: DeclRefExpr 0x559196a6cb78 <ccm128.c:339:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+flags0
+   2: ImplicitCastExpr 0x559196a6cbc0 <ccm128.c:339:24> 'unsigned char' <LValueToRValue>
+`-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+[B25.1] (ImplicitCastExpr, LValueToRValue, unsigned char)
+   3: ImplicitCastExpr 0x559196a6cbd8 <ccm128.c:339:24> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6cbc0 <col:24> 'unsigned char' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+[B25.2] (ImplicitCastExpr, IntegralCast, int)
+   4: IntegerLiteral 0x559196a6cba0 <ccm128.c:339:31> 'int' 7
+7
+   5: BinaryOperator 0x559196a6cbf0 <ccm128.c:339:24, col:31> 'int' '&'
+|-ImplicitCastExpr 0x559196a6cbd8 <col:24> 'int' <IntegralCast>
+| `-ImplicitCastExpr 0x559196a6cbc0 <col:24> 'unsigned char' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+`-IntegerLiteral 0x559196a6cba0 <col:31> 'int' 7
+[B25.3] & [B25.4]
+   6: ImplicitCastExpr 0x559196a6cc18 <ccm128.c:339:24, col:31> 'unsigned int' <IntegralCast>
+`-BinaryOperator 0x559196a6cbf0 <col:24, col:31> 'int' '&'
+  |-ImplicitCastExpr 0x559196a6cbd8 <col:24> 'int' <IntegralCast>
+  | `-ImplicitCastExpr 0x559196a6cbc0 <col:24> 'unsigned char' <LValueToRValue>
+  |   `-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+  `-IntegerLiteral 0x559196a6cba0 <col:31> 'int' 7
+[B25.5] (ImplicitCastExpr, IntegralCast, unsigned int)
+   7: DeclRefExpr 0x559196a6cb50 <ccm128.c:339:20> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+L
+   8: BinaryOperator 0x559196a6cc30 <ccm128.c:339:20, col:31> 'unsigned int' '='
+|-DeclRefExpr 0x559196a6cb50 <col:20> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+`-ImplicitCastExpr 0x559196a6cc18 <col:24, col:31> 'unsigned int' <IntegralCast>
+  `-BinaryOperator 0x559196a6cbf0 <col:24, col:31> 'int' '&'
+    |-ImplicitCastExpr 0x559196a6cbd8 <col:24> 'int' <IntegralCast>
+    | `-ImplicitCastExpr 0x559196a6cbc0 <col:24> 'unsigned char' <LValueToRValue>
+    |   `-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+    `-IntegerLiteral 0x559196a6cba0 <col:31> 'int' 7
+[B25.7] = [B25.6]
+   9: ImplicitCastExpr 0x559196a6cc58 <ccm128.c:339:20, col:31> 'u8':'unsigned char' <IntegralCast>
+`-BinaryOperator 0x559196a6cc30 <col:20, col:31> 'unsigned int' '='
+  |-DeclRefExpr 0x559196a6cb50 <col:20> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+  `-ImplicitCastExpr 0x559196a6cc18 <col:24, col:31> 'unsigned int' <IntegralCast>
+    `-BinaryOperator 0x559196a6cbf0 <col:24, col:31> 'int' '&'
+      |-ImplicitCastExpr 0x559196a6cbd8 <col:24> 'int' <IntegralCast>
+      | `-ImplicitCastExpr 0x559196a6cbc0 <col:24> 'unsigned char' <LValueToRValue>
+      |   `-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+      `-IntegerLiteral 0x559196a6cba0 <col:31> 'int' 7
+[B25.8] (ImplicitCastExpr, IntegralCast, u8)
+  10: DeclRefExpr 0x559196a6ca40 <ccm128.c:339:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  11: ImplicitCastExpr 0x559196a6ca68 <ccm128.c:339:2> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6ca40 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B25.10] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  12: MemberExpr 0x559196a6ca80 <ccm128.c:339:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6ca68 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6ca40 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B25.11]->nonce
+  13: MemberExpr 0x559196a6cab8 <ccm128.c:339:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6ca80 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6ca68 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6ca40 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B25.12].c
+  14: ImplicitCastExpr 0x559196a6cb10 <ccm128.c:339:2, col:13> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6cab8 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6ca80 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6ca68 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6ca40 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B25.13] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  15: IntegerLiteral 0x559196a6caf0 <ccm128.c:339:15> 'int' 0
+0
+  16: ArraySubscriptExpr 0x559196a6cb28 <ccm128.c:339:2, col:16> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6cb10 <col:2, col:13> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6cab8 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6ca80 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6ca68 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6ca40 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a6caf0 <col:15> 'int' 0
+[B25.14][[B25.15]]
+  17: BinaryOperator 0x559196a6cc70 <ccm128.c:339:2, col:31> 'u8':'unsigned char' '='
+|-ArraySubscriptExpr 0x559196a6cb28 <col:2, col:16> 'u8':'unsigned char' lvalue
+| |-ImplicitCastExpr 0x559196a6cb10 <col:2, col:13> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6cab8 <col:2, col:13> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a6ca80 <col:2, col:7> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+| |     `-ImplicitCastExpr 0x559196a6ca68 <col:2> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6ca40 <col:2> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-IntegerLiteral 0x559196a6caf0 <col:15> 'int' 0
+`-ImplicitCastExpr 0x559196a6cc58 <col:20, col:31> 'u8':'unsigned char' <IntegralCast>
+  `-BinaryOperator 0x559196a6cc30 <col:20, col:31> 'unsigned int' '='
+    |-DeclRefExpr 0x559196a6cb50 <col:20> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+    `-ImplicitCastExpr 0x559196a6cc18 <col:24, col:31> 'unsigned int' <IntegralCast>
+      `-BinaryOperator 0x559196a6cbf0 <col:24, col:31> 'int' '&'
+        |-ImplicitCastExpr 0x559196a6cbd8 <col:24> 'int' <IntegralCast>
+        | `-ImplicitCastExpr 0x559196a6cbc0 <col:24> 'unsigned char' <LValueToRValue>
+        |   `-DeclRefExpr 0x559196a6cb78 <col:24> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+        `-IntegerLiteral 0x559196a6cba0 <col:31> 'int' 7
+[B25.16] = [B25.9]
+  18: IntegerLiteral 0x559196a6ccc0 <ccm128.c:340:9> 'int' 0
+0
+  19: ImplicitCastExpr 0x559196a6cce0 <ccm128.c:340:9> 'size_t':'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x559196a6ccc0 <col:9> 'int' 0
+[B25.18] (ImplicitCastExpr, IntegralCast, size_t)
+  20: DeclRefExpr 0x559196a6cc98 <ccm128.c:340:7> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+n
+  21: BinaryOperator 0x559196a6ccf8 <ccm128.c:340:7, col:9> 'size_t':'unsigned long' '='
+|-DeclRefExpr 0x559196a6cc98 <col:7> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+`-ImplicitCastExpr 0x559196a6cce0 <col:9> 'size_t':'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x559196a6ccc0 <col:9> 'int' 0
+[B25.20] = [B25.19]
+  22: IntegerLiteral 0x559196a6cd48 <ccm128.c:340:13> 'int' 15
+15
+  23: ImplicitCastExpr 0x559196a6cda8 <ccm128.c:340:13> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x559196a6cd48 <col:13> 'int' 15
+[B25.22] (ImplicitCastExpr, IntegralCast, unsigned int)
+  24: DeclRefExpr 0x559196a6cd68 <ccm128.c:340:16> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+L
+  25: ImplicitCastExpr 0x559196a6cd90 <ccm128.c:340:16> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x559196a6cd68 <col:16> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+[B25.24] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  26: BinaryOperator 0x559196a6cdc0 <ccm128.c:340:13, col:16> 'unsigned int' '-'
+|-ImplicitCastExpr 0x559196a6cda8 <col:13> 'unsigned int' <IntegralCast>
+| `-IntegerLiteral 0x559196a6cd48 <col:13> 'int' 15
+`-ImplicitCastExpr 0x559196a6cd90 <col:16> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6cd68 <col:16> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+[B25.23] - [B25.25]
+  27: DeclRefExpr 0x559196a6cd20 <ccm128.c:340:11> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+i
+  28: BinaryOperator 0x559196a6cde8 <ccm128.c:340:11, col:16> 'unsigned int' '='
+|-DeclRefExpr 0x559196a6cd20 <col:11> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+`-BinaryOperator 0x559196a6cdc0 <col:13, col:16> 'unsigned int' '-'
+  |-ImplicitCastExpr 0x559196a6cda8 <col:13> 'unsigned int' <IntegralCast>
+  | `-IntegerLiteral 0x559196a6cd48 <col:13> 'int' 15
+  `-ImplicitCastExpr 0x559196a6cd90 <col:16> 'unsigned int' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6cd68 <col:16> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+[B25.27] = [B25.26]
+  29: BinaryOperator 0x559196a6ce10 <ccm128.c:340:7, col:16> 'unsigned int' ','
+|-BinaryOperator 0x559196a6ccf8 <col:7, col:9> 'size_t':'unsigned long' '='
+| |-DeclRefExpr 0x559196a6cc98 <col:7> 'size_t':'unsigned long' lvalue Var 0x559196a6bd50 'n' 'size_t':'unsigned long'
+| `-ImplicitCastExpr 0x559196a6cce0 <col:9> 'size_t':'unsigned long' <IntegralCast>
+|   `-IntegerLiteral 0x559196a6ccc0 <col:9> 'int' 0
+`-BinaryOperator 0x559196a6cde8 <col:11, col:16> 'unsigned int' '='
+  |-DeclRefExpr 0x559196a6cd20 <col:11> 'unsigned int' lvalue Var 0x559196a6bde0 'i' 'unsigned int'
+  `-BinaryOperator 0x559196a6cdc0 <col:13, col:16> 'unsigned int' '-'
+    |-ImplicitCastExpr 0x559196a6cda8 <col:13> 'unsigned int' <IntegralCast>
+    | `-IntegerLiteral 0x559196a6cd48 <col:13> 'int' 15
+    `-ImplicitCastExpr 0x559196a6cd90 <col:16> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6cd68 <col:16> 'unsigned int' lvalue Var 0x559196a6be58 'L' 'unsigned int'
+... , [B25.28]
+   Preds (2): B26 B27
+   Succs (1): B24
+
+ [B26]
+   1: DeclRefExpr 0x559196a6c670 <ccm128.c:336:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+block
+   2: ImplicitCastExpr 0x559196a6c698 <ccm128.c:336:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c670 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+[B26.1] (ImplicitCastExpr, LValueToRValue, block128_f)
+   3: UnaryOperator 0x559196a6c6b0 <ccm128.c:336:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+`-ImplicitCastExpr 0x559196a6c698 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c670 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+*[B26.2]
+   4: ImplicitCastExpr 0x559196a6c878 <ccm128.c:336:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+`-ParenExpr 0x559196a6c6d0 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+  `-UnaryOperator 0x559196a6c6b0 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+    `-ImplicitCastExpr 0x559196a6c698 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6c670 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+([B26.3]) (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const unsigned char *, unsigned char *, const void *))
+   5: DeclRefExpr 0x559196a6c6f0 <ccm128.c:336:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   6: ImplicitCastExpr 0x559196a6c718 <ccm128.c:336:12> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.5] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   7: MemberExpr 0x559196a6c730 <ccm128.c:336:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6c718 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.6]->nonce
+   8: MemberExpr 0x559196a6c768 <ccm128.c:336:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6c730 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6c718 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.7].c
+   9: ImplicitCastExpr 0x559196a6c8d0 <ccm128.c:336:12, col:23> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6c768 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6c730 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6c718 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.8] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  10: ImplicitCastExpr 0x559196a6c8e8 <ccm128.c:336:12, col:23> 'const unsigned char *':'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x559196a6c8d0 <col:12, col:23> 'u8 *' <ArrayToPointerDecay>
+  `-MemberExpr 0x559196a6c768 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+    `-MemberExpr 0x559196a6c730 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      `-ImplicitCastExpr 0x559196a6c718 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.9] (ImplicitCastExpr, BitCast, const unsigned char *)
+  11: DeclRefExpr 0x559196a6c7a0 <ccm128.c:336:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  12: ImplicitCastExpr 0x559196a6c7c8 <ccm128.c:336:25> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c7a0 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.11] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  13: MemberExpr 0x559196a6c7e0 <ccm128.c:336:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+`-ImplicitCastExpr 0x559196a6c7c8 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c7a0 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.12]->cmac
+  14: MemberExpr 0x559196a6c818 <ccm128.c:336:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6c7e0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+  `-ImplicitCastExpr 0x559196a6c7c8 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6c7a0 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.13].c
+  15: ImplicitCastExpr 0x559196a6c900 <ccm128.c:336:25, col:35> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6c818 <col:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6c7e0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+    `-ImplicitCastExpr 0x559196a6c7c8 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6c7a0 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.14] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+  16: DeclRefExpr 0x559196a6c850 <ccm128.c:336:37> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+key
+  17: ImplicitCastExpr 0x559196a6c918 <ccm128.c:336:37> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c850 <col:37> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B26.16] (ImplicitCastExpr, LValueToRValue, void *)
+  18: ImplicitCastExpr 0x559196a6c930 <ccm128.c:336:37> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x559196a6c918 <col:37> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c850 <col:37> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B26.17] (ImplicitCastExpr, BitCast, const void *)
+  19: CallExpr 0x559196a6c890 <ccm128.c:336:3, col:40> 'void'
+|-ImplicitCastExpr 0x559196a6c878 <col:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+| `-ParenExpr 0x559196a6c6d0 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+|   `-UnaryOperator 0x559196a6c6b0 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+|     `-ImplicitCastExpr 0x559196a6c698 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6c670 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+|-ImplicitCastExpr 0x559196a6c8e8 <col:12, col:23> 'const unsigned char *':'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x559196a6c8d0 <col:12, col:23> 'u8 *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x559196a6c768 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+|     `-MemberExpr 0x559196a6c730 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|       `-ImplicitCastExpr 0x559196a6c718 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+|         `-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+|-ImplicitCastExpr 0x559196a6c900 <col:25, col:35> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6c818 <col:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6c7e0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+|     `-ImplicitCastExpr 0x559196a6c7c8 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6c7a0 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-ImplicitCastExpr 0x559196a6c930 <col:37> 'const void *' <BitCast>
+  `-ImplicitCastExpr 0x559196a6c918 <col:37> 'void *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6c850 <col:37> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+[B26.4]([B26.10], [B26.15], [B26.18])
+  20: DeclRefExpr 0x559196a6c948 <ccm128.c:337:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  21: ImplicitCastExpr 0x559196a6c970 <ccm128.c:337:3> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c948 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.20] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  22: MemberExpr 0x559196a6c988 <ccm128.c:337:3, col:8> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+`-ImplicitCastExpr 0x559196a6c970 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c948 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.21]->blocks
+  23: UnaryOperator 0x559196a6c9c0 <ccm128.c:337:3, col:14> 'u64':'unsigned long long' postfix '++'
+`-MemberExpr 0x559196a6c988 <col:3, col:8> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+  `-ImplicitCastExpr 0x559196a6c970 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6c948 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B26.22]++
+  24: BinaryOperator 0x559196a6c9e0 <ccm128.c:336:3, line:337:14> 'u64':'unsigned long long' ','
+|-CallExpr 0x559196a6c890 <line:336:3, col:40> 'void'
+| |-ImplicitCastExpr 0x559196a6c878 <col:3, col:10> 'void (*)(const unsigned char *, unsigned char *, const void *)' <FunctionToPointerDecay>
+| | `-ParenExpr 0x559196a6c6d0 <col:3, col:10> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)'
+| |   `-UnaryOperator 0x559196a6c6b0 <col:4, col:5> 'void (const unsigned char *, unsigned char *, const void *)':'void (const unsigned char *, unsigned char *, const void *)' prefix '*'
+| |     `-ImplicitCastExpr 0x559196a6c698 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6c670 <col:5> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue Var 0x559196a6c0b0 'block' 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)'
+| |-ImplicitCastExpr 0x559196a6c8e8 <col:12, col:23> 'const unsigned char *':'const unsigned char *' <BitCast>
+| | `-ImplicitCastExpr 0x559196a6c8d0 <col:12, col:23> 'u8 *' <ArrayToPointerDecay>
+| |   `-MemberExpr 0x559196a6c768 <col:12, col:23> 'u8 [16]' lvalue .c 0x559196a434d8
+| |     `-MemberExpr 0x559196a6c730 <col:12, col:17> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+| |       `-ImplicitCastExpr 0x559196a6c718 <col:12> 'CCM128_CONTEXT *' <LValueToRValue>
+| |         `-DeclRefExpr 0x559196a6c6f0 <col:12> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| |-ImplicitCastExpr 0x559196a6c900 <col:25, col:35> 'u8 *' <ArrayToPointerDecay>
+| | `-MemberExpr 0x559196a6c818 <col:25, col:35> 'u8 [16]' lvalue .c 0x559196a434d8
+| |   `-MemberExpr 0x559196a6c7e0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->cmac 0x559196a435d8
+| |     `-ImplicitCastExpr 0x559196a6c7c8 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+| |       `-DeclRefExpr 0x559196a6c7a0 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+| `-ImplicitCastExpr 0x559196a6c930 <col:37> 'const void *' <BitCast>
+|   `-ImplicitCastExpr 0x559196a6c918 <col:37> 'void *' <LValueToRValue>
+|     `-DeclRefExpr 0x559196a6c850 <col:37> 'void *' lvalue Var 0x559196a6c1f0 'key' 'void *'
+`-UnaryOperator 0x559196a6c9c0 <line:337:3, col:14> 'u64':'unsigned long long' postfix '++'
+  `-MemberExpr 0x559196a6c988 <col:3, col:8> 'u64':'unsigned long long' lvalue ->blocks 0x559196a43630
+    `-ImplicitCastExpr 0x559196a6c970 <col:3> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6c948 <col:3> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+... , [B26.23]
+   Preds (1): B27
+   Succs (1): B25
+
+ [B27]
+   1: DeclStmt 0x559196a6bdb0 <ccm128.c:328:2, col:11>col:10
+`-VarDecl 0x559196a6bd50 <col:2, col:10> col:10 used n 'size_t':'unsigned long'
+size_t n;
+   2: DeclStmt 0x559196a80030 <ccm128.c:329:15>col:15
+`-VarDecl 0x559196a6bde0 <col:2, col:15> col:15 used i 'unsigned int'
+unsigned int i;
+   3: DeclStmt 0x559196a80018 <ccm128.c:329:17>col:17
+`-VarDecl 0x559196a6be58 <col:2, col:17> col:17 used L 'unsigned int'
+unsigned int L;
+   4: DeclRefExpr 0x559196a6bf60 <ccm128.c:330:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+   5: ImplicitCastExpr 0x559196a6bf88 <ccm128.c:330:25> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.4] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+   6: MemberExpr 0x559196a6bfa0 <ccm128.c:330:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+`-ImplicitCastExpr 0x559196a6bf88 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.5]->nonce
+   7: MemberExpr 0x559196a6bfd8 <ccm128.c:330:25, col:36> 'u8 [16]' lvalue .c 0x559196a434d8
+`-MemberExpr 0x559196a6bfa0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  `-ImplicitCastExpr 0x559196a6bf88 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.6].c
+   8: ImplicitCastExpr 0x559196a6c030 <ccm128.c:330:25, col:36> 'u8 *' <ArrayToPointerDecay>
+`-MemberExpr 0x559196a6bfd8 <col:25, col:36> 'u8 [16]' lvalue .c 0x559196a434d8
+  `-MemberExpr 0x559196a6bfa0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+    `-ImplicitCastExpr 0x559196a6bf88 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+      `-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.7] (ImplicitCastExpr, ArrayToPointerDecay, u8 *)
+   9: IntegerLiteral 0x559196a6c010 <ccm128.c:330:38> 'int' 0
+0
+  10: ArraySubscriptExpr 0x559196a6c048 <ccm128.c:330:25, col:39> 'u8':'unsigned char' lvalue
+|-ImplicitCastExpr 0x559196a6c030 <col:25, col:36> 'u8 *' <ArrayToPointerDecay>
+| `-MemberExpr 0x559196a6bfd8 <col:25, col:36> 'u8 [16]' lvalue .c 0x559196a434d8
+|   `-MemberExpr 0x559196a6bfa0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+|     `-ImplicitCastExpr 0x559196a6bf88 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+|       `-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+`-IntegerLiteral 0x559196a6c010 <col:38> 'int' 0
+[B27.8][[B27.9]]
+  11: ImplicitCastExpr 0x559196a6c070 <ccm128.c:330:25, col:39> 'u8':'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x559196a6c048 <col:25, col:39> 'u8':'unsigned char' lvalue
+  |-ImplicitCastExpr 0x559196a6c030 <col:25, col:36> 'u8 *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x559196a6bfd8 <col:25, col:36> 'u8 [16]' lvalue .c 0x559196a434d8
+  |   `-MemberExpr 0x559196a6bfa0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+  |     `-ImplicitCastExpr 0x559196a6bf88 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+  |       `-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+  `-IntegerLiteral 0x559196a6c010 <col:38> 'int' 0
+[B27.10] (ImplicitCastExpr, LValueToRValue, u8)
+  12: DeclStmt 0x559196a6c088 <ccm128.c:330:2, col:40>col:16
+`-VarDecl 0x559196a6bf00 <col:2, col:39> col:16 used flags0 'unsigned char' cinit
+  `-ImplicitCastExpr 0x559196a6c070 <col:25, col:39> 'u8':'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x559196a6c048 <col:25, col:39> 'u8':'unsigned char' lvalue
+      |-ImplicitCastExpr 0x559196a6c030 <col:25, col:36> 'u8 *' <ArrayToPointerDecay>
+      | `-MemberExpr 0x559196a6bfd8 <col:25, col:36> 'u8 [16]' lvalue .c 0x559196a434d8
+      |   `-MemberExpr 0x559196a6bfa0 <col:25, col:30> 'union (anonymous union at ../modes/modes_lcl.h:126:2)':'union ccm128_context::(anonymous at ../modes/modes_lcl.h:126:2)' lvalue ->nonce 0x559196a43570
+      |     `-ImplicitCastExpr 0x559196a6bf88 <col:25> 'CCM128_CONTEXT *' <LValueToRValue>
+      |       `-DeclRefExpr 0x559196a6bf60 <col:25> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+      `-IntegerLiteral 0x559196a6c010 <col:38> 'int' 0
+unsigned char flags0 = ctx->nonce.c[0];
+  13: DeclRefExpr 0x559196a6c110 <ccm128.c:331:21> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  14: ImplicitCastExpr 0x559196a6c138 <ccm128.c:331:21> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c110 <col:21> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.13] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  15: MemberExpr 0x559196a6c150 <ccm128.c:331:21, col:26> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue ->block 0x559196a43688
+`-ImplicitCastExpr 0x559196a6c138 <col:21> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c110 <col:21> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.14]->block
+  16: ImplicitCastExpr 0x559196a6c188 <ccm128.c:331:21, col:26> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+`-MemberExpr 0x559196a6c150 <col:21, col:26> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue ->block 0x559196a43688
+  `-ImplicitCastExpr 0x559196a6c138 <col:21> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6c110 <col:21> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.15] (ImplicitCastExpr, LValueToRValue, block128_f)
+  17: DeclStmt 0x559196a6c1a0 <ccm128.c:331:2, col:31>col:13
+`-VarDecl 0x559196a6c0b0 <col:2, col:26> col:13 used block 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' cinit
+  `-ImplicitCastExpr 0x559196a6c188 <col:21, col:26> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' <LValueToRValue>
+    `-MemberExpr 0x559196a6c150 <col:21, col:26> 'block128_f':'void (*)(const unsigned char *, unsigned char *, const void *)' lvalue ->block 0x559196a43688
+      `-ImplicitCastExpr 0x559196a6c138 <col:21> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6c110 <col:21> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+block128_f block = ctx->block;
+  18: DeclRefExpr 0x559196a6c250 <ccm128.c:332:16> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+ctx
+  19: ImplicitCastExpr 0x559196a6c278 <ccm128.c:332:16> 'CCM128_CONTEXT *' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c250 <col:16> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.18] (ImplicitCastExpr, LValueToRValue, CCM128_CONTEXT *)
+  20: MemberExpr 0x559196a6c290 <ccm128.c:332:16, col:21> 'void *' lvalue ->key 0x559196a436e8
+`-ImplicitCastExpr 0x559196a6c278 <col:16> 'CCM128_CONTEXT *' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c250 <col:16> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.19]->key
+  21: ImplicitCastExpr 0x559196a6c2c8 <ccm128.c:332:16, col:21> 'void *' <LValueToRValue>
+`-MemberExpr 0x559196a6c290 <col:16, col:21> 'void *' lvalue ->key 0x559196a436e8
+  `-ImplicitCastExpr 0x559196a6c278 <col:16> 'CCM128_CONTEXT *' <LValueToRValue>
+    `-DeclRefExpr 0x559196a6c250 <col:16> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+[B27.20] (ImplicitCastExpr, LValueToRValue, void *)
+  22: DeclStmt 0x559196a6c2e0 <ccm128.c:332:2, col:24>col:10
+`-VarDecl 0x559196a6c1f0 <col:2, col:21> col:10 used key 'void *' cinit
+  `-ImplicitCastExpr 0x559196a6c2c8 <col:16, col:21> 'void *' <LValueToRValue>
+    `-MemberExpr 0x559196a6c290 <col:16, col:21> 'void *' lvalue ->key 0x559196a436e8
+      `-ImplicitCastExpr 0x559196a6c278 <col:16> 'CCM128_CONTEXT *' <LValueToRValue>
+        `-DeclRefExpr 0x559196a6c250 <col:16> 'CCM128_CONTEXT *' lvalue ParmVar 0x559196a6b9f8 'ctx' 'CCM128_CONTEXT *'
+void *key = ctx->key;
+  23: DeclStmt 0x559196a7fce8 <ccm128.c:333:32>col:32
+`-VarDecl 0x559196a6c500 <col:2, col:32> col:32 used scratch 'union (anonymous union at ccm128.c:333:2)':'union (anonymous at ccm128.c:333:2)'
+union (anonymous union at ccm128.c:333:2) scratch;
+  24: DeclRefExpr 0x559196a6c590 <ccm128.c:335:8> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+flags0
+  25: ImplicitCastExpr 0x559196a6c5d8 <ccm128.c:335:8> 'unsigned char' <LValueToRValue>
+`-DeclRefExpr 0x559196a6c590 <col:8> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+[B27.24] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  26: ImplicitCastExpr 0x559196a6c5f0 <ccm128.c:335:8> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x559196a6c5d8 <col:8> 'unsigned char' <LValueToRValue>
+  `-DeclRefExpr 0x559196a6c590 <col:8> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+[B27.25] (ImplicitCastExpr, IntegralCast, int)
+  27: IntegerLiteral 0x559196a6c5b8 <ccm128.c:335:15> 'int' 64
+64
+  28: BinaryOperator 0x559196a6c608 <ccm128.c:335:8, col:15> 'int' '&'
+|-ImplicitCastExpr 0x559196a6c5f0 <col:8> 'int' <IntegralCast>
+| `-ImplicitCastExpr 0x559196a6c5d8 <col:8> 'unsigned char' <LValueToRValue>
+|   `-DeclRefExpr 0x559196a6c590 <col:8> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+`-IntegerLiteral 0x559196a6c5b8 <col:15> 'int' 64
+[B27.26] & [B27.27]
+  29: UnaryOperator 0x559196a6c650 <ccm128.c:335:6, col:19> 'int' prefix '!'
+`-ParenExpr 0x559196a6c630 <col:7, col:19> 'int'
+  `-BinaryOperator 0x559196a6c608 <col:8, col:15> 'int' '&'
+    |-ImplicitCastExpr 0x559196a6c5f0 <col:8> 'int' <IntegralCast>
+    | `-ImplicitCastExpr 0x559196a6c5d8 <col:8> 'unsigned char' <LValueToRValue>
+    |   `-DeclRefExpr 0x559196a6c590 <col:8> 'unsigned char' lvalue Var 0x559196a6bf00 'flags0' 'unsigned char'
+    `-IntegerLiteral 0x559196a6c5b8 <col:15> 'int' 64
+!([B27.28])
+   T: if [B27.29]
+   Preds (1): B28
+   Succs (2): B26 B25
+
+ [B0 (EXIT)]
+   Preds (3): B1 B18 B20

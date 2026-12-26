@@ -1,0 +1,381 @@
+static int generate_session_id(const SSL *ssl, unsigned char *id, unsigned int *id_len)
+ [B13 (ENTRY)]
+   Succs (1): B12
+
+ [B1]
+   1: IntegerLiteral 0x56322a901260 <s_server.c:2987:9> 'int' 1
+1
+   2: ReturnStmt 0x56322a901280 <s_server.c:2987:2, col:9>
+`-IntegerLiteral 0x56322a901260 <col:9> 'int' 1
+return [B1.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x56322a9011f0 <s_server.c:2986:10> 'int' 0
+0
+   2: ReturnStmt 0x56322a901210 <s_server.c:2986:3, col:10>
+`-IntegerLiteral 0x56322a9011f0 <col:10> 'int' 0
+return [B2.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x56322a901150 <s_server.c:2985:5> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+count
+   2: ImplicitCastExpr 0x56322a901198 <s_server.c:2985:5> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x56322a901150 <col:5> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+[B3.1] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   3: IntegerLiteral 0x56322a901178 <s_server.c:2967:33> 'int' 10
+10
+   4: ImplicitCastExpr 0x56322a9011b0 <s_server.c:2967:33> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x56322a901178 <col:33> 'int' 10
+[B3.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: BinaryOperator 0x56322a9011c8 <s_server.c:2985:5, line:2967:33> 'int' '>='
+|-ImplicitCastExpr 0x56322a901198 <line:2985:5> 'unsigned int' <LValueToRValue>
+| `-DeclRefExpr 0x56322a901150 <col:5> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+`-ImplicitCastExpr 0x56322a9011b0 <line:2967:33> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x56322a901178 <col:33> 'int' 10
+[B3.2] >= [B3.4]
+   T: if [B3.5]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+   1: BinaryOperator 0x56322a901108 <s_server.c:2983:8, line:2984:37> 'int' '&&'
+|-CallExpr 0x56322a900fa0 <line:2983:8, col:52> 'int'
+| |-ImplicitCastExpr 0x56322a900f88 <col:8> 'int (*)(const SSL *, const unsigned char *, unsigned int)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x56322a900e50 <col:8> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x56322a824828 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+| |-ImplicitCastExpr 0x56322a900fe0 <col:36> 'const SSL *' <LValueToRValue>
+| | `-DeclRefExpr 0x56322a900e78 <col:36> 'const SSL *' lvalue ParmVar 0x56322a900500 'ssl' 'const SSL *'
+| |-ImplicitCastExpr 0x56322a901010 <col:41> 'const unsigned char *' <BitCast>
+| | `-ImplicitCastExpr 0x56322a900ff8 <col:41> 'unsigned char *' <LValueToRValue>
+| |   `-DeclRefExpr 0x56322a900ea0 <col:41> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+| `-ImplicitCastExpr 0x56322a901028 <col:45, col:46> 'unsigned int' <LValueToRValue>
+|   `-UnaryOperator 0x56322a900f08 <col:45, col:46> 'unsigned int' lvalue prefix '*'
+|     `-ImplicitCastExpr 0x56322a900ef0 <col:46> 'unsigned int *' <LValueToRValue>
+|       `-DeclRefExpr 0x56322a900ec8 <col:46> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+`-ParenExpr 0x56322a9010e8 <line:2984:3, col:37> 'int'
+  `-BinaryOperator 0x56322a9010c0 <col:4, line:2967:33> 'int' '<'
+    |-UnaryOperator 0x56322a901068 <line:2984:4, col:6> 'unsigned int' prefix '++'
+    | `-DeclRefExpr 0x56322a901040 <col:6> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+    `-ImplicitCastExpr 0x56322a9010a8 <line:2967:33> 'unsigned int' <IntegralCast>
+      `-IntegerLiteral 0x56322a901088 <col:33> 'int' 10
+[B6.12] && ([B5.5])
+   T: do ... while [B4.1]
+   Preds (2): B5 B6
+   Succs (2): B11 B3
+
+ [B5]
+   1: DeclRefExpr 0x56322a901040 <s_server.c:2984:6> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+count
+   2: UnaryOperator 0x56322a901068 <s_server.c:2984:4, col:6> 'unsigned int' prefix '++'
+`-DeclRefExpr 0x56322a901040 <col:6> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+++[B5.1]
+   3: IntegerLiteral 0x56322a901088 <s_server.c:2967:33> 'int' 10
+10
+   4: ImplicitCastExpr 0x56322a9010a8 <s_server.c:2967:33> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x56322a901088 <col:33> 'int' 10
+[B5.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: BinaryOperator 0x56322a9010c0 <s_server.c:2984:4, line:2967:33> 'int' '<'
+|-UnaryOperator 0x56322a901068 <line:2984:4, col:6> 'unsigned int' prefix '++'
+| `-DeclRefExpr 0x56322a901040 <col:6> 'unsigned int' lvalue Var 0x56322a900780 'count' 'unsigned int'
+`-ImplicitCastExpr 0x56322a9010a8 <line:2967:33> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x56322a901088 <col:33> 'int' 10
+[B5.2] < [B5.4]
+   Preds (1): B6
+   Succs (1): B4
+
+ [B6]
+   1: DeclRefExpr 0x56322a900e50 <s_server.c:2983:8> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x56322a824828 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+SSL_has_matching_session_id
+   2: ImplicitCastExpr 0x56322a900f88 <s_server.c:2983:8> 'int (*)(const SSL *, const unsigned char *, unsigned int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x56322a900e50 <col:8> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x56322a824828 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const SSL *, const unsigned char *, unsigned int))
+   3: DeclRefExpr 0x56322a900e78 <s_server.c:2983:36> 'const SSL *' lvalue ParmVar 0x56322a900500 'ssl' 'const SSL *'
+ssl
+   4: ImplicitCastExpr 0x56322a900fe0 <s_server.c:2983:36> 'const SSL *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900e78 <col:36> 'const SSL *' lvalue ParmVar 0x56322a900500 'ssl' 'const SSL *'
+[B6.3] (ImplicitCastExpr, LValueToRValue, const SSL *)
+   5: DeclRefExpr 0x56322a900ea0 <s_server.c:2983:41> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+id
+   6: ImplicitCastExpr 0x56322a900ff8 <s_server.c:2983:41> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900ea0 <col:41> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+[B6.5] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+   7: ImplicitCastExpr 0x56322a901010 <s_server.c:2983:41> 'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x56322a900ff8 <col:41> 'unsigned char *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900ea0 <col:41> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+[B6.6] (ImplicitCastExpr, BitCast, const unsigned char *)
+   8: DeclRefExpr 0x56322a900ec8 <s_server.c:2983:46> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+id_len
+   9: ImplicitCastExpr 0x56322a900ef0 <s_server.c:2983:46> 'unsigned int *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900ec8 <col:46> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B6.8] (ImplicitCastExpr, LValueToRValue, unsigned int *)
+  10: UnaryOperator 0x56322a900f08 <s_server.c:2983:45, col:46> 'unsigned int' lvalue prefix '*'
+`-ImplicitCastExpr 0x56322a900ef0 <col:46> 'unsigned int *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900ec8 <col:46> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+*[B6.9]
+  11: ImplicitCastExpr 0x56322a901028 <s_server.c:2983:45, col:46> 'unsigned int' <LValueToRValue>
+`-UnaryOperator 0x56322a900f08 <col:45, col:46> 'unsigned int' lvalue prefix '*'
+  `-ImplicitCastExpr 0x56322a900ef0 <col:46> 'unsigned int *' <LValueToRValue>
+    `-DeclRefExpr 0x56322a900ec8 <col:46> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B6.10] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  12: CallExpr 0x56322a900fa0 <s_server.c:2983:8, col:52> 'int'
+|-ImplicitCastExpr 0x56322a900f88 <col:8> 'int (*)(const SSL *, const unsigned char *, unsigned int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x56322a900e50 <col:8> 'int (const SSL *, const unsigned char *, unsigned int)' Function 0x56322a824828 'SSL_has_matching_session_id' 'int (const SSL *, const unsigned char *, unsigned int)'
+|-ImplicitCastExpr 0x56322a900fe0 <col:36> 'const SSL *' <LValueToRValue>
+| `-DeclRefExpr 0x56322a900e78 <col:36> 'const SSL *' lvalue ParmVar 0x56322a900500 'ssl' 'const SSL *'
+|-ImplicitCastExpr 0x56322a901010 <col:41> 'const unsigned char *' <BitCast>
+| `-ImplicitCastExpr 0x56322a900ff8 <col:41> 'unsigned char *' <LValueToRValue>
+|   `-DeclRefExpr 0x56322a900ea0 <col:41> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+`-ImplicitCastExpr 0x56322a901028 <col:45, col:46> 'unsigned int' <LValueToRValue>
+  `-UnaryOperator 0x56322a900f08 <col:45, col:46> 'unsigned int' lvalue prefix '*'
+    `-ImplicitCastExpr 0x56322a900ef0 <col:46> 'unsigned int *' <LValueToRValue>
+      `-DeclRefExpr 0x56322a900ec8 <col:46> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B6.2]([B6.4], [B6.7], [B6.11])
+   T: [B6.12] && ...
+   Preds (1): B7
+   Succs (2): B5 B4
+
+ [B7]
+   1: ConditionalOperator 0x56322a900ce8 <s_server.c:2980:4, line:2981:33> 'unsigned long'
+|-ParenExpr 0x56322a900b70 <line:2980:4, col:40> 'int'
+| `-BinaryOperator 0x56322a900b48 <col:5, col:34> 'int' '<'
+|   |-CallExpr 0x56322a900a70 <col:5, col:29> 'unsigned long'
+|   | |-ImplicitCastExpr 0x56322a900a58 <col:5> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+|   | | `-DeclRefExpr 0x56322a9009f0 <col:5> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+|   | `-ImplicitCastExpr 0x56322a900aa0 <col:12> 'const char *' <LValueToRValue>
+|   |   `-DeclRefExpr 0x56322a900a18 <col:12> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+|   `-ImplicitCastExpr 0x56322a900b30 <col:33, col:34> 'unsigned long' <IntegralCast>
+|     `-ImplicitCastExpr 0x56322a900b18 <col:33, col:34> 'unsigned int' <LValueToRValue>
+|       `-UnaryOperator 0x56322a900af8 <col:33, col:34> 'unsigned int' lvalue prefix '*'
+|         `-ImplicitCastExpr 0x56322a900ae0 <col:34> 'unsigned int *' <LValueToRValue>
+|           `-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+|-CallExpr 0x56322a900c10 <line:2981:4, col:28> 'unsigned long'
+| |-ImplicitCastExpr 0x56322a900bf8 <col:4> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x56322a900b90 <col:4> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+| `-ImplicitCastExpr 0x56322a900c40 <col:11> 'const char *' <LValueToRValue>
+|   `-DeclRefExpr 0x56322a900bb8 <col:11> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+`-ImplicitCastExpr 0x56322a900cd0 <col:32, col:33> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x56322a900cb8 <col:32, col:33> 'unsigned int' <LValueToRValue>
+    `-UnaryOperator 0x56322a900c98 <col:32, col:33> 'unsigned int' lvalue prefix '*'
+      `-ImplicitCastExpr 0x56322a900c80 <col:33> 'unsigned int *' <LValueToRValue>
+        `-DeclRefExpr 0x56322a900c58 <col:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+([B10.29]) ? [B8.5] : [B9.5]
+   2: CallExpr 0x56322a900d90 <s_server.c:2979:3, line:2981:39> 'void *'
+|-ImplicitCastExpr 0x56322a900d78 <line:2979:3> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x56322a900978 <col:3> 'void *(void *, const void *, unsigned long)' Function 0x563229fbbbe0 'memcpy' 'void *(void *, const void *, unsigned long)'
+|-ImplicitCastExpr 0x56322a900de8 <col:10> 'void *' <BitCast>
+| `-ImplicitCastExpr 0x56322a900dd0 <col:10> 'unsigned char *' <LValueToRValue>
+|   `-DeclRefExpr 0x56322a9009a0 <col:10> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+|-ImplicitCastExpr 0x56322a900e18 <col:14> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x56322a900e00 <col:14> 'const char *' <LValueToRValue>
+|   `-DeclRefExpr 0x56322a9009c8 <col:14> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+`-ConditionalOperator 0x56322a900ce8 <line:2980:4, line:2981:33> 'unsigned long'
+  |-ParenExpr 0x56322a900b70 <line:2980:4, col:40> 'int'
+  | `-BinaryOperator 0x56322a900b48 <col:5, col:34> 'int' '<'
+  |   |-CallExpr 0x56322a900a70 <col:5, col:29> 'unsigned long'
+  |   | |-ImplicitCastExpr 0x56322a900a58 <col:5> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  |   | | `-DeclRefExpr 0x56322a9009f0 <col:5> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+  |   | `-ImplicitCastExpr 0x56322a900aa0 <col:12> 'const char *' <LValueToRValue>
+  |   |   `-DeclRefExpr 0x56322a900a18 <col:12> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+  |   `-ImplicitCastExpr 0x56322a900b30 <col:33, col:34> 'unsigned long' <IntegralCast>
+  |     `-ImplicitCastExpr 0x56322a900b18 <col:33, col:34> 'unsigned int' <LValueToRValue>
+  |       `-UnaryOperator 0x56322a900af8 <col:33, col:34> 'unsigned int' lvalue prefix '*'
+  |         `-ImplicitCastExpr 0x56322a900ae0 <col:34> 'unsigned int *' <LValueToRValue>
+  |           `-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+  |-CallExpr 0x56322a900c10 <line:2981:4, col:28> 'unsigned long'
+  | |-ImplicitCastExpr 0x56322a900bf8 <col:4> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+  | | `-DeclRefExpr 0x56322a900b90 <col:4> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+  | `-ImplicitCastExpr 0x56322a900c40 <col:11> 'const char *' <LValueToRValue>
+  |   `-DeclRefExpr 0x56322a900bb8 <col:11> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+  `-ImplicitCastExpr 0x56322a900cd0 <col:32, col:33> 'unsigned long' <IntegralCast>
+    `-ImplicitCastExpr 0x56322a900cb8 <col:32, col:33> 'unsigned int' <LValueToRValue>
+      `-UnaryOperator 0x56322a900c98 <col:32, col:33> 'unsigned int' lvalue prefix '*'
+        `-ImplicitCastExpr 0x56322a900c80 <col:33> 'unsigned int *' <LValueToRValue>
+          `-DeclRefExpr 0x56322a900c58 <col:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.12]([B10.15], [B10.18], [B7.1])
+   Preds (2): B8 B9
+   Succs (1): B6
+
+ [B8]
+   1: DeclRefExpr 0x56322a900b90 <s_server.c:2981:4> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+strlen
+   2: ImplicitCastExpr 0x56322a900bf8 <s_server.c:2981:4> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x56322a900b90 <col:4> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+   3: DeclRefExpr 0x56322a900bb8 <s_server.c:2981:11> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+session_id_prefix
+   4: ImplicitCastExpr 0x56322a900c40 <s_server.c:2981:11> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900bb8 <col:11> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+[B8.3] (ImplicitCastExpr, LValueToRValue, const char *)
+   5: CallExpr 0x56322a900c10 <s_server.c:2981:4, col:28> 'unsigned long'
+|-ImplicitCastExpr 0x56322a900bf8 <col:4> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x56322a900b90 <col:4> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x56322a900c40 <col:11> 'const char *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900bb8 <col:11> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+[B8.2]([B8.4])
+   Preds (1): B10
+   Succs (1): B7
+
+ [B9]
+   1: DeclRefExpr 0x56322a900c58 <s_server.c:2981:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+id_len
+   2: ImplicitCastExpr 0x56322a900c80 <s_server.c:2981:33> 'unsigned int *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900c58 <col:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B9.1] (ImplicitCastExpr, LValueToRValue, unsigned int *)
+   3: UnaryOperator 0x56322a900c98 <s_server.c:2981:32, col:33> 'unsigned int' lvalue prefix '*'
+`-ImplicitCastExpr 0x56322a900c80 <col:33> 'unsigned int *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900c58 <col:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+*[B9.2]
+   4: ImplicitCastExpr 0x56322a900cb8 <s_server.c:2981:32, col:33> 'unsigned int' <LValueToRValue>
+`-UnaryOperator 0x56322a900c98 <col:32, col:33> 'unsigned int' lvalue prefix '*'
+  `-ImplicitCastExpr 0x56322a900c80 <col:33> 'unsigned int *' <LValueToRValue>
+    `-DeclRefExpr 0x56322a900c58 <col:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B9.3] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   5: ImplicitCastExpr 0x56322a900cd0 <s_server.c:2981:32, col:33> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x56322a900cb8 <col:32, col:33> 'unsigned int' <LValueToRValue>
+  `-UnaryOperator 0x56322a900c98 <col:32, col:33> 'unsigned int' lvalue prefix '*'
+    `-ImplicitCastExpr 0x56322a900c80 <col:33> 'unsigned int *' <LValueToRValue>
+      `-DeclRefExpr 0x56322a900c58 <col:33> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B9.4] (ImplicitCastExpr, IntegralCast, unsigned long)
+   Preds (1): B10
+   Succs (1): B7
+
+ [B10]
+   1: DeclRefExpr 0x56322a900830 <s_server.c:2973:3> 'int (unsigned char *, int)' Function 0x56322a671630 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+RAND_pseudo_bytes
+   2: ImplicitCastExpr 0x56322a9008e0 <s_server.c:2973:3> 'int (*)(unsigned char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x56322a900830 <col:3> 'int (unsigned char *, int)' Function 0x56322a671630 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+[B10.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(unsigned char *, int))
+   3: DeclRefExpr 0x56322a900858 <s_server.c:2973:21> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+id
+   4: ImplicitCastExpr 0x56322a900930 <s_server.c:2973:21> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900858 <col:21> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+[B10.3] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+   5: DeclRefExpr 0x56322a900880 <s_server.c:2973:26> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+id_len
+   6: ImplicitCastExpr 0x56322a9008a8 <s_server.c:2973:26> 'unsigned int *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900880 <col:26> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.5] (ImplicitCastExpr, LValueToRValue, unsigned int *)
+   7: UnaryOperator 0x56322a9008c0 <s_server.c:2973:25, col:26> 'unsigned int' lvalue prefix '*'
+`-ImplicitCastExpr 0x56322a9008a8 <col:26> 'unsigned int *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900880 <col:26> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+*[B10.6]
+   8: ImplicitCastExpr 0x56322a900948 <s_server.c:2973:25, col:26> 'unsigned int' <LValueToRValue>
+`-UnaryOperator 0x56322a9008c0 <col:25, col:26> 'unsigned int' lvalue prefix '*'
+  `-ImplicitCastExpr 0x56322a9008a8 <col:26> 'unsigned int *' <LValueToRValue>
+    `-DeclRefExpr 0x56322a900880 <col:26> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.7] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   9: ImplicitCastExpr 0x56322a900960 <s_server.c:2973:25, col:26> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x56322a900948 <col:25, col:26> 'unsigned int' <LValueToRValue>
+  `-UnaryOperator 0x56322a9008c0 <col:25, col:26> 'unsigned int' lvalue prefix '*'
+    `-ImplicitCastExpr 0x56322a9008a8 <col:26> 'unsigned int *' <LValueToRValue>
+      `-DeclRefExpr 0x56322a900880 <col:26> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.8] (ImplicitCastExpr, IntegralCast, int)
+  10: CallExpr 0x56322a9008f8 <s_server.c:2973:3, col:32> 'int'
+|-ImplicitCastExpr 0x56322a9008e0 <col:3> 'int (*)(unsigned char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x56322a900830 <col:3> 'int (unsigned char *, int)' Function 0x56322a671630 'RAND_pseudo_bytes' 'int (unsigned char *, int)'
+|-ImplicitCastExpr 0x56322a900930 <col:21> 'unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x56322a900858 <col:21> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+`-ImplicitCastExpr 0x56322a900960 <col:25, col:26> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x56322a900948 <col:25, col:26> 'unsigned int' <LValueToRValue>
+    `-UnaryOperator 0x56322a9008c0 <col:25, col:26> 'unsigned int' lvalue prefix '*'
+      `-ImplicitCastExpr 0x56322a9008a8 <col:26> 'unsigned int *' <LValueToRValue>
+        `-DeclRefExpr 0x56322a900880 <col:26> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.2]([B10.4], [B10.9])
+  11: DeclRefExpr 0x56322a900978 <s_server.c:2979:3> 'void *(void *, const void *, unsigned long)' Function 0x563229fbbbe0 'memcpy' 'void *(void *, const void *, unsigned long)'
+memcpy
+  12: ImplicitCastExpr 0x56322a900d78 <s_server.c:2979:3> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x56322a900978 <col:3> 'void *(void *, const void *, unsigned long)' Function 0x563229fbbbe0 'memcpy' 'void *(void *, const void *, unsigned long)'
+[B10.11] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, const void *, unsigned long))
+  13: DeclRefExpr 0x56322a9009a0 <s_server.c:2979:10> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+id
+  14: ImplicitCastExpr 0x56322a900dd0 <s_server.c:2979:10> 'unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x56322a9009a0 <col:10> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+[B10.13] (ImplicitCastExpr, LValueToRValue, unsigned char *)
+  15: ImplicitCastExpr 0x56322a900de8 <s_server.c:2979:10> 'void *' <BitCast>
+`-ImplicitCastExpr 0x56322a900dd0 <col:10> 'unsigned char *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a9009a0 <col:10> 'unsigned char *' lvalue ParmVar 0x56322a900578 'id' 'unsigned char *'
+[B10.14] (ImplicitCastExpr, BitCast, void *)
+  16: DeclRefExpr 0x56322a9009c8 <s_server.c:2979:14> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+session_id_prefix
+  17: ImplicitCastExpr 0x56322a900e00 <s_server.c:2979:14> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x56322a9009c8 <col:14> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+[B10.16] (ImplicitCastExpr, LValueToRValue, const char *)
+  18: ImplicitCastExpr 0x56322a900e18 <s_server.c:2979:14> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x56322a900e00 <col:14> 'const char *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a9009c8 <col:14> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+[B10.17] (ImplicitCastExpr, BitCast, const void *)
+  19: DeclRefExpr 0x56322a9009f0 <s_server.c:2980:5> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+strlen
+  20: ImplicitCastExpr 0x56322a900a58 <s_server.c:2980:5> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x56322a9009f0 <col:5> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+[B10.19] (ImplicitCastExpr, FunctionToPointerDecay, unsigned long (*)(const char *))
+  21: DeclRefExpr 0x56322a900a18 <s_server.c:2980:12> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+session_id_prefix
+  22: ImplicitCastExpr 0x56322a900aa0 <s_server.c:2980:12> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900a18 <col:12> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+[B10.21] (ImplicitCastExpr, LValueToRValue, const char *)
+  23: CallExpr 0x56322a900a70 <s_server.c:2980:5, col:29> 'unsigned long'
+|-ImplicitCastExpr 0x56322a900a58 <col:5> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x56322a9009f0 <col:5> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+`-ImplicitCastExpr 0x56322a900aa0 <col:12> 'const char *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900a18 <col:12> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+[B10.20]([B10.22])
+  24: DeclRefExpr 0x56322a900ab8 <s_server.c:2980:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+id_len
+  25: ImplicitCastExpr 0x56322a900ae0 <s_server.c:2980:34> 'unsigned int *' <LValueToRValue>
+`-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.24] (ImplicitCastExpr, LValueToRValue, unsigned int *)
+  26: UnaryOperator 0x56322a900af8 <s_server.c:2980:33, col:34> 'unsigned int' lvalue prefix '*'
+`-ImplicitCastExpr 0x56322a900ae0 <col:34> 'unsigned int *' <LValueToRValue>
+  `-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+*[B10.25]
+  27: ImplicitCastExpr 0x56322a900b18 <s_server.c:2980:33, col:34> 'unsigned int' <LValueToRValue>
+`-UnaryOperator 0x56322a900af8 <col:33, col:34> 'unsigned int' lvalue prefix '*'
+  `-ImplicitCastExpr 0x56322a900ae0 <col:34> 'unsigned int *' <LValueToRValue>
+    `-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.26] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  28: ImplicitCastExpr 0x56322a900b30 <s_server.c:2980:33, col:34> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x56322a900b18 <col:33, col:34> 'unsigned int' <LValueToRValue>
+  `-UnaryOperator 0x56322a900af8 <col:33, col:34> 'unsigned int' lvalue prefix '*'
+    `-ImplicitCastExpr 0x56322a900ae0 <col:34> 'unsigned int *' <LValueToRValue>
+      `-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.27] (ImplicitCastExpr, IntegralCast, unsigned long)
+  29: BinaryOperator 0x56322a900b48 <s_server.c:2980:5, col:34> 'int' '<'
+|-CallExpr 0x56322a900a70 <col:5, col:29> 'unsigned long'
+| |-ImplicitCastExpr 0x56322a900a58 <col:5> 'unsigned long (*)(const char *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x56322a9009f0 <col:5> 'unsigned long (const char *)' Function 0x563229fc40c8 'strlen' 'unsigned long (const char *)'
+| `-ImplicitCastExpr 0x56322a900aa0 <col:12> 'const char *' <LValueToRValue>
+|   `-DeclRefExpr 0x56322a900a18 <col:12> 'const char *' lvalue Var 0x56322a884d98 'session_id_prefix' 'const char *'
+`-ImplicitCastExpr 0x56322a900b30 <col:33, col:34> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x56322a900b18 <col:33, col:34> 'unsigned int' <LValueToRValue>
+    `-UnaryOperator 0x56322a900af8 <col:33, col:34> 'unsigned int' lvalue prefix '*'
+      `-ImplicitCastExpr 0x56322a900ae0 <col:34> 'unsigned int *' <LValueToRValue>
+        `-DeclRefExpr 0x56322a900ab8 <col:34> 'unsigned int *' lvalue ParmVar 0x56322a900610 'id_len' 'unsigned int *'
+[B10.23] < [B10.28]
+   T: ([B10.29]) ? ... : ...
+   Preds (2): B11 B12
+   Succs (2): B8 B9
+
+ [B11]
+   Preds (1): B4
+   Succs (1): B10
+
+ [B12]
+   1: IntegerLiteral 0x56322a9007e0 <s_server.c:2971:23> 'int' 0
+0
+   2: ImplicitCastExpr 0x56322a900800 <s_server.c:2971:23> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x56322a9007e0 <col:23> 'int' 0
+[B12.1] (ImplicitCastExpr, IntegralCast, unsigned int)
+   3: DeclStmt 0x56322a900818 <s_server.c:2971:2, col:24>col:15
+`-VarDecl 0x56322a900780 <col:2, col:23> col:15 used count 'unsigned int' cinit
+  `-ImplicitCastExpr 0x56322a900800 <col:23> 'unsigned int' <IntegralCast>
+    `-IntegerLiteral 0x56322a9007e0 <col:23> 'int' 0
+unsigned int count = 0;
+   Preds (1): B13
+   Succs (1): B10
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

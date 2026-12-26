@@ -1,0 +1,1740 @@
+int HMAC_Init_ex(HMAC_CTX *ctx, const void *key, int len, const EVP_MD *md, ENGINE *impl)
+ [B49 (ENTRY)]
+   Succs (1): B48
+
+ [B1]
+  err:
+   1: IntegerLiteral 0x562223015ea8 <hmac.c:145:12> 'int' 0
+0
+   2: ReturnStmt 0x562223015ec8 <hmac.c:145:5, col:12>
+`-IntegerLiteral 0x562223015ea8 <col:12> 'int' 0
+return [B1.1];
+   Preds (8): B3 B5 B7 B13 B15 B28 B30 B32
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x562223015e70 <hmac.c:143:12> 'int' 1
+1
+   2: ReturnStmt 0x562223015e90 <hmac.c:143:5, col:12>
+`-IntegerLiteral 0x562223015e70 <col:12> 'int' 1
+return [B2.1];
+   Preds (1): B4
+   Succs (1): B0
+
+ [B3]
+   T: goto err;
+   Preds (1): B4
+   Succs (1): B1
+
+ [B4]
+   1: DeclRefExpr 0x562223015c18 <hmac.c:141:10> 'int (EVP_MD_CTX *, const EVP_MD_CTX *)' Function 0x562222fc5278 'EVP_MD_CTX_copy_ex' 'int (EVP_MD_CTX *, const EVP_MD_CTX *)'
+EVP_MD_CTX_copy_ex
+   2: ImplicitCastExpr 0x562223015d98 <hmac.c:141:10> 'int (*)(EVP_MD_CTX *, const EVP_MD_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223015c18 <col:10> 'int (EVP_MD_CTX *, const EVP_MD_CTX *)' Function 0x562222fc5278 'EVP_MD_CTX_copy_ex' 'int (EVP_MD_CTX *, const EVP_MD_CTX *)'
+[B4.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const EVP_MD_CTX *))
+   3: DeclRefExpr 0x562223015c40 <hmac.c:141:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223015c68 <hmac.c:141:30> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223015c40 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B4.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223015c80 <hmac.c:141:30, col:35> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+`-ImplicitCastExpr 0x562223015c68 <col:30> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015c40 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B4.4]->md_ctx
+   6: UnaryOperator 0x562223015cb8 <hmac.c:141:29, col:35> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223015c80 <col:30, col:35> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  `-ImplicitCastExpr 0x562223015c68 <col:30> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015c40 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B4.5]
+   7: DeclRefExpr 0x562223015cd8 <hmac.c:141:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   8: ImplicitCastExpr 0x562223015d00 <hmac.c:141:44> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223015cd8 <col:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B4.7] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   9: MemberExpr 0x562223015d18 <hmac.c:141:44, col:49> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+`-ImplicitCastExpr 0x562223015d00 <col:44> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015cd8 <col:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B4.8]->i_ctx
+  10: UnaryOperator 0x562223015d50 <hmac.c:141:43, col:49> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223015d18 <col:44, col:49> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+  `-ImplicitCastExpr 0x562223015d00 <col:44> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015cd8 <col:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B4.9]
+  11: ImplicitCastExpr 0x562223015de8 <hmac.c:141:43, col:49> 'const EVP_MD_CTX *' <BitCast>
+`-UnaryOperator 0x562223015d50 <col:43, col:49> 'EVP_MD_CTX *' prefix '&'
+  `-MemberExpr 0x562223015d18 <col:44, col:49> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+    `-ImplicitCastExpr 0x562223015d00 <col:44> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223015cd8 <col:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B4.10] (ImplicitCastExpr, BitCast, const EVP_MD_CTX *)
+  12: CallExpr 0x562223015db0 <hmac.c:141:10, col:54> 'int'
+|-ImplicitCastExpr 0x562223015d98 <col:10> 'int (*)(EVP_MD_CTX *, const EVP_MD_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223015c18 <col:10> 'int (EVP_MD_CTX *, const EVP_MD_CTX *)' Function 0x562222fc5278 'EVP_MD_CTX_copy_ex' 'int (EVP_MD_CTX *, const EVP_MD_CTX *)'
+|-UnaryOperator 0x562223015cb8 <col:29, col:35> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x562223015c80 <col:30, col:35> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+|   `-ImplicitCastExpr 0x562223015c68 <col:30> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223015c40 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x562223015de8 <col:43, col:49> 'const EVP_MD_CTX *' <BitCast>
+  `-UnaryOperator 0x562223015d50 <col:43, col:49> 'EVP_MD_CTX *' prefix '&'
+    `-MemberExpr 0x562223015d18 <col:44, col:49> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+      `-ImplicitCastExpr 0x562223015d00 <col:44> 'HMAC_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x562223015cd8 <col:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B4.2]([B4.6], [B4.11])
+  13: UnaryOperator 0x562223015e00 <hmac.c:141:9, col:54> 'int' prefix '!'
+`-CallExpr 0x562223015db0 <col:10, col:54> 'int'
+  |-ImplicitCastExpr 0x562223015d98 <col:10> 'int (*)(EVP_MD_CTX *, const EVP_MD_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223015c18 <col:10> 'int (EVP_MD_CTX *, const EVP_MD_CTX *)' Function 0x562222fc5278 'EVP_MD_CTX_copy_ex' 'int (EVP_MD_CTX *, const EVP_MD_CTX *)'
+  |-UnaryOperator 0x562223015cb8 <col:29, col:35> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x562223015c80 <col:30, col:35> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  |   `-ImplicitCastExpr 0x562223015c68 <col:30> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223015c40 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  `-ImplicitCastExpr 0x562223015de8 <col:43, col:49> 'const EVP_MD_CTX *' <BitCast>
+    `-UnaryOperator 0x562223015d50 <col:43, col:49> 'EVP_MD_CTX *' prefix '&'
+      `-MemberExpr 0x562223015d18 <col:44, col:49> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+        `-ImplicitCastExpr 0x562223015d00 <col:44> 'HMAC_CTX *' <LValueToRValue>
+          `-DeclRefExpr 0x562223015cd8 <col:44> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+![B4.12]
+   T: if [B4.13]
+   Preds (2): B6 B21
+   Succs (2): B3 B2
+
+ [B5]
+   T: goto err;
+   Preds (1): B6
+   Succs (1): B1
+
+ [B6]
+   1: DeclRefExpr 0x5622230158e0 <hmac.c:138:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+EVP_DigestUpdate
+   2: ImplicitCastExpr 0x562223015a90 <hmac.c:138:14> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5622230158e0 <col:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const void *, size_t))
+   3: DeclRefExpr 0x562223015908 <hmac.c:138:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223015930 <hmac.c:138:32> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223015908 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B6.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223015948 <hmac.c:138:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+`-ImplicitCastExpr 0x562223015930 <col:32> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015908 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B6.4]->o_ctx
+   6: UnaryOperator 0x562223015980 <hmac.c:138:31, col:37> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223015948 <col:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+  `-ImplicitCastExpr 0x562223015930 <col:32> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015908 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B6.5]
+   7: DeclRefExpr 0x5622230159a0 <hmac.c:138:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+pad
+   8: ImplicitCastExpr 0x562223015ae8 <hmac.c:138:44> 'unsigned char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x5622230159a0 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+[B6.7] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   9: ImplicitCastExpr 0x562223015b00 <hmac.c:138:44> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x562223015ae8 <col:44> 'unsigned char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x5622230159a0 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+[B6.8] (ImplicitCastExpr, BitCast, const void *)
+  10: DeclRefExpr 0x5622230159e0 <hmac.c:138:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+EVP_MD_block_size
+  11: ImplicitCastExpr 0x562223015a30 <hmac.c:138:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5622230159e0 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+[B6.10] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EVP_MD *))
+  12: DeclRefExpr 0x562223015a08 <hmac.c:138:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+  13: ImplicitCastExpr 0x562223015a78 <hmac.c:138:67> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223015a08 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B6.12] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+  14: CallExpr 0x562223015a48 <hmac.c:138:49, col:69> 'int'
+|-ImplicitCastExpr 0x562223015a30 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5622230159e0 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+`-ImplicitCastExpr 0x562223015a78 <col:67> 'const EVP_MD *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015a08 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B6.11]([B6.13])
+  15: ImplicitCastExpr 0x562223015b18 <hmac.c:138:49, col:69> 'size_t':'unsigned long' <IntegralCast>
+`-CallExpr 0x562223015a48 <col:49, col:69> 'int'
+  |-ImplicitCastExpr 0x562223015a30 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5622230159e0 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+  `-ImplicitCastExpr 0x562223015a78 <col:67> 'const EVP_MD *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015a08 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B6.14] (ImplicitCastExpr, IntegralCast, size_t)
+  16: CallExpr 0x562223015aa8 <hmac.c:138:14, col:70> 'int'
+|-ImplicitCastExpr 0x562223015a90 <col:14> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5622230158e0 <col:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+|-UnaryOperator 0x562223015980 <col:31, col:37> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x562223015948 <col:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+|   `-ImplicitCastExpr 0x562223015930 <col:32> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223015908 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223015b00 <col:44> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x562223015ae8 <col:44> 'unsigned char *' <ArrayToPointerDecay>
+|   `-DeclRefExpr 0x5622230159a0 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+`-ImplicitCastExpr 0x562223015b18 <col:49, col:69> 'size_t':'unsigned long' <IntegralCast>
+  `-CallExpr 0x562223015a48 <col:49, col:69> 'int'
+    |-ImplicitCastExpr 0x562223015a30 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x5622230159e0 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+    `-ImplicitCastExpr 0x562223015a78 <col:67> 'const EVP_MD *' <LValueToRValue>
+      `-DeclRefExpr 0x562223015a08 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B6.2]([B6.6], [B6.9], [B6.15])
+  17: UnaryOperator 0x562223015b30 <hmac.c:138:13, col:70> 'int' prefix '!'
+`-CallExpr 0x562223015aa8 <col:14, col:70> 'int'
+  |-ImplicitCastExpr 0x562223015a90 <col:14> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5622230158e0 <col:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+  |-UnaryOperator 0x562223015980 <col:31, col:37> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x562223015948 <col:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+  |   `-ImplicitCastExpr 0x562223015930 <col:32> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223015908 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223015b00 <col:44> 'const void *' <BitCast>
+  | `-ImplicitCastExpr 0x562223015ae8 <col:44> 'unsigned char *' <ArrayToPointerDecay>
+  |   `-DeclRefExpr 0x5622230159a0 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+  `-ImplicitCastExpr 0x562223015b18 <col:49, col:69> 'size_t':'unsigned long' <IntegralCast>
+    `-CallExpr 0x562223015a48 <col:49, col:69> 'int'
+      |-ImplicitCastExpr 0x562223015a30 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+      | `-DeclRefExpr 0x5622230159e0 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+      `-ImplicitCastExpr 0x562223015a78 <col:67> 'const EVP_MD *' <LValueToRValue>
+        `-DeclRefExpr 0x562223015a08 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+![B6.16]
+   T: if [B6.17]
+   Preds (1): B8
+   Succs (2): B5 B4
+
+ [B7]
+   T: goto err;
+   Preds (1): B8
+   Succs (1): B1
+
+ [B8]
+   1: DeclRefExpr 0x5622230156d8 <hmac.c:136:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+EVP_DigestInit_ex
+   2: ImplicitCastExpr 0x5622230157e8 <hmac.c:136:14> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5622230156d8 <col:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *))
+   3: DeclRefExpr 0x562223015700 <hmac.c:136:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223015728 <hmac.c:136:33> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223015700 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B8.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223015740 <hmac.c:136:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+`-ImplicitCastExpr 0x562223015728 <col:33> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015700 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B8.4]->o_ctx
+   6: UnaryOperator 0x562223015778 <hmac.c:136:32, col:38> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223015740 <col:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+  `-ImplicitCastExpr 0x562223015728 <col:33> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015700 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B8.5]
+   7: DeclRefExpr 0x562223015798 <hmac.c:136:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   8: ImplicitCastExpr 0x562223015840 <hmac.c:136:45> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223015798 <col:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B8.7] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   9: DeclRefExpr 0x5622230157c0 <hmac.c:136:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+impl
+  10: ImplicitCastExpr 0x562223015858 <hmac.c:136:49> 'ENGINE *' <LValueToRValue>
+`-DeclRefExpr 0x5622230157c0 <col:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+[B8.9] (ImplicitCastExpr, LValueToRValue, ENGINE *)
+  11: CallExpr 0x562223015800 <hmac.c:136:14, col:53> 'int'
+|-ImplicitCastExpr 0x5622230157e8 <col:14> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5622230156d8 <col:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+|-UnaryOperator 0x562223015778 <col:32, col:38> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x562223015740 <col:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+|   `-ImplicitCastExpr 0x562223015728 <col:33> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223015700 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223015840 <col:45> 'const EVP_MD *' <LValueToRValue>
+| `-DeclRefExpr 0x562223015798 <col:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x562223015858 <col:49> 'ENGINE *' <LValueToRValue>
+  `-DeclRefExpr 0x5622230157c0 <col:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+[B8.2]([B8.6], [B8.8], [B8.10])
+  12: UnaryOperator 0x562223015870 <hmac.c:136:13, col:53> 'int' prefix '!'
+`-CallExpr 0x562223015800 <col:14, col:53> 'int'
+  |-ImplicitCastExpr 0x5622230157e8 <col:14> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5622230156d8 <col:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+  |-UnaryOperator 0x562223015778 <col:32, col:38> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x562223015740 <col:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->o_ctx 0x562223005218
+  |   `-ImplicitCastExpr 0x562223015728 <col:33> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223015700 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223015840 <col:45> 'const EVP_MD *' <LValueToRValue>
+  | `-DeclRefExpr 0x562223015798 <col:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+  `-ImplicitCastExpr 0x562223015858 <col:49> 'ENGINE *' <LValueToRValue>
+    `-DeclRefExpr 0x5622230157c0 <col:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+![B8.11]
+   T: if [B8.12]
+   Preds (1): B11
+   Succs (2): B7 B6
+
+ [B9]
+   1: DeclRefExpr 0x562223015400 <hmac.c:134:45> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   2: UnaryOperator 0x562223015428 <hmac.c:134:45, col:46> 'int' postfix '++'
+`-DeclRefExpr 0x562223015400 <col:45> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B9.1]++
+   Preds (1): B10
+   Succs (1): B11
+
+ [B10]
+   1: IntegerLiteral 0x5622230154f0 <hmac.c:135:22> 'int' 92
+92
+   2: DeclRefExpr 0x562223015510 <hmac.c:135:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   3: ImplicitCastExpr 0x562223015538 <hmac.c:135:29> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B10.2] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   4: MemberExpr 0x562223015550 <hmac.c:135:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+`-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B10.3]->key
+   5: ImplicitCastExpr 0x5622230155b0 <hmac.c:135:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+  `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B10.4] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   6: DeclRefExpr 0x562223015588 <hmac.c:135:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   7: ImplicitCastExpr 0x5622230155c8 <hmac.c:135:38> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.6] (ImplicitCastExpr, LValueToRValue, int)
+   8: ArraySubscriptExpr 0x5622230155e0 <hmac.c:135:29, col:39> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x5622230155b0 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+| `-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+|   `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x5622230155c8 <col:38> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.5][[B10.7]]
+   9: ImplicitCastExpr 0x562223015608 <hmac.c:135:29, col:39> 'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x5622230155e0 <col:29, col:39> 'unsigned char' lvalue
+  |-ImplicitCastExpr 0x5622230155b0 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+  |   `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  `-ImplicitCastExpr 0x5622230155c8 <col:38> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.8] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  10: ImplicitCastExpr 0x562223015620 <hmac.c:135:29, col:39> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x562223015608 <col:29, col:39> 'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x5622230155e0 <col:29, col:39> 'unsigned char' lvalue
+    |-ImplicitCastExpr 0x5622230155b0 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+    |   `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+    |     `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+    `-ImplicitCastExpr 0x5622230155c8 <col:38> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.9] (ImplicitCastExpr, IntegralCast, int)
+  11: BinaryOperator 0x562223015638 <hmac.c:135:22, col:39> 'int' '^'
+|-IntegerLiteral 0x5622230154f0 <col:22> 'int' 92
+`-ImplicitCastExpr 0x562223015620 <col:29, col:39> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x562223015608 <col:29, col:39> 'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x5622230155e0 <col:29, col:39> 'unsigned char' lvalue
+      |-ImplicitCastExpr 0x5622230155b0 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+      | `-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+      |   `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+      |     `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+      `-ImplicitCastExpr 0x5622230155c8 <col:38> 'int' <LValueToRValue>
+        `-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.1] ^ [B10.10]
+  12: ImplicitCastExpr 0x562223015660 <hmac.c:135:22, col:39> 'unsigned char' <IntegralCast>
+`-BinaryOperator 0x562223015638 <col:22, col:39> 'int' '^'
+  |-IntegerLiteral 0x5622230154f0 <col:22> 'int' 92
+  `-ImplicitCastExpr 0x562223015620 <col:29, col:39> 'int' <IntegralCast>
+    `-ImplicitCastExpr 0x562223015608 <col:29, col:39> 'unsigned char' <LValueToRValue>
+      `-ArraySubscriptExpr 0x5622230155e0 <col:29, col:39> 'unsigned char' lvalue
+        |-ImplicitCastExpr 0x5622230155b0 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+        | `-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+        |   `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+        |     `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+        `-ImplicitCastExpr 0x5622230155c8 <col:38> 'int' <LValueToRValue>
+          `-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.11] (ImplicitCastExpr, IntegralCast, unsigned char)
+  13: DeclRefExpr 0x562223015448 <hmac.c:135:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+pad
+  14: ImplicitCastExpr 0x562223015498 <hmac.c:135:13> 'unsigned char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x562223015448 <col:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+[B10.13] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+  15: DeclRefExpr 0x562223015470 <hmac.c:135:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+  16: ImplicitCastExpr 0x5622230154b0 <hmac.c:135:17> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223015470 <col:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.15] (ImplicitCastExpr, LValueToRValue, int)
+  17: ArraySubscriptExpr 0x5622230154c8 <hmac.c:135:13, col:18> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x562223015498 <col:13> 'unsigned char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x562223015448 <col:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+`-ImplicitCastExpr 0x5622230154b0 <col:17> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223015470 <col:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.14][[B10.16]]
+  18: BinaryOperator 0x562223015678 <hmac.c:135:13, col:39> 'unsigned char' '='
+|-ArraySubscriptExpr 0x5622230154c8 <col:13, col:18> 'unsigned char' lvalue
+| |-ImplicitCastExpr 0x562223015498 <col:13> 'unsigned char *' <ArrayToPointerDecay>
+| | `-DeclRefExpr 0x562223015448 <col:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+| `-ImplicitCastExpr 0x5622230154b0 <col:17> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x562223015470 <col:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+`-ImplicitCastExpr 0x562223015660 <col:22, col:39> 'unsigned char' <IntegralCast>
+  `-BinaryOperator 0x562223015638 <col:22, col:39> 'int' '^'
+    |-IntegerLiteral 0x5622230154f0 <col:22> 'int' 92
+    `-ImplicitCastExpr 0x562223015620 <col:29, col:39> 'int' <IntegralCast>
+      `-ImplicitCastExpr 0x562223015608 <col:29, col:39> 'unsigned char' <LValueToRValue>
+        `-ArraySubscriptExpr 0x5622230155e0 <col:29, col:39> 'unsigned char' lvalue
+          |-ImplicitCastExpr 0x5622230155b0 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+          | `-MemberExpr 0x562223015550 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+          |   `-ImplicitCastExpr 0x562223015538 <col:29> 'HMAC_CTX *' <LValueToRValue>
+          |     `-DeclRefExpr 0x562223015510 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+          `-ImplicitCastExpr 0x5622230155c8 <col:38> 'int' <LValueToRValue>
+            `-DeclRefExpr 0x562223015588 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B10.17] = [B10.12]
+   Preds (1): B11
+   Succs (1): B9
+
+ [B11]
+   1: DeclRefExpr 0x562223015378 <hmac.c:134:21> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   2: ImplicitCastExpr 0x5622230153c0 <hmac.c:134:21> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223015378 <col:21> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B11.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5622230153a0 <../../include/openssl/hmac.h:69:34> 'int' 128
+128
+   4: BinaryOperator 0x5622230153d8 <hmac.c:134:21, ../../include/openssl/hmac.h:69:34> 'int' '<'
+|-ImplicitCastExpr 0x5622230153c0 <hmac.c:134:21> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223015378 <col:21> 'int' lvalue Var 0x562223012300 'i' 'int'
+`-IntegerLiteral 0x5622230153a0 <../../include/openssl/hmac.h:69:34> 'int' 128
+[B11.2] < [B11.3]
+   T: for (...; [B11.4]; ...)
+   Preds (2): B9 B12
+   Succs (2): B10 B8
+
+ [B12]
+   1: IntegerLiteral 0x562223015330 <hmac.c:134:18> 'int' 0
+0
+   2: DeclRefExpr 0x562223015308 <hmac.c:134:14> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   3: BinaryOperator 0x562223015350 <hmac.c:134:14, col:18> 'int' '='
+|-DeclRefExpr 0x562223015308 <col:14> 'int' lvalue Var 0x562223012300 'i' 'int'
+`-IntegerLiteral 0x562223015330 <col:18> 'int' 0
+[B12.2] = [B12.1]
+   Preds (1): B14
+   Succs (1): B11
+
+ [B13]
+   T: goto err;
+   Preds (1): B14
+   Succs (1): B1
+
+ [B14]
+   1: DeclRefExpr 0x562223015060 <hmac.c:131:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+EVP_DigestUpdate
+   2: ImplicitCastExpr 0x5622230151f8 <hmac.c:131:14> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223015060 <col:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+[B14.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const void *, size_t))
+   3: DeclRefExpr 0x562223015088 <hmac.c:131:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5622230150b0 <hmac.c:131:32> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223015088 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B14.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x5622230150c8 <hmac.c:131:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+`-ImplicitCastExpr 0x5622230150b0 <col:32> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015088 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B14.4]->i_ctx
+   6: UnaryOperator 0x562223015100 <hmac.c:131:31, col:37> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x5622230150c8 <col:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+  `-ImplicitCastExpr 0x5622230150b0 <col:32> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015088 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B14.5]
+   7: DeclRefExpr 0x562223015120 <hmac.c:131:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+pad
+   8: ImplicitCastExpr 0x562223015250 <hmac.c:131:44> 'unsigned char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x562223015120 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+[B14.7] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   9: ImplicitCastExpr 0x562223015268 <hmac.c:131:44> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x562223015250 <col:44> 'unsigned char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x562223015120 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+[B14.8] (ImplicitCastExpr, BitCast, const void *)
+  10: DeclRefExpr 0x562223015148 <hmac.c:131:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+EVP_MD_block_size
+  11: ImplicitCastExpr 0x562223015198 <hmac.c:131:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223015148 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+[B14.10] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EVP_MD *))
+  12: DeclRefExpr 0x562223015170 <hmac.c:131:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+  13: ImplicitCastExpr 0x5622230151e0 <hmac.c:131:67> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223015170 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B14.12] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+  14: CallExpr 0x5622230151b0 <hmac.c:131:49, col:69> 'int'
+|-ImplicitCastExpr 0x562223015198 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223015148 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+`-ImplicitCastExpr 0x5622230151e0 <col:67> 'const EVP_MD *' <LValueToRValue>
+  `-DeclRefExpr 0x562223015170 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B14.11]([B14.13])
+  15: ImplicitCastExpr 0x562223015280 <hmac.c:131:49, col:69> 'size_t':'unsigned long' <IntegralCast>
+`-CallExpr 0x5622230151b0 <col:49, col:69> 'int'
+  |-ImplicitCastExpr 0x562223015198 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223015148 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+  `-ImplicitCastExpr 0x5622230151e0 <col:67> 'const EVP_MD *' <LValueToRValue>
+    `-DeclRefExpr 0x562223015170 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B14.14] (ImplicitCastExpr, IntegralCast, size_t)
+  16: CallExpr 0x562223015210 <hmac.c:131:14, col:70> 'int'
+|-ImplicitCastExpr 0x5622230151f8 <col:14> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223015060 <col:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+|-UnaryOperator 0x562223015100 <col:31, col:37> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x5622230150c8 <col:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+|   `-ImplicitCastExpr 0x5622230150b0 <col:32> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223015088 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223015268 <col:44> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x562223015250 <col:44> 'unsigned char *' <ArrayToPointerDecay>
+|   `-DeclRefExpr 0x562223015120 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+`-ImplicitCastExpr 0x562223015280 <col:49, col:69> 'size_t':'unsigned long' <IntegralCast>
+  `-CallExpr 0x5622230151b0 <col:49, col:69> 'int'
+    |-ImplicitCastExpr 0x562223015198 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x562223015148 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+    `-ImplicitCastExpr 0x5622230151e0 <col:67> 'const EVP_MD *' <LValueToRValue>
+      `-DeclRefExpr 0x562223015170 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B14.2]([B14.6], [B14.9], [B14.15])
+  17: UnaryOperator 0x562223015298 <hmac.c:131:13, col:70> 'int' prefix '!'
+`-CallExpr 0x562223015210 <col:14, col:70> 'int'
+  |-ImplicitCastExpr 0x5622230151f8 <col:14> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223015060 <col:14> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+  |-UnaryOperator 0x562223015100 <col:31, col:37> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x5622230150c8 <col:32, col:37> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+  |   `-ImplicitCastExpr 0x5622230150b0 <col:32> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223015088 <col:32> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223015268 <col:44> 'const void *' <BitCast>
+  | `-ImplicitCastExpr 0x562223015250 <col:44> 'unsigned char *' <ArrayToPointerDecay>
+  |   `-DeclRefExpr 0x562223015120 <col:44> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+  `-ImplicitCastExpr 0x562223015280 <col:49, col:69> 'size_t':'unsigned long' <IntegralCast>
+    `-CallExpr 0x5622230151b0 <col:49, col:69> 'int'
+      |-ImplicitCastExpr 0x562223015198 <col:49> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+      | `-DeclRefExpr 0x562223015148 <col:49> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+      `-ImplicitCastExpr 0x5622230151e0 <col:67> 'const EVP_MD *' <LValueToRValue>
+        `-DeclRefExpr 0x562223015170 <col:67> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+![B14.16]
+   T: if [B14.17]
+   Preds (1): B16
+   Succs (2): B13 B12
+
+ [B15]
+   T: goto err;
+   Preds (1): B16
+   Succs (1): B1
+
+ [B16]
+   1: DeclRefExpr 0x562223014e58 <hmac.c:129:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+EVP_DigestInit_ex
+   2: ImplicitCastExpr 0x562223014f68 <hmac.c:129:14> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223014e58 <col:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+[B16.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *))
+   3: DeclRefExpr 0x562223014e80 <hmac.c:129:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223014ea8 <hmac.c:129:33> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223014e80 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B16.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223014ec0 <hmac.c:129:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+`-ImplicitCastExpr 0x562223014ea8 <col:33> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014e80 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B16.4]->i_ctx
+   6: UnaryOperator 0x562223014ef8 <hmac.c:129:32, col:38> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223014ec0 <col:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+  `-ImplicitCastExpr 0x562223014ea8 <col:33> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223014e80 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B16.5]
+   7: DeclRefExpr 0x562223014f18 <hmac.c:129:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   8: ImplicitCastExpr 0x562223014fc0 <hmac.c:129:45> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223014f18 <col:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B16.7] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   9: DeclRefExpr 0x562223014f40 <hmac.c:129:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+impl
+  10: ImplicitCastExpr 0x562223014fd8 <hmac.c:129:49> 'ENGINE *' <LValueToRValue>
+`-DeclRefExpr 0x562223014f40 <col:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+[B16.9] (ImplicitCastExpr, LValueToRValue, ENGINE *)
+  11: CallExpr 0x562223014f80 <hmac.c:129:14, col:53> 'int'
+|-ImplicitCastExpr 0x562223014f68 <col:14> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223014e58 <col:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+|-UnaryOperator 0x562223014ef8 <col:32, col:38> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x562223014ec0 <col:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+|   `-ImplicitCastExpr 0x562223014ea8 <col:33> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223014e80 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223014fc0 <col:45> 'const EVP_MD *' <LValueToRValue>
+| `-DeclRefExpr 0x562223014f18 <col:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x562223014fd8 <col:49> 'ENGINE *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014f40 <col:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+[B16.2]([B16.6], [B16.8], [B16.10])
+  12: UnaryOperator 0x562223014ff0 <hmac.c:129:13, col:53> 'int' prefix '!'
+`-CallExpr 0x562223014f80 <col:14, col:53> 'int'
+  |-ImplicitCastExpr 0x562223014f68 <col:14> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223014e58 <col:14> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+  |-UnaryOperator 0x562223014ef8 <col:32, col:38> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x562223014ec0 <col:33, col:38> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->i_ctx 0x5622230051c0
+  |   `-ImplicitCastExpr 0x562223014ea8 <col:33> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223014e80 <col:33> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223014fc0 <col:45> 'const EVP_MD *' <LValueToRValue>
+  | `-DeclRefExpr 0x562223014f18 <col:45> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+  `-ImplicitCastExpr 0x562223014fd8 <col:49> 'ENGINE *' <LValueToRValue>
+    `-DeclRefExpr 0x562223014f40 <col:49> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+![B16.11]
+   T: if [B16.12]
+   Preds (1): B19
+   Succs (2): B15 B14
+
+ [B17]
+   1: DeclRefExpr 0x562223014b80 <hmac.c:127:45> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   2: UnaryOperator 0x562223014ba8 <hmac.c:127:45, col:46> 'int' postfix '++'
+`-DeclRefExpr 0x562223014b80 <col:45> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B17.1]++
+   Preds (1): B18
+   Succs (1): B19
+
+ [B18]
+   1: IntegerLiteral 0x562223014c70 <hmac.c:128:22> 'int' 54
+54
+   2: DeclRefExpr 0x562223014c90 <hmac.c:128:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   3: ImplicitCastExpr 0x562223014cb8 <hmac.c:128:29> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B18.2] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   4: MemberExpr 0x562223014cd0 <hmac.c:128:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+`-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B18.3]->key
+   5: ImplicitCastExpr 0x562223014d30 <hmac.c:128:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+  `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B18.4] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   6: DeclRefExpr 0x562223014d08 <hmac.c:128:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   7: ImplicitCastExpr 0x562223014d48 <hmac.c:128:38> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.6] (ImplicitCastExpr, LValueToRValue, int)
+   8: ArraySubscriptExpr 0x562223014d60 <hmac.c:128:29, col:39> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x562223014d30 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+| `-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+|   `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x562223014d48 <col:38> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.5][[B18.7]]
+   9: ImplicitCastExpr 0x562223014d88 <hmac.c:128:29, col:39> 'unsigned char' <LValueToRValue>
+`-ArraySubscriptExpr 0x562223014d60 <col:29, col:39> 'unsigned char' lvalue
+  |-ImplicitCastExpr 0x562223014d30 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+  |   `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  `-ImplicitCastExpr 0x562223014d48 <col:38> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.8] (ImplicitCastExpr, LValueToRValue, unsigned char)
+  10: ImplicitCastExpr 0x562223014da0 <hmac.c:128:29, col:39> 'int' <IntegralCast>
+`-ImplicitCastExpr 0x562223014d88 <col:29, col:39> 'unsigned char' <LValueToRValue>
+  `-ArraySubscriptExpr 0x562223014d60 <col:29, col:39> 'unsigned char' lvalue
+    |-ImplicitCastExpr 0x562223014d30 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+    |   `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+    |     `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+    `-ImplicitCastExpr 0x562223014d48 <col:38> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.9] (ImplicitCastExpr, IntegralCast, int)
+  11: BinaryOperator 0x562223014db8 <hmac.c:128:22, col:39> 'int' '^'
+|-IntegerLiteral 0x562223014c70 <col:22> 'int' 54
+`-ImplicitCastExpr 0x562223014da0 <col:29, col:39> 'int' <IntegralCast>
+  `-ImplicitCastExpr 0x562223014d88 <col:29, col:39> 'unsigned char' <LValueToRValue>
+    `-ArraySubscriptExpr 0x562223014d60 <col:29, col:39> 'unsigned char' lvalue
+      |-ImplicitCastExpr 0x562223014d30 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+      | `-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+      |   `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+      |     `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+      `-ImplicitCastExpr 0x562223014d48 <col:38> 'int' <LValueToRValue>
+        `-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.1] ^ [B18.10]
+  12: ImplicitCastExpr 0x562223014de0 <hmac.c:128:22, col:39> 'unsigned char' <IntegralCast>
+`-BinaryOperator 0x562223014db8 <col:22, col:39> 'int' '^'
+  |-IntegerLiteral 0x562223014c70 <col:22> 'int' 54
+  `-ImplicitCastExpr 0x562223014da0 <col:29, col:39> 'int' <IntegralCast>
+    `-ImplicitCastExpr 0x562223014d88 <col:29, col:39> 'unsigned char' <LValueToRValue>
+      `-ArraySubscriptExpr 0x562223014d60 <col:29, col:39> 'unsigned char' lvalue
+        |-ImplicitCastExpr 0x562223014d30 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+        | `-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+        |   `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+        |     `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+        `-ImplicitCastExpr 0x562223014d48 <col:38> 'int' <LValueToRValue>
+          `-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.11] (ImplicitCastExpr, IntegralCast, unsigned char)
+  13: DeclRefExpr 0x562223014bc8 <hmac.c:128:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+pad
+  14: ImplicitCastExpr 0x562223014c18 <hmac.c:128:13> 'unsigned char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x562223014bc8 <col:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+[B18.13] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+  15: DeclRefExpr 0x562223014bf0 <hmac.c:128:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+  16: ImplicitCastExpr 0x562223014c30 <hmac.c:128:17> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223014bf0 <col:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.15] (ImplicitCastExpr, LValueToRValue, int)
+  17: ArraySubscriptExpr 0x562223014c48 <hmac.c:128:13, col:18> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x562223014c18 <col:13> 'unsigned char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x562223014bc8 <col:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+`-ImplicitCastExpr 0x562223014c30 <col:17> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223014bf0 <col:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.14][[B18.16]]
+  18: BinaryOperator 0x562223014df8 <hmac.c:128:13, col:39> 'unsigned char' '='
+|-ArraySubscriptExpr 0x562223014c48 <col:13, col:18> 'unsigned char' lvalue
+| |-ImplicitCastExpr 0x562223014c18 <col:13> 'unsigned char *' <ArrayToPointerDecay>
+| | `-DeclRefExpr 0x562223014bc8 <col:13> 'unsigned char [128]' lvalue Var 0x5622230124f0 'pad' 'unsigned char [128]'
+| `-ImplicitCastExpr 0x562223014c30 <col:17> 'int' <LValueToRValue>
+|   `-DeclRefExpr 0x562223014bf0 <col:17> 'int' lvalue Var 0x562223012300 'i' 'int'
+`-ImplicitCastExpr 0x562223014de0 <col:22, col:39> 'unsigned char' <IntegralCast>
+  `-BinaryOperator 0x562223014db8 <col:22, col:39> 'int' '^'
+    |-IntegerLiteral 0x562223014c70 <col:22> 'int' 54
+    `-ImplicitCastExpr 0x562223014da0 <col:29, col:39> 'int' <IntegralCast>
+      `-ImplicitCastExpr 0x562223014d88 <col:29, col:39> 'unsigned char' <LValueToRValue>
+        `-ArraySubscriptExpr 0x562223014d60 <col:29, col:39> 'unsigned char' lvalue
+          |-ImplicitCastExpr 0x562223014d30 <col:29, col:34> 'unsigned char *' <ArrayToPointerDecay>
+          | `-MemberExpr 0x562223014cd0 <col:29, col:34> 'unsigned char [128]' lvalue ->key 0x562223005340
+          |   `-ImplicitCastExpr 0x562223014cb8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+          |     `-DeclRefExpr 0x562223014c90 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+          `-ImplicitCastExpr 0x562223014d48 <col:38> 'int' <LValueToRValue>
+            `-DeclRefExpr 0x562223014d08 <col:38> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B18.17] = [B18.12]
+   Preds (1): B19
+   Succs (1): B17
+
+ [B19]
+   1: DeclRefExpr 0x562223014af8 <hmac.c:127:21> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   2: ImplicitCastExpr 0x562223014b40 <hmac.c:127:21> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223014af8 <col:21> 'int' lvalue Var 0x562223012300 'i' 'int'
+[B19.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x562223014b20 <../../include/openssl/hmac.h:69:34> 'int' 128
+128
+   4: BinaryOperator 0x562223014b58 <hmac.c:127:21, ../../include/openssl/hmac.h:69:34> 'int' '<'
+|-ImplicitCastExpr 0x562223014b40 <hmac.c:127:21> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223014af8 <col:21> 'int' lvalue Var 0x562223012300 'i' 'int'
+`-IntegerLiteral 0x562223014b20 <../../include/openssl/hmac.h:69:34> 'int' 128
+[B19.2] < [B19.3]
+   T: for (...; [B19.4]; ...)
+   Preds (2): B17 B20
+   Succs (2): B18 B16
+
+ [B20]
+   1: IntegerLiteral 0x562223014ab0 <hmac.c:127:18> 'int' 0
+0
+   2: DeclRefExpr 0x562223014a88 <hmac.c:127:14> 'int' lvalue Var 0x562223012300 'i' 'int'
+i
+   3: BinaryOperator 0x562223014ad0 <hmac.c:127:14, col:18> 'int' '='
+|-DeclRefExpr 0x562223014a88 <col:14> 'int' lvalue Var 0x562223012300 'i' 'int'
+`-IntegerLiteral 0x562223014ab0 <col:18> 'int' 0
+[B20.2] = [B20.1]
+   Preds (1): B21
+   Succs (1): B19
+
+ [B21]
+   1: DeclRefExpr 0x562223014a48 <hmac.c:126:9> 'int' lvalue Var 0x5622230123f0 'reset' 'int'
+reset
+   2: ImplicitCastExpr 0x562223014a70 <hmac.c:126:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223014a48 <col:9> 'int' lvalue Var 0x5622230123f0 'reset' 'int'
+[B21.1] (ImplicitCastExpr, LValueToRValue, int)
+   T: if [B21.2]
+   Preds (3): B22 B23 B38
+   Succs (2): B20 B4
+
+ [B22]
+   1: DeclRefExpr 0x562223014650 <hmac.c:122:13> 'void *(void *, int, unsigned long)' Function 0x562222b6b8b0 'memset' 'void *(void *, int, unsigned long)'
+memset
+   2: ImplicitCastExpr 0x562223014918 <hmac.c:122:13> 'void *(*)(void *, int, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223014650 <col:13> 'void *(void *, int, unsigned long)' Function 0x562222b6b8b0 'memset' 'void *(void *, int, unsigned long)'
+[B22.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, int, unsigned long))
+   3: DeclRefExpr 0x562223014678 <hmac.c:122:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5622230146a0 <hmac.c:122:21> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x5622230146b8 <hmac.c:122:21, col:26> 'unsigned char [128]' lvalue ->key 0x562223005340
+`-ImplicitCastExpr 0x5622230146a0 <col:21> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.4]->key
+   6: ImplicitCastExpr 0x562223014768 <hmac.c:122:21, col:26> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x5622230146b8 <col:21, col:26> 'unsigned char [128]' lvalue ->key 0x562223005340
+  `-ImplicitCastExpr 0x5622230146a0 <col:21> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.5] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   7: DeclRefExpr 0x5622230146f0 <hmac.c:122:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   8: ImplicitCastExpr 0x562223014718 <hmac.c:122:30> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.7] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   9: MemberExpr 0x562223014730 <hmac.c:122:30, col:35> 'unsigned int' lvalue ->key_length 0x562223005278
+`-ImplicitCastExpr 0x562223014718 <col:30> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.8]->key_length
+  10: ImplicitCastExpr 0x562223014780 <hmac.c:122:30, col:35> 'unsigned int' <LValueToRValue>
+`-MemberExpr 0x562223014730 <col:30, col:35> 'unsigned int' lvalue ->key_length 0x562223005278
+  `-ImplicitCastExpr 0x562223014718 <col:30> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.9] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  11: ArraySubscriptExpr 0x562223014798 <hmac.c:122:21, col:45> 'unsigned char' lvalue
+|-ImplicitCastExpr 0x562223014768 <col:21, col:26> 'unsigned char *' <ArrayToPointerDecay>
+| `-MemberExpr 0x5622230146b8 <col:21, col:26> 'unsigned char [128]' lvalue ->key 0x562223005340
+|   `-ImplicitCastExpr 0x5622230146a0 <col:21> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x562223014780 <col:30, col:35> 'unsigned int' <LValueToRValue>
+  `-MemberExpr 0x562223014730 <col:30, col:35> 'unsigned int' lvalue ->key_length 0x562223005278
+    `-ImplicitCastExpr 0x562223014718 <col:30> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.6][[B22.10]]
+  12: UnaryOperator 0x5622230147c0 <hmac.c:122:20, col:45> 'unsigned char *' prefix '&'
+`-ArraySubscriptExpr 0x562223014798 <col:21, col:45> 'unsigned char' lvalue
+  |-ImplicitCastExpr 0x562223014768 <col:21, col:26> 'unsigned char *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x5622230146b8 <col:21, col:26> 'unsigned char [128]' lvalue ->key 0x562223005340
+  |   `-ImplicitCastExpr 0x5622230146a0 <col:21> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  `-ImplicitCastExpr 0x562223014780 <col:30, col:35> 'unsigned int' <LValueToRValue>
+    `-MemberExpr 0x562223014730 <col:30, col:35> 'unsigned int' lvalue ->key_length 0x562223005278
+      `-ImplicitCastExpr 0x562223014718 <col:30> 'HMAC_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B22.11]
+  13: ImplicitCastExpr 0x562223014970 <hmac.c:122:20, col:45> 'void *' <BitCast>
+`-UnaryOperator 0x5622230147c0 <col:20, col:45> 'unsigned char *' prefix '&'
+  `-ArraySubscriptExpr 0x562223014798 <col:21, col:45> 'unsigned char' lvalue
+    |-ImplicitCastExpr 0x562223014768 <col:21, col:26> 'unsigned char *' <ArrayToPointerDecay>
+    | `-MemberExpr 0x5622230146b8 <col:21, col:26> 'unsigned char [128]' lvalue ->key 0x562223005340
+    |   `-ImplicitCastExpr 0x5622230146a0 <col:21> 'HMAC_CTX *' <LValueToRValue>
+    |     `-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+    `-ImplicitCastExpr 0x562223014780 <col:30, col:35> 'unsigned int' <LValueToRValue>
+      `-MemberExpr 0x562223014730 <col:30, col:35> 'unsigned int' lvalue ->key_length 0x562223005278
+        `-ImplicitCastExpr 0x562223014718 <col:30> 'HMAC_CTX *' <LValueToRValue>
+          `-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.12] (ImplicitCastExpr, BitCast, void *)
+  14: IntegerLiteral 0x5622230147e0 <hmac.c:122:48> 'int' 0
+0
+  15: IntegerLiteral 0x562223014800 <../../include/openssl/hmac.h:69:34> 'int' 128
+128
+  16: ImplicitCastExpr 0x5622230148b0 <../../include/openssl/hmac.h:69:34> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x562223014800 <col:34> 'int' 128
+[B22.15] (ImplicitCastExpr, IntegralCast, unsigned int)
+  17: DeclRefExpr 0x562223014820 <hmac.c:123:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+  18: ImplicitCastExpr 0x562223014848 <hmac.c:123:41> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223014820 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.17] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+  19: MemberExpr 0x562223014860 <hmac.c:123:41, col:46> 'unsigned int' lvalue ->key_length 0x562223005278
+`-ImplicitCastExpr 0x562223014848 <col:41> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014820 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.18]->key_length
+  20: ImplicitCastExpr 0x562223014898 <hmac.c:123:41, col:46> 'unsigned int' <LValueToRValue>
+`-MemberExpr 0x562223014860 <col:41, col:46> 'unsigned int' lvalue ->key_length 0x562223005278
+  `-ImplicitCastExpr 0x562223014848 <col:41> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223014820 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.19] (ImplicitCastExpr, LValueToRValue, unsigned int)
+  21: BinaryOperator 0x5622230148c8 <../../include/openssl/hmac.h:69:34, hmac.c:123:46> 'unsigned int' '-'
+|-ImplicitCastExpr 0x5622230148b0 <../../include/openssl/hmac.h:69:34> 'unsigned int' <IntegralCast>
+| `-IntegerLiteral 0x562223014800 <col:34> 'int' 128
+`-ImplicitCastExpr 0x562223014898 <hmac.c:123:41, col:46> 'unsigned int' <LValueToRValue>
+  `-MemberExpr 0x562223014860 <col:41, col:46> 'unsigned int' lvalue ->key_length 0x562223005278
+    `-ImplicitCastExpr 0x562223014848 <col:41> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223014820 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.16] - [B22.20]
+  22: ImplicitCastExpr 0x562223014988 <../../include/openssl/hmac.h:69:34, hmac.c:123:46> 'unsigned long' <IntegralCast>
+`-BinaryOperator 0x5622230148c8 <../../include/openssl/hmac.h:69:34, hmac.c:123:46> 'unsigned int' '-'
+  |-ImplicitCastExpr 0x5622230148b0 <../../include/openssl/hmac.h:69:34> 'unsigned int' <IntegralCast>
+  | `-IntegerLiteral 0x562223014800 <col:34> 'int' 128
+  `-ImplicitCastExpr 0x562223014898 <hmac.c:123:41, col:46> 'unsigned int' <LValueToRValue>
+    `-MemberExpr 0x562223014860 <col:41, col:46> 'unsigned int' lvalue ->key_length 0x562223005278
+      `-ImplicitCastExpr 0x562223014848 <col:41> 'HMAC_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x562223014820 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.21] (ImplicitCastExpr, IntegralCast, unsigned long)
+  23: CallExpr 0x562223014930 <hmac.c:122:13, line:123:56> 'void *'
+|-ImplicitCastExpr 0x562223014918 <line:122:13> 'void *(*)(void *, int, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223014650 <col:13> 'void *(void *, int, unsigned long)' Function 0x562222b6b8b0 'memset' 'void *(void *, int, unsigned long)'
+|-ImplicitCastExpr 0x562223014970 <col:20, col:45> 'void *' <BitCast>
+| `-UnaryOperator 0x5622230147c0 <col:20, col:45> 'unsigned char *' prefix '&'
+|   `-ArraySubscriptExpr 0x562223014798 <col:21, col:45> 'unsigned char' lvalue
+|     |-ImplicitCastExpr 0x562223014768 <col:21, col:26> 'unsigned char *' <ArrayToPointerDecay>
+|     | `-MemberExpr 0x5622230146b8 <col:21, col:26> 'unsigned char [128]' lvalue ->key 0x562223005340
+|     |   `-ImplicitCastExpr 0x5622230146a0 <col:21> 'HMAC_CTX *' <LValueToRValue>
+|     |     `-DeclRefExpr 0x562223014678 <col:21> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|     `-ImplicitCastExpr 0x562223014780 <col:30, col:35> 'unsigned int' <LValueToRValue>
+|       `-MemberExpr 0x562223014730 <col:30, col:35> 'unsigned int' lvalue ->key_length 0x562223005278
+|         `-ImplicitCastExpr 0x562223014718 <col:30> 'HMAC_CTX *' <LValueToRValue>
+|           `-DeclRefExpr 0x5622230146f0 <col:30> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-IntegerLiteral 0x5622230147e0 <col:48> 'int' 0
+`-ImplicitCastExpr 0x562223014988 <../../include/openssl/hmac.h:69:34, hmac.c:123:46> 'unsigned long' <IntegralCast>
+  `-BinaryOperator 0x5622230148c8 <../../include/openssl/hmac.h:69:34, hmac.c:123:46> 'unsigned int' '-'
+    |-ImplicitCastExpr 0x5622230148b0 <../../include/openssl/hmac.h:69:34> 'unsigned int' <IntegralCast>
+    | `-IntegerLiteral 0x562223014800 <col:34> 'int' 128
+    `-ImplicitCastExpr 0x562223014898 <hmac.c:123:41, col:46> 'unsigned int' <LValueToRValue>
+      `-MemberExpr 0x562223014860 <col:41, col:46> 'unsigned int' lvalue ->key_length 0x562223005278
+        `-ImplicitCastExpr 0x562223014848 <col:41> 'HMAC_CTX *' <LValueToRValue>
+          `-DeclRefExpr 0x562223014820 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B22.2]([B22.13], [B22.14], [B22.22])
+   Preds (1): B23
+   Succs (1): B21
+
+ [B23]
+   1: DeclRefExpr 0x562223014560 <hmac.c:121:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   2: ImplicitCastExpr 0x562223014588 <hmac.c:121:13> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223014560 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B23.1] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   3: MemberExpr 0x5622230145a0 <hmac.c:121:13, col:18> 'unsigned int' lvalue ->key_length 0x562223005278
+`-ImplicitCastExpr 0x562223014588 <col:13> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014560 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B23.2]->key_length
+   4: ImplicitCastExpr 0x5622230145f8 <hmac.c:121:13, col:18> 'unsigned int' <LValueToRValue>
+`-MemberExpr 0x5622230145a0 <col:13, col:18> 'unsigned int' lvalue ->key_length 0x562223005278
+  `-ImplicitCastExpr 0x562223014588 <col:13> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223014560 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B23.3] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   5: IntegerLiteral 0x5622230145d8 <../../include/openssl/hmac.h:69:34> 'int' 128
+128
+   6: ImplicitCastExpr 0x562223014610 <../../include/openssl/hmac.h:69:34> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x5622230145d8 <col:34> 'int' 128
+[B23.5] (ImplicitCastExpr, IntegralCast, unsigned int)
+   7: BinaryOperator 0x562223014628 <hmac.c:121:13, ../../include/openssl/hmac.h:69:34> 'int' '!='
+|-ImplicitCastExpr 0x5622230145f8 <hmac.c:121:13, col:18> 'unsigned int' <LValueToRValue>
+| `-MemberExpr 0x5622230145a0 <col:13, col:18> 'unsigned int' lvalue ->key_length 0x562223005278
+|   `-ImplicitCastExpr 0x562223014588 <col:13> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223014560 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x562223014610 <../../include/openssl/hmac.h:69:34> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x5622230145d8 <col:34> 'int' 128
+[B23.4] != [B23.6]
+   T: if [B23.7]
+   Preds (2): B24 B29
+   Succs (2): B22 B21
+
+ [B24]
+   1: DeclRefExpr 0x5622230141d0 <hmac.c:118:13> 'void *(void *, const void *, unsigned long)' Function 0x562222b69470 'memcpy' 'void *(void *, const void *, unsigned long)'
+memcpy
+   2: ImplicitCastExpr 0x562223014338 <hmac.c:118:13> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5622230141d0 <col:13> 'void *(void *, const void *, unsigned long)' Function 0x562222b69470 'memcpy' 'void *(void *, const void *, unsigned long)'
+[B24.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, const void *, unsigned long))
+   3: DeclRefExpr 0x5622230141f8 <hmac.c:118:20> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223014220 <hmac.c:118:20> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5622230141f8 <col:20> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B24.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223014238 <hmac.c:118:20, col:25> 'unsigned char [128]' lvalue ->key 0x562223005340
+`-ImplicitCastExpr 0x562223014220 <col:20> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5622230141f8 <col:20> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B24.4]->key
+   6: ImplicitCastExpr 0x562223014390 <hmac.c:118:20, col:25> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x562223014238 <col:20, col:25> 'unsigned char [128]' lvalue ->key 0x562223005340
+  `-ImplicitCastExpr 0x562223014220 <col:20> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5622230141f8 <col:20> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B24.5] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   7: ImplicitCastExpr 0x5622230143a8 <hmac.c:118:20, col:25> 'void *' <BitCast>
+`-ImplicitCastExpr 0x562223014390 <col:20, col:25> 'unsigned char *' <ArrayToPointerDecay>
+  `-MemberExpr 0x562223014238 <col:20, col:25> 'unsigned char [128]' lvalue ->key 0x562223005340
+    `-ImplicitCastExpr 0x562223014220 <col:20> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x5622230141f8 <col:20> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B24.6] (ImplicitCastExpr, BitCast, void *)
+   8: DeclRefExpr 0x562223014270 <hmac.c:118:30> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+key
+   9: ImplicitCastExpr 0x5622230143c0 <hmac.c:118:30> 'const void *' <LValueToRValue>
+`-DeclRefExpr 0x562223014270 <col:30> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+[B24.8] (ImplicitCastExpr, LValueToRValue, const void *)
+  10: DeclRefExpr 0x562223014298 <hmac.c:118:35> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+  11: ImplicitCastExpr 0x5622230143d8 <hmac.c:118:35> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223014298 <col:35> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B24.10] (ImplicitCastExpr, LValueToRValue, int)
+  12: ImplicitCastExpr 0x5622230143f0 <hmac.c:118:35> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x5622230143d8 <col:35> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223014298 <col:35> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B24.11] (ImplicitCastExpr, IntegralCast, unsigned long)
+  13: CallExpr 0x562223014350 <hmac.c:118:13, col:38> 'void *'
+|-ImplicitCastExpr 0x562223014338 <col:13> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5622230141d0 <col:13> 'void *(void *, const void *, unsigned long)' Function 0x562222b69470 'memcpy' 'void *(void *, const void *, unsigned long)'
+|-ImplicitCastExpr 0x5622230143a8 <col:20, col:25> 'void *' <BitCast>
+| `-ImplicitCastExpr 0x562223014390 <col:20, col:25> 'unsigned char *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x562223014238 <col:20, col:25> 'unsigned char [128]' lvalue ->key 0x562223005340
+|     `-ImplicitCastExpr 0x562223014220 <col:20> 'HMAC_CTX *' <LValueToRValue>
+|       `-DeclRefExpr 0x5622230141f8 <col:20> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x5622230143c0 <col:30> 'const void *' <LValueToRValue>
+| `-DeclRefExpr 0x562223014270 <col:30> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+`-ImplicitCastExpr 0x5622230143f0 <col:35> 'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x5622230143d8 <col:35> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x562223014298 <col:35> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B24.2]([B24.7], [B24.9], [B24.12])
+  14: DeclRefExpr 0x562223014480 <hmac.c:119:31> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+  15: ImplicitCastExpr 0x5622230144a8 <hmac.c:119:31> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223014480 <col:31> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B24.14] (ImplicitCastExpr, LValueToRValue, int)
+  16: ImplicitCastExpr 0x5622230144c0 <hmac.c:119:31> 'unsigned int' <IntegralCast>
+`-ImplicitCastExpr 0x5622230144a8 <col:31> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223014480 <col:31> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B24.15] (ImplicitCastExpr, IntegralCast, unsigned int)
+  17: DeclRefExpr 0x562223014408 <hmac.c:119:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+  18: ImplicitCastExpr 0x562223014430 <hmac.c:119:13> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223014408 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B24.17] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+  19: MemberExpr 0x562223014448 <hmac.c:119:13, col:18> 'unsigned int' lvalue ->key_length 0x562223005278
+`-ImplicitCastExpr 0x562223014430 <col:13> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223014408 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B24.18]->key_length
+  20: BinaryOperator 0x5622230144d8 <hmac.c:119:13, col:31> 'unsigned int' '='
+|-MemberExpr 0x562223014448 <col:13, col:18> 'unsigned int' lvalue ->key_length 0x562223005278
+| `-ImplicitCastExpr 0x562223014430 <col:13> 'HMAC_CTX *' <LValueToRValue>
+|   `-DeclRefExpr 0x562223014408 <col:13> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x5622230144c0 <col:31> 'unsigned int' <IntegralCast>
+  `-ImplicitCastExpr 0x5622230144a8 <col:31> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x562223014480 <col:31> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B24.19] = [B24.16]
+   Preds (1): B26
+   Succs (1): B23
+
+ [B25]
+   1: IntegerLiteral 0x562223014160 <hmac.c:117:24> 'int' 0
+0
+   2: ReturnStmt 0x562223014180 <hmac.c:117:17, col:24>
+`-IntegerLiteral 0x562223014160 <col:24> 'int' 0
+return [B25.1];
+   Preds (2): B26 B27
+   Succs (1): B0
+
+ [B26]
+   1: DeclRefExpr 0x562223013fd8 <hmac.c:116:28> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+   2: ImplicitCastExpr 0x5622230140f8 <hmac.c:116:28> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223013fd8 <col:28> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B26.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: UnaryExprOrTypeTraitExpr 0x562223014098 <hmac.c:116:39, col:54> 'unsigned long' sizeof
+`-ParenExpr 0x562223014078 <col:45, col:54> 'unsigned char [128]' lvalue
+  `-MemberExpr 0x562223014040 <col:46, col:51> 'unsigned char [128]' lvalue ->key 0x562223005340
+    `-ImplicitCastExpr 0x562223014028 <col:46> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223014000 <col:46> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+sizeof (ctx->key)
+   4: CStyleCastExpr 0x5622230140d0 <hmac.c:116:34, col:54> 'int' <IntegralCast>
+`-UnaryExprOrTypeTraitExpr 0x562223014098 <col:39, col:54> 'unsigned long' sizeof
+  `-ParenExpr 0x562223014078 <col:45, col:54> 'unsigned char [128]' lvalue
+    `-MemberExpr 0x562223014040 <col:46, col:51> 'unsigned char [128]' lvalue ->key 0x562223005340
+      `-ImplicitCastExpr 0x562223014028 <col:46> 'HMAC_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x562223014000 <col:46> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+(int)[B26.3] (CStyleCastExpr, IntegralCast, int)
+   5: BinaryOperator 0x562223014110 <hmac.c:116:28, col:54> 'int' '>'
+|-ImplicitCastExpr 0x5622230140f8 <col:28> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223013fd8 <col:28> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+`-CStyleCastExpr 0x5622230140d0 <col:34, col:54> 'int' <IntegralCast>
+  `-UnaryExprOrTypeTraitExpr 0x562223014098 <col:39, col:54> 'unsigned long' sizeof
+    `-ParenExpr 0x562223014078 <col:45, col:54> 'unsigned char [128]' lvalue
+      `-MemberExpr 0x562223014040 <col:46, col:51> 'unsigned char [128]' lvalue ->key 0x562223005340
+        `-ImplicitCastExpr 0x562223014028 <col:46> 'HMAC_CTX *' <LValueToRValue>
+          `-DeclRefExpr 0x562223014000 <col:46> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B26.2] > [B26.4]
+   T: if [B27.4] || [B26.5]
+   Preds (1): B27
+   Succs (2): B25 B24
+
+ [B27]
+   1: DeclRefExpr 0x562223013f50 <hmac.c:116:17> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+   2: ImplicitCastExpr 0x562223013f98 <hmac.c:116:17> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223013f50 <col:17> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B27.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x562223013f78 <hmac.c:116:23> 'int' 0
+0
+   4: BinaryOperator 0x562223013fb0 <hmac.c:116:17, col:23> 'int' '<'
+|-ImplicitCastExpr 0x562223013f98 <col:17> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223013f50 <col:17> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+`-IntegerLiteral 0x562223013f78 <col:23> 'int' 0
+[B27.2] < [B27.3]
+   T: [B27.4] || ...
+   Preds (1): B34
+   Succs (2): B25 B26
+
+ [B28]
+   T: goto err;
+   Preds (1): B29
+   Succs (1): B1
+
+ [B29]
+   1: DeclRefExpr 0x562223013bf8 <hmac.c:112:18> 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)' Function 0x562222fcb9b8 'EVP_DigestFinal_ex' 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)'
+EVP_DigestFinal_ex
+   2: ImplicitCastExpr 0x562223013e48 <hmac.c:112:18> 'int (*)(EVP_MD_CTX *, unsigned char *, unsigned int *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223013bf8 <col:18> 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)' Function 0x562222fcb9b8 'EVP_DigestFinal_ex' 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)'
+[B29.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, unsigned char *, unsigned int *))
+   3: DeclRefExpr 0x562223013c20 <hmac.c:112:39> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223013c48 <hmac.c:112:39> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223013c20 <col:39> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223013c60 <hmac.c:112:39, col:44> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+`-ImplicitCastExpr 0x562223013c48 <col:39> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223013c20 <col:39> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.4]->md_ctx
+   6: UnaryOperator 0x562223013cb8 <hmac.c:112:37, col:50> 'EVP_MD_CTX *' prefix '&'
+`-ParenExpr 0x562223013c98 <col:38, col:50> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue
+  `-MemberExpr 0x562223013c60 <col:39, col:44> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+    `-ImplicitCastExpr 0x562223013c48 <col:39> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223013c20 <col:39> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&([B29.5])
+   7: DeclRefExpr 0x562223013cd8 <hmac.c:112:53> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   8: ImplicitCastExpr 0x562223013d00 <hmac.c:112:53> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223013cd8 <col:53> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.7] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   9: MemberExpr 0x562223013d18 <hmac.c:112:53, col:58> 'unsigned char [128]' lvalue ->key 0x562223005340
+`-ImplicitCastExpr 0x562223013d00 <col:53> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223013cd8 <col:53> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.8]->key
+  10: ImplicitCastExpr 0x562223013ea0 <hmac.c:112:53, col:58> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x562223013d18 <col:53, col:58> 'unsigned char [128]' lvalue ->key 0x562223005340
+  `-ImplicitCastExpr 0x562223013d00 <col:53> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223013cd8 <col:53> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.9] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+  11: DeclRefExpr 0x562223013d50 <hmac.c:113:38> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+  12: ImplicitCastExpr 0x562223013d78 <hmac.c:113:38> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223013d50 <col:38> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.11] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+  13: MemberExpr 0x562223013d90 <hmac.c:113:38, col:43> 'unsigned int' lvalue ->key_length 0x562223005278
+`-ImplicitCastExpr 0x562223013d78 <col:38> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223013d50 <col:38> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.12]->key_length
+  14: UnaryOperator 0x562223013dc8 <hmac.c:113:37, col:43> 'unsigned int *' prefix '&'
+`-MemberExpr 0x562223013d90 <col:38, col:43> 'unsigned int' lvalue ->key_length 0x562223005278
+  `-ImplicitCastExpr 0x562223013d78 <col:38> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223013d50 <col:38> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B29.13]
+  15: CallExpr 0x562223013e60 <hmac.c:112:18, line:113:53> 'int'
+|-ImplicitCastExpr 0x562223013e48 <line:112:18> 'int (*)(EVP_MD_CTX *, unsigned char *, unsigned int *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223013bf8 <col:18> 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)' Function 0x562222fcb9b8 'EVP_DigestFinal_ex' 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)'
+|-UnaryOperator 0x562223013cb8 <col:37, col:50> 'EVP_MD_CTX *' prefix '&'
+| `-ParenExpr 0x562223013c98 <col:38, col:50> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue
+|   `-MemberExpr 0x562223013c60 <col:39, col:44> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+|     `-ImplicitCastExpr 0x562223013c48 <col:39> 'HMAC_CTX *' <LValueToRValue>
+|       `-DeclRefExpr 0x562223013c20 <col:39> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223013ea0 <col:53, col:58> 'unsigned char *' <ArrayToPointerDecay>
+| `-MemberExpr 0x562223013d18 <col:53, col:58> 'unsigned char [128]' lvalue ->key 0x562223005340
+|   `-ImplicitCastExpr 0x562223013d00 <col:53> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x562223013cd8 <col:53> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-UnaryOperator 0x562223013dc8 <line:113:37, col:43> 'unsigned int *' prefix '&'
+  `-MemberExpr 0x562223013d90 <col:38, col:43> 'unsigned int' lvalue ->key_length 0x562223005278
+    `-ImplicitCastExpr 0x562223013d78 <col:38> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223013d50 <col:38> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B29.2]([B29.6], [B29.10], [B29.14])
+  16: UnaryOperator 0x562223013eb8 <hmac.c:112:17, line:113:53> 'int' prefix '!'
+`-CallExpr 0x562223013e60 <line:112:18, line:113:53> 'int'
+  |-ImplicitCastExpr 0x562223013e48 <line:112:18> 'int (*)(EVP_MD_CTX *, unsigned char *, unsigned int *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223013bf8 <col:18> 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)' Function 0x562222fcb9b8 'EVP_DigestFinal_ex' 'int (EVP_MD_CTX *, unsigned char *, unsigned int *)'
+  |-UnaryOperator 0x562223013cb8 <col:37, col:50> 'EVP_MD_CTX *' prefix '&'
+  | `-ParenExpr 0x562223013c98 <col:38, col:50> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue
+  |   `-MemberExpr 0x562223013c60 <col:39, col:44> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  |     `-ImplicitCastExpr 0x562223013c48 <col:39> 'HMAC_CTX *' <LValueToRValue>
+  |       `-DeclRefExpr 0x562223013c20 <col:39> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223013ea0 <col:53, col:58> 'unsigned char *' <ArrayToPointerDecay>
+  | `-MemberExpr 0x562223013d18 <col:53, col:58> 'unsigned char [128]' lvalue ->key 0x562223005340
+  |   `-ImplicitCastExpr 0x562223013d00 <col:53> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x562223013cd8 <col:53> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  `-UnaryOperator 0x562223013dc8 <line:113:37, col:43> 'unsigned int *' prefix '&'
+    `-MemberExpr 0x562223013d90 <col:38, col:43> 'unsigned int' lvalue ->key_length 0x562223005278
+      `-ImplicitCastExpr 0x562223013d78 <col:38> 'HMAC_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x562223013d50 <col:38> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+![B29.15]
+   T: if [B29.16]
+   Preds (1): B31
+   Succs (2): B28 B23
+
+ [B30]
+   T: goto err;
+   Preds (1): B31
+   Succs (1): B1
+
+ [B31]
+   1: DeclRefExpr 0x562223013978 <hmac.c:110:18> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+EVP_DigestUpdate
+   2: ImplicitCastExpr 0x562223013ae8 <hmac.c:110:18> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223013978 <col:18> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+[B31.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const void *, size_t))
+   3: DeclRefExpr 0x5622230139d0 <hmac.c:110:36> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5622230139f8 <hmac.c:110:36> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5622230139d0 <col:36> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B31.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223013a10 <hmac.c:110:36, col:41> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+`-ImplicitCastExpr 0x5622230139f8 <col:36> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5622230139d0 <col:36> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B31.4]->md_ctx
+   6: UnaryOperator 0x562223013a48 <hmac.c:110:35, col:41> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223013a10 <col:36, col:41> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  `-ImplicitCastExpr 0x5622230139f8 <col:36> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5622230139d0 <col:36> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B31.5]
+   7: DeclRefExpr 0x562223013a68 <hmac.c:110:49> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+key
+   8: ImplicitCastExpr 0x562223013b40 <hmac.c:110:49> 'const void *' <LValueToRValue>
+`-DeclRefExpr 0x562223013a68 <col:49> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+[B31.7] (ImplicitCastExpr, LValueToRValue, const void *)
+   9: DeclRefExpr 0x562223013a90 <hmac.c:110:54> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+  10: ImplicitCastExpr 0x562223013b58 <hmac.c:110:54> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223013a90 <col:54> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B31.9] (ImplicitCastExpr, LValueToRValue, int)
+  11: ImplicitCastExpr 0x562223013b70 <hmac.c:110:54> 'size_t':'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x562223013b58 <col:54> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223013a90 <col:54> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B31.10] (ImplicitCastExpr, IntegralCast, size_t)
+  12: CallExpr 0x562223013b00 <hmac.c:110:18, col:57> 'int'
+|-ImplicitCastExpr 0x562223013ae8 <col:18> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223013978 <col:18> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+|-UnaryOperator 0x562223013a48 <col:35, col:41> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x562223013a10 <col:36, col:41> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+|   `-ImplicitCastExpr 0x5622230139f8 <col:36> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x5622230139d0 <col:36> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223013b40 <col:49> 'const void *' <LValueToRValue>
+| `-DeclRefExpr 0x562223013a68 <col:49> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+`-ImplicitCastExpr 0x562223013b70 <col:54> 'size_t':'unsigned long' <IntegralCast>
+  `-ImplicitCastExpr 0x562223013b58 <col:54> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x562223013a90 <col:54> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B31.2]([B31.6], [B31.8], [B31.11])
+  13: UnaryOperator 0x562223013b88 <hmac.c:110:17, col:57> 'int' prefix '!'
+`-CallExpr 0x562223013b00 <col:18, col:57> 'int'
+  |-ImplicitCastExpr 0x562223013ae8 <col:18> 'int (*)(EVP_MD_CTX *, const void *, size_t)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223013978 <col:18> 'int (EVP_MD_CTX *, const void *, size_t)' Function 0x562222fc5e08 'EVP_DigestUpdate' 'int (EVP_MD_CTX *, const void *, size_t)'
+  |-UnaryOperator 0x562223013a48 <col:35, col:41> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x562223013a10 <col:36, col:41> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  |   `-ImplicitCastExpr 0x5622230139f8 <col:36> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5622230139d0 <col:36> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223013b40 <col:49> 'const void *' <LValueToRValue>
+  | `-DeclRefExpr 0x562223013a68 <col:49> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+  `-ImplicitCastExpr 0x562223013b70 <col:54> 'size_t':'unsigned long' <IntegralCast>
+    `-ImplicitCastExpr 0x562223013b58 <col:54> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x562223013a90 <col:54> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+![B31.12]
+   T: if [B31.13]
+   Preds (1): B33
+   Succs (2): B30 B29
+
+ [B32]
+   T: goto err;
+   Preds (1): B33
+   Succs (1): B1
+
+ [B33]
+   1: DeclRefExpr 0x5622230136d0 <hmac.c:108:18> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+EVP_DigestInit_ex
+   2: ImplicitCastExpr 0x562223013838 <hmac.c:108:18> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5622230136d0 <col:18> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+[B33.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *))
+   3: DeclRefExpr 0x5622230136f8 <hmac.c:108:37> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x562223013720 <hmac.c:108:37> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5622230136f8 <col:37> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B33.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x562223013738 <hmac.c:108:37, col:42> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+`-ImplicitCastExpr 0x562223013720 <col:37> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5622230136f8 <col:37> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B33.4]->md_ctx
+   6: UnaryOperator 0x562223013770 <hmac.c:108:36, col:42> 'EVP_MD_CTX *' prefix '&'
+`-MemberExpr 0x562223013738 <col:37, col:42> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  `-ImplicitCastExpr 0x562223013720 <col:37> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5622230136f8 <col:37> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+&[B33.5]
+   7: DeclRefExpr 0x562223013790 <hmac.c:108:50> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   8: ImplicitCastExpr 0x562223013890 <hmac.c:108:50> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223013790 <col:50> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B33.7] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   9: DeclRefExpr 0x5622230137b8 <hmac.c:108:54> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+impl
+  10: ImplicitCastExpr 0x5622230138a8 <hmac.c:108:54> 'ENGINE *' <LValueToRValue>
+`-DeclRefExpr 0x5622230137b8 <col:54> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+[B33.9] (ImplicitCastExpr, LValueToRValue, ENGINE *)
+  11: CallExpr 0x562223013850 <hmac.c:108:18, col:58> 'int'
+|-ImplicitCastExpr 0x562223013838 <col:18> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5622230136d0 <col:18> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+|-UnaryOperator 0x562223013770 <col:36, col:42> 'EVP_MD_CTX *' prefix '&'
+| `-MemberExpr 0x562223013738 <col:37, col:42> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+|   `-ImplicitCastExpr 0x562223013720 <col:37> 'HMAC_CTX *' <LValueToRValue>
+|     `-DeclRefExpr 0x5622230136f8 <col:37> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-ImplicitCastExpr 0x562223013890 <col:50> 'const EVP_MD *' <LValueToRValue>
+| `-DeclRefExpr 0x562223013790 <col:50> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x5622230138a8 <col:54> 'ENGINE *' <LValueToRValue>
+  `-DeclRefExpr 0x5622230137b8 <col:54> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+[B33.2]([B33.6], [B33.8], [B33.10])
+  12: UnaryOperator 0x5622230138c0 <hmac.c:108:17, col:58> 'int' prefix '!'
+`-CallExpr 0x562223013850 <col:18, col:58> 'int'
+  |-ImplicitCastExpr 0x562223013838 <col:18> 'int (*)(EVP_MD_CTX *, const EVP_MD *, ENGINE *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5622230136d0 <col:18> 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)' Function 0x562222fc5bb8 'EVP_DigestInit_ex' 'int (EVP_MD_CTX *, const EVP_MD *, ENGINE *)'
+  |-UnaryOperator 0x562223013770 <col:36, col:42> 'EVP_MD_CTX *' prefix '&'
+  | `-MemberExpr 0x562223013738 <col:37, col:42> 'EVP_MD_CTX':'struct env_md_ctx_st' lvalue ->md_ctx 0x562223005168
+  |   `-ImplicitCastExpr 0x562223013720 <col:37> 'HMAC_CTX *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5622230136f8 <col:37> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+  |-ImplicitCastExpr 0x562223013890 <col:50> 'const EVP_MD *' <LValueToRValue>
+  | `-DeclRefExpr 0x562223013790 <col:50> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+  `-ImplicitCastExpr 0x5622230138a8 <col:54> 'ENGINE *' <LValueToRValue>
+    `-DeclRefExpr 0x5622230137b8 <col:54> 'ENGINE *' lvalue ParmVar 0x562223012170 'impl' 'ENGINE *'
+![B33.11]
+   T: if [B33.12]
+   Preds (1): B34
+   Succs (2): B32 B31
+
+ [B34]
+   1: ConditionalOperator 0x562223013570 <../../include/openssl/crypto.h:591:41, col:88> 'int'
+|-ParenExpr 0x5622230132d0 <col:41, col:43> 'int'
+| `-BinaryOperator 0x5622230132a8 <hmac.c:106:24, col:49> 'int' '<='
+|   |-ImplicitCastExpr 0x562223013290 <col:24> 'int' <LValueToRValue>
+|   | `-DeclRefExpr 0x562223013170 <col:24> 'int' lvalue Var 0x562223012378 'j' 'int'
+|   `-CStyleCastExpr 0x562223013268 <col:29, col:49> 'int' <IntegralCast>
+|     `-UnaryExprOrTypeTraitExpr 0x562223013230 <col:34, col:49> 'unsigned long' sizeof
+|       `-ParenExpr 0x562223013210 <col:40, col:49> 'unsigned char [128]' lvalue
+|         `-MemberExpr 0x5622230131d8 <col:41, col:46> 'unsigned char [128]' lvalue ->key 0x562223005340
+|           `-ImplicitCastExpr 0x5622230131c0 <col:41> 'HMAC_CTX *' <LValueToRValue>
+|             `-DeclRefExpr 0x562223013198 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+|-IntegerLiteral 0x5622230132f0 <../../include/openssl/crypto.h:591:47> 'int' 0
+`-ParenExpr 0x562223013550 <col:51, col:88> 'int'
+  `-BinaryOperator 0x562223013528 <col:52, col:87> 'int' ','
+    |-CallExpr 0x562223013468 <col:52, col:85> 'void'
+    | |-ImplicitCastExpr 0x562223013450 <col:52> 'void (*)(const char *, int, const char *)' <FunctionToPointerDecay>
+    | | `-DeclRefExpr 0x562223013310 <col:52> 'void (const char *, int, const char *)' Function 0x562222b70ae0 'OpenSSLDie' 'void (const char *, int, const char *)'
+    | |-ImplicitCastExpr 0x5622230134c0 <<scratch space>:19:1> 'const char *' <BitCast>
+    | | `-ImplicitCastExpr 0x5622230134a8 <col:1> 'char *' <ArrayToPointerDecay>
+    | |   `-StringLiteral 0x562223013378 <col:1> 'char [7]' lvalue "hmac.c"
+    | |-IntegerLiteral 0x5622230133a8 <line:20:1> 'int' 106
+    | `-ImplicitCastExpr 0x5622230134f0 <line:18:1> 'const char *' <BitCast>
+    |   `-ImplicitCastExpr 0x5622230134d8 <col:1> 'char *' <ArrayToPointerDecay>
+    |     `-StringLiteral 0x562223013408 <col:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+    `-IntegerLiteral 0x562223013508 <../../include/openssl/crypto.h:591:87> 'int' 1
+([B37.15]) ? [B35.1] : ([B36.12])
+   2: CStyleCastExpr 0x562223013600 <../../include/openssl/crypto.h:591:34, col:89> 'void' <ToVoid>
+`-ParenExpr 0x5622230135e0 <col:40, col:89> 'int'
+  `-ConditionalOperator 0x562223013570 <col:41, col:88> 'int'
+    |-ParenExpr 0x5622230132d0 <col:41, col:43> 'int'
+    | `-BinaryOperator 0x5622230132a8 <hmac.c:106:24, col:49> 'int' '<='
+    |   |-ImplicitCastExpr 0x562223013290 <col:24> 'int' <LValueToRValue>
+    |   | `-DeclRefExpr 0x562223013170 <col:24> 'int' lvalue Var 0x562223012378 'j' 'int'
+    |   `-CStyleCastExpr 0x562223013268 <col:29, col:49> 'int' <IntegralCast>
+    |     `-UnaryExprOrTypeTraitExpr 0x562223013230 <col:34, col:49> 'unsigned long' sizeof
+    |       `-ParenExpr 0x562223013210 <col:40, col:49> 'unsigned char [128]' lvalue
+    |         `-MemberExpr 0x5622230131d8 <col:41, col:46> 'unsigned char [128]' lvalue ->key 0x562223005340
+    |           `-ImplicitCastExpr 0x5622230131c0 <col:41> 'HMAC_CTX *' <LValueToRValue>
+    |             `-DeclRefExpr 0x562223013198 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+    |-IntegerLiteral 0x5622230132f0 <../../include/openssl/crypto.h:591:47> 'int' 0
+    `-ParenExpr 0x562223013550 <col:51, col:88> 'int'
+      `-BinaryOperator 0x562223013528 <col:52, col:87> 'int' ','
+        |-CallExpr 0x562223013468 <col:52, col:85> 'void'
+        | |-ImplicitCastExpr 0x562223013450 <col:52> 'void (*)(const char *, int, const char *)' <FunctionToPointerDecay>
+        | | `-DeclRefExpr 0x562223013310 <col:52> 'void (const char *, int, const char *)' Function 0x562222b70ae0 'OpenSSLDie' 'void (const char *, int, const char *)'
+        | |-ImplicitCastExpr 0x5622230134c0 <<scratch space>:19:1> 'const char *' <BitCast>
+        | | `-ImplicitCastExpr 0x5622230134a8 <col:1> 'char *' <ArrayToPointerDecay>
+        | |   `-StringLiteral 0x562223013378 <col:1> 'char [7]' lvalue "hmac.c"
+        | |-IntegerLiteral 0x5622230133a8 <line:20:1> 'int' 106
+        | `-ImplicitCastExpr 0x5622230134f0 <line:18:1> 'const char *' <BitCast>
+        |   `-ImplicitCastExpr 0x5622230134d8 <col:1> 'char *' <ArrayToPointerDecay>
+        |     `-StringLiteral 0x562223013408 <col:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+        `-IntegerLiteral 0x562223013508 <../../include/openssl/crypto.h:591:87> 'int' 1
+(void)([B34.1]) (CStyleCastExpr, ToVoid, void)
+   3: DeclRefExpr 0x562223013628 <hmac.c:107:13> 'int' lvalue Var 0x562223012378 'j' 'int'
+j
+   4: ImplicitCastExpr 0x562223013678 <hmac.c:107:13> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223013628 <col:13> 'int' lvalue Var 0x562223012378 'j' 'int'
+[B34.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: DeclRefExpr 0x562223013650 <hmac.c:107:17> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+   6: ImplicitCastExpr 0x562223013690 <hmac.c:107:17> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223013650 <col:17> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B34.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: BinaryOperator 0x5622230136a8 <hmac.c:107:13, col:17> 'int' '<'
+|-ImplicitCastExpr 0x562223013678 <col:13> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223013628 <col:13> 'int' lvalue Var 0x562223012378 'j' 'int'
+`-ImplicitCastExpr 0x562223013690 <col:17> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x562223013650 <col:17> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B34.4] < [B34.6]
+   T: if [B34.7]
+   Preds (2): B35 B36
+   Succs (2): B33 B27
+
+ [B35]
+   1: IntegerLiteral 0x5622230132f0 <../../include/openssl/crypto.h:591:47> 'int' 0
+0
+   Preds (1): B37
+   Succs (1): B34
+
+ [B36]
+   1: DeclRefExpr 0x562223013310 <../../include/openssl/crypto.h:591:52> 'void (const char *, int, const char *)' Function 0x562222b70ae0 'OpenSSLDie' 'void (const char *, int, const char *)'
+OpenSSLDie
+   2: ImplicitCastExpr 0x562223013450 <../../include/openssl/crypto.h:591:52> 'void (*)(const char *, int, const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223013310 <col:52> 'void (const char *, int, const char *)' Function 0x562222b70ae0 'OpenSSLDie' 'void (const char *, int, const char *)'
+[B36.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(const char *, int, const char *))
+   3: StringLiteral 0x562223013378 <<scratch space>:19:1> 'char [7]' lvalue "hmac.c"
+"hmac.c"
+   4: ImplicitCastExpr 0x5622230134a8 <<scratch space>:19:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x562223013378 <col:1> 'char [7]' lvalue "hmac.c"
+[B36.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: ImplicitCastExpr 0x5622230134c0 <<scratch space>:19:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x5622230134a8 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x562223013378 <col:1> 'char [7]' lvalue "hmac.c"
+[B36.4] (ImplicitCastExpr, BitCast, const char *)
+   6: IntegerLiteral 0x5622230133a8 <<scratch space>:20:1> 'int' 106
+106
+   7: StringLiteral 0x562223013408 <<scratch space>:18:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+"j <= (int)sizeof(ctx->key)"
+   8: ImplicitCastExpr 0x5622230134d8 <<scratch space>:18:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x562223013408 <col:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+[B36.7] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   9: ImplicitCastExpr 0x5622230134f0 <<scratch space>:18:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x5622230134d8 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x562223013408 <col:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+[B36.8] (ImplicitCastExpr, BitCast, const char *)
+  10: CallExpr 0x562223013468 <../../include/openssl/crypto.h:591:52, col:85> 'void'
+|-ImplicitCastExpr 0x562223013450 <col:52> 'void (*)(const char *, int, const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223013310 <col:52> 'void (const char *, int, const char *)' Function 0x562222b70ae0 'OpenSSLDie' 'void (const char *, int, const char *)'
+|-ImplicitCastExpr 0x5622230134c0 <<scratch space>:19:1> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x5622230134a8 <col:1> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x562223013378 <col:1> 'char [7]' lvalue "hmac.c"
+|-IntegerLiteral 0x5622230133a8 <line:20:1> 'int' 106
+`-ImplicitCastExpr 0x5622230134f0 <line:18:1> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x5622230134d8 <col:1> 'char *' <ArrayToPointerDecay>
+    `-StringLiteral 0x562223013408 <col:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+[B36.2]([B36.5], [B36.6], [B36.9])
+  11: IntegerLiteral 0x562223013508 <../../include/openssl/crypto.h:591:87> 'int' 1
+1
+  12: BinaryOperator 0x562223013528 <../../include/openssl/crypto.h:591:52, col:87> 'int' ','
+|-CallExpr 0x562223013468 <col:52, col:85> 'void'
+| |-ImplicitCastExpr 0x562223013450 <col:52> 'void (*)(const char *, int, const char *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x562223013310 <col:52> 'void (const char *, int, const char *)' Function 0x562222b70ae0 'OpenSSLDie' 'void (const char *, int, const char *)'
+| |-ImplicitCastExpr 0x5622230134c0 <<scratch space>:19:1> 'const char *' <BitCast>
+| | `-ImplicitCastExpr 0x5622230134a8 <col:1> 'char *' <ArrayToPointerDecay>
+| |   `-StringLiteral 0x562223013378 <col:1> 'char [7]' lvalue "hmac.c"
+| |-IntegerLiteral 0x5622230133a8 <line:20:1> 'int' 106
+| `-ImplicitCastExpr 0x5622230134f0 <line:18:1> 'const char *' <BitCast>
+|   `-ImplicitCastExpr 0x5622230134d8 <col:1> 'char *' <ArrayToPointerDecay>
+|     `-StringLiteral 0x562223013408 <col:1> 'char [27]' lvalue "j <= (int)sizeof(ctx->key)"
+`-IntegerLiteral 0x562223013508 <../../include/openssl/crypto.h:591:87> 'int' 1
+... , [B36.11]
+   Preds (1): B37
+   Succs (1): B34
+
+ [B37]
+   1: IntegerLiteral 0x562223012fd0 <hmac.c:104:17> 'int' 1
+1
+   2: DeclRefExpr 0x562223012fa8 <hmac.c:104:9> 'int' lvalue Var 0x5622230123f0 'reset' 'int'
+reset
+   3: BinaryOperator 0x562223012ff0 <hmac.c:104:9, col:17> 'int' '='
+|-DeclRefExpr 0x562223012fa8 <col:9> 'int' lvalue Var 0x5622230123f0 'reset' 'int'
+`-IntegerLiteral 0x562223012fd0 <col:17> 'int' 1
+[B37.2] = [B37.1]
+   4: DeclRefExpr 0x562223013040 <hmac.c:105:13> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+EVP_MD_block_size
+   5: ImplicitCastExpr 0x5622230130e8 <hmac.c:105:13> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x562223013040 <col:13> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+[B37.4] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EVP_MD *))
+   6: DeclRefExpr 0x562223013068 <hmac.c:105:31> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   7: ImplicitCastExpr 0x562223013130 <hmac.c:105:31> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223013068 <col:31> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B37.6] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   8: CallExpr 0x562223013100 <hmac.c:105:13, col:33> 'int'
+|-ImplicitCastExpr 0x5622230130e8 <col:13> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x562223013040 <col:13> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+`-ImplicitCastExpr 0x562223013130 <col:31> 'const EVP_MD *' <LValueToRValue>
+  `-DeclRefExpr 0x562223013068 <col:31> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B37.5]([B37.7])
+   9: DeclRefExpr 0x562223013018 <hmac.c:105:9> 'int' lvalue Var 0x562223012378 'j' 'int'
+j
+  10: BinaryOperator 0x562223013148 <hmac.c:105:9, col:33> 'int' '='
+|-DeclRefExpr 0x562223013018 <col:9> 'int' lvalue Var 0x562223012378 'j' 'int'
+`-CallExpr 0x562223013100 <col:13, col:33> 'int'
+  |-ImplicitCastExpr 0x5622230130e8 <col:13> 'int (*)(const EVP_MD *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x562223013040 <col:13> 'int (const EVP_MD *)' Function 0x562222fc23e0 'EVP_MD_block_size' 'int (const EVP_MD *)'
+  `-ImplicitCastExpr 0x562223013130 <col:31> 'const EVP_MD *' <LValueToRValue>
+    `-DeclRefExpr 0x562223013068 <col:31> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B37.9] = [B37.8]
+  11: DeclRefExpr 0x562223013170 <hmac.c:106:24> 'int' lvalue Var 0x562223012378 'j' 'int'
+j
+  12: ImplicitCastExpr 0x562223013290 <hmac.c:106:24> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223013170 <col:24> 'int' lvalue Var 0x562223012378 'j' 'int'
+[B37.11] (ImplicitCastExpr, LValueToRValue, int)
+  13: UnaryExprOrTypeTraitExpr 0x562223013230 <hmac.c:106:34, col:49> 'unsigned long' sizeof
+`-ParenExpr 0x562223013210 <col:40, col:49> 'unsigned char [128]' lvalue
+  `-MemberExpr 0x5622230131d8 <col:41, col:46> 'unsigned char [128]' lvalue ->key 0x562223005340
+    `-ImplicitCastExpr 0x5622230131c0 <col:41> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223013198 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+sizeof (ctx->key)
+  14: CStyleCastExpr 0x562223013268 <hmac.c:106:29, col:49> 'int' <IntegralCast>
+`-UnaryExprOrTypeTraitExpr 0x562223013230 <col:34, col:49> 'unsigned long' sizeof
+  `-ParenExpr 0x562223013210 <col:40, col:49> 'unsigned char [128]' lvalue
+    `-MemberExpr 0x5622230131d8 <col:41, col:46> 'unsigned char [128]' lvalue ->key 0x562223005340
+      `-ImplicitCastExpr 0x5622230131c0 <col:41> 'HMAC_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x562223013198 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+(int)[B37.13] (CStyleCastExpr, IntegralCast, int)
+  15: BinaryOperator 0x5622230132a8 <hmac.c:106:24, col:49> 'int' '<='
+|-ImplicitCastExpr 0x562223013290 <col:24> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223013170 <col:24> 'int' lvalue Var 0x562223012378 'j' 'int'
+`-CStyleCastExpr 0x562223013268 <col:29, col:49> 'int' <IntegralCast>
+  `-UnaryExprOrTypeTraitExpr 0x562223013230 <col:34, col:49> 'unsigned long' sizeof
+    `-ParenExpr 0x562223013210 <col:40, col:49> 'unsigned char [128]' lvalue
+      `-MemberExpr 0x5622230131d8 <col:41, col:46> 'unsigned char [128]' lvalue ->key 0x562223005340
+        `-ImplicitCastExpr 0x5622230131c0 <col:41> 'HMAC_CTX *' <LValueToRValue>
+          `-DeclRefExpr 0x562223013198 <col:41> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B37.12] <= [B37.14]
+   T: ([B37.15]) ? ... : ...
+   Preds (1): B38
+   Succs (2): B35 B36
+
+ [B38]
+   1: DeclRefExpr 0x562223012ea8 <hmac.c:103:9> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+key
+   2: ImplicitCastExpr 0x562223012f50 <hmac.c:103:9> 'const void *' <LValueToRValue>
+`-DeclRefExpr 0x562223012ea8 <col:9> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+[B38.1] (ImplicitCastExpr, LValueToRValue, const void *)
+   3: IntegerLiteral 0x562223012ed0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x562223012f08 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x562223012ed0 <col:24> 'int' 0
+(void *)[B38.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x562223012f68 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const void *' <BitCast>
+`-ParenExpr 0x562223012f30 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x562223012f08 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x562223012ed0 <col:24> 'int' 0
+([B38.4]) (ImplicitCastExpr, BitCast, const void *)
+   6: BinaryOperator 0x562223012f80 <hmac.c:103:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x562223012f50 <hmac.c:103:9> 'const void *' <LValueToRValue>
+| `-DeclRefExpr 0x562223012ea8 <col:9> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+`-ImplicitCastExpr 0x562223012f68 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const void *' <BitCast>
+  `-ParenExpr 0x562223012f30 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x562223012f08 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x562223012ed0 <col:24> 'int' 0
+[B38.2] != [B38.5]
+   T: if [B38.6]
+   Preds (2): B40 B42
+   Succs (2): B37 B21
+
+ [B39]
+   1: IntegerLiteral 0x562223012de8 <hmac.c:100:16> 'int' 0
+0
+   2: ReturnStmt 0x562223012e08 <hmac.c:100:9, col:16>
+`-IntegerLiteral 0x562223012de8 <col:16> 'int' 0
+return [B39.1];
+   Preds (1): B41
+   Succs (1): B0
+
+ [B40]
+   1: DeclRefExpr 0x562223012d18 <hmac.c:98:14> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   2: ImplicitCastExpr 0x562223012d40 <hmac.c:98:14> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223012d18 <col:14> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B40.1] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   3: MemberExpr 0x562223012d58 <hmac.c:98:14, col:19> 'const EVP_MD *' lvalue ->md 0x562223005110
+`-ImplicitCastExpr 0x562223012d40 <col:14> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223012d18 <col:14> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B40.2]->md
+   4: ImplicitCastExpr 0x562223012d90 <hmac.c:98:14, col:19> 'const EVP_MD *' <LValueToRValue>
+`-MemberExpr 0x562223012d58 <col:14, col:19> 'const EVP_MD *' lvalue ->md 0x562223005110
+  `-ImplicitCastExpr 0x562223012d40 <col:14> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223012d18 <col:14> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B40.3] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   5: DeclRefExpr 0x562223012cf0 <hmac.c:98:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   6: BinaryOperator 0x562223012da8 <hmac.c:98:9, col:19> 'const EVP_MD *' '='
+|-DeclRefExpr 0x562223012cf0 <col:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x562223012d90 <col:14, col:19> 'const EVP_MD *' <LValueToRValue>
+  `-MemberExpr 0x562223012d58 <col:14, col:19> 'const EVP_MD *' lvalue ->md 0x562223005110
+    `-ImplicitCastExpr 0x562223012d40 <col:14> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223012d18 <col:14> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B40.5] = [B40.4]
+   Preds (1): B41
+   Succs (1): B38
+
+ [B41]
+   1: DeclRefExpr 0x562223012c60 <hmac.c:97:16> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   2: ImplicitCastExpr 0x562223012c88 <hmac.c:97:16> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223012c60 <col:16> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B41.1] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   3: MemberExpr 0x562223012ca0 <hmac.c:97:16, col:21> 'const EVP_MD *' lvalue ->md 0x562223005110
+`-ImplicitCastExpr 0x562223012c88 <col:16> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223012c60 <col:16> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B41.2]->md
+   4: ImplicitCastExpr 0x562223012cd8 <hmac.c:97:16, col:21> 'const EVP_MD *' <LValueToRValue>
+`-MemberExpr 0x562223012ca0 <col:16, col:21> 'const EVP_MD *' lvalue ->md 0x562223005110
+  `-ImplicitCastExpr 0x562223012c88 <col:16> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223012c60 <col:16> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B41.3] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   T: if [B41.4]
+   Preds (1): B43
+   Succs (2): B40 B39
+
+ [B42]
+   1: IntegerLiteral 0x562223012b18 <hmac.c:95:17> 'int' 1
+1
+   2: DeclRefExpr 0x562223012af0 <hmac.c:95:9> 'int' lvalue Var 0x5622230123f0 'reset' 'int'
+reset
+   3: BinaryOperator 0x562223012b38 <hmac.c:95:9, col:17> 'int' '='
+|-DeclRefExpr 0x562223012af0 <col:9> 'int' lvalue Var 0x5622230123f0 'reset' 'int'
+`-IntegerLiteral 0x562223012b18 <col:17> 'int' 1
+[B42.2] = [B42.1]
+   4: DeclRefExpr 0x562223012bd8 <hmac.c:96:19> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   5: ImplicitCastExpr 0x562223012c00 <hmac.c:96:19> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223012bd8 <col:19> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B42.4] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   6: DeclRefExpr 0x562223012b60 <hmac.c:96:9> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   7: ImplicitCastExpr 0x562223012b88 <hmac.c:96:9> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223012b60 <col:9> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B42.6] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   8: MemberExpr 0x562223012ba0 <hmac.c:96:9, col:14> 'const EVP_MD *' lvalue ->md 0x562223005110
+`-ImplicitCastExpr 0x562223012b88 <col:9> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223012b60 <col:9> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B42.7]->md
+   9: BinaryOperator 0x562223012c18 <hmac.c:96:9, col:19> 'const EVP_MD *' '='
+|-MemberExpr 0x562223012ba0 <col:9, col:14> 'const EVP_MD *' lvalue ->md 0x562223005110
+| `-ImplicitCastExpr 0x562223012b88 <col:9> 'HMAC_CTX *' <LValueToRValue>
+|   `-DeclRefExpr 0x562223012b60 <col:9> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+`-ImplicitCastExpr 0x562223012c00 <col:19> 'const EVP_MD *' <LValueToRValue>
+  `-DeclRefExpr 0x562223012bd8 <col:19> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B42.8] = [B42.5]
+   Preds (1): B43
+   Succs (1): B38
+
+ [B43]
+   1: DeclRefExpr 0x5622230129f0 <hmac.c:94:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   2: ImplicitCastExpr 0x562223012a98 <hmac.c:94:9> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x5622230129f0 <col:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B43.1] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   3: IntegerLiteral 0x562223012a18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x562223012a50 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x562223012a18 <col:24> 'int' 0
+(void *)[B43.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x562223012ab0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const EVP_MD *' <BitCast>
+`-ParenExpr 0x562223012a78 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x562223012a50 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x562223012a18 <col:24> 'int' 0
+([B43.4]) (ImplicitCastExpr, BitCast, const EVP_MD *)
+   6: BinaryOperator 0x562223012ac8 <hmac.c:94:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x562223012a98 <hmac.c:94:9> 'const EVP_MD *' <LValueToRValue>
+| `-DeclRefExpr 0x5622230129f0 <col:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x562223012ab0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const EVP_MD *' <BitCast>
+  `-ParenExpr 0x562223012a78 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x562223012a50 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x562223012a18 <col:24> 'int' 0
+[B43.2] != [B43.5]
+   T: if [B43.6]
+   Preds (3): B45 B47 B48
+   Succs (2): B42 B41
+
+ [B44]
+   1: IntegerLiteral 0x562223012980 <hmac.c:92:16> 'int' 0
+0
+   2: ReturnStmt 0x5622230129a0 <hmac.c:92:9, col:16>
+`-IntegerLiteral 0x562223012980 <col:16> 'int' 0
+return [B44.1];
+   Preds (2): B45 B46
+   Succs (1): B0
+
+ [B45]
+   1: DeclRefExpr 0x562223012888 <hmac.c:91:56> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+len
+   2: ImplicitCastExpr 0x5622230128d0 <hmac.c:91:56> 'int' <LValueToRValue>
+`-DeclRefExpr 0x562223012888 <col:56> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+[B45.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5622230128b0 <hmac.c:91:62> 'int' 0
+0
+   4: BinaryOperator 0x5622230128e8 <hmac.c:91:56, col:62> 'int' '<'
+|-ImplicitCastExpr 0x5622230128d0 <col:56> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x562223012888 <col:56> 'int' lvalue ParmVar 0x562223012090 'len' 'int'
+`-IntegerLiteral 0x5622230128b0 <col:62> 'int' 0
+[B45.2] < [B45.3]
+   T: if [B48.11] && [B47.7] && ([B46.6] || [B45.4])
+   Preds (1): B46
+   Succs (2): B44 B43
+
+ [B46]
+   1: DeclRefExpr 0x562223012788 <hmac.c:91:41> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+key
+   2: ImplicitCastExpr 0x562223012830 <hmac.c:91:41> 'const void *' <LValueToRValue>
+`-DeclRefExpr 0x562223012788 <col:41> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+[B46.1] (ImplicitCastExpr, LValueToRValue, const void *)
+   3: IntegerLiteral 0x5622230127b0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5622230127e8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5622230127b0 <col:24> 'int' 0
+(void *)[B46.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x562223012848 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const void *' <BitCast>
+`-ParenExpr 0x562223012810 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5622230127e8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5622230127b0 <col:24> 'int' 0
+([B46.4]) (ImplicitCastExpr, BitCast, const void *)
+   6: BinaryOperator 0x562223012860 <hmac.c:91:41, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x562223012830 <hmac.c:91:41> 'const void *' <LValueToRValue>
+| `-DeclRefExpr 0x562223012788 <col:41> 'const void *' lvalue ParmVar 0x562223012018 'key' 'const void *'
+`-ImplicitCastExpr 0x562223012848 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const void *' <BitCast>
+  `-ParenExpr 0x562223012810 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5622230127e8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5622230127b0 <col:24> 'int' 0
+[B46.2] == [B46.5]
+   T: [B46.6] || ...
+   Preds (1): B47
+   Succs (2): B44 B45
+
+ [B47]
+   1: DeclRefExpr 0x562223012668 <hmac.c:91:23> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   2: ImplicitCastExpr 0x562223012708 <hmac.c:91:23> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223012668 <col:23> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B47.1] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   3: DeclRefExpr 0x562223012690 <hmac.c:91:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5622230126b8 <hmac.c:91:29> 'HMAC_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x562223012690 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B47.3] (ImplicitCastExpr, LValueToRValue, HMAC_CTX *)
+   5: MemberExpr 0x5622230126d0 <hmac.c:91:29, col:34> 'const EVP_MD *' lvalue ->md 0x562223005110
+`-ImplicitCastExpr 0x5622230126b8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x562223012690 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B47.4]->md
+   6: ImplicitCastExpr 0x562223012720 <hmac.c:91:29, col:34> 'const EVP_MD *' <LValueToRValue>
+`-MemberExpr 0x5622230126d0 <col:29, col:34> 'const EVP_MD *' lvalue ->md 0x562223005110
+  `-ImplicitCastExpr 0x5622230126b8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x562223012690 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B47.5] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   7: BinaryOperator 0x562223012738 <hmac.c:91:23, col:34> 'int' '!='
+|-ImplicitCastExpr 0x562223012708 <col:23> 'const EVP_MD *' <LValueToRValue>
+| `-DeclRefExpr 0x562223012668 <col:23> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x562223012720 <col:29, col:34> 'const EVP_MD *' <LValueToRValue>
+  `-MemberExpr 0x5622230126d0 <col:29, col:34> 'const EVP_MD *' lvalue ->md 0x562223005110
+    `-ImplicitCastExpr 0x5622230126b8 <col:29> 'HMAC_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x562223012690 <col:29> 'HMAC_CTX *' lvalue ParmVar 0x562223011fa0 'ctx' 'HMAC_CTX *'
+[B47.2] != [B47.6]
+   T: [B48.11] && [B47.7] && ...
+   Preds (1): B48
+   Succs (2): B46 B43
+
+ [B48]
+   1: DeclStmt 0x562223023e60 <hmac.c:71:9>col:9
+`-VarDecl 0x562223012300 <col:5, col:9> col:9 used i 'int'
+int i;
+   2: DeclStmt 0x562223023e48 <hmac.c:71:12>col:12
+`-VarDecl 0x562223012378 <col:5, col:12> col:12 used j 'int'
+int j;
+   3: IntegerLiteral 0x562223012450 <hmac.c:71:23> 'int' 0
+0
+   4: DeclStmt 0x562223023d30 <hmac.c:71:15, col:23>col:15
+`-VarDecl 0x5622230123f0 <col:5, col:23> col:15 used reset 'int' cinit
+  `-IntegerLiteral 0x562223012450 <col:23> 'int' 0
+int reset = 0;
+   5: DeclStmt 0x562223012550 <hmac.c:72:5, col:42>col:19
+`-VarDecl 0x5622230124f0 <col:5, col:41> col:19 used pad 'unsigned char [128]'
+unsigned char pad[128];
+   6: DeclRefExpr 0x562223012568 <hmac.c:91:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+md
+   7: ImplicitCastExpr 0x562223012610 <hmac.c:91:9> 'const EVP_MD *' <LValueToRValue>
+`-DeclRefExpr 0x562223012568 <col:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+[B48.6] (ImplicitCastExpr, LValueToRValue, const EVP_MD *)
+   8: IntegerLiteral 0x562223012590 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   9: CStyleCastExpr 0x5622230125c8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x562223012590 <col:24> 'int' 0
+(void *)[B48.8] (CStyleCastExpr, NullToPointer, void *)
+  10: ImplicitCastExpr 0x562223012628 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const EVP_MD *' <BitCast>
+`-ParenExpr 0x5622230125f0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5622230125c8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x562223012590 <col:24> 'int' 0
+([B48.9]) (ImplicitCastExpr, BitCast, const EVP_MD *)
+  11: BinaryOperator 0x562223012640 <hmac.c:91:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x562223012610 <hmac.c:91:9> 'const EVP_MD *' <LValueToRValue>
+| `-DeclRefExpr 0x562223012568 <col:9> 'const EVP_MD *' lvalue ParmVar 0x562223012100 'md' 'const EVP_MD *'
+`-ImplicitCastExpr 0x562223012628 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const EVP_MD *' <BitCast>
+  `-ParenExpr 0x5622230125f0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5622230125c8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x562223012590 <col:24> 'int' 0
+[B48.7] != [B48.10]
+   T: [B48.11] && ...
+   Preds (1): B49
+   Succs (2): B47 B43
+
+ [B0 (EXIT)]
+   Preds (5): B1 B2 B25 B39 B44

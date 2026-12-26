@@ -1,0 +1,127 @@
+int app_isdir(const char *name)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: IntegerLiteral 0x5606adfa7d80 <apps.c:3066:17> 'int' 1
+1
+   2: UnaryOperator 0x5606adfa7da0 <apps.c:3066:16, col:17> 'int' prefix '-'
+`-IntegerLiteral 0x5606adfa7d80 <col:17> 'int' 1
+-[B1.1]
+   3: ReturnStmt 0x5606adfa7dc0 <apps.c:3066:9, col:17>
+`-UnaryOperator 0x5606adfa7da0 <col:16, col:17> 'int' prefix '-'
+  `-IntegerLiteral 0x5606adfa7d80 <col:17> 'int' 1
+return [B1.2];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x5606adfa7ad8 <apps.c:3065:40> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+st
+   2: MemberExpr 0x5606adfa7b00 <apps.c:3065:40, col:43> '__mode_t':'unsigned int' lvalue .st_mode 0x5606adf93ff8
+`-DeclRefExpr 0x5606adfa7ad8 <col:40> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+[B2.1].st_mode
+   3: ImplicitCastExpr 0x5606adfa7b98 </usr/include/x86_64-linux-gnu/sys/stat.h:123:34, col:39> '__mode_t':'unsigned int' <LValueToRValue>
+`-ParenExpr 0x5606adfa7b58 <col:34, col:39> '__mode_t':'unsigned int' lvalue
+  `-ParenExpr 0x5606adfa7b38 <line:125:35, col:40> '__mode_t':'unsigned int' lvalue
+    `-MemberExpr 0x5606adfa7b00 <apps.c:3065:40, col:43> '__mode_t':'unsigned int' lvalue .st_mode 0x5606adf93ff8
+      `-DeclRefExpr 0x5606adfa7ad8 <col:40> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+(([B2.2])) (ImplicitCastExpr, LValueToRValue, __mode_t)
+   4: IntegerLiteral 0x5606adfa7b78 </usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'int' 61440
+61440
+   5: ImplicitCastExpr 0x5606adfa7bb0 </usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' <IntegralCast>
+`-IntegerLiteral 0x5606adfa7b78 <col:18> 'int' 61440
+[B2.4] (ImplicitCastExpr, IntegralCast, unsigned int)
+   6: BinaryOperator 0x5606adfa7bc8 </usr/include/x86_64-linux-gnu/sys/stat.h:123:34, /usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' '&'
+|-ImplicitCastExpr 0x5606adfa7b98 </usr/include/x86_64-linux-gnu/sys/stat.h:123:34, col:39> '__mode_t':'unsigned int' <LValueToRValue>
+| `-ParenExpr 0x5606adfa7b58 <col:34, col:39> '__mode_t':'unsigned int' lvalue
+|   `-ParenExpr 0x5606adfa7b38 <line:125:35, col:40> '__mode_t':'unsigned int' lvalue
+|     `-MemberExpr 0x5606adfa7b00 <apps.c:3065:40, col:43> '__mode_t':'unsigned int' lvalue .st_mode 0x5606adf93ff8
+|       `-DeclRefExpr 0x5606adfa7ad8 <col:40> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+`-ImplicitCastExpr 0x5606adfa7bb0 </usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' <IntegralCast>
+  `-IntegerLiteral 0x5606adfa7b78 <col:18> 'int' 61440
+[B2.3] & [B2.5]
+   7: IntegerLiteral 0x5606adfa7c10 </usr/include/x86_64-linux-gnu/bits/stat.h:182:19> 'int' 16384
+16384
+   8: ImplicitCastExpr 0x5606adfa7c50 </usr/include/x86_64-linux-gnu/sys/stat.h:123:56, col:61> 'unsigned int' <IntegralCast>
+`-ParenExpr 0x5606adfa7c30 <col:56, col:61> 'int'
+  `-IntegerLiteral 0x5606adfa7c10 </usr/include/x86_64-linux-gnu/bits/stat.h:182:19> 'int' 16384
+([B2.7]) (ImplicitCastExpr, IntegralCast, unsigned int)
+   9: BinaryOperator 0x5606adfa7c68 </usr/include/x86_64-linux-gnu/sys/stat.h:123:33, col:61> 'int' '=='
+|-ParenExpr 0x5606adfa7bf0 <col:33, col:51> 'unsigned int'
+| `-BinaryOperator 0x5606adfa7bc8 <col:34, /usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' '&'
+|   |-ImplicitCastExpr 0x5606adfa7b98 </usr/include/x86_64-linux-gnu/sys/stat.h:123:34, col:39> '__mode_t':'unsigned int' <LValueToRValue>
+|   | `-ParenExpr 0x5606adfa7b58 <col:34, col:39> '__mode_t':'unsigned int' lvalue
+|   |   `-ParenExpr 0x5606adfa7b38 <line:125:35, col:40> '__mode_t':'unsigned int' lvalue
+|   |     `-MemberExpr 0x5606adfa7b00 <apps.c:3065:40, col:43> '__mode_t':'unsigned int' lvalue .st_mode 0x5606adf93ff8
+|   |       `-DeclRefExpr 0x5606adfa7ad8 <col:40> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+|   `-ImplicitCastExpr 0x5606adfa7bb0 </usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' <IntegralCast>
+|     `-IntegerLiteral 0x5606adfa7b78 <col:18> 'int' 61440
+`-ImplicitCastExpr 0x5606adfa7c50 </usr/include/x86_64-linux-gnu/sys/stat.h:123:56, col:61> 'unsigned int' <IntegralCast>
+  `-ParenExpr 0x5606adfa7c30 <col:56, col:61> 'int'
+    `-IntegerLiteral 0x5606adfa7c10 </usr/include/x86_64-linux-gnu/bits/stat.h:182:19> 'int' 16384
+([B2.6]) == [B2.8]
+  10: ReturnStmt 0x5606adfa7d68 <apps.c:3065:25, /usr/include/x86_64-linux-gnu/sys/stat.h:123:62>
+`-ParenExpr 0x5606adfa7c90 <col:32, col:62> 'int'
+  `-BinaryOperator 0x5606adfa7c68 <col:33, col:61> 'int' '=='
+    |-ParenExpr 0x5606adfa7bf0 <col:33, col:51> 'unsigned int'
+    | `-BinaryOperator 0x5606adfa7bc8 <col:34, /usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' '&'
+    |   |-ImplicitCastExpr 0x5606adfa7b98 </usr/include/x86_64-linux-gnu/sys/stat.h:123:34, col:39> '__mode_t':'unsigned int' <LValueToRValue>
+    |   | `-ParenExpr 0x5606adfa7b58 <col:34, col:39> '__mode_t':'unsigned int' lvalue
+    |   |   `-ParenExpr 0x5606adfa7b38 <line:125:35, col:40> '__mode_t':'unsigned int' lvalue
+    |   |     `-MemberExpr 0x5606adfa7b00 <apps.c:3065:40, col:43> '__mode_t':'unsigned int' lvalue .st_mode 0x5606adf93ff8
+    |   |       `-DeclRefExpr 0x5606adfa7ad8 <col:40> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+    |   `-ImplicitCastExpr 0x5606adfa7bb0 </usr/include/x86_64-linux-gnu/bits/stat.h:179:18> 'unsigned int' <IntegralCast>
+    |     `-IntegerLiteral 0x5606adfa7b78 <col:18> 'int' 61440
+    `-ImplicitCastExpr 0x5606adfa7c50 </usr/include/x86_64-linux-gnu/sys/stat.h:123:56, col:61> 'unsigned int' <IntegralCast>
+      `-ParenExpr 0x5606adfa7c30 <col:56, col:61> 'int'
+        `-IntegerLiteral 0x5606adfa7c10 </usr/include/x86_64-linux-gnu/bits/stat.h:182:19> 'int' 16384
+return ([B2.9]);
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclStmt 0x5606adfa7918 <apps.c:3063:2, col:16>col:14
+`-VarDecl 0x5606adfa78b8 <col:2, col:14> col:14 used st 'struct stat':'struct stat'
+struct stat st;
+   2: DeclRefExpr 0x5606adfa7930 <apps.c:3065:6> 'int (const char *__restrict, struct stat *__restrict)' Function 0x5606adfa5c58 'stat' 'int (const char *__restrict, struct stat *__restrict)'
+stat
+   3: ImplicitCastExpr 0x5606adfa7a28 <apps.c:3065:6> 'int (*)(const char *__restrict, struct stat *__restrict)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5606adfa7930 <col:6> 'int (const char *__restrict, struct stat *__restrict)' Function 0x5606adfa5c58 'stat' 'int (const char *__restrict, struct stat *__restrict)'
+[B3.2] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const char *__restrict, struct stat *__restrict))
+   4: DeclRefExpr 0x5606adfa7958 <apps.c:3065:11> 'const char *' lvalue ParmVar 0x5606adfa7760 'name' 'const char *'
+name
+   5: ImplicitCastExpr 0x5606adfa7a78 <apps.c:3065:11> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x5606adfa7958 <col:11> 'const char *' lvalue ParmVar 0x5606adfa7760 'name' 'const char *'
+[B3.4] (ImplicitCastExpr, LValueToRValue, const char *)
+   6: DeclRefExpr 0x5606adfa7980 <apps.c:3065:17> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+st
+   7: UnaryOperator 0x5606adfa79a8 <apps.c:3065:16, col:17> 'struct stat *' prefix '&'
+`-DeclRefExpr 0x5606adfa7980 <col:17> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+&[B3.6]
+   8: CallExpr 0x5606adfa7a40 <apps.c:3065:6, col:19> 'int'
+|-ImplicitCastExpr 0x5606adfa7a28 <col:6> 'int (*)(const char *__restrict, struct stat *__restrict)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5606adfa7930 <col:6> 'int (const char *__restrict, struct stat *__restrict)' Function 0x5606adfa5c58 'stat' 'int (const char *__restrict, struct stat *__restrict)'
+|-ImplicitCastExpr 0x5606adfa7a78 <col:11> 'const char *' <LValueToRValue>
+| `-DeclRefExpr 0x5606adfa7958 <col:11> 'const char *' lvalue ParmVar 0x5606adfa7760 'name' 'const char *'
+`-UnaryOperator 0x5606adfa79a8 <col:16, col:17> 'struct stat *' prefix '&'
+  `-DeclRefExpr 0x5606adfa7980 <col:17> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+[B3.3]([B3.5], [B3.7])
+   9: IntegerLiteral 0x5606adfa7a90 <apps.c:3065:22> 'int' 0
+0
+  10: BinaryOperator 0x5606adfa7ab0 <apps.c:3065:6, col:22> 'int' '=='
+|-CallExpr 0x5606adfa7a40 <col:6, col:19> 'int'
+| |-ImplicitCastExpr 0x5606adfa7a28 <col:6> 'int (*)(const char *__restrict, struct stat *__restrict)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5606adfa7930 <col:6> 'int (const char *__restrict, struct stat *__restrict)' Function 0x5606adfa5c58 'stat' 'int (const char *__restrict, struct stat *__restrict)'
+| |-ImplicitCastExpr 0x5606adfa7a78 <col:11> 'const char *' <LValueToRValue>
+| | `-DeclRefExpr 0x5606adfa7958 <col:11> 'const char *' lvalue ParmVar 0x5606adfa7760 'name' 'const char *'
+| `-UnaryOperator 0x5606adfa79a8 <col:16, col:17> 'struct stat *' prefix '&'
+|   `-DeclRefExpr 0x5606adfa7980 <col:17> 'struct stat':'struct stat' lvalue Var 0x5606adfa78b8 'st' 'struct stat':'struct stat'
+`-IntegerLiteral 0x5606adfa7a90 <col:22> 'int' 0
+[B3.8] == [B3.9]
+   T: if [B3.10]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

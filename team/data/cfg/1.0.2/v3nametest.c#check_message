@@ -1,0 +1,211 @@
+static void check_message(const struct set_name_fn *fn, const char *op, const char *nameincert, int match, const char *name)
+ [B9 (ENTRY)]
+   Succs (1): B8
+
+ [B1]
+   1: DeclRefExpr 0x561f463253e0 <v3nametest.c:255:5> 'int (const char *)' Function 0x561f45c92650 'puts' 'int (const char *)'
+puts
+   2: ImplicitCastExpr 0x561f46325430 <v3nametest.c:255:5> 'int (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x561f463253e0 <col:5> 'int (const char *)' Function 0x561f45c92650 'puts' 'int (const char *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const char *))
+   3: DeclRefExpr 0x561f46325408 <v3nametest.c:255:10> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+msg
+   4: ImplicitCastExpr 0x561f46325478 <v3nametest.c:255:10> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x561f46325408 <col:10> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B1.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: ImplicitCastExpr 0x561f46325490 <v3nametest.c:255:10> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x561f46325478 <col:10> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x561f46325408 <col:10> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B1.4] (ImplicitCastExpr, BitCast, const char *)
+   6: CallExpr 0x561f46325448 <v3nametest.c:255:5, col:13> 'int'
+|-ImplicitCastExpr 0x561f46325430 <col:5> 'int (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x561f463253e0 <col:5> 'int (const char *)' Function 0x561f45c92650 'puts' 'int (const char *)'
+`-ImplicitCastExpr 0x561f46325490 <col:10> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x561f46325478 <col:10> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x561f46325408 <col:10> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B1.2]([B1.5])
+   7: DeclRefExpr 0x561f463254a8 <v3nametest.c:256:7> 'int' lvalue Var 0x561f46324768 'errors' 'int'
+errors
+   8: UnaryOperator 0x561f463254d0 <v3nametest.c:256:5, col:7> 'int' prefix '++'
+`-DeclRefExpr 0x561f463254a8 <col:7> 'int' lvalue Var 0x561f46324768 'errors' 'int'
+++[B1.7]
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: ReturnStmt 0x561f46325390 <v3nametest.c:254:9>
+return;
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: ConditionalOperator 0x561f463250c0 <v3nametest.c:252:18, col:38> 'char *'
+|-ImplicitCastExpr 0x561f46325078 <col:18> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x561f46324fe8 <col:18> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+|-ImplicitCastExpr 0x561f46325090 <col:26> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x561f46325010 <col:26> 'char [8]' lvalue "matches"
+`-ImplicitCastExpr 0x561f463250a8 <col:38> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x561f46325040 <col:38> 'char [15]' lvalue "does not match"
+[B6.18] ? [B4.2] : [B5.2]
+   2: DeclRefExpr 0x561f463250f0 <v3nametest.c:252:56> 'const char *' lvalue ParmVar 0x561f46324a30 'name' 'const char *'
+name
+   3: ImplicitCastExpr 0x561f46325288 <v3nametest.c:252:56> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x561f463250f0 <col:56> 'const char *' lvalue ParmVar 0x561f46324a30 'name' 'const char *'
+[B3.2] (ImplicitCastExpr, LValueToRValue, const char *)
+   4: CallExpr 0x561f46325190 <v3nametest.c:250:5, line:252:60> 'int'
+|-ImplicitCastExpr 0x561f46325178 <line:250:5> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x561f46324e28 <col:5> 'int (char *, size_t, const char *, ...)' Function 0x561f45eb5ad8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+|-ImplicitCastExpr 0x561f463251f8 <col:18> 'char *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x561f46324e50 <col:18> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+|-UnaryExprOrTypeTraitExpr 0x561f46324ec0 <col:23, col:33> 'unsigned long' sizeof
+| `-ParenExpr 0x561f46324ea0 <col:29, col:33> 'char [1024]' lvalue
+|   `-DeclRefExpr 0x561f46324e78 <col:30> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+|-ImplicitCastExpr 0x561f46325228 <col:36> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x561f46325210 <col:36> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x561f46324ee0 <col:36> 'char [21]' lvalue "%s: %s: [%s] %s [%s]"
+|-ImplicitCastExpr 0x561f46325240 <line:251:18, col:22> 'const char *' <LValueToRValue>
+| `-MemberExpr 0x561f46324f60 <col:18, col:22> 'const char *const' lvalue ->name 0x561f463223e0
+|   `-ImplicitCastExpr 0x561f46324f48 <col:18> 'const struct set_name_fn *' <LValueToRValue>
+|     `-DeclRefExpr 0x561f46324f20 <col:18> 'const struct set_name_fn *' lvalue ParmVar 0x561f46324850 'fn' 'const struct set_name_fn *'
+|-ImplicitCastExpr 0x561f46325258 <col:28> 'const char *' <LValueToRValue>
+| `-DeclRefExpr 0x561f46324f98 <col:28> 'const char *' lvalue ParmVar 0x561f463248c8 'op' 'const char *'
+|-ImplicitCastExpr 0x561f46325270 <col:32> 'const char *' <LValueToRValue>
+| `-DeclRefExpr 0x561f46324fc0 <col:32> 'const char *' lvalue ParmVar 0x561f46324940 'nameincert' 'const char *'
+|-ConditionalOperator 0x561f463250c0 <line:252:18, col:38> 'char *'
+| |-ImplicitCastExpr 0x561f46325078 <col:18> 'int' <LValueToRValue>
+| | `-DeclRefExpr 0x561f46324fe8 <col:18> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+| |-ImplicitCastExpr 0x561f46325090 <col:26> 'char *' <ArrayToPointerDecay>
+| | `-StringLiteral 0x561f46325010 <col:26> 'char [8]' lvalue "matches"
+| `-ImplicitCastExpr 0x561f463250a8 <col:38> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x561f46325040 <col:38> 'char [15]' lvalue "does not match"
+`-ImplicitCastExpr 0x561f46325288 <col:56> 'const char *' <LValueToRValue>
+  `-DeclRefExpr 0x561f463250f0 <col:56> 'const char *' lvalue ParmVar 0x561f46324a30 'name' 'const char *'
+[B6.2]([B6.4], [B6.5], [B6.8], [B6.12], [B6.14], [B6.16], [B3.1], [B3.3])
+   5: DeclRefExpr 0x561f463252a0 <v3nametest.c:253:9> 'int (const char *)' Function 0x561f4631b7c0 'is_exception' 'int (const char *)'
+is_exception
+   6: ImplicitCastExpr 0x561f46325318 <v3nametest.c:253:9> 'int (*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x561f463252a0 <col:9> 'int (const char *)' Function 0x561f4631b7c0 'is_exception' 'int (const char *)'
+[B3.5] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const char *))
+   7: DeclRefExpr 0x561f463252c8 <v3nametest.c:253:22> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+msg
+   8: ImplicitCastExpr 0x561f46325360 <v3nametest.c:253:22> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x561f463252c8 <col:22> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B3.7] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   9: ImplicitCastExpr 0x561f46325378 <v3nametest.c:253:22> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x561f46325360 <col:22> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x561f463252c8 <col:22> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B3.8] (ImplicitCastExpr, BitCast, const char *)
+  10: CallExpr 0x561f46325330 <v3nametest.c:253:9, col:25> 'int'
+|-ImplicitCastExpr 0x561f46325318 <col:9> 'int (*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x561f463252a0 <col:9> 'int (const char *)' Function 0x561f4631b7c0 'is_exception' 'int (const char *)'
+`-ImplicitCastExpr 0x561f46325378 <col:22> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x561f46325360 <col:22> 'char *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x561f463252c8 <col:22> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B3.6]([B3.9])
+   T: if [B3.10]
+   Preds (2): B4 B5
+   Succs (2): B2 B1
+
+ [B4]
+   1: StringLiteral 0x561f46325010 <v3nametest.c:252:26> 'char [8]' lvalue "matches"
+"matches"
+   2: ImplicitCastExpr 0x561f46325090 <v3nametest.c:252:26> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x561f46325010 <col:26> 'char [8]' lvalue "matches"
+[B4.1] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   Preds (1): B6
+   Succs (1): B3
+
+ [B5]
+   1: StringLiteral 0x561f46325040 <v3nametest.c:252:38> 'char [15]' lvalue "does not match"
+"does not match"
+   2: ImplicitCastExpr 0x561f463250a8 <v3nametest.c:252:38> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x561f46325040 <col:38> 'char [15]' lvalue "does not match"
+[B5.1] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   Preds (1): B6
+   Succs (1): B3
+
+ [B6]
+   1: DeclRefExpr 0x561f46324e28 <v3nametest.c:250:5> 'int (char *, size_t, const char *, ...)' Function 0x561f45eb5ad8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+BIO_snprintf
+   2: ImplicitCastExpr 0x561f46325178 <v3nametest.c:250:5> 'int (*)(char *, size_t, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x561f46324e28 <col:5> 'int (char *, size_t, const char *, ...)' Function 0x561f45eb5ad8 'BIO_snprintf' 'int (char *, size_t, const char *, ...)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, ...))
+   3: DeclRefExpr 0x561f46324e50 <v3nametest.c:250:18> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+msg
+   4: ImplicitCastExpr 0x561f463251f8 <v3nametest.c:250:18> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x561f46324e50 <col:18> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+[B6.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: UnaryExprOrTypeTraitExpr 0x561f46324ec0 <v3nametest.c:250:23, col:33> 'unsigned long' sizeof
+`-ParenExpr 0x561f46324ea0 <col:29, col:33> 'char [1024]' lvalue
+  `-DeclRefExpr 0x561f46324e78 <col:30> 'char [1024]' lvalue Var 0x561f46324cd8 'msg' 'char [1024]'
+sizeof (msg)
+   6: StringLiteral 0x561f46324ee0 <v3nametest.c:250:36> 'char [21]' lvalue "%s: %s: [%s] %s [%s]"
+"%s: %s: [%s] %s [%s]"
+   7: ImplicitCastExpr 0x561f46325210 <v3nametest.c:250:36> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x561f46324ee0 <col:36> 'char [21]' lvalue "%s: %s: [%s] %s [%s]"
+[B6.6] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   8: ImplicitCastExpr 0x561f46325228 <v3nametest.c:250:36> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x561f46325210 <col:36> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x561f46324ee0 <col:36> 'char [21]' lvalue "%s: %s: [%s] %s [%s]"
+[B6.7] (ImplicitCastExpr, BitCast, const char *)
+   9: DeclRefExpr 0x561f46324f20 <v3nametest.c:251:18> 'const struct set_name_fn *' lvalue ParmVar 0x561f46324850 'fn' 'const struct set_name_fn *'
+fn
+  10: ImplicitCastExpr 0x561f46324f48 <v3nametest.c:251:18> 'const struct set_name_fn *' <LValueToRValue>
+`-DeclRefExpr 0x561f46324f20 <col:18> 'const struct set_name_fn *' lvalue ParmVar 0x561f46324850 'fn' 'const struct set_name_fn *'
+[B6.9] (ImplicitCastExpr, LValueToRValue, const struct set_name_fn *)
+  11: MemberExpr 0x561f46324f60 <v3nametest.c:251:18, col:22> 'const char *const' lvalue ->name 0x561f463223e0
+`-ImplicitCastExpr 0x561f46324f48 <col:18> 'const struct set_name_fn *' <LValueToRValue>
+  `-DeclRefExpr 0x561f46324f20 <col:18> 'const struct set_name_fn *' lvalue ParmVar 0x561f46324850 'fn' 'const struct set_name_fn *'
+[B6.10]->name
+  12: ImplicitCastExpr 0x561f46325240 <v3nametest.c:251:18, col:22> 'const char *' <LValueToRValue>
+`-MemberExpr 0x561f46324f60 <col:18, col:22> 'const char *const' lvalue ->name 0x561f463223e0
+  `-ImplicitCastExpr 0x561f46324f48 <col:18> 'const struct set_name_fn *' <LValueToRValue>
+    `-DeclRefExpr 0x561f46324f20 <col:18> 'const struct set_name_fn *' lvalue ParmVar 0x561f46324850 'fn' 'const struct set_name_fn *'
+[B6.11] (ImplicitCastExpr, LValueToRValue, const char *)
+  13: DeclRefExpr 0x561f46324f98 <v3nametest.c:251:28> 'const char *' lvalue ParmVar 0x561f463248c8 'op' 'const char *'
+op
+  14: ImplicitCastExpr 0x561f46325258 <v3nametest.c:251:28> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x561f46324f98 <col:28> 'const char *' lvalue ParmVar 0x561f463248c8 'op' 'const char *'
+[B6.13] (ImplicitCastExpr, LValueToRValue, const char *)
+  15: DeclRefExpr 0x561f46324fc0 <v3nametest.c:251:32> 'const char *' lvalue ParmVar 0x561f46324940 'nameincert' 'const char *'
+nameincert
+  16: ImplicitCastExpr 0x561f46325270 <v3nametest.c:251:32> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x561f46324fc0 <col:32> 'const char *' lvalue ParmVar 0x561f46324940 'nameincert' 'const char *'
+[B6.15] (ImplicitCastExpr, LValueToRValue, const char *)
+  17: DeclRefExpr 0x561f46324fe8 <v3nametest.c:252:18> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+match
+  18: ImplicitCastExpr 0x561f46325078 <v3nametest.c:252:18> 'int' <LValueToRValue>
+`-DeclRefExpr 0x561f46324fe8 <col:18> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+[B6.17] (ImplicitCastExpr, LValueToRValue, int)
+   T: [B6.18] ? ... : ...
+   Preds (1): B8
+   Succs (2): B4 B5
+
+ [B7]
+   1: ReturnStmt 0x561f46324dd8 <v3nametest.c:249:9>
+return;
+   Preds (1): B8
+   Succs (1): B0
+
+ [B8]
+   1: DeclStmt 0x561f46324d38 <v3nametest.c:247:5, col:19>col:10
+`-VarDecl 0x561f46324cd8 <col:5, col:18> col:10 used msg 'char [1024]'
+char msg[1024];
+   2: DeclRefExpr 0x561f46324d50 <v3nametest.c:248:9> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+match
+   3: ImplicitCastExpr 0x561f46324d98 <v3nametest.c:248:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x561f46324d50 <col:9> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+[B8.2] (ImplicitCastExpr, LValueToRValue, int)
+   4: IntegerLiteral 0x561f46324d78 <v3nametest.c:248:17> 'int' 0
+0
+   5: BinaryOperator 0x561f46324db0 <v3nametest.c:248:9, col:17> 'int' '<'
+|-ImplicitCastExpr 0x561f46324d98 <col:9> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x561f46324d50 <col:9> 'int' lvalue ParmVar 0x561f463249b8 'match' 'int'
+`-IntegerLiteral 0x561f46324d78 <col:17> 'int' 0
+[B8.3] < [B8.4]
+   T: if [B8.5]
+   Preds (1): B9
+   Succs (2): B7 B6
+
+ [B0 (EXIT)]
+   Preds (3): B1 B2 B7

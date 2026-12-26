@@ -1,0 +1,115 @@
+int BIO_snprintf(char *buf, size_t n, const char *format, ...)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclStmt 0x55f23ed5b3f0 <b_print.c:788:5, col:17>col:13
+`-VarDecl 0x55f23ed5b390 <col:5, col:13> col:13 used args 'va_list':'struct __va_list_tag [1]'
+va_list args;
+   2: DeclStmt 0x55f23ed5b480 <b_print.c:789:5, col:12>col:9
+`-VarDecl 0x55f23ed5b420 <col:5, col:9> col:9 used ret 'int'
+int ret;
+   3: DeclRefExpr 0x55f23ed5b498 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stdarg.h:33:29> '<builtin fn type>' Function 0x55f23ed59448 '__builtin_va_start' 'void (struct __va_list_tag *, ...)'
+__builtin_va_start
+   4: ImplicitCastExpr 0x55f23ed5b510 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stdarg.h:33:29> 'void (*)(struct __va_list_tag *, ...)' <BuiltinFnToFnPtr>
+`-DeclRefExpr 0x55f23ed5b498 <col:29> '<builtin fn type>' Function 0x55f23ed59448 '__builtin_va_start' 'void (struct __va_list_tag *, ...)'
+[B1.3] (ImplicitCastExpr, BuiltinFnToFnPtr, void (*)(struct __va_list_tag *, ...))
+   5: DeclRefExpr 0x55f23ed5b4c0 <b_print.c:791:14> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+args
+   6: ImplicitCastExpr 0x55f23ed5b560 <b_print.c:791:14> 'struct __va_list_tag *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55f23ed5b4c0 <col:14> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+[B1.5] (ImplicitCastExpr, ArrayToPointerDecay, struct __va_list_tag *)
+   7: DeclRefExpr 0x55f23ed5b4e8 <b_print.c:791:20> 'const char *' lvalue ParmVar 0x55f23ed5b1d0 'format' 'const char *'
+format
+   8: CallExpr 0x55f23ed5b528 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stdarg.h:33:29, col:57> 'void'
+|-ImplicitCastExpr 0x55f23ed5b510 <col:29> 'void (*)(struct __va_list_tag *, ...)' <BuiltinFnToFnPtr>
+| `-DeclRefExpr 0x55f23ed5b498 <col:29> '<builtin fn type>' Function 0x55f23ed59448 '__builtin_va_start' 'void (struct __va_list_tag *, ...)'
+|-ImplicitCastExpr 0x55f23ed5b560 <b_print.c:791:14> 'struct __va_list_tag *' <ArrayToPointerDecay>
+| `-DeclRefExpr 0x55f23ed5b4c0 <col:14> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+`-DeclRefExpr 0x55f23ed5b4e8 <col:20> 'const char *' lvalue ParmVar 0x55f23ed5b1d0 'format' 'const char *'
+[B1.4]([B1.6], [B1.7])
+   9: DeclRefExpr 0x55f23ed5b5a0 <b_print.c:793:11> 'int (char *, size_t, const char *, struct __va_list_tag *)' Function 0x55f23ecb8ad8 'BIO_vsnprintf' 'int (char *, size_t, const char *, struct __va_list_tag *)'
+BIO_vsnprintf
+  10: ImplicitCastExpr 0x55f23ed5b6c8 <b_print.c:793:11> 'int (*)(char *, size_t, const char *, struct __va_list_tag *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55f23ed5b5a0 <col:11> 'int (char *, size_t, const char *, struct __va_list_tag *)' Function 0x55f23ecb8ad8 'BIO_vsnprintf' 'int (char *, size_t, const char *, struct __va_list_tag *)'
+[B1.9] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(char *, size_t, const char *, struct __va_list_tag *))
+  11: DeclRefExpr 0x55f23ed5b5c8 <b_print.c:793:25> 'char *' lvalue ParmVar 0x55f23ed5b0e8 'buf' 'char *'
+buf
+  12: ImplicitCastExpr 0x55f23ed5b728 <b_print.c:793:25> 'char *' <LValueToRValue>
+`-DeclRefExpr 0x55f23ed5b5c8 <col:25> 'char *' lvalue ParmVar 0x55f23ed5b0e8 'buf' 'char *'
+[B1.11] (ImplicitCastExpr, LValueToRValue, char *)
+  13: DeclRefExpr 0x55f23ed5b5f0 <b_print.c:793:30> 'size_t':'unsigned long' lvalue ParmVar 0x55f23ed5b158 'n' 'size_t':'unsigned long'
+n
+  14: ImplicitCastExpr 0x55f23ed5b740 <b_print.c:793:30> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x55f23ed5b5f0 <col:30> 'size_t':'unsigned long' lvalue ParmVar 0x55f23ed5b158 'n' 'size_t':'unsigned long'
+[B1.13] (ImplicitCastExpr, LValueToRValue, size_t)
+  15: DeclRefExpr 0x55f23ed5b618 <b_print.c:793:33> 'const char *' lvalue ParmVar 0x55f23ed5b1d0 'format' 'const char *'
+format
+  16: ImplicitCastExpr 0x55f23ed5b758 <b_print.c:793:33> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x55f23ed5b618 <col:33> 'const char *' lvalue ParmVar 0x55f23ed5b1d0 'format' 'const char *'
+[B1.15] (ImplicitCastExpr, LValueToRValue, const char *)
+  17: DeclRefExpr 0x55f23ed5b640 <b_print.c:793:41> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+args
+  18: ImplicitCastExpr 0x55f23ed5b770 <b_print.c:793:41> 'struct __va_list_tag *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55f23ed5b640 <col:41> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+[B1.17] (ImplicitCastExpr, ArrayToPointerDecay, struct __va_list_tag *)
+  19: CallExpr 0x55f23ed5b6e0 <b_print.c:793:11, col:45> 'int'
+|-ImplicitCastExpr 0x55f23ed5b6c8 <col:11> 'int (*)(char *, size_t, const char *, struct __va_list_tag *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55f23ed5b5a0 <col:11> 'int (char *, size_t, const char *, struct __va_list_tag *)' Function 0x55f23ecb8ad8 'BIO_vsnprintf' 'int (char *, size_t, const char *, struct __va_list_tag *)'
+|-ImplicitCastExpr 0x55f23ed5b728 <col:25> 'char *' <LValueToRValue>
+| `-DeclRefExpr 0x55f23ed5b5c8 <col:25> 'char *' lvalue ParmVar 0x55f23ed5b0e8 'buf' 'char *'
+|-ImplicitCastExpr 0x55f23ed5b740 <col:30> 'size_t':'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x55f23ed5b5f0 <col:30> 'size_t':'unsigned long' lvalue ParmVar 0x55f23ed5b158 'n' 'size_t':'unsigned long'
+|-ImplicitCastExpr 0x55f23ed5b758 <col:33> 'const char *' <LValueToRValue>
+| `-DeclRefExpr 0x55f23ed5b618 <col:33> 'const char *' lvalue ParmVar 0x55f23ed5b1d0 'format' 'const char *'
+`-ImplicitCastExpr 0x55f23ed5b770 <col:41> 'struct __va_list_tag *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55f23ed5b640 <col:41> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+[B1.10]([B1.12], [B1.14], [B1.16], [B1.18])
+  20: DeclRefExpr 0x55f23ed5b578 <b_print.c:793:5> 'int' lvalue Var 0x55f23ed5b420 'ret' 'int'
+ret
+  21: BinaryOperator 0x55f23ed5b788 <b_print.c:793:5, col:45> 'int' '='
+|-DeclRefExpr 0x55f23ed5b578 <col:5> 'int' lvalue Var 0x55f23ed5b420 'ret' 'int'
+`-CallExpr 0x55f23ed5b6e0 <col:11, col:45> 'int'
+  |-ImplicitCastExpr 0x55f23ed5b6c8 <col:11> 'int (*)(char *, size_t, const char *, struct __va_list_tag *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55f23ed5b5a0 <col:11> 'int (char *, size_t, const char *, struct __va_list_tag *)' Function 0x55f23ecb8ad8 'BIO_vsnprintf' 'int (char *, size_t, const char *, struct __va_list_tag *)'
+  |-ImplicitCastExpr 0x55f23ed5b728 <col:25> 'char *' <LValueToRValue>
+  | `-DeclRefExpr 0x55f23ed5b5c8 <col:25> 'char *' lvalue ParmVar 0x55f23ed5b0e8 'buf' 'char *'
+  |-ImplicitCastExpr 0x55f23ed5b740 <col:30> 'size_t':'unsigned long' <LValueToRValue>
+  | `-DeclRefExpr 0x55f23ed5b5f0 <col:30> 'size_t':'unsigned long' lvalue ParmVar 0x55f23ed5b158 'n' 'size_t':'unsigned long'
+  |-ImplicitCastExpr 0x55f23ed5b758 <col:33> 'const char *' <LValueToRValue>
+  | `-DeclRefExpr 0x55f23ed5b618 <col:33> 'const char *' lvalue ParmVar 0x55f23ed5b1d0 'format' 'const char *'
+  `-ImplicitCastExpr 0x55f23ed5b770 <col:41> 'struct __va_list_tag *' <ArrayToPointerDecay>
+    `-DeclRefExpr 0x55f23ed5b640 <col:41> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+[B1.20] = [B1.19]
+  22: DeclRefExpr 0x55f23ed5b7b0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stdarg.h:34:29> '<builtin fn type>' Function 0x55f23ed598c8 '__builtin_va_end' 'void (struct __va_list_tag *)'
+__builtin_va_end
+  23: ImplicitCastExpr 0x55f23ed5b800 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stdarg.h:34:29> 'void (*)(struct __va_list_tag *)' <BuiltinFnToFnPtr>
+`-DeclRefExpr 0x55f23ed5b7b0 <col:29> '<builtin fn type>' Function 0x55f23ed598c8 '__builtin_va_end' 'void (struct __va_list_tag *)'
+[B1.22] (ImplicitCastExpr, BuiltinFnToFnPtr, void (*)(struct __va_list_tag *))
+  24: DeclRefExpr 0x55f23ed5b7d8 <b_print.c:795:12> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+args
+  25: ImplicitCastExpr 0x55f23ed5b848 <b_print.c:795:12> 'struct __va_list_tag *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55f23ed5b7d8 <col:12> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+[B1.24] (ImplicitCastExpr, ArrayToPointerDecay, struct __va_list_tag *)
+  26: CallExpr 0x55f23ed5b818 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stdarg.h:34:29, col:48> 'void'
+|-ImplicitCastExpr 0x55f23ed5b800 <col:29> 'void (*)(struct __va_list_tag *)' <BuiltinFnToFnPtr>
+| `-DeclRefExpr 0x55f23ed5b7b0 <col:29> '<builtin fn type>' Function 0x55f23ed598c8 '__builtin_va_end' 'void (struct __va_list_tag *)'
+`-ImplicitCastExpr 0x55f23ed5b848 <b_print.c:795:12> 'struct __va_list_tag *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55f23ed5b7d8 <col:12> 'va_list':'struct __va_list_tag [1]' lvalue Var 0x55f23ed5b390 'args' 'va_list':'struct __va_list_tag [1]'
+[B1.23]([B1.25])
+  27: DeclRefExpr 0x55f23ed5b860 <b_print.c:796:13> 'int' lvalue Var 0x55f23ed5b420 'ret' 'int'
+ret
+  28: ImplicitCastExpr 0x55f23ed5b8a8 <b_print.c:796:12, col:16> 'int' <LValueToRValue>
+`-ParenExpr 0x55f23ed5b888 <col:12, col:16> 'int' lvalue
+  `-DeclRefExpr 0x55f23ed5b860 <col:13> 'int' lvalue Var 0x55f23ed5b420 'ret' 'int'
+([B1.27]) (ImplicitCastExpr, LValueToRValue, int)
+  29: ReturnStmt 0x55f23ed5b8c0 <b_print.c:796:5, col:16>
+`-ImplicitCastExpr 0x55f23ed5b8a8 <col:12, col:16> 'int' <LValueToRValue>
+  `-ParenExpr 0x55f23ed5b888 <col:12, col:16> 'int' lvalue
+    `-DeclRefExpr 0x55f23ed5b860 <col:13> 'int' lvalue Var 0x55f23ed5b420 'ret' 'int'
+return [B1.28];
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

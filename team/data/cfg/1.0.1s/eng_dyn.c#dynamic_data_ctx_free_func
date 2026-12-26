@@ -1,0 +1,369 @@
+static void dynamic_data_ctx_free_func(void *parent, void *ptr, CRYPTO_EX_DATA *ad, int idx, long argl, void *argp)
+ [B17 (ENTRY)]
+   Succs (1): B16
+
+ [B1]
+   1: DeclRefExpr 0x5605b0033a50 <../../include/openssl/crypto.h:390:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+CRYPTO_free
+   2: ImplicitCastExpr 0x5605b0033aa0 <../../include/openssl/crypto.h:390:34> 'void (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5605b0033a50 <col:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(void *))
+   3: DeclRefExpr 0x5605b0033a78 <eng_dyn.c:197:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   4: ImplicitCastExpr 0x5605b0033ae8 <eng_dyn.c:197:22> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0033a78 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   5: ImplicitCastExpr 0x5605b0033b00 <eng_dyn.c:197:22> 'void *' <BitCast>
+`-ImplicitCastExpr 0x5605b0033ae8 <col:22> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0033a78 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B1.4] (ImplicitCastExpr, BitCast, void *)
+   6: CallExpr 0x5605b0033ab8 <../../include/openssl/crypto.h:390:34, col:50> 'void'
+|-ImplicitCastExpr 0x5605b0033aa0 <col:34> 'void (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5605b0033a50 <col:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+`-ImplicitCastExpr 0x5605b0033b00 <eng_dyn.c:197:22> 'void *' <BitCast>
+  `-ImplicitCastExpr 0x5605b0033ae8 <col:22> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0033a78 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B1.2]([B1.5])
+   Preds (2): B2 B9
+   Succs (1): B0
+
+ [B2]
+   1: ConditionalOperator 0x5605b0033850 <../../include/openssl/safestack.h:82:27, col:51> 'void (*)(char *)'
+|-IntegerLiteral 0x5605b0033610 <col:27> 'int' 1
+|-ImplicitCastExpr 0x5605b0033838 <eng_dyn.c:196:51> 'void (*)(char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5605b0033630 <col:51> 'void (char *)' Function 0x5605b0032570 'int_free_str' 'void (char *)'
+`-CStyleCastExpr 0x5605b0033810 <../../include/openssl/safestack.h:82:35, col:51> 'void (*)(OPENSSL_STRING)' <NullToPointer>
+  `-IntegerLiteral 0x5605b00336f0 <col:51> 'int' 0
+[B5.3] ? [B3.2] : [B4.2]
+   2: CStyleCastExpr 0x5605b0033928 <../../include/openssl/safestack.h:82:6, col:53> 'void (*)(void *)' <BitCast>
+`-ParenExpr 0x5605b0033908 <col:25, col:53> 'void (*)(char *)'
+  `-ParenExpr 0x5605b0033880 <col:26, col:52> 'void (*)(char *)'
+    `-ConditionalOperator 0x5605b0033850 <col:27, col:51> 'void (*)(char *)'
+      |-IntegerLiteral 0x5605b0033610 <col:27> 'int' 1
+      |-ImplicitCastExpr 0x5605b0033838 <eng_dyn.c:196:51> 'void (*)(char *)' <FunctionToPointerDecay>
+      | `-DeclRefExpr 0x5605b0033630 <col:51> 'void (char *)' Function 0x5605b0032570 'int_free_str' 'void (char *)'
+      `-CStyleCastExpr 0x5605b0033810 <../../include/openssl/safestack.h:82:35, col:51> 'void (*)(OPENSSL_STRING)' <NullToPointer>
+        `-IntegerLiteral 0x5605b00336f0 <col:51> 'int' 0
+(void (*)(void *))(([B2.1])) (CStyleCastExpr, BitCast, void (*)(void *))
+   3: CallExpr 0x5605b00339e0 <../../include/openssl/safestack.h:2045:52, col:150> 'void'
+|-ImplicitCastExpr 0x5605b00339c8 <col:52> 'void (*)(_STACK *, void (*)(void *))' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5605b00332b0 <col:52> 'void (_STACK *, void (*)(void *))' Function 0x5605afd87fb0 'sk_pop_free' 'void (_STACK *, void (*)(void *))'
+|-ParenExpr 0x5605b0033578 <line:76:5, col:44> '_STACK *'
+| `-CStyleCastExpr 0x5605b0033550 <col:6, col:43> '_STACK *' <BitCast>
+|   `-ParenExpr 0x5605b0033530 <col:16, col:43> 'struct stack_st_OPENSSL_STRING *'
+|     `-ConditionalOperator 0x5605b00334c0 <col:17, col:42> 'struct stack_st_OPENSSL_STRING *'
+|       |-IntegerLiteral 0x5605b00332d8 <col:17> 'int' 1
+|       |-ImplicitCastExpr 0x5605b00333e0 <eng_dyn.c:196:40, col:45> 'struct stack_st_OPENSSL_STRING *' <LValueToRValue>
+|       | `-MemberExpr 0x5605b0033338 <col:40, col:45> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+|       |   `-ImplicitCastExpr 0x5605b0033320 <col:40> 'dynamic_data_ctx *' <LValueToRValue>
+|       |     `-DeclRefExpr 0x5605b00332f8 <col:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+|       `-CStyleCastExpr 0x5605b00333b8 <../../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_OPENSSL_STRING *' <NullToPointer>
+|         `-IntegerLiteral 0x5605b0033370 <col:42> 'int' 0
+`-ParenExpr 0x5605b0033950 <line:82:5, col:54> 'void (*)(void *)'
+  `-CStyleCastExpr 0x5605b0033928 <col:6, col:53> 'void (*)(void *)' <BitCast>
+    `-ParenExpr 0x5605b0033908 <col:25, col:53> 'void (*)(char *)'
+      `-ParenExpr 0x5605b0033880 <col:26, col:52> 'void (*)(char *)'
+        `-ConditionalOperator 0x5605b0033850 <col:27, col:51> 'void (*)(char *)'
+          |-IntegerLiteral 0x5605b0033610 <col:27> 'int' 1
+          |-ImplicitCastExpr 0x5605b0033838 <eng_dyn.c:196:51> 'void (*)(char *)' <FunctionToPointerDecay>
+          | `-DeclRefExpr 0x5605b0033630 <col:51> 'void (char *)' Function 0x5605b0032570 'int_free_str' 'void (char *)'
+          `-CStyleCastExpr 0x5605b0033810 <../../include/openssl/safestack.h:82:35, col:51> 'void (*)(OPENSSL_STRING)' <NullToPointer>
+            `-IntegerLiteral 0x5605b00336f0 <col:51> 'int' 0
+[B8.2](([B5.2]), ([B2.2]))
+   Preds (2): B3 B4
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x5605b0033630 <eng_dyn.c:196:51> 'void (char *)' Function 0x5605b0032570 'int_free_str' 'void (char *)'
+int_free_str
+   2: ImplicitCastExpr 0x5605b0033838 <eng_dyn.c:196:51> 'void (*)(char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5605b0033630 <col:51> 'void (char *)' Function 0x5605b0032570 'int_free_str' 'void (char *)'
+[B3.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(char *))
+   Preds (1): B5
+   Succs (1): B2
+
+ [B4]
+   1: IntegerLiteral 0x5605b00336f0 <../../include/openssl/safestack.h:82:51> 'int' 0
+0
+   2: CStyleCastExpr 0x5605b0033810 <../../include/openssl/safestack.h:82:35, col:51> 'void (*)(OPENSSL_STRING)' <NullToPointer>
+`-IntegerLiteral 0x5605b00336f0 <col:51> 'int' 0
+(void (*)(OPENSSL_STRING))[B4.1] (CStyleCastExpr, NullToPointer, void (*)(OPENSSL_STRING))
+   Preds (1): B5(Unreachable)
+   Succs (1): B2
+
+ [B5]
+   1: ConditionalOperator 0x5605b00334c0 <../../include/openssl/safestack.h:76:17, col:42> 'struct stack_st_OPENSSL_STRING *'
+|-IntegerLiteral 0x5605b00332d8 <col:17> 'int' 1
+|-ImplicitCastExpr 0x5605b00333e0 <eng_dyn.c:196:40, col:45> 'struct stack_st_OPENSSL_STRING *' <LValueToRValue>
+| `-MemberExpr 0x5605b0033338 <col:40, col:45> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+|   `-ImplicitCastExpr 0x5605b0033320 <col:40> 'dynamic_data_ctx *' <LValueToRValue>
+|     `-DeclRefExpr 0x5605b00332f8 <col:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+`-CStyleCastExpr 0x5605b00333b8 <../../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_OPENSSL_STRING *' <NullToPointer>
+  `-IntegerLiteral 0x5605b0033370 <col:42> 'int' 0
+[B8.3] ? [B6.4] : [B7.2]
+   2: CStyleCastExpr 0x5605b0033550 <../../include/openssl/safestack.h:76:6, col:43> '_STACK *' <BitCast>
+`-ParenExpr 0x5605b0033530 <col:16, col:43> 'struct stack_st_OPENSSL_STRING *'
+  `-ConditionalOperator 0x5605b00334c0 <col:17, col:42> 'struct stack_st_OPENSSL_STRING *'
+    |-IntegerLiteral 0x5605b00332d8 <col:17> 'int' 1
+    |-ImplicitCastExpr 0x5605b00333e0 <eng_dyn.c:196:40, col:45> 'struct stack_st_OPENSSL_STRING *' <LValueToRValue>
+    | `-MemberExpr 0x5605b0033338 <col:40, col:45> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+    |   `-ImplicitCastExpr 0x5605b0033320 <col:40> 'dynamic_data_ctx *' <LValueToRValue>
+    |     `-DeclRefExpr 0x5605b00332f8 <col:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+    `-CStyleCastExpr 0x5605b00333b8 <../../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_OPENSSL_STRING *' <NullToPointer>
+      `-IntegerLiteral 0x5605b0033370 <col:42> 'int' 0
+(_STACK *)([B5.1]) (CStyleCastExpr, BitCast, _STACK *)
+   3: IntegerLiteral 0x5605b0033610 <../../include/openssl/safestack.h:82:27> 'int' 1
+1
+   T: [B5.3] ? ... : ...
+   Preds (2): B6 B7
+   Succs (2): B3 B4(Unreachable)
+
+ [B6]
+   1: DeclRefExpr 0x5605b00332f8 <eng_dyn.c:196:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   2: ImplicitCastExpr 0x5605b0033320 <eng_dyn.c:196:40> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b00332f8 <col:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B6.1] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   3: MemberExpr 0x5605b0033338 <eng_dyn.c:196:40, col:45> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+`-ImplicitCastExpr 0x5605b0033320 <col:40> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b00332f8 <col:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B6.2]->dirs
+   4: ImplicitCastExpr 0x5605b00333e0 <eng_dyn.c:196:40, col:45> 'struct stack_st_OPENSSL_STRING *' <LValueToRValue>
+`-MemberExpr 0x5605b0033338 <col:40, col:45> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+  `-ImplicitCastExpr 0x5605b0033320 <col:40> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b00332f8 <col:40> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B6.3] (ImplicitCastExpr, LValueToRValue, struct stack_st_OPENSSL_STRING *)
+   Preds (1): B8
+   Succs (1): B5
+
+ [B7]
+   1: IntegerLiteral 0x5605b0033370 <../../include/openssl/safestack.h:76:42> 'int' 0
+0
+   2: CStyleCastExpr 0x5605b00333b8 <../../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_OPENSSL_STRING *' <NullToPointer>
+`-IntegerLiteral 0x5605b0033370 <col:42> 'int' 0
+(struct stack_st_OPENSSL_STRING *)[B7.1] (CStyleCastExpr, NullToPointer, struct stack_st_OPENSSL_STRING *)
+   Preds (1): B8(Unreachable)
+   Succs (1): B5
+
+ [B8]
+   1: DeclRefExpr 0x5605b00332b0 <../../include/openssl/safestack.h:2045:52> 'void (_STACK *, void (*)(void *))' Function 0x5605afd87fb0 'sk_pop_free' 'void (_STACK *, void (*)(void *))'
+sk_pop_free
+   2: ImplicitCastExpr 0x5605b00339c8 <../../include/openssl/safestack.h:2045:52> 'void (*)(_STACK *, void (*)(void *))' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5605b00332b0 <col:52> 'void (_STACK *, void (*)(void *))' Function 0x5605afd87fb0 'sk_pop_free' 'void (_STACK *, void (*)(void *))'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(_STACK *, void (*)(void *)))
+   3: IntegerLiteral 0x5605b00332d8 <../../include/openssl/safestack.h:76:17> 'int' 1
+1
+   T: [B8.3] ? ... : ...
+   Preds (1): B9
+   Succs (2): B6 B7(Unreachable)
+
+ [B9]
+   1: DeclRefExpr 0x5605b0033220 <eng_dyn.c:195:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   2: ImplicitCastExpr 0x5605b0033248 <eng_dyn.c:195:13> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0033220 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B9.1] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   3: MemberExpr 0x5605b0033260 <eng_dyn.c:195:13, col:18> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+`-ImplicitCastExpr 0x5605b0033248 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0033220 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B9.2]->dirs
+   4: ImplicitCastExpr 0x5605b0033298 <eng_dyn.c:195:13, col:18> 'struct stack_st_OPENSSL_STRING *' <LValueToRValue>
+`-MemberExpr 0x5605b0033260 <col:13, col:18> 'struct stack_st_OPENSSL_STRING *' lvalue ->dirs 0x5605b0032390
+  `-ImplicitCastExpr 0x5605b0033248 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0033220 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B9.3] (ImplicitCastExpr, LValueToRValue, struct stack_st_OPENSSL_STRING *)
+   T: if [B9.4]
+   Preds (2): B10 B11
+   Succs (2): B8 B1
+
+ [B10]
+   1: DeclRefExpr 0x5605b00330a8 <../../include/openssl/crypto.h:390:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+CRYPTO_free
+   2: ImplicitCastExpr 0x5605b00331a0 <../../include/openssl/crypto.h:390:34> 'void (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5605b00330a8 <col:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+[B10.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(void *))
+   3: DeclRefExpr 0x5605b00330d0 <eng_dyn.c:194:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   4: ImplicitCastExpr 0x5605b00330f8 <eng_dyn.c:194:34> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b00330d0 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B10.3] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   5: MemberExpr 0x5605b0033110 <eng_dyn.c:194:34, col:39> 'const char *' lvalue ->engine_id 0x5605b0032110
+`-ImplicitCastExpr 0x5605b00330f8 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b00330d0 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B10.4]->engine_id
+   6: ImplicitCastExpr 0x5605b0033160 <eng_dyn.c:194:34, col:39> 'const char *' <LValueToRValue>
+`-MemberExpr 0x5605b0033110 <col:34, col:39> 'const char *' lvalue ->engine_id 0x5605b0032110
+  `-ImplicitCastExpr 0x5605b00330f8 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b00330d0 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B10.5] (ImplicitCastExpr, LValueToRValue, const char *)
+   7: CStyleCastExpr 0x5605b0033178 <eng_dyn.c:194:26, col:39> 'void *' <BitCast>
+`-ImplicitCastExpr 0x5605b0033160 <col:34, col:39> 'const char *' <LValueToRValue>
+  `-MemberExpr 0x5605b0033110 <col:34, col:39> 'const char *' lvalue ->engine_id 0x5605b0032110
+    `-ImplicitCastExpr 0x5605b00330f8 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+      `-DeclRefExpr 0x5605b00330d0 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+(void *)[B10.6] (CStyleCastExpr, BitCast, void *)
+   8: CallExpr 0x5605b00331b8 <../../include/openssl/crypto.h:390:34, col:50> 'void'
+|-ImplicitCastExpr 0x5605b00331a0 <col:34> 'void (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5605b00330a8 <col:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+`-CStyleCastExpr 0x5605b0033178 <eng_dyn.c:194:26, col:39> 'void *' <BitCast>
+  `-ImplicitCastExpr 0x5605b0033160 <col:34, col:39> 'const char *' <LValueToRValue>
+    `-MemberExpr 0x5605b0033110 <col:34, col:39> 'const char *' lvalue ->engine_id 0x5605b0032110
+      `-ImplicitCastExpr 0x5605b00330f8 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+        `-DeclRefExpr 0x5605b00330d0 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B10.2]([B10.7])
+   Preds (1): B11
+   Succs (1): B9
+
+ [B11]
+   1: DeclRefExpr 0x5605b0033018 <eng_dyn.c:193:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   2: ImplicitCastExpr 0x5605b0033040 <eng_dyn.c:193:13> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0033018 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B11.1] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   3: MemberExpr 0x5605b0033058 <eng_dyn.c:193:13, col:18> 'const char *' lvalue ->engine_id 0x5605b0032110
+`-ImplicitCastExpr 0x5605b0033040 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0033018 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B11.2]->engine_id
+   4: ImplicitCastExpr 0x5605b0033090 <eng_dyn.c:193:13, col:18> 'const char *' <LValueToRValue>
+`-MemberExpr 0x5605b0033058 <col:13, col:18> 'const char *' lvalue ->engine_id 0x5605b0032110
+  `-ImplicitCastExpr 0x5605b0033040 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0033018 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B11.3] (ImplicitCastExpr, LValueToRValue, const char *)
+   T: if [B11.4]
+   Preds (2): B12 B13
+   Succs (2): B10 B9
+
+ [B12]
+   1: DeclRefExpr 0x5605b0032ea0 <../../include/openssl/crypto.h:390:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+CRYPTO_free
+   2: ImplicitCastExpr 0x5605b0032f98 <../../include/openssl/crypto.h:390:34> 'void (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5605b0032ea0 <col:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+[B12.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(void *))
+   3: DeclRefExpr 0x5605b0032ec8 <eng_dyn.c:192:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   4: ImplicitCastExpr 0x5605b0032ef0 <eng_dyn.c:192:34> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0032ec8 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B12.3] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   5: MemberExpr 0x5605b0032f08 <eng_dyn.c:192:34, col:39> 'const char *' lvalue ->DYNAMIC_LIBNAME 0x5605b0032050
+`-ImplicitCastExpr 0x5605b0032ef0 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0032ec8 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B12.4]->DYNAMIC_LIBNAME
+   6: ImplicitCastExpr 0x5605b0032f58 <eng_dyn.c:192:34, col:39> 'const char *' <LValueToRValue>
+`-MemberExpr 0x5605b0032f08 <col:34, col:39> 'const char *' lvalue ->DYNAMIC_LIBNAME 0x5605b0032050
+  `-ImplicitCastExpr 0x5605b0032ef0 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0032ec8 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B12.5] (ImplicitCastExpr, LValueToRValue, const char *)
+   7: CStyleCastExpr 0x5605b0032f70 <eng_dyn.c:192:26, col:39> 'void *' <BitCast>
+`-ImplicitCastExpr 0x5605b0032f58 <col:34, col:39> 'const char *' <LValueToRValue>
+  `-MemberExpr 0x5605b0032f08 <col:34, col:39> 'const char *' lvalue ->DYNAMIC_LIBNAME 0x5605b0032050
+    `-ImplicitCastExpr 0x5605b0032ef0 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+      `-DeclRefExpr 0x5605b0032ec8 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+(void *)[B12.6] (CStyleCastExpr, BitCast, void *)
+   8: CallExpr 0x5605b0032fb0 <../../include/openssl/crypto.h:390:34, col:50> 'void'
+|-ImplicitCastExpr 0x5605b0032f98 <col:34> 'void (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5605b0032ea0 <col:34> 'void (void *)' Function 0x5605aff1d5f0 'CRYPTO_free' 'void (void *)'
+`-CStyleCastExpr 0x5605b0032f70 <eng_dyn.c:192:26, col:39> 'void *' <BitCast>
+  `-ImplicitCastExpr 0x5605b0032f58 <col:34, col:39> 'const char *' <LValueToRValue>
+    `-MemberExpr 0x5605b0032f08 <col:34, col:39> 'const char *' lvalue ->DYNAMIC_LIBNAME 0x5605b0032050
+      `-ImplicitCastExpr 0x5605b0032ef0 <col:34> 'dynamic_data_ctx *' <LValueToRValue>
+        `-DeclRefExpr 0x5605b0032ec8 <col:34> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B12.2]([B12.7])
+   Preds (1): B13
+   Succs (1): B11
+
+ [B13]
+   1: DeclRefExpr 0x5605b0032e10 <eng_dyn.c:191:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   2: ImplicitCastExpr 0x5605b0032e38 <eng_dyn.c:191:13> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0032e10 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B13.1] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   3: MemberExpr 0x5605b0032e50 <eng_dyn.c:191:13, col:18> 'const char *' lvalue ->DYNAMIC_LIBNAME 0x5605b0032050
+`-ImplicitCastExpr 0x5605b0032e38 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0032e10 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B13.2]->DYNAMIC_LIBNAME
+   4: ImplicitCastExpr 0x5605b0032e88 <eng_dyn.c:191:13, col:18> 'const char *' <LValueToRValue>
+`-MemberExpr 0x5605b0032e50 <col:13, col:18> 'const char *' lvalue ->DYNAMIC_LIBNAME 0x5605b0032050
+  `-ImplicitCastExpr 0x5605b0032e38 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0032e10 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B13.3] (ImplicitCastExpr, LValueToRValue, const char *)
+   T: if [B13.4]
+   Preds (2): B14 B15
+   Succs (2): B12 B11
+
+ [B14]
+   1: DeclRefExpr 0x5605b0032cb0 <eng_dyn.c:190:13> 'int (DSO *)' Function 0x5605b00228d8 'DSO_free' 'int (DSO *)'
+DSO_free
+   2: ImplicitCastExpr 0x5605b0032d78 <eng_dyn.c:190:13> 'int (*)(DSO *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5605b0032cb0 <col:13> 'int (DSO *)' Function 0x5605b00228d8 'DSO_free' 'int (DSO *)'
+[B14.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(DSO *))
+   3: DeclRefExpr 0x5605b0032cd8 <eng_dyn.c:190:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   4: ImplicitCastExpr 0x5605b0032d00 <eng_dyn.c:190:22> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0032cd8 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B14.3] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   5: MemberExpr 0x5605b0032d18 <eng_dyn.c:190:22, col:27> 'DSO *' lvalue ->dynamic_dso 0x5605b0031ef0
+`-ImplicitCastExpr 0x5605b0032d00 <col:22> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0032cd8 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B14.4]->dynamic_dso
+   6: ImplicitCastExpr 0x5605b0032dc0 <eng_dyn.c:190:22, col:27> 'DSO *' <LValueToRValue>
+`-MemberExpr 0x5605b0032d18 <col:22, col:27> 'DSO *' lvalue ->dynamic_dso 0x5605b0031ef0
+  `-ImplicitCastExpr 0x5605b0032d00 <col:22> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0032cd8 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B14.5] (ImplicitCastExpr, LValueToRValue, DSO *)
+   7: CallExpr 0x5605b0032d90 <eng_dyn.c:190:13, col:38> 'int'
+|-ImplicitCastExpr 0x5605b0032d78 <col:13> 'int (*)(DSO *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5605b0032cb0 <col:13> 'int (DSO *)' Function 0x5605b00228d8 'DSO_free' 'int (DSO *)'
+`-ImplicitCastExpr 0x5605b0032dc0 <col:22, col:27> 'DSO *' <LValueToRValue>
+  `-MemberExpr 0x5605b0032d18 <col:22, col:27> 'DSO *' lvalue ->dynamic_dso 0x5605b0031ef0
+    `-ImplicitCastExpr 0x5605b0032d00 <col:22> 'dynamic_data_ctx *' <LValueToRValue>
+      `-DeclRefExpr 0x5605b0032cd8 <col:22> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B14.2]([B14.6])
+   Preds (1): B15
+   Succs (1): B13
+
+ [B15]
+   1: DeclRefExpr 0x5605b0032b90 <eng_dyn.c:188:53> 'void *' lvalue ParmVar 0x5605b0032788 'ptr' 'void *'
+ptr
+   2: ImplicitCastExpr 0x5605b0032bc8 <eng_dyn.c:188:53> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0032b90 <col:53> 'void *' lvalue ParmVar 0x5605b0032788 'ptr' 'void *'
+[B15.1] (ImplicitCastExpr, LValueToRValue, void *)
+   3: CStyleCastExpr 0x5605b0032be0 <eng_dyn.c:188:33, col:53> 'dynamic_data_ctx *' <BitCast>
+`-ImplicitCastExpr 0x5605b0032bc8 <col:53> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0032b90 <col:53> 'void *' lvalue ParmVar 0x5605b0032788 'ptr' 'void *'
+(dynamic_data_ctx *)[B15.2] (CStyleCastExpr, BitCast, dynamic_data_ctx *)
+   4: DeclStmt 0x5605b0032c08 <eng_dyn.c:188:9, col:56>col:27
+`-VarDecl 0x5605b0032b30 <col:9, col:53> col:27 used ctx 'dynamic_data_ctx *' cinit
+  `-CStyleCastExpr 0x5605b0032be0 <col:33, col:53> 'dynamic_data_ctx *' <BitCast>
+    `-ImplicitCastExpr 0x5605b0032bc8 <col:53> 'void *' <LValueToRValue>
+      `-DeclRefExpr 0x5605b0032b90 <col:53> 'void *' lvalue ParmVar 0x5605b0032788 'ptr' 'void *'
+dynamic_data_ctx *ctx = (dynamic_data_ctx *)ptr;
+   5: DeclRefExpr 0x5605b0032c20 <eng_dyn.c:189:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+ctx
+   6: ImplicitCastExpr 0x5605b0032c48 <eng_dyn.c:189:13> 'dynamic_data_ctx *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0032c20 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B15.5] (ImplicitCastExpr, LValueToRValue, dynamic_data_ctx *)
+   7: MemberExpr 0x5605b0032c60 <eng_dyn.c:189:13, col:18> 'DSO *' lvalue ->dynamic_dso 0x5605b0031ef0
+`-ImplicitCastExpr 0x5605b0032c48 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+  `-DeclRefExpr 0x5605b0032c20 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B15.6]->dynamic_dso
+   8: ImplicitCastExpr 0x5605b0032c98 <eng_dyn.c:189:13, col:18> 'DSO *' <LValueToRValue>
+`-MemberExpr 0x5605b0032c60 <col:13, col:18> 'DSO *' lvalue ->dynamic_dso 0x5605b0031ef0
+  `-ImplicitCastExpr 0x5605b0032c48 <col:13> 'dynamic_data_ctx *' <LValueToRValue>
+    `-DeclRefExpr 0x5605b0032c20 <col:13> 'dynamic_data_ctx *' lvalue Var 0x5605b0032b30 'ctx' 'dynamic_data_ctx *'
+[B15.7] (ImplicitCastExpr, LValueToRValue, DSO *)
+   T: if [B15.8]
+   Preds (1): B16
+   Succs (2): B14 B13
+
+ [B16]
+   1: DeclRefExpr 0x5605b0032ae0 <eng_dyn.c:187:9> 'void *' lvalue ParmVar 0x5605b0032788 'ptr' 'void *'
+ptr
+   2: ImplicitCastExpr 0x5605b0032b08 <eng_dyn.c:187:9> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x5605b0032ae0 <col:9> 'void *' lvalue ParmVar 0x5605b0032788 'ptr' 'void *'
+[B16.1] (ImplicitCastExpr, LValueToRValue, void *)
+   T: if [B16.2]
+   Preds (1): B17
+   Succs (2): B15 B0
+
+ [B0 (EXIT)]
+   Preds (2): B1 B16

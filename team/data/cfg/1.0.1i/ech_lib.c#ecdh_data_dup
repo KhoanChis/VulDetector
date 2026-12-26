@@ -1,0 +1,87 @@
+static void *ecdh_data_dup(void *data)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: DeclRefExpr 0x5587244786c8 <ech_lib.c:195:17> 'void *(void)' Function 0x558724470008 'ecdh_data_new' 'void *(void)'
+ecdh_data_new
+   2: ImplicitCastExpr 0x5587244786f0 <ech_lib.c:195:17> 'void *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5587244786c8 <col:17> 'void *(void)' Function 0x558724470008 'ecdh_data_new' 'void *(void)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void))
+   3: CallExpr 0x558724478708 <ech_lib.c:195:17, col:31> 'void *'
+`-ImplicitCastExpr 0x5587244786f0 <col:17> 'void *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x5587244786c8 <col:17> 'void *(void)' Function 0x558724470008 'ecdh_data_new' 'void *(void)'
+[B1.2]()
+   4: CStyleCastExpr 0x558724478748 <ech_lib.c:195:9, col:31> 'void *' <NoOp>
+`-CallExpr 0x558724478708 <col:17, col:31> 'void *'
+  `-ImplicitCastExpr 0x5587244786f0 <col:17> 'void *(*)(void)' <FunctionToPointerDecay>
+    `-DeclRefExpr 0x5587244786c8 <col:17> 'void *(void)' Function 0x558724470008 'ecdh_data_new' 'void *(void)'
+(void *)[B1.3] (CStyleCastExpr, NoOp, void *)
+   5: ReturnStmt 0x558724478770 <ech_lib.c:195:2, col:31>
+`-CStyleCastExpr 0x558724478748 <col:9, col:31> 'void *' <NoOp>
+  `-CallExpr 0x558724478708 <col:17, col:31> 'void *'
+    `-ImplicitCastExpr 0x5587244786f0 <col:17> 'void *(*)(void)' <FunctionToPointerDecay>
+      `-DeclRefExpr 0x5587244786c8 <col:17> 'void *(void)' Function 0x558724470008 'ecdh_data_new' 'void *(void)'
+return [B1.4];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x5587244785f8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   2: CStyleCastExpr 0x558724478630 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5587244785f8 <col:24> 'int' 0
+(void *)[B2.1] (CStyleCastExpr, NullToPointer, void *)
+   3: ReturnStmt 0x558724478678 <ech_lib.c:193:3, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25>
+`-ParenExpr 0x558724478658 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x558724478630 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5587244785f8 <col:24> 'int' 0
+return ([B2.2]);
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x558724470438 <ech_lib.c:189:30> 'void *' lvalue ParmVar 0x558724470290 'data' 'void *'
+data
+   2: ImplicitCastExpr 0x558724470470 <ech_lib.c:189:30> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x558724470438 <col:30> 'void *' lvalue ParmVar 0x558724470290 'data' 'void *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, void *)
+   3: CStyleCastExpr 0x558724470488 <ech_lib.c:189:17, col:30> 'ECDH_DATA *' <BitCast>
+`-ImplicitCastExpr 0x558724470470 <col:30> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x558724470438 <col:30> 'void *' lvalue ParmVar 0x558724470290 'data' 'void *'
+(ECDH_DATA *)[B3.2] (CStyleCastExpr, BitCast, ECDH_DATA *)
+   4: DeclStmt 0x5587244704b0 <ech_lib.c:189:2, col:34>col:13
+`-VarDecl 0x5587244703d8 <col:2, col:30> col:13 used r 'ECDH_DATA *' cinit
+  `-CStyleCastExpr 0x558724470488 <col:17, col:30> 'ECDH_DATA *' <BitCast>
+    `-ImplicitCastExpr 0x558724470470 <col:30> 'void *' <LValueToRValue>
+      `-DeclRefExpr 0x558724470438 <col:30> 'void *' lvalue ParmVar 0x558724470290 'data' 'void *'
+ECDH_DATA *r = (ECDH_DATA *)data;
+   5: DeclRefExpr 0x5587244704c8 <ech_lib.c:192:6> 'ECDH_DATA *' lvalue Var 0x5587244703d8 'r' 'ECDH_DATA *'
+r
+   6: ImplicitCastExpr 0x5587244785a0 <ech_lib.c:192:6> 'ECDH_DATA *' <LValueToRValue>
+`-DeclRefExpr 0x5587244704c8 <col:6> 'ECDH_DATA *' lvalue Var 0x5587244703d8 'r' 'ECDH_DATA *'
+[B3.5] (ImplicitCastExpr, LValueToRValue, ECDH_DATA *)
+   7: IntegerLiteral 0x5587244704f0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   8: CStyleCastExpr 0x558724470528 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5587244704f0 <col:24> 'int' 0
+(void *)[B3.7] (CStyleCastExpr, NullToPointer, void *)
+   9: ImplicitCastExpr 0x5587244785b8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'ECDH_DATA *' <BitCast>
+`-ParenExpr 0x558724478580 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x558724470528 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5587244704f0 <col:24> 'int' 0
+([B3.8]) (ImplicitCastExpr, BitCast, ECDH_DATA *)
+  10: BinaryOperator 0x5587244785d0 <ech_lib.c:192:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5587244785a0 <ech_lib.c:192:6> 'ECDH_DATA *' <LValueToRValue>
+| `-DeclRefExpr 0x5587244704c8 <col:6> 'ECDH_DATA *' lvalue Var 0x5587244703d8 'r' 'ECDH_DATA *'
+`-ImplicitCastExpr 0x5587244785b8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'ECDH_DATA *' <BitCast>
+  `-ParenExpr 0x558724478580 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x558724470528 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5587244704f0 <col:24> 'int' 0
+[B3.6] == [B3.9]
+   T: if [B3.10]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

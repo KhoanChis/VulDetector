@@ -1,0 +1,68 @@
+void *BIO_get_ex_data(BIO *bio, int idx)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x55ea7daa4c80 <bio_lib.c:579:13> 'void *(const CRYPTO_EX_DATA *, int)' Function 0x55ea7d9b7aa8 'CRYPTO_get_ex_data' 'void *(const CRYPTO_EX_DATA *, int)'
+CRYPTO_get_ex_data
+   2: ImplicitCastExpr 0x55ea7daa4de8 <bio_lib.c:579:13> 'void *(*)(const CRYPTO_EX_DATA *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55ea7daa4c80 <col:13> 'void *(const CRYPTO_EX_DATA *, int)' Function 0x55ea7d9b7aa8 'CRYPTO_get_ex_data' 'void *(const CRYPTO_EX_DATA *, int)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(const CRYPTO_EX_DATA *, int))
+   3: DeclRefExpr 0x55ea7daa4ca8 <bio_lib.c:579:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+bio
+   4: ImplicitCastExpr 0x55ea7daa4cd0 <bio_lib.c:579:34> 'BIO *' <LValueToRValue>
+`-DeclRefExpr 0x55ea7daa4ca8 <col:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, BIO *)
+   5: MemberExpr 0x55ea7daa4ce8 <bio_lib.c:579:34, col:39> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue ->ex_data 0x55ea7da3dbe8
+`-ImplicitCastExpr 0x55ea7daa4cd0 <col:34> 'BIO *' <LValueToRValue>
+  `-DeclRefExpr 0x55ea7daa4ca8 <col:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+[B1.4]->ex_data
+   6: UnaryOperator 0x55ea7daa4d40 <bio_lib.c:579:32, col:46> 'CRYPTO_EX_DATA *' prefix '&'
+`-ParenExpr 0x55ea7daa4d20 <col:33, col:46> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue
+  `-MemberExpr 0x55ea7daa4ce8 <col:34, col:39> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue ->ex_data 0x55ea7da3dbe8
+    `-ImplicitCastExpr 0x55ea7daa4cd0 <col:34> 'BIO *' <LValueToRValue>
+      `-DeclRefExpr 0x55ea7daa4ca8 <col:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+&([B1.5])
+   7: ImplicitCastExpr 0x55ea7daa4e38 <bio_lib.c:579:32, col:46> 'const CRYPTO_EX_DATA *' <BitCast>
+`-UnaryOperator 0x55ea7daa4d40 <col:32, col:46> 'CRYPTO_EX_DATA *' prefix '&'
+  `-ParenExpr 0x55ea7daa4d20 <col:33, col:46> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue
+    `-MemberExpr 0x55ea7daa4ce8 <col:34, col:39> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue ->ex_data 0x55ea7da3dbe8
+      `-ImplicitCastExpr 0x55ea7daa4cd0 <col:34> 'BIO *' <LValueToRValue>
+        `-DeclRefExpr 0x55ea7daa4ca8 <col:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+[B1.6] (ImplicitCastExpr, BitCast, const CRYPTO_EX_DATA *)
+   8: DeclRefExpr 0x55ea7daa4d60 <bio_lib.c:579:49> 'int' lvalue ParmVar 0x55ea7daa4b38 'idx' 'int'
+idx
+   9: ImplicitCastExpr 0x55ea7daa4e50 <bio_lib.c:579:49> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55ea7daa4d60 <col:49> 'int' lvalue ParmVar 0x55ea7daa4b38 'idx' 'int'
+[B1.8] (ImplicitCastExpr, LValueToRValue, int)
+  10: CallExpr 0x55ea7daa4e00 <bio_lib.c:579:13, col:52> 'void *'
+|-ImplicitCastExpr 0x55ea7daa4de8 <col:13> 'void *(*)(const CRYPTO_EX_DATA *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55ea7daa4c80 <col:13> 'void *(const CRYPTO_EX_DATA *, int)' Function 0x55ea7d9b7aa8 'CRYPTO_get_ex_data' 'void *(const CRYPTO_EX_DATA *, int)'
+|-ImplicitCastExpr 0x55ea7daa4e38 <col:32, col:46> 'const CRYPTO_EX_DATA *' <BitCast>
+| `-UnaryOperator 0x55ea7daa4d40 <col:32, col:46> 'CRYPTO_EX_DATA *' prefix '&'
+|   `-ParenExpr 0x55ea7daa4d20 <col:33, col:46> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue
+|     `-MemberExpr 0x55ea7daa4ce8 <col:34, col:39> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue ->ex_data 0x55ea7da3dbe8
+|       `-ImplicitCastExpr 0x55ea7daa4cd0 <col:34> 'BIO *' <LValueToRValue>
+|         `-DeclRefExpr 0x55ea7daa4ca8 <col:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+`-ImplicitCastExpr 0x55ea7daa4e50 <col:49> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55ea7daa4d60 <col:49> 'int' lvalue ParmVar 0x55ea7daa4b38 'idx' 'int'
+[B1.2]([B1.7], [B1.9])
+  11: ReturnStmt 0x55ea7daa4e88 <bio_lib.c:579:5, col:53>
+`-ParenExpr 0x55ea7daa4e68 <col:12, col:53> 'void *'
+  `-CallExpr 0x55ea7daa4e00 <col:13, col:52> 'void *'
+    |-ImplicitCastExpr 0x55ea7daa4de8 <col:13> 'void *(*)(const CRYPTO_EX_DATA *, int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55ea7daa4c80 <col:13> 'void *(const CRYPTO_EX_DATA *, int)' Function 0x55ea7d9b7aa8 'CRYPTO_get_ex_data' 'void *(const CRYPTO_EX_DATA *, int)'
+    |-ImplicitCastExpr 0x55ea7daa4e38 <col:32, col:46> 'const CRYPTO_EX_DATA *' <BitCast>
+    | `-UnaryOperator 0x55ea7daa4d40 <col:32, col:46> 'CRYPTO_EX_DATA *' prefix '&'
+    |   `-ParenExpr 0x55ea7daa4d20 <col:33, col:46> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue
+    |     `-MemberExpr 0x55ea7daa4ce8 <col:34, col:39> 'CRYPTO_EX_DATA':'struct crypto_ex_data_st' lvalue ->ex_data 0x55ea7da3dbe8
+    |       `-ImplicitCastExpr 0x55ea7daa4cd0 <col:34> 'BIO *' <LValueToRValue>
+    |         `-DeclRefExpr 0x55ea7daa4ca8 <col:34> 'BIO *' lvalue ParmVar 0x55ea7daa4ac0 'bio' 'BIO *'
+    `-ImplicitCastExpr 0x55ea7daa4e50 <col:49> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x55ea7daa4d60 <col:49> 'int' lvalue ParmVar 0x55ea7daa4b38 'idx' 'int'
+return ([B1.10]);
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

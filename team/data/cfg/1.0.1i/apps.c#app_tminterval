@@ -1,0 +1,218 @@
+double app_tminterval(int stop, int usertime)
+ [B9 (ENTRY)]
+   Succs (1): B8
+
+ [B1]
+   1: DeclRefExpr 0x5606adf93d78 <apps.c:2999:10> 'double' lvalue Var 0x5606adf933d0 'ret' 'double'
+ret
+   2: ImplicitCastExpr 0x5606adf93dc0 <apps.c:2999:9, col:13> 'double' <LValueToRValue>
+`-ParenExpr 0x5606adf93da0 <col:9, col:13> 'double' lvalue
+  `-DeclRefExpr 0x5606adf93d78 <col:10> 'double' lvalue Var 0x5606adf933d0 'ret' 'double'
+([B1.1]) (ImplicitCastExpr, LValueToRValue, double)
+   3: ReturnStmt 0x5606adf93dd8 <apps.c:2999:2, col:13>
+`-ImplicitCastExpr 0x5606adf93dc0 <col:9, col:13> 'double' <LValueToRValue>
+  `-ParenExpr 0x5606adf93da0 <col:9, col:13> 'double' lvalue
+    `-DeclRefExpr 0x5606adf93d78 <col:10> 'double' lvalue Var 0x5606adf933d0 'ret' 'double'
+return [B1.2];
+   Preds (2): B2 B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x5606adf93a70 <apps.c:2995:18> 'long (int)' Function 0x5606ade89188 'sysconf' 'long (int)'
+sysconf
+   2: ImplicitCastExpr 0x5606adf93ae8 <apps.c:2995:18> 'long (*)(int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5606adf93a70 <col:18> 'long (int)' Function 0x5606ade89188 'sysconf' 'long (int)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, long (*)(int))
+   3: DeclRefExpr 0x5606adf93a98 </usr/include/x86_64-linux-gnu/bits/confname.h:78:23> 'int' EnumConstant 0x5606ade76aa0 '_SC_CLK_TCK' 'int'
+_SC_CLK_TCK
+   4: CallExpr 0x5606adf93b00 <apps.c:2995:18, col:37> 'long'
+|-ImplicitCastExpr 0x5606adf93ae8 <col:18> 'long (*)(int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5606adf93a70 <col:18> 'long (int)' Function 0x5606ade89188 'sysconf' 'long (int)'
+`-DeclRefExpr 0x5606adf93a98 </usr/include/x86_64-linux-gnu/bits/confname.h:78:23> 'int' EnumConstant 0x5606ade76aa0 '_SC_CLK_TCK' 'int'
+[B2.2]([B2.3])
+   5: DeclStmt 0x5606adf93b30 <apps.c:2995:3, col:38>col:12
+`-VarDecl 0x5606adf93a10 <col:3, col:37> col:12 used tck 'long' cinit
+  `-CallExpr 0x5606adf93b00 <col:18, col:37> 'long'
+    |-ImplicitCastExpr 0x5606adf93ae8 <col:18> 'long (*)(int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x5606adf93a70 <col:18> 'long (int)' Function 0x5606ade89188 'sysconf' 'long (int)'
+    `-DeclRefExpr 0x5606adf93a98 </usr/include/x86_64-linux-gnu/bits/confname.h:78:23> 'int' EnumConstant 0x5606ade76aa0 '_SC_CLK_TCK' 'int'
+long tck = sysconf(_SC_CLK_TCK);
+   6: DeclRefExpr 0x5606adf93b70 <apps.c:2996:10> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+now
+   7: ImplicitCastExpr 0x5606adf93bc0 <apps.c:2996:10> 'clock_t':'long' <LValueToRValue>
+`-DeclRefExpr 0x5606adf93b70 <col:10> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+[B2.6] (ImplicitCastExpr, LValueToRValue, clock_t)
+   8: DeclRefExpr 0x5606adf93b98 <apps.c:2996:16> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+tmstart
+   9: ImplicitCastExpr 0x5606adf93bd8 <apps.c:2996:16> 'clock_t':'long' <LValueToRValue>
+`-DeclRefExpr 0x5606adf93b98 <col:16> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+[B2.8] (ImplicitCastExpr, LValueToRValue, clock_t)
+  10: BinaryOperator 0x5606adf93bf0 <apps.c:2996:10, col:16> 'long' '-'
+|-ImplicitCastExpr 0x5606adf93bc0 <col:10> 'clock_t':'long' <LValueToRValue>
+| `-DeclRefExpr 0x5606adf93b70 <col:10> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+`-ImplicitCastExpr 0x5606adf93bd8 <col:16> 'clock_t':'long' <LValueToRValue>
+  `-DeclRefExpr 0x5606adf93b98 <col:16> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+[B2.7] - [B2.9]
+  11: ImplicitCastExpr 0x5606adf93cb8 <apps.c:2996:9, col:23> 'double' <IntegralToFloating>
+`-ParenExpr 0x5606adf93c18 <col:9, col:23> 'long'
+  `-BinaryOperator 0x5606adf93bf0 <col:10, col:16> 'long' '-'
+    |-ImplicitCastExpr 0x5606adf93bc0 <col:10> 'clock_t':'long' <LValueToRValue>
+    | `-DeclRefExpr 0x5606adf93b70 <col:10> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+    `-ImplicitCastExpr 0x5606adf93bd8 <col:16> 'clock_t':'long' <LValueToRValue>
+      `-DeclRefExpr 0x5606adf93b98 <col:16> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+([B2.10]) (ImplicitCastExpr, IntegralToFloating, double)
+  12: DeclRefExpr 0x5606adf93c38 <apps.c:2996:33> 'long' lvalue Var 0x5606adf93a10 'tck' 'long'
+tck
+  13: ImplicitCastExpr 0x5606adf93c78 <apps.c:2996:33> 'long' <LValueToRValue>
+`-DeclRefExpr 0x5606adf93c38 <col:33> 'long' lvalue Var 0x5606adf93a10 'tck' 'long'
+[B2.12] (ImplicitCastExpr, LValueToRValue, long)
+  14: CStyleCastExpr 0x5606adf93c90 <apps.c:2996:25, col:33> 'double' <IntegralToFloating>
+`-ImplicitCastExpr 0x5606adf93c78 <col:33> 'long' <LValueToRValue>
+  `-DeclRefExpr 0x5606adf93c38 <col:33> 'long' lvalue Var 0x5606adf93a10 'tck' 'long'
+(double)[B2.13] (CStyleCastExpr, IntegralToFloating, double)
+  15: BinaryOperator 0x5606adf93cd0 <apps.c:2996:9, col:33> 'double' '/'
+|-ImplicitCastExpr 0x5606adf93cb8 <col:9, col:23> 'double' <IntegralToFloating>
+| `-ParenExpr 0x5606adf93c18 <col:9, col:23> 'long'
+|   `-BinaryOperator 0x5606adf93bf0 <col:10, col:16> 'long' '-'
+|     |-ImplicitCastExpr 0x5606adf93bc0 <col:10> 'clock_t':'long' <LValueToRValue>
+|     | `-DeclRefExpr 0x5606adf93b70 <col:10> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+|     `-ImplicitCastExpr 0x5606adf93bd8 <col:16> 'clock_t':'long' <LValueToRValue>
+|       `-DeclRefExpr 0x5606adf93b98 <col:16> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+`-CStyleCastExpr 0x5606adf93c90 <col:25, col:33> 'double' <IntegralToFloating>
+  `-ImplicitCastExpr 0x5606adf93c78 <col:33> 'long' <LValueToRValue>
+    `-DeclRefExpr 0x5606adf93c38 <col:33> 'long' lvalue Var 0x5606adf93a10 'tck' 'long'
+[B2.11] / [B2.14]
+  16: DeclRefExpr 0x5606adf93b48 <apps.c:2996:3> 'double' lvalue Var 0x5606adf933d0 'ret' 'double'
+ret
+  17: BinaryOperator 0x5606adf93cf8 <apps.c:2996:3, col:33> 'double' '='
+|-DeclRefExpr 0x5606adf93b48 <col:3> 'double' lvalue Var 0x5606adf933d0 'ret' 'double'
+`-BinaryOperator 0x5606adf93cd0 <col:9, col:33> 'double' '/'
+  |-ImplicitCastExpr 0x5606adf93cb8 <col:9, col:23> 'double' <IntegralToFloating>
+  | `-ParenExpr 0x5606adf93c18 <col:9, col:23> 'long'
+  |   `-BinaryOperator 0x5606adf93bf0 <col:10, col:16> 'long' '-'
+  |     |-ImplicitCastExpr 0x5606adf93bc0 <col:10> 'clock_t':'long' <LValueToRValue>
+  |     | `-DeclRefExpr 0x5606adf93b70 <col:10> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+  |     `-ImplicitCastExpr 0x5606adf93bd8 <col:16> 'clock_t':'long' <LValueToRValue>
+  |       `-DeclRefExpr 0x5606adf93b98 <col:16> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+  `-CStyleCastExpr 0x5606adf93c90 <col:25, col:33> 'double' <IntegralToFloating>
+    `-ImplicitCastExpr 0x5606adf93c78 <col:33> 'long' <LValueToRValue>
+      `-DeclRefExpr 0x5606adf93c38 <col:33> 'long' lvalue Var 0x5606adf93a10 'tck' 'long'
+[B2.16] = [B2.15]
+   Preds (1): B4
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x5606adf93990 <apps.c:2992:32> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+now
+   2: ImplicitCastExpr 0x5606adf939b8 <apps.c:2992:32> 'clock_t':'long' <LValueToRValue>
+`-DeclRefExpr 0x5606adf93990 <col:32> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+[B3.1] (ImplicitCastExpr, LValueToRValue, clock_t)
+   3: DeclRefExpr 0x5606adf93968 <apps.c:2992:22> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+tmstart
+   4: BinaryOperator 0x5606adf939d0 <apps.c:2992:22, col:32> 'clock_t':'long' '='
+|-DeclRefExpr 0x5606adf93968 <col:22> 'clock_t':'long' lvalue Var 0x5606adf936c8 'tmstart' 'clock_t':'long'
+`-ImplicitCastExpr 0x5606adf939b8 <col:32> 'clock_t':'long' <LValueToRValue>
+  `-DeclRefExpr 0x5606adf93990 <col:32> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+[B3.3] = [B3.2]
+   Preds (1): B4
+   Succs (1): B1
+
+ [B4]
+   1: DeclRefExpr 0x5606adf938e0 <apps.c:2992:6> 'int' lvalue ParmVar 0x5606adf931f8 'stop' 'int'
+stop
+   2: ImplicitCastExpr 0x5606adf93928 <apps.c:2992:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5606adf938e0 <col:6> 'int' lvalue ParmVar 0x5606adf931f8 'stop' 'int'
+[B4.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5606adf93908 <./apps.h:369:18> 'int' 0
+0
+   4: BinaryOperator 0x5606adf93940 <apps.c:2992:6, ./apps.h:369:18> 'int' '=='
+|-ImplicitCastExpr 0x5606adf93928 <apps.c:2992:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5606adf938e0 <col:6> 'int' lvalue ParmVar 0x5606adf931f8 'stop' 'int'
+`-IntegerLiteral 0x5606adf93908 <./apps.h:369:18> 'int' 0
+[B4.2] == [B4.3]
+   T: if [B4.4]
+   Preds (2): B5 B6
+   Succs (2): B3 B2
+
+ [B5]
+   1: DeclRefExpr 0x5606adf937a8 <apps.c:2990:23> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+rus
+   2: MemberExpr 0x5606adf937d0 <apps.c:2990:23, col:27> 'clock_t':'long' lvalue .tms_utime 0x5606adf92df0
+`-DeclRefExpr 0x5606adf937a8 <col:23> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+[B5.1].tms_utime
+   3: ImplicitCastExpr 0x5606adf93808 <apps.c:2990:23, col:27> 'clock_t':'long' <LValueToRValue>
+`-MemberExpr 0x5606adf937d0 <col:23, col:27> 'clock_t':'long' lvalue .tms_utime 0x5606adf92df0
+  `-DeclRefExpr 0x5606adf937a8 <col:23> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+[B5.2] (ImplicitCastExpr, LValueToRValue, clock_t)
+   4: DeclRefExpr 0x5606adf93780 <apps.c:2990:17> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+now
+   5: BinaryOperator 0x5606adf93820 <apps.c:2990:17, col:27> 'clock_t':'long' '='
+|-DeclRefExpr 0x5606adf93780 <col:17> 'clock_t':'long' lvalue Var 0x5606adf93528 'now' 'clock_t':'long'
+`-ImplicitCastExpr 0x5606adf93808 <col:23, col:27> 'clock_t':'long' <LValueToRValue>
+  `-MemberExpr 0x5606adf937d0 <col:23, col:27> 'clock_t':'long' lvalue .tms_utime 0x5606adf92df0
+    `-DeclRefExpr 0x5606adf937a8 <col:23> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+[B5.4] = [B5.3]
+   Preds (1): B6
+   Succs (1): B4
+
+ [B6]
+   1: DeclRefExpr 0x5606adf93740 <apps.c:2990:6> 'int' lvalue ParmVar 0x5606adf93270 'usertime' 'int'
+usertime
+   2: ImplicitCastExpr 0x5606adf93768 <apps.c:2990:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5606adf93740 <col:6> 'int' lvalue ParmVar 0x5606adf93270 'usertime' 'int'
+[B6.1] (ImplicitCastExpr, LValueToRValue, int)
+   T: if [B6.2]
+   Preds (2): B7 B8
+   Succs (2): B5 B4
+
+ [B7]
+   1: DeclStmt 0x5606adf93728 <apps.c:2988:2, col:24>col:17
+`-VarDecl 0x5606adf936c8 <col:2, col:17> col:17 used tmstart 'clock_t':'long' static
+static clock_t tmstart;
+   Preds (1): B8
+   Succs (1): B6
+
+ [B8]
+   1: IntegerLiteral 0x5606adf93430 <apps.c:2985:16> 'int' 0
+0
+   2: ImplicitCastExpr 0x5606adf93450 <apps.c:2985:16> 'double' <IntegralToFloating>
+`-IntegerLiteral 0x5606adf93430 <col:16> 'int' 0
+[B8.1] (ImplicitCastExpr, IntegralToFloating, double)
+   3: DeclStmt 0x5606adf93468 <apps.c:2985:2, col:17>col:10
+`-VarDecl 0x5606adf933d0 <col:2, col:16> col:10 used ret 'double' cinit
+  `-ImplicitCastExpr 0x5606adf93450 <col:16> 'double' <IntegralToFloating>
+    `-IntegerLiteral 0x5606adf93430 <col:16> 'int' 0
+double ret = 0;
+   4: DeclStmt 0x5606adf93500 <apps.c:2986:2, col:16>col:13
+`-VarDecl 0x5606adf934a0 <col:2, col:13> col:13 used rus 'struct tms':'struct tms'
+struct tms rus;
+   5: DeclRefExpr 0x5606adf93588 <apps.c:2987:17> 'clock_t (struct tms *)' Function 0x5606adf930f0 'times' 'clock_t (struct tms *)'
+times
+   6: ImplicitCastExpr 0x5606adf93658 <apps.c:2987:17> 'clock_t (*)(struct tms *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5606adf93588 <col:17> 'clock_t (struct tms *)' Function 0x5606adf930f0 'times' 'clock_t (struct tms *)'
+[B8.5] (ImplicitCastExpr, FunctionToPointerDecay, clock_t (*)(struct tms *))
+   7: DeclRefExpr 0x5606adf935b0 <apps.c:2987:24> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+rus
+   8: UnaryOperator 0x5606adf935d8 <apps.c:2987:23, col:24> 'struct tms *' prefix '&'
+`-DeclRefExpr 0x5606adf935b0 <col:24> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+&[B8.7]
+   9: CallExpr 0x5606adf93670 <apps.c:2987:17, col:27> 'clock_t':'long'
+|-ImplicitCastExpr 0x5606adf93658 <col:17> 'clock_t (*)(struct tms *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5606adf93588 <col:17> 'clock_t (struct tms *)' Function 0x5606adf930f0 'times' 'clock_t (struct tms *)'
+`-UnaryOperator 0x5606adf935d8 <col:23, col:24> 'struct tms *' prefix '&'
+  `-DeclRefExpr 0x5606adf935b0 <col:24> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+[B8.6]([B8.8])
+  10: DeclStmt 0x5606adf936a0 <apps.c:2987:2, col:28>col:11
+`-VarDecl 0x5606adf93528 <col:2, col:27> col:11 used now 'clock_t':'long' cinit
+  `-CallExpr 0x5606adf93670 <col:17, col:27> 'clock_t':'long'
+    |-ImplicitCastExpr 0x5606adf93658 <col:17> 'clock_t (*)(struct tms *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x5606adf93588 <col:17> 'clock_t (struct tms *)' Function 0x5606adf930f0 'times' 'clock_t (struct tms *)'
+    `-UnaryOperator 0x5606adf935d8 <col:23, col:24> 'struct tms *' prefix '&'
+      `-DeclRefExpr 0x5606adf935b0 <col:24> 'struct tms':'struct tms' lvalue Var 0x5606adf934a0 'rus' 'struct tms':'struct tms'
+clock_t now = times(&rus);
+   T: static init tmstart
+   Preds (1): B9
+   Succs (2): B6 B7
+
+ [B0 (EXIT)]
+   Preds (1): B1

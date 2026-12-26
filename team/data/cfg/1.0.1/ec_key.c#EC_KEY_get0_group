@@ -1,0 +1,37 @@
+const EC_GROUP *EC_KEY_get0_group(const EC_KEY *key)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x560fe159ab80 <ec_key.c:461:9> 'const EC_KEY *' lvalue ParmVar 0x560fe159aa50 'key' 'const EC_KEY *'
+key
+   2: ImplicitCastExpr 0x560fe159abc0 <ec_key.c:461:9> 'const EC_KEY *' <LValueToRValue>
+`-DeclRefExpr 0x560fe159ab80 <col:9> 'const EC_KEY *' lvalue ParmVar 0x560fe159aa50 'key' 'const EC_KEY *'
+[B1.1] (ImplicitCastExpr, LValueToRValue, const EC_KEY *)
+   3: MemberExpr 0x560fe159abd8 <ec_key.c:461:9, col:14> 'EC_GROUP *const' lvalue ->group 0x560fe1536250
+`-ImplicitCastExpr 0x560fe159abc0 <col:9> 'const EC_KEY *' <LValueToRValue>
+  `-DeclRefExpr 0x560fe159ab80 <col:9> 'const EC_KEY *' lvalue ParmVar 0x560fe159aa50 'key' 'const EC_KEY *'
+[B1.2]->group
+   4: ImplicitCastExpr 0x560fe159ac10 <ec_key.c:461:9, col:14> 'EC_GROUP *' <LValueToRValue>
+`-MemberExpr 0x560fe159abd8 <col:9, col:14> 'EC_GROUP *const' lvalue ->group 0x560fe1536250
+  `-ImplicitCastExpr 0x560fe159abc0 <col:9> 'const EC_KEY *' <LValueToRValue>
+    `-DeclRefExpr 0x560fe159ab80 <col:9> 'const EC_KEY *' lvalue ParmVar 0x560fe159aa50 'key' 'const EC_KEY *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, EC_GROUP *)
+   5: ImplicitCastExpr 0x560fe159ac28 <ec_key.c:461:9, col:14> 'const EC_GROUP *' <BitCast>
+`-ImplicitCastExpr 0x560fe159ac10 <col:9, col:14> 'EC_GROUP *' <LValueToRValue>
+  `-MemberExpr 0x560fe159abd8 <col:9, col:14> 'EC_GROUP *const' lvalue ->group 0x560fe1536250
+    `-ImplicitCastExpr 0x560fe159abc0 <col:9> 'const EC_KEY *' <LValueToRValue>
+      `-DeclRefExpr 0x560fe159ab80 <col:9> 'const EC_KEY *' lvalue ParmVar 0x560fe159aa50 'key' 'const EC_KEY *'
+[B1.4] (ImplicitCastExpr, BitCast, const EC_GROUP *)
+   6: ReturnStmt 0x560fe159ac40 <ec_key.c:461:2, col:14>
+`-ImplicitCastExpr 0x560fe159ac28 <col:9, col:14> 'const EC_GROUP *' <BitCast>
+  `-ImplicitCastExpr 0x560fe159ac10 <col:9, col:14> 'EC_GROUP *' <LValueToRValue>
+    `-MemberExpr 0x560fe159abd8 <col:9, col:14> 'EC_GROUP *const' lvalue ->group 0x560fe1536250
+      `-ImplicitCastExpr 0x560fe159abc0 <col:9> 'const EC_KEY *' <LValueToRValue>
+        `-DeclRefExpr 0x560fe159ab80 <col:9> 'const EC_KEY *' lvalue ParmVar 0x560fe159aa50 'key' 'const EC_KEY *'
+return [B1.5];
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

@@ -1,0 +1,93 @@
+X509 *ssl_get_server_send_cert(const SSL *s)
+ [B4 (ENTRY)]
+   Succs (1): B3
+
+ [B1]
+   1: DeclRefExpr 0x557ea07cdf38 <ssl_lib.c:2385:12> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+cpk
+   2: ImplicitCastExpr 0x557ea07cdf60 <ssl_lib.c:2385:12> 'CERT_PKEY *' <LValueToRValue>
+`-DeclRefExpr 0x557ea07cdf38 <col:12> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+[B1.1] (ImplicitCastExpr, LValueToRValue, CERT_PKEY *)
+   3: MemberExpr 0x557ea07cdf78 <ssl_lib.c:2385:12, col:17> 'X509 *' lvalue ->x509 0x557ea08c0cf0
+`-ImplicitCastExpr 0x557ea07cdf60 <col:12> 'CERT_PKEY *' <LValueToRValue>
+  `-DeclRefExpr 0x557ea07cdf38 <col:12> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+[B1.2]->x509
+   4: ImplicitCastExpr 0x557ea07cdfb0 <ssl_lib.c:2385:12, col:17> 'X509 *' <LValueToRValue>
+`-MemberExpr 0x557ea07cdf78 <col:12, col:17> 'X509 *' lvalue ->x509 0x557ea08c0cf0
+  `-ImplicitCastExpr 0x557ea07cdf60 <col:12> 'CERT_PKEY *' <LValueToRValue>
+    `-DeclRefExpr 0x557ea07cdf38 <col:12> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, X509 *)
+   5: ReturnStmt 0x557ea07cdfc8 <ssl_lib.c:2385:5, col:17>
+`-ImplicitCastExpr 0x557ea07cdfb0 <col:12, col:17> 'X509 *' <LValueToRValue>
+  `-MemberExpr 0x557ea07cdf78 <col:12, col:17> 'X509 *' lvalue ->x509 0x557ea08c0cf0
+    `-ImplicitCastExpr 0x557ea07cdf60 <col:12> 'CERT_PKEY *' <LValueToRValue>
+      `-DeclRefExpr 0x557ea07cdf38 <col:12> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+return [B1.4];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x557ea07cde50 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   2: CStyleCastExpr 0x557ea07cde88 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x557ea07cde50 <col:24> 'int' 0
+(void *)[B2.1] (CStyleCastExpr, NullToPointer, void *)
+   3: ImplicitCastExpr 0x557ea07cded0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 *' <NullToPointer>
+`-ParenExpr 0x557ea07cdeb0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x557ea07cde88 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x557ea07cde50 <col:24> 'int' 0
+([B2.2]) (ImplicitCastExpr, NullToPointer, X509 *)
+   4: ReturnStmt 0x557ea07cdee8 <ssl_lib.c:2384:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25>
+`-ImplicitCastExpr 0x557ea07cded0 <col:16, col:25> 'X509 *' <NullToPointer>
+  `-ParenExpr 0x557ea07cdeb0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x557ea07cde88 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x557ea07cde50 <col:24> 'int' 0
+return [B2.3];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclStmt 0x557ea07cdc80 <ssl_lib.c:2381:5, col:19>col:16
+`-VarDecl 0x557ea07cdc20 <col:5, col:16> col:16 used cpk 'CERT_PKEY *'
+CERT_PKEY *cpk;
+   2: DeclRefExpr 0x557ea07cdcc0 <ssl_lib.c:2382:11> 'CERT_PKEY *(const SSL *)' Function 0x557ea07cbdc0 'ssl_get_server_send_pkey' 'CERT_PKEY *(const SSL *)'
+ssl_get_server_send_pkey
+   3: ImplicitCastExpr 0x557ea07cdd68 <ssl_lib.c:2382:11> 'CERT_PKEY *(*)(const SSL *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x557ea07cdcc0 <col:11> 'CERT_PKEY *(const SSL *)' Function 0x557ea07cbdc0 'ssl_get_server_send_pkey' 'CERT_PKEY *(const SSL *)'
+[B3.2] (ImplicitCastExpr, FunctionToPointerDecay, CERT_PKEY *(*)(const SSL *))
+   4: DeclRefExpr 0x557ea07cdce8 <ssl_lib.c:2382:36> 'const SSL *' lvalue ParmVar 0x557ea07cdae0 's' 'const SSL *'
+s
+   5: ImplicitCastExpr 0x557ea07cddb0 <ssl_lib.c:2382:36> 'const SSL *' <LValueToRValue>
+`-DeclRefExpr 0x557ea07cdce8 <col:36> 'const SSL *' lvalue ParmVar 0x557ea07cdae0 's' 'const SSL *'
+[B3.4] (ImplicitCastExpr, LValueToRValue, const SSL *)
+   6: CallExpr 0x557ea07cdd80 <ssl_lib.c:2382:11, col:37> 'CERT_PKEY *'
+|-ImplicitCastExpr 0x557ea07cdd68 <col:11> 'CERT_PKEY *(*)(const SSL *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x557ea07cdcc0 <col:11> 'CERT_PKEY *(const SSL *)' Function 0x557ea07cbdc0 'ssl_get_server_send_pkey' 'CERT_PKEY *(const SSL *)'
+`-ImplicitCastExpr 0x557ea07cddb0 <col:36> 'const SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x557ea07cdce8 <col:36> 'const SSL *' lvalue ParmVar 0x557ea07cdae0 's' 'const SSL *'
+[B3.3]([B3.5])
+   7: DeclRefExpr 0x557ea07cdc98 <ssl_lib.c:2382:5> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+cpk
+   8: BinaryOperator 0x557ea07cddc8 <ssl_lib.c:2382:5, col:37> 'CERT_PKEY *' '='
+|-DeclRefExpr 0x557ea07cdc98 <col:5> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+`-CallExpr 0x557ea07cdd80 <col:11, col:37> 'CERT_PKEY *'
+  |-ImplicitCastExpr 0x557ea07cdd68 <col:11> 'CERT_PKEY *(*)(const SSL *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x557ea07cdcc0 <col:11> 'CERT_PKEY *(const SSL *)' Function 0x557ea07cbdc0 'ssl_get_server_send_pkey' 'CERT_PKEY *(const SSL *)'
+  `-ImplicitCastExpr 0x557ea07cddb0 <col:36> 'const SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x557ea07cdce8 <col:36> 'const SSL *' lvalue ParmVar 0x557ea07cdae0 's' 'const SSL *'
+[B3.7] = [B3.6]
+   9: DeclRefExpr 0x557ea07cddf0 <ssl_lib.c:2383:10> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+cpk
+  10: ImplicitCastExpr 0x557ea07cde18 <ssl_lib.c:2383:10> 'CERT_PKEY *' <LValueToRValue>
+`-DeclRefExpr 0x557ea07cddf0 <col:10> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+[B3.9] (ImplicitCastExpr, LValueToRValue, CERT_PKEY *)
+  11: UnaryOperator 0x557ea07cde30 <ssl_lib.c:2383:9, col:10> 'int' prefix '!'
+`-ImplicitCastExpr 0x557ea07cde18 <col:10> 'CERT_PKEY *' <LValueToRValue>
+  `-DeclRefExpr 0x557ea07cddf0 <col:10> 'CERT_PKEY *' lvalue Var 0x557ea07cdc20 'cpk' 'CERT_PKEY *'
+![B3.10]
+   T: if [B3.11]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

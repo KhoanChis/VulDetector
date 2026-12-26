@@ -1,0 +1,2372 @@
+static int hwcrhk_rsa_mod_exp(BIGNUM *r, const BIGNUM *I, RSA *rsa, BN_CTX *ctx)
+ [B38 (ENTRY)]
+   Succs (1): B37
+
+ [B1]
+  err:
+   1: DeclRefExpr 0x55601e73d010 <e_chil.c:1065:9> 'int' lvalue Var 0x55601e736060 'to_return' 'int'
+to_return
+   2: ImplicitCastExpr 0x55601e73d038 <e_chil.c:1065:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73d010 <col:9> 'int' lvalue Var 0x55601e736060 'to_return' 'int'
+[B1.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: ReturnStmt 0x55601e73d050 <e_chil.c:1065:2, col:9>
+`-ImplicitCastExpr 0x55601e73d038 <col:9> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73d010 <col:9> 'int' lvalue Var 0x55601e736060 'to_return' 'int'
+return [B1.2];
+   Preds (6): B2 B3 B15 B21 B33 B36
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x55601e73cfc8 <e_chil.c:1063:14> 'int' 1
+1
+   2: DeclRefExpr 0x55601e73cfa0 <e_chil.c:1063:2> 'int' lvalue Var 0x55601e736060 'to_return' 'int'
+to_return
+   3: BinaryOperator 0x55601e73cfe8 <e_chil.c:1063:2, col:14> 'int' '='
+|-DeclRefExpr 0x55601e73cfa0 <col:2> 'int' lvalue Var 0x55601e736060 'to_return' 'int'
+`-IntegerLiteral 0x55601e73cfc8 <col:14> 'int' 1
+[B2.2] = [B2.1]
+   Preds (2): B7 B25
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x55601e73cd20 <e_chil.c:1058:4> 'void (int, ...)' Function 0x55601e4b3e00 'ERR_add_error_data' 'void (int, ...)'
+ERR_add_error_data
+   2: ImplicitCastExpr 0x55601e73cdc8 <e_chil.c:1058:4> 'void (*)(int, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e73cd20 <col:4> 'void (int, ...)' Function 0x55601e4b3e00 'ERR_add_error_data' 'void (int, ...)'
+[B3.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, ...))
+   3: IntegerLiteral 0x55601e73cd48 <e_chil.c:1058:23> 'int' 1
+1
+   4: DeclRefExpr 0x55601e73cd68 <e_chil.c:1058:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+rmsg
+   5: MemberExpr 0x55601e73cd90 <e_chil.c:1058:25, col:30> 'char *' lvalue .buf 0x55601e6f3a88
+`-DeclRefExpr 0x55601e73cd68 <col:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B3.4].buf
+   6: ImplicitCastExpr 0x55601e73ce18 <e_chil.c:1058:25, col:30> 'char *' <LValueToRValue>
+`-MemberExpr 0x55601e73cd90 <col:25, col:30> 'char *' lvalue .buf 0x55601e6f3a88
+  `-DeclRefExpr 0x55601e73cd68 <col:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B3.5] (ImplicitCastExpr, LValueToRValue, char *)
+   7: CallExpr 0x55601e73cde0 <e_chil.c:1058:4, col:33> 'void'
+|-ImplicitCastExpr 0x55601e73cdc8 <col:4> 'void (*)(int, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e73cd20 <col:4> 'void (int, ...)' Function 0x55601e4b3e00 'ERR_add_error_data' 'void (int, ...)'
+|-IntegerLiteral 0x55601e73cd48 <col:23> 'int' 1
+`-ImplicitCastExpr 0x55601e73ce18 <col:25, col:30> 'char *' <LValueToRValue>
+  `-MemberExpr 0x55601e73cd90 <col:25, col:30> 'char *' lvalue .buf 0x55601e6f3a88
+    `-DeclRefExpr 0x55601e73cd68 <col:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B3.2]([B3.3], [B3.6])
+   T: goto err;
+   Preds (2): B4 B5
+   Succs (1): B1
+
+ [B4]
+   1: DeclRefExpr 0x55601e73cb60 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e73cc58 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e73cb60 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B4.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e73cb88 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e73cbc8 <./e_chil_err.h:97:37> 'int' 111
+111
+   5: StringLiteral 0x55601e73cc08 <<scratch space>:109:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e73ccb8 <<scratch space>:109:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e73cc08 <col:1> 'char [9]' lvalue "e_chil.c"
+[B4.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e73cc38 <<scratch space>:110:1> 'int' 1056
+1056
+   8: CallExpr 0x55601e73cc70 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e73cc58 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e73cb60 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e73cba8 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e73cb88 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e73cbe8 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e73cbc8 <line:97:37> 'int' 111
+|-ImplicitCastExpr 0x55601e73ccb8 <<scratch space>:109:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e73cc08 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e73cc38 <line:110:1> 'int' 1056
+[B4.2](([B4.3]), ([B4.4]), [B4.6], [B4.7])
+   Preds (1): B6
+   Succs (1): B3
+
+ [B5]
+   1: DeclRefExpr 0x55601e73c9d8 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e73cad0 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e73c9d8 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B5.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e73ca00 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e73ca40 <./e_chil_err.h:98:38> 'int' 112
+112
+   5: StringLiteral 0x55601e73ca80 <<scratch space>:107:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e73cb30 <<scratch space>:107:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e73ca80 <col:1> 'char [9]' lvalue "e_chil.c"
+[B5.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e73cab0 <<scratch space>:108:1> 'int' 1051
+1051
+   8: CallExpr 0x55601e73cae8 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e73cad0 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e73c9d8 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e73ca20 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e73ca00 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e73ca60 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e73ca40 <line:98:38> 'int' 112
+|-ImplicitCastExpr 0x55601e73cb30 <<scratch space>:107:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e73ca80 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e73cab0 <line:108:1> 'int' 1051
+[B5.2](([B5.3]), ([B5.4]), [B5.6], [B5.7])
+   Preds (1): B6
+   Succs (1): B3
+
+ [B6]
+   1: DeclRefExpr 0x55601e73c930 <e_chil.c:1048:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+ret
+   2: ImplicitCastExpr 0x55601e73c998 <e_chil.c:1048:7> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73c930 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+[B6.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55601e73c958 <./vendor_defns/hwcryptohook.h:82:38> 'int' 2
+2
+   4: UnaryOperator 0x55601e73c978 <./vendor_defns/hwcryptohook.h:82:37, col:38> 'int' prefix '-'
+`-IntegerLiteral 0x55601e73c958 <col:38> 'int' 2
+-[B6.3]
+   5: BinaryOperator 0x55601e73c9b0 <e_chil.c:1048:7, ./vendor_defns/hwcryptohook.h:82:38> 'int' '=='
+|-ImplicitCastExpr 0x55601e73c998 <e_chil.c:1048:7> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73c930 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+`-UnaryOperator 0x55601e73c978 <./vendor_defns/hwcryptohook.h:82:37, col:38> 'int' prefix '-'
+  `-IntegerLiteral 0x55601e73c958 <col:38> 'int' 2
+[B6.2] == [B6.4]
+   T: if [B6.5]
+   Preds (1): B7
+   Succs (2): B5 B4
+
+ [B7]
+   1: DeclRefExpr 0x55601e73c8a8 <e_chil.c:1043:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+ret
+   2: ImplicitCastExpr 0x55601e73c8f0 <e_chil.c:1043:7> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73c8a8 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+[B7.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55601e73c8d0 <e_chil.c:1043:13> 'int' 0
+0
+   4: BinaryOperator 0x55601e73c908 <e_chil.c:1043:7, col:13> 'int' '<'
+|-ImplicitCastExpr 0x55601e73c8f0 <col:7> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73c8a8 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+`-IntegerLiteral 0x55601e73c8d0 <col:13> 'int' 0
+[B7.2] < [B7.3]
+   T: if [B7.4]
+   Preds (2): B8 B14
+   Succs (2): B6 B2
+
+ [B8]
+   1: DeclRefExpr 0x55601e73c798 <../include/openssl/bn.h:793:14> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+tmp_top
+   2: ImplicitCastExpr 0x55601e73c7c0 <../include/openssl/bn.h:793:14> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73c798 <col:14> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+[B8.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: DeclRefExpr 0x55601e73c700 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+   4: ImplicitCastExpr 0x55601e73c748 <../include/openssl/bn.h:793:3, col:5> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x55601e73c728 <col:3, col:5> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x55601e73c700 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+([B8.3]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: MemberExpr 0x55601e73c760 <../include/openssl/bn.h:793:3, col:8> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e73c748 <col:3, col:5> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x55601e73c728 <col:3, col:5> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x55601e73c700 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B8.4]->top
+   6: BinaryOperator 0x55601e73c7d8 <../include/openssl/bn.h:793:3, col:14> 'int' '='
+|-MemberExpr 0x55601e73c760 <col:3, col:8> 'int' lvalue ->top 0x55601e3cc3e0
+| `-ImplicitCastExpr 0x55601e73c748 <col:3, col:5> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x55601e73c728 <col:3, col:5> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x55601e73c700 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-ImplicitCastExpr 0x55601e73c7c0 <../include/openssl/bn.h:793:14> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73c798 <col:14> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+[B8.5] = [B8.2]
+   Preds (2): B10 B12
+   Succs (1): B7
+
+ [B9]
+   1: DeclRefExpr 0x55601e73c5a0 <../include/openssl/bn.h:791:48> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+tmp_top
+   2: UnaryOperator 0x55601e73c5c8 <../include/openssl/bn.h:791:48, col:55> 'int' postfix '--'
+`-DeclRefExpr 0x55601e73c5a0 <col:48> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+[B9.1]--
+   Preds (1): B11
+   Succs (1): B12
+
+ [B10]
+   T: break;
+   Preds (1): B11
+   Succs (1): B8
+
+ [B11]
+   1: DeclRefExpr 0x55601e73c5e8 <../include/openssl/bn.h:792:10> 'unsigned long *' lvalue Var 0x55601e73aef8 'ftl' 'unsigned long *'
+ftl
+   2: UnaryOperator 0x55601e73c610 <../include/openssl/bn.h:792:10, col:13> 'unsigned long *' postfix '--'
+`-DeclRefExpr 0x55601e73c5e8 <col:10> 'unsigned long *' lvalue Var 0x55601e73aef8 'ftl' 'unsigned long *'
+[B11.1]--
+   3: UnaryOperator 0x55601e73c650 <../include/openssl/bn.h:792:8, col:15> 'unsigned long' lvalue prefix '*'
+`-ParenExpr 0x55601e73c630 <col:9, col:15> 'unsigned long *'
+  `-UnaryOperator 0x55601e73c610 <col:10, col:13> 'unsigned long *' postfix '--'
+    `-DeclRefExpr 0x55601e73c5e8 <col:10> 'unsigned long *' lvalue Var 0x55601e73aef8 'ftl' 'unsigned long *'
+*([B11.2])
+   4: ImplicitCastExpr 0x55601e73c670 <../include/openssl/bn.h:792:8, col:15> 'unsigned long' <LValueToRValue>
+`-UnaryOperator 0x55601e73c650 <col:8, col:15> 'unsigned long' lvalue prefix '*'
+  `-ParenExpr 0x55601e73c630 <col:9, col:15> 'unsigned long *'
+    `-UnaryOperator 0x55601e73c610 <col:10, col:13> 'unsigned long *' postfix '--'
+      `-DeclRefExpr 0x55601e73c5e8 <col:10> 'unsigned long *' lvalue Var 0x55601e73aef8 'ftl' 'unsigned long *'
+[B11.3] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   T: if [B11.4]
+   Preds (1): B12
+   Succs (2): B10 B9
+
+ [B12]
+   1: DeclRefExpr 0x55601e73c518 <../include/openssl/bn.h:791:35> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+tmp_top
+   2: ImplicitCastExpr 0x55601e73c560 <../include/openssl/bn.h:791:35> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73c518 <col:35> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+[B12.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55601e73c540 <../include/openssl/bn.h:791:45> 'int' 0
+0
+   4: BinaryOperator 0x55601e73c578 <../include/openssl/bn.h:791:35, col:45> 'int' '>'
+|-ImplicitCastExpr 0x55601e73c560 <col:35> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73c518 <col:35> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+`-IntegerLiteral 0x55601e73c540 <col:45> 'int' 0
+[B12.2] > [B12.3]
+   T: for (...; [B12.4]; ...)
+   Preds (2): B9 B13
+   Succs (2): B11 B8
+
+ [B13]
+   1: DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+   2: ImplicitCastExpr 0x55601e73b1a8 <../include/openssl/bn.h:791:15, col:17> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x55601e73b188 <col:15, col:17> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+([B13.1]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x55601e73b1c0 <../include/openssl/bn.h:791:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e73b1a8 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x55601e73b188 <col:15, col:17> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B13.2]->d
+   4: ImplicitCastExpr 0x55601e73c470 <../include/openssl/bn.h:791:15, col:20> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e73b1c0 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e73b1a8 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x55601e73b188 <col:15, col:17> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B13.3] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+   5: DeclRefExpr 0x55601e73b1f8 <../include/openssl/bn.h:791:22> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+tmp_top
+   6: ImplicitCastExpr 0x55601e73c430 <../include/openssl/bn.h:791:22> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73b1f8 <col:22> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+[B13.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: IntegerLiteral 0x55601e73c410 <../include/openssl/bn.h:791:30> 'int' 1
+1
+   8: BinaryOperator 0x55601e73c448 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+|-ImplicitCastExpr 0x55601e73c430 <col:22> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73b1f8 <col:22> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+`-IntegerLiteral 0x55601e73c410 <col:30> 'int' 1
+[B13.6] - [B13.7]
+   9: ArraySubscriptExpr 0x55601e73c488 <../include/openssl/bn.h:791:15, col:31> 'unsigned long' lvalue
+|-ImplicitCastExpr 0x55601e73c470 <col:15, col:20> 'unsigned long *' <LValueToRValue>
+| `-MemberExpr 0x55601e73b1c0 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+|   `-ImplicitCastExpr 0x55601e73b1a8 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x55601e73b188 <col:15, col:17> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-BinaryOperator 0x55601e73c448 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+  |-ImplicitCastExpr 0x55601e73c430 <col:22> 'int' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73b1f8 <col:22> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+  `-IntegerLiteral 0x55601e73c410 <col:30> 'int' 1
+[B13.4][[B13.8]]
+  10: UnaryOperator 0x55601e73c4d0 <../include/openssl/bn.h:791:13, col:32> 'unsigned long *' prefix '&'
+`-ParenExpr 0x55601e73c4b0 <col:14, col:32> 'unsigned long' lvalue
+  `-ArraySubscriptExpr 0x55601e73c488 <col:15, col:31> 'unsigned long' lvalue
+    |-ImplicitCastExpr 0x55601e73c470 <col:15, col:20> 'unsigned long *' <LValueToRValue>
+    | `-MemberExpr 0x55601e73b1c0 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    |   `-ImplicitCastExpr 0x55601e73b1a8 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+    |     `-ParenExpr 0x55601e73b188 <col:15, col:17> 'BIGNUM *' lvalue
+    |       `-DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+    `-BinaryOperator 0x55601e73c448 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+      |-ImplicitCastExpr 0x55601e73c430 <col:22> 'int' <LValueToRValue>
+      | `-DeclRefExpr 0x55601e73b1f8 <col:22> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+      `-IntegerLiteral 0x55601e73c410 <col:30> 'int' 1
+&([B13.9])
+  11: DeclRefExpr 0x55601e73b138 <../include/openssl/bn.h:791:8> 'unsigned long *' lvalue Var 0x55601e73aef8 'ftl' 'unsigned long *'
+ftl
+  12: BinaryOperator 0x55601e73c4f0 <../include/openssl/bn.h:791:8, col:32> 'unsigned long *' '='
+|-DeclRefExpr 0x55601e73b138 <col:8> 'unsigned long *' lvalue Var 0x55601e73aef8 'ftl' 'unsigned long *'
+`-UnaryOperator 0x55601e73c4d0 <col:13, col:32> 'unsigned long *' prefix '&'
+  `-ParenExpr 0x55601e73c4b0 <col:14, col:32> 'unsigned long' lvalue
+    `-ArraySubscriptExpr 0x55601e73c488 <col:15, col:31> 'unsigned long' lvalue
+      |-ImplicitCastExpr 0x55601e73c470 <col:15, col:20> 'unsigned long *' <LValueToRValue>
+      | `-MemberExpr 0x55601e73b1c0 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      |   `-ImplicitCastExpr 0x55601e73b1a8 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+      |     `-ParenExpr 0x55601e73b188 <col:15, col:17> 'BIGNUM *' lvalue
+      |       `-DeclRefExpr 0x55601e73b160 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+      `-BinaryOperator 0x55601e73c448 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+        |-ImplicitCastExpr 0x55601e73c430 <col:22> 'int' <LValueToRValue>
+        | `-DeclRefExpr 0x55601e73b1f8 <col:22> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+        `-IntegerLiteral 0x55601e73c410 <col:30> 'int' 1
+[B13.11] = [B13.10]
+   Preds (1): B14
+   Succs (1): B12
+
+ [B14]
+   1: DeclRefExpr 0x55601e738f88 <e_chil.c:1026:3> 'BIGNUM *(BIGNUM *, int)' Function 0x55601e3f3ec0 'bn_expand2' 'BIGNUM *(BIGNUM *, int)'
+bn_expand2
+   2: ImplicitCastExpr 0x55601e7390a0 <e_chil.c:1026:3> 'BIGNUM *(*)(BIGNUM *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e738f88 <col:3> 'BIGNUM *(BIGNUM *, int)' Function 0x55601e3f3ec0 'bn_expand2' 'BIGNUM *(BIGNUM *, int)'
+[B14.1] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BIGNUM *, int))
+   3: DeclRefExpr 0x55601e738fb0 <e_chil.c:1026:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+   4: ImplicitCastExpr 0x55601e7390f0 <e_chil.c:1026:14> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738fb0 <col:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x55601e738fd8 <e_chil.c:1026:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   6: ImplicitCastExpr 0x55601e739000 <e_chil.c:1026:17> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738fd8 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.5] (ImplicitCastExpr, LValueToRValue, RSA *)
+   7: MemberExpr 0x55601e739018 <e_chil.c:1026:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+`-ImplicitCastExpr 0x55601e739000 <col:17> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e738fd8 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.6]->n
+   8: ImplicitCastExpr 0x55601e739050 <e_chil.c:1026:17, col:22> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e739018 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+  `-ImplicitCastExpr 0x55601e739000 <col:17> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e738fd8 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.7] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   9: MemberExpr 0x55601e739068 <e_chil.c:1026:17, col:25> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e739050 <col:17, col:22> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e739018 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+    `-ImplicitCastExpr 0x55601e739000 <col:17> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e738fd8 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.8]->top
+  10: ImplicitCastExpr 0x55601e739108 <e_chil.c:1026:17, col:25> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e739068 <col:17, col:25> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e739050 <col:17, col:22> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e739018 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+      `-ImplicitCastExpr 0x55601e739000 <col:17> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e738fd8 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.9] (ImplicitCastExpr, LValueToRValue, int)
+  11: CallExpr 0x55601e7390b8 <e_chil.c:1026:3, col:28> 'BIGNUM *'
+|-ImplicitCastExpr 0x55601e7390a0 <col:3> 'BIGNUM *(*)(BIGNUM *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e738f88 <col:3> 'BIGNUM *(BIGNUM *, int)' Function 0x55601e3f3ec0 'bn_expand2' 'BIGNUM *(BIGNUM *, int)'
+|-ImplicitCastExpr 0x55601e7390f0 <col:14> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x55601e738fb0 <col:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-ImplicitCastExpr 0x55601e739108 <col:17, col:25> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e739068 <col:17, col:25> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e739050 <col:17, col:22> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e739018 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+        `-ImplicitCastExpr 0x55601e739000 <col:17> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e738fd8 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.2]([B14.4], [B14.10])
+  12: DeclRefExpr 0x55601e739180 <e_chil.c:1027:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+I
+  13: ImplicitCastExpr 0x55601e7391a8 <e_chil.c:1027:15> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739180 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.12] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  14: MemberExpr 0x55601e7391c0 <e_chil.c:1027:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e7391a8 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739180 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.13]->top
+  15: ImplicitCastExpr 0x55601e739230 <e_chil.c:1027:15, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e7391c0 <line:1027:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e7391a8 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739180 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.14] (ImplicitCastExpr, LValueToRValue, int)
+  16: ImplicitCastExpr 0x55601e739248 <e_chil.c:1027:15, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e739230 <line:1027:15, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e7391c0 <line:1027:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e7391a8 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739180 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.15] (ImplicitCastExpr, IntegralCast, unsigned long)
+  17: UnaryExprOrTypeTraitExpr 0x55601e739210 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  18: BinaryOperator 0x55601e739260 <e_chil.c:1027:15, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e739248 <line:1027:15, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e739230 <line:1027:15, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e7391c0 <line:1027:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e7391a8 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+|       `-DeclRefExpr 0x55601e739180 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+`-UnaryExprOrTypeTraitExpr 0x55601e739210 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.16] * [B14.17]
+  19: DeclRefExpr 0x55601e739120 <e_chil.c:1027:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_a
+  20: MemberExpr 0x55601e739148 <e_chil.c:1027:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e739120 <line:1027:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.19].size
+  21: BinaryOperator 0x55601e739288 <e_chil.c:1027:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e739148 <line:1027:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e739120 <line:1027:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e739260 <col:15, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e739248 <line:1027:15, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e739230 <line:1027:15, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e7391c0 <line:1027:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e7391a8 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+  |       `-DeclRefExpr 0x55601e739180 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e739210 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.20] = [B14.18]
+  22: DeclRefExpr 0x55601e739310 <e_chil.c:1027:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+I
+  23: ImplicitCastExpr 0x55601e739338 <e_chil.c:1027:15> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739310 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.22] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  24: MemberExpr 0x55601e739350 <e_chil.c:1027:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e739338 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739310 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.23]->d
+  25: ImplicitCastExpr 0x55601e7393a0 <e_chil.c:1027:15, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e739350 <line:1027:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e739338 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739310 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.24] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  26: CStyleCastExpr 0x55601e7393b8 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e7393a0 <line:1027:15, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e739350 <line:1027:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e739338 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739310 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+(unsigned char *)[B14.25] (CStyleCastExpr, BitCast, unsigned char *)
+  27: DeclRefExpr 0x55601e7392b0 <e_chil.c:1027:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_a
+  28: MemberExpr 0x55601e7392d8 <e_chil.c:1027:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e7392b0 <line:1027:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.27].buf
+  29: BinaryOperator 0x55601e7393e0 <e_chil.c:1027:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e7392d8 <line:1027:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e7392b0 <line:1027:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e7393b8 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e7393a0 <line:1027:15, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e739350 <line:1027:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e739338 <line:1027:15> 'const BIGNUM *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739310 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B14.28] = [B14.26]
+  30: DeclRefExpr 0x55601e739498 <e_chil.c:1028:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  31: ImplicitCastExpr 0x55601e7394c0 <e_chil.c:1028:15> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.30] (ImplicitCastExpr, LValueToRValue, RSA *)
+  32: MemberExpr 0x55601e7394d8 <e_chil.c:1028:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+`-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.31]->p
+  33: ImplicitCastExpr 0x55601e739510 <e_chil.c:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e7394d8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+  `-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.32] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  34: MemberExpr 0x55601e739528 <e_chil.c:1028:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e739510 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e7394d8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+    `-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.33]->top
+  35: ImplicitCastExpr 0x55601e739598 <e_chil.c:1028:15, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e739528 <line:1028:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e739510 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e7394d8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+      `-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.34] (ImplicitCastExpr, LValueToRValue, int)
+  36: ImplicitCastExpr 0x55601e7395b0 <e_chil.c:1028:15, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e739598 <line:1028:15, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e739528 <line:1028:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e739510 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e7394d8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+        `-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.35] (ImplicitCastExpr, IntegralCast, unsigned long)
+  37: UnaryExprOrTypeTraitExpr 0x55601e739578 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  38: BinaryOperator 0x55601e7395c8 <e_chil.c:1028:15, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e7395b0 <line:1028:15, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e739598 <line:1028:15, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e739528 <line:1028:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e739510 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+|       `-MemberExpr 0x55601e7394d8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+|         `-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+|           `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+`-UnaryExprOrTypeTraitExpr 0x55601e739578 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.36] * [B14.37]
+  39: DeclRefExpr 0x55601e739438 <e_chil.c:1028:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_p
+  40: MemberExpr 0x55601e739460 <e_chil.c:1028:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e739438 <line:1028:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.39].size
+  41: BinaryOperator 0x55601e7395f0 <e_chil.c:1028:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e739460 <line:1028:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e739438 <line:1028:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e7395c8 <col:15, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e7395b0 <line:1028:15, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e739598 <line:1028:15, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e739528 <line:1028:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e739510 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+  |       `-MemberExpr 0x55601e7394d8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+  |         `-ImplicitCastExpr 0x55601e7394c0 <col:15> 'RSA *' <LValueToRValue>
+  |           `-DeclRefExpr 0x55601e739498 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e739578 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.40] = [B14.38]
+  42: DeclRefExpr 0x55601e739678 <e_chil.c:1028:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  43: ImplicitCastExpr 0x55601e7396a0 <e_chil.c:1028:15> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.42] (ImplicitCastExpr, LValueToRValue, RSA *)
+  44: MemberExpr 0x55601e7396b8 <e_chil.c:1028:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+`-ImplicitCastExpr 0x55601e7396a0 <col:15> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.43]->p
+  45: ImplicitCastExpr 0x55601e7396f0 <e_chil.c:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e7396b8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+  `-ImplicitCastExpr 0x55601e7396a0 <col:15> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.44] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  46: MemberExpr 0x55601e739708 <e_chil.c:1028:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e7396f0 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e7396b8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+    `-ImplicitCastExpr 0x55601e7396a0 <col:15> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.45]->d
+  47: ImplicitCastExpr 0x55601e739758 <e_chil.c:1028:15, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e739708 <line:1028:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e7396f0 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e7396b8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+      `-ImplicitCastExpr 0x55601e7396a0 <col:15> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.46] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  48: CStyleCastExpr 0x55601e739770 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e739758 <line:1028:15, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e739708 <line:1028:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e7396f0 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e7396b8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+        `-ImplicitCastExpr 0x55601e7396a0 <col:15> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+(unsigned char *)[B14.47] (CStyleCastExpr, BitCast, unsigned char *)
+  49: DeclRefExpr 0x55601e739618 <e_chil.c:1028:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_p
+  50: MemberExpr 0x55601e739640 <e_chil.c:1028:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e739618 <line:1028:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.49].buf
+  51: BinaryOperator 0x55601e739798 <e_chil.c:1028:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e739640 <line:1028:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e739618 <line:1028:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e739770 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e739758 <line:1028:15, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e739708 <line:1028:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e7396f0 <line:1028:15, col:20> 'BIGNUM *' <LValueToRValue>
+        `-MemberExpr 0x55601e7396b8 <col:15, col:20> 'BIGNUM *' lvalue ->p 0x55601e521030
+          `-ImplicitCastExpr 0x55601e7396a0 <col:15> 'RSA *' <LValueToRValue>
+            `-DeclRefExpr 0x55601e739678 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.50] = [B14.48]
+  52: DeclRefExpr 0x55601e739850 <e_chil.c:1029:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  53: ImplicitCastExpr 0x55601e739878 <e_chil.c:1029:15> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.52] (ImplicitCastExpr, LValueToRValue, RSA *)
+  54: MemberExpr 0x55601e739890 <e_chil.c:1029:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+`-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.53]->q
+  55: ImplicitCastExpr 0x55601e7398c8 <e_chil.c:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e739890 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+  `-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.54] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  56: MemberExpr 0x55601e7398e0 <e_chil.c:1029:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e7398c8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e739890 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+    `-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.55]->top
+  57: ImplicitCastExpr 0x55601e739950 <e_chil.c:1029:15, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e7398e0 <line:1029:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e7398c8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e739890 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+      `-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.56] (ImplicitCastExpr, LValueToRValue, int)
+  58: ImplicitCastExpr 0x55601e739968 <e_chil.c:1029:15, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e739950 <line:1029:15, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e7398e0 <line:1029:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e7398c8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e739890 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+        `-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.57] (ImplicitCastExpr, IntegralCast, unsigned long)
+  59: UnaryExprOrTypeTraitExpr 0x55601e739930 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  60: BinaryOperator 0x55601e739980 <e_chil.c:1029:15, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e739968 <line:1029:15, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e739950 <line:1029:15, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e7398e0 <line:1029:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e7398c8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+|       `-MemberExpr 0x55601e739890 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+|         `-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+|           `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+`-UnaryExprOrTypeTraitExpr 0x55601e739930 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.58] * [B14.59]
+  61: DeclRefExpr 0x55601e7397f0 <e_chil.c:1029:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_q
+  62: MemberExpr 0x55601e739818 <e_chil.c:1029:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e7397f0 <line:1029:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.61].size
+  63: BinaryOperator 0x55601e7399a8 <e_chil.c:1029:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e739818 <line:1029:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e7397f0 <line:1029:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e739980 <col:15, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e739968 <line:1029:15, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e739950 <line:1029:15, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e7398e0 <line:1029:15, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e7398c8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+  |       `-MemberExpr 0x55601e739890 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+  |         `-ImplicitCastExpr 0x55601e739878 <col:15> 'RSA *' <LValueToRValue>
+  |           `-DeclRefExpr 0x55601e739850 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e739930 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.62] = [B14.60]
+  64: DeclRefExpr 0x55601e739a30 <e_chil.c:1029:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  65: ImplicitCastExpr 0x55601e739a58 <e_chil.c:1029:15> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.64] (ImplicitCastExpr, LValueToRValue, RSA *)
+  66: MemberExpr 0x55601e739a70 <e_chil.c:1029:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+`-ImplicitCastExpr 0x55601e739a58 <col:15> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.65]->q
+  67: ImplicitCastExpr 0x55601e739aa8 <e_chil.c:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e739a70 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+  `-ImplicitCastExpr 0x55601e739a58 <col:15> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.66] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  68: MemberExpr 0x55601e739ac0 <e_chil.c:1029:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e739aa8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e739a70 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+    `-ImplicitCastExpr 0x55601e739a58 <col:15> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.67]->d
+  69: ImplicitCastExpr 0x55601e739b10 <e_chil.c:1029:15, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e739ac0 <line:1029:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e739aa8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e739a70 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+      `-ImplicitCastExpr 0x55601e739a58 <col:15> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.68] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  70: CStyleCastExpr 0x55601e739b28 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e739b10 <line:1029:15, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e739ac0 <line:1029:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e739aa8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e739a70 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+        `-ImplicitCastExpr 0x55601e739a58 <col:15> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+(unsigned char *)[B14.69] (CStyleCastExpr, BitCast, unsigned char *)
+  71: DeclRefExpr 0x55601e7399d0 <e_chil.c:1029:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_q
+  72: MemberExpr 0x55601e7399f8 <e_chil.c:1029:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e7399d0 <line:1029:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.71].buf
+  73: BinaryOperator 0x55601e739b50 <e_chil.c:1029:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e7399f8 <line:1029:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e7399d0 <line:1029:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e739b28 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e739b10 <line:1029:15, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e739ac0 <line:1029:15, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e739aa8 <line:1029:15, col:20> 'BIGNUM *' <LValueToRValue>
+        `-MemberExpr 0x55601e739a70 <col:15, col:20> 'BIGNUM *' lvalue ->q 0x55601e521088
+          `-ImplicitCastExpr 0x55601e739a58 <col:15> 'RSA *' <LValueToRValue>
+            `-DeclRefExpr 0x55601e739a30 <col:15> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.72] = [B14.70]
+  74: DeclRefExpr 0x55601e739c08 <e_chil.c:1030:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  75: ImplicitCastExpr 0x55601e739c30 <e_chil.c:1030:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.74] (ImplicitCastExpr, LValueToRValue, RSA *)
+  76: MemberExpr 0x55601e739c48 <e_chil.c:1030:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+`-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.75]->dmp1
+  77: ImplicitCastExpr 0x55601e739c80 <e_chil.c:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e739c48 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+  `-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.76] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  78: MemberExpr 0x55601e739c98 <e_chil.c:1030:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e739c80 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e739c48 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+    `-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.77]->top
+  79: ImplicitCastExpr 0x55601e739d08 <e_chil.c:1030:18, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e739c98 <line:1030:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e739c80 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e739c48 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+      `-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.78] (ImplicitCastExpr, LValueToRValue, int)
+  80: ImplicitCastExpr 0x55601e739d20 <e_chil.c:1030:18, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e739d08 <line:1030:18, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e739c98 <line:1030:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e739c80 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e739c48 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+        `-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.79] (ImplicitCastExpr, IntegralCast, unsigned long)
+  81: UnaryExprOrTypeTraitExpr 0x55601e739ce8 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  82: BinaryOperator 0x55601e739d38 <e_chil.c:1030:18, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e739d20 <line:1030:18, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e739d08 <line:1030:18, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e739c98 <line:1030:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e739c80 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+|       `-MemberExpr 0x55601e739c48 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+|         `-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+|           `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+`-UnaryExprOrTypeTraitExpr 0x55601e739ce8 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.80] * [B14.81]
+  83: DeclRefExpr 0x55601e739ba8 <e_chil.c:1030:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_dmp1
+  84: MemberExpr 0x55601e739bd0 <e_chil.c:1030:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e739ba8 <line:1030:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.83].size
+  85: BinaryOperator 0x55601e739d60 <e_chil.c:1030:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e739bd0 <line:1030:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e739ba8 <line:1030:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e739d38 <col:18, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e739d20 <line:1030:18, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e739d08 <line:1030:18, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e739c98 <line:1030:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e739c80 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+  |       `-MemberExpr 0x55601e739c48 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+  |         `-ImplicitCastExpr 0x55601e739c30 <col:18> 'RSA *' <LValueToRValue>
+  |           `-DeclRefExpr 0x55601e739c08 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e739ce8 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.84] = [B14.82]
+  86: DeclRefExpr 0x55601e739de8 <e_chil.c:1030:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  87: ImplicitCastExpr 0x55601e739e10 <e_chil.c:1030:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.86] (ImplicitCastExpr, LValueToRValue, RSA *)
+  88: MemberExpr 0x55601e739e28 <e_chil.c:1030:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+`-ImplicitCastExpr 0x55601e739e10 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.87]->dmp1
+  89: ImplicitCastExpr 0x55601e739e60 <e_chil.c:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e739e28 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+  `-ImplicitCastExpr 0x55601e739e10 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.88] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  90: MemberExpr 0x55601e739e78 <e_chil.c:1030:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e739e60 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e739e28 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+    `-ImplicitCastExpr 0x55601e739e10 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.89]->d
+  91: ImplicitCastExpr 0x55601e739ec8 <e_chil.c:1030:18, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e739e78 <line:1030:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e739e60 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e739e28 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+      `-ImplicitCastExpr 0x55601e739e10 <col:18> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.90] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  92: CStyleCastExpr 0x55601e739ee0 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e739ec8 <line:1030:18, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e739e78 <line:1030:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e739e60 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e739e28 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+        `-ImplicitCastExpr 0x55601e739e10 <col:18> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+(unsigned char *)[B14.91] (CStyleCastExpr, BitCast, unsigned char *)
+  93: DeclRefExpr 0x55601e739d88 <e_chil.c:1030:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_dmp1
+  94: MemberExpr 0x55601e739db0 <e_chil.c:1030:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e739d88 <line:1030:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.93].buf
+  95: BinaryOperator 0x55601e739f08 <e_chil.c:1030:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e739db0 <line:1030:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e739d88 <line:1030:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e739ee0 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e739ec8 <line:1030:18, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e739e78 <line:1030:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e739e60 <line:1030:18, col:23> 'BIGNUM *' <LValueToRValue>
+        `-MemberExpr 0x55601e739e28 <col:18, col:23> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+          `-ImplicitCastExpr 0x55601e739e10 <col:18> 'RSA *' <LValueToRValue>
+            `-DeclRefExpr 0x55601e739de8 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.94] = [B14.92]
+  96: DeclRefExpr 0x55601e739fc0 <e_chil.c:1031:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+  97: ImplicitCastExpr 0x55601e739fe8 <e_chil.c:1031:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.96] (ImplicitCastExpr, LValueToRValue, RSA *)
+  98: MemberExpr 0x55601e73a000 <e_chil.c:1031:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+`-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.97]->dmq1
+  99: ImplicitCastExpr 0x55601e73a038 <e_chil.c:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e73a000 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+  `-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.98] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 100: MemberExpr 0x55601e73a050 <e_chil.c:1031:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e73a038 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a000 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+    `-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.99]->top
+ 101: ImplicitCastExpr 0x55601e73a0c0 <e_chil.c:1031:18, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e73a050 <line:1031:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e73a038 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a000 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+      `-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.100] (ImplicitCastExpr, LValueToRValue, int)
+ 102: ImplicitCastExpr 0x55601e73a0d8 <e_chil.c:1031:18, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e73a0c0 <line:1031:18, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e73a050 <line:1031:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e73a038 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e73a000 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+        `-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.101] (ImplicitCastExpr, IntegralCast, unsigned long)
+ 103: UnaryExprOrTypeTraitExpr 0x55601e73a0a0 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+ 104: BinaryOperator 0x55601e73a0f0 <e_chil.c:1031:18, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e73a0d8 <line:1031:18, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e73a0c0 <line:1031:18, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e73a050 <line:1031:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e73a038 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+|       `-MemberExpr 0x55601e73a000 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+|         `-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+|           `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+`-UnaryExprOrTypeTraitExpr 0x55601e73a0a0 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.102] * [B14.103]
+ 105: DeclRefExpr 0x55601e739f60 <e_chil.c:1031:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_dmq1
+ 106: MemberExpr 0x55601e739f88 <e_chil.c:1031:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e739f60 <line:1031:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.105].size
+ 107: BinaryOperator 0x55601e73a118 <e_chil.c:1031:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e739f88 <line:1031:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e739f60 <line:1031:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e73a0f0 <col:18, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e73a0d8 <line:1031:18, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e73a0c0 <line:1031:18, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e73a050 <line:1031:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e73a038 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+  |       `-MemberExpr 0x55601e73a000 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+  |         `-ImplicitCastExpr 0x55601e739fe8 <col:18> 'RSA *' <LValueToRValue>
+  |           `-DeclRefExpr 0x55601e739fc0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e73a0a0 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.106] = [B14.104]
+ 108: DeclRefExpr 0x55601e73a1a0 <e_chil.c:1031:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+ 109: ImplicitCastExpr 0x55601e73a1c8 <e_chil.c:1031:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.108] (ImplicitCastExpr, LValueToRValue, RSA *)
+ 110: MemberExpr 0x55601e73a1e0 <e_chil.c:1031:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+`-ImplicitCastExpr 0x55601e73a1c8 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.109]->dmq1
+ 111: ImplicitCastExpr 0x55601e73a218 <e_chil.c:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e73a1e0 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+  `-ImplicitCastExpr 0x55601e73a1c8 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.110] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 112: MemberExpr 0x55601e73a230 <e_chil.c:1031:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e73a218 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a1e0 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+    `-ImplicitCastExpr 0x55601e73a1c8 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.111]->d
+ 113: ImplicitCastExpr 0x55601e73a280 <e_chil.c:1031:18, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e73a230 <line:1031:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e73a218 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a1e0 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+      `-ImplicitCastExpr 0x55601e73a1c8 <col:18> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.112] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+ 114: CStyleCastExpr 0x55601e73a298 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e73a280 <line:1031:18, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a230 <line:1031:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e73a218 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e73a1e0 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+        `-ImplicitCastExpr 0x55601e73a1c8 <col:18> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+(unsigned char *)[B14.113] (CStyleCastExpr, BitCast, unsigned char *)
+ 115: DeclRefExpr 0x55601e73a140 <e_chil.c:1031:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_dmq1
+ 116: MemberExpr 0x55601e73a168 <e_chil.c:1031:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e73a140 <line:1031:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.115].buf
+ 117: BinaryOperator 0x55601e73a2c0 <e_chil.c:1031:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e73a168 <line:1031:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e73a140 <line:1031:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e73a298 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e73a280 <line:1031:18, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a230 <line:1031:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e73a218 <line:1031:18, col:23> 'BIGNUM *' <LValueToRValue>
+        `-MemberExpr 0x55601e73a1e0 <col:18, col:23> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+          `-ImplicitCastExpr 0x55601e73a1c8 <col:18> 'RSA *' <LValueToRValue>
+            `-DeclRefExpr 0x55601e73a1a0 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.116] = [B14.114]
+ 118: DeclRefExpr 0x55601e73a378 <e_chil.c:1032:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+ 119: ImplicitCastExpr 0x55601e73a3a0 <e_chil.c:1032:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.118] (ImplicitCastExpr, LValueToRValue, RSA *)
+ 120: MemberExpr 0x55601e73a3b8 <e_chil.c:1032:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+`-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.119]->iqmp
+ 121: ImplicitCastExpr 0x55601e73a3f0 <e_chil.c:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e73a3b8 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+  `-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.120] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 122: MemberExpr 0x55601e73a408 <e_chil.c:1032:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e73a3f0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a3b8 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+    `-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.121]->top
+ 123: ImplicitCastExpr 0x55601e73a478 <e_chil.c:1032:18, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e73a408 <line:1032:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e73a3f0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a3b8 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+      `-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.122] (ImplicitCastExpr, LValueToRValue, int)
+ 124: ImplicitCastExpr 0x55601e73a490 <e_chil.c:1032:18, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e73a478 <line:1032:18, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e73a408 <line:1032:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e73a3f0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e73a3b8 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+        `-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.123] (ImplicitCastExpr, IntegralCast, unsigned long)
+ 125: UnaryExprOrTypeTraitExpr 0x55601e73a458 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+ 126: BinaryOperator 0x55601e73a4a8 <e_chil.c:1032:18, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e73a490 <line:1032:18, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e73a478 <line:1032:18, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e73a408 <line:1032:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e73a3f0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+|       `-MemberExpr 0x55601e73a3b8 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+|         `-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+|           `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+`-UnaryExprOrTypeTraitExpr 0x55601e73a458 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.124] * [B14.125]
+ 127: DeclRefExpr 0x55601e73a318 <e_chil.c:1032:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_iqmp
+ 128: MemberExpr 0x55601e73a340 <e_chil.c:1032:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e73a318 <line:1032:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.127].size
+ 129: BinaryOperator 0x55601e73a4d0 <e_chil.c:1032:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e73a340 <line:1032:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e73a318 <line:1032:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e73a4a8 <col:18, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e73a490 <line:1032:18, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e73a478 <line:1032:18, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e73a408 <line:1032:18, line:268:20> 'int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e73a3f0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+  |       `-MemberExpr 0x55601e73a3b8 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+  |         `-ImplicitCastExpr 0x55601e73a3a0 <col:18> 'RSA *' <LValueToRValue>
+  |           `-DeclRefExpr 0x55601e73a378 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e73a458 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B14.128] = [B14.126]
+ 130: DeclRefExpr 0x55601e73a558 <e_chil.c:1032:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+ 131: ImplicitCastExpr 0x55601e73a580 <e_chil.c:1032:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.130] (ImplicitCastExpr, LValueToRValue, RSA *)
+ 132: MemberExpr 0x55601e73a598 <e_chil.c:1032:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+`-ImplicitCastExpr 0x55601e73a580 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.131]->iqmp
+ 133: ImplicitCastExpr 0x55601e73a5d0 <e_chil.c:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e73a598 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+  `-ImplicitCastExpr 0x55601e73a580 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.132] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 134: MemberExpr 0x55601e73a5e8 <e_chil.c:1032:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e73a5d0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a598 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+    `-ImplicitCastExpr 0x55601e73a580 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.133]->d
+ 135: ImplicitCastExpr 0x55601e73a638 <e_chil.c:1032:18, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e73a5e8 <line:1032:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e73a5d0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a598 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+      `-ImplicitCastExpr 0x55601e73a580 <col:18> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.134] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+ 136: CStyleCastExpr 0x55601e73a650 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e73a638 <line:1032:18, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a5e8 <line:1032:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e73a5d0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e73a598 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+        `-ImplicitCastExpr 0x55601e73a580 <col:18> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+(unsigned char *)[B14.135] (CStyleCastExpr, BitCast, unsigned char *)
+ 137: DeclRefExpr 0x55601e73a4f8 <e_chil.c:1032:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_iqmp
+ 138: MemberExpr 0x55601e73a520 <e_chil.c:1032:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e73a4f8 <line:1032:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.137].buf
+ 139: BinaryOperator 0x55601e73a678 <e_chil.c:1032:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e73a520 <line:1032:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e73a4f8 <line:1032:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e73a650 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e73a638 <line:1032:18, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a5e8 <line:1032:18, line:268:74> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e73a5d0 <line:1032:18, col:23> 'BIGNUM *' <LValueToRValue>
+        `-MemberExpr 0x55601e73a598 <col:18, col:23> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+          `-ImplicitCastExpr 0x55601e73a580 <col:18> 'RSA *' <LValueToRValue>
+            `-DeclRefExpr 0x55601e73a558 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B14.138] = [B14.136]
+ 140: DeclRefExpr 0x55601e73a730 <e_chil.c:1033:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+ 141: ImplicitCastExpr 0x55601e73a758 <e_chil.c:1033:10> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73a730 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.140] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 142: MemberExpr 0x55601e73a770 <e_chil.c:1033:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+`-ImplicitCastExpr 0x55601e73a758 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73a730 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.141]->dmax
+ 143: ImplicitCastExpr 0x55601e73a7e0 <e_chil.c:1033:10, line:270:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e73a770 <line:1033:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+  `-ImplicitCastExpr 0x55601e73a758 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e73a730 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.142] (ImplicitCastExpr, LValueToRValue, int)
+ 144: ImplicitCastExpr 0x55601e73a7f8 <e_chil.c:1033:10, line:270:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e73a7e0 <line:1033:10, line:270:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e73a770 <line:1033:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+    `-ImplicitCastExpr 0x55601e73a758 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e73a730 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.143] (ImplicitCastExpr, IntegralCast, unsigned long)
+ 145: UnaryExprOrTypeTraitExpr 0x55601e73a7c0 <e_chil.c:270:27, col:42> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+ 146: BinaryOperator 0x55601e73a810 <e_chil.c:1033:10, line:270:42> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e73a7f8 <line:1033:10, line:270:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e73a7e0 <line:1033:10, line:270:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e73a770 <line:1033:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+|     `-ImplicitCastExpr 0x55601e73a758 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+|       `-DeclRefExpr 0x55601e73a730 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-UnaryExprOrTypeTraitExpr 0x55601e73a7c0 <line:270:27, col:42> 'unsigned long' sizeof 'unsigned long'
+[B14.144] * [B14.145]
+ 147: DeclRefExpr 0x55601e73a6d0 <e_chil.c:1033:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+ 148: MemberExpr 0x55601e73a6f8 <e_chil.c:1033:13, line:270:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e73a6d0 <line:1033:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.147].size
+ 149: BinaryOperator 0x55601e73a838 <e_chil.c:1033:13, line:270:42> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e73a6f8 <line:1033:13, line:270:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e73a6d0 <line:1033:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e73a810 <col:10, line:270:42> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e73a7f8 <line:1033:10, line:270:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e73a7e0 <line:1033:10, line:270:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e73a770 <line:1033:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+  |     `-ImplicitCastExpr 0x55601e73a758 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+  |       `-DeclRefExpr 0x55601e73a730 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e73a7c0 <line:270:27, col:42> 'unsigned long' sizeof 'unsigned long'
+[B14.148] = [B14.146]
+ 150: DeclRefExpr 0x55601e73a8c0 <e_chil.c:1033:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+ 151: ImplicitCastExpr 0x55601e73a8e8 <e_chil.c:1033:10> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73a8c0 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.150] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 152: MemberExpr 0x55601e73a900 <e_chil.c:1033:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e73a8e8 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73a8c0 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.151]->d
+ 153: ImplicitCastExpr 0x55601e73a950 <e_chil.c:1033:10, line:270:75> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e73a900 <line:1033:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e73a8e8 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e73a8c0 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.152] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+ 154: CStyleCastExpr 0x55601e73a968 <e_chil.c:270:54, col:75> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e73a950 <line:1033:10, line:270:75> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e73a900 <line:1033:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e73a8e8 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e73a8c0 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+(unsigned char *)[B14.153] (CStyleCastExpr, BitCast, unsigned char *)
+ 155: DeclRefExpr 0x55601e73a860 <e_chil.c:1033:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+ 156: MemberExpr 0x55601e73a888 <e_chil.c:1033:13, line:270:48> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e73a860 <line:1033:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.155].buf
+ 157: BinaryOperator 0x55601e73a990 <e_chil.c:1033:13, line:270:75> 'unsigned char *' '='
+|-MemberExpr 0x55601e73a888 <line:1033:13, line:270:48> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e73a860 <line:1033:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e73a968 <line:270:54, col:75> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e73a950 <line:1033:10, line:270:75> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e73a900 <line:1033:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e73a8e8 <line:1033:10> 'BIGNUM *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e73a8c0 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.156] = [B14.154]
+ 158: DeclRefExpr 0x55601e73aa10 <e_chil.c:1036:9> 'HWCryptoHook_ModExpCRT_t *' lvalue Var 0x55601e71c138 'p_hwcrhk_ModExpCRT' 'HWCryptoHook_ModExpCRT_t *'
+p_hwcrhk_ModExpCRT
+ 159: ImplicitCastExpr 0x55601e73abe0 <e_chil.c:1036:9> 'HWCryptoHook_ModExpCRT_t *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73aa10 <col:9> 'HWCryptoHook_ModExpCRT_t *' lvalue Var 0x55601e71c138 'p_hwcrhk_ModExpCRT' 'HWCryptoHook_ModExpCRT_t *'
+[B14.158] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_ModExpCRT_t *)
+ 160: DeclRefExpr 0x55601e73aa38 <e_chil.c:1036:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+hwcrhk_context
+ 161: ImplicitCastExpr 0x55601e73ac68 <e_chil.c:1036:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73aa38 <col:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+[B14.160] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_ContextHandle)
+ 162: DeclRefExpr 0x55601e73aa60 <e_chil.c:1036:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_a
+ 163: ImplicitCastExpr 0x55601e73ac80 <e_chil.c:1036:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e73aa60 <col:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.162] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+ 164: DeclRefExpr 0x55601e73aa88 <e_chil.c:1036:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_p
+ 165: ImplicitCastExpr 0x55601e73ac98 <e_chil.c:1036:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e73aa88 <col:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.164] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+ 166: DeclRefExpr 0x55601e73aab0 <e_chil.c:1036:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_q
+ 167: ImplicitCastExpr 0x55601e73acb0 <e_chil.c:1036:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e73aab0 <col:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.166] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+ 168: DeclRefExpr 0x55601e73aad8 <e_chil.c:1037:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_dmp1
+ 169: ImplicitCastExpr 0x55601e73acc8 <e_chil.c:1037:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e73aad8 <col:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.168] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+ 170: DeclRefExpr 0x55601e73ab00 <e_chil.c:1037:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_dmq1
+ 171: ImplicitCastExpr 0x55601e73ace0 <e_chil.c:1037:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e73ab00 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.170] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+ 172: DeclRefExpr 0x55601e73ab28 <e_chil.c:1037:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_iqmp
+ 173: ImplicitCastExpr 0x55601e73acf8 <e_chil.c:1037:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e73ab28 <col:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.172] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+ 174: DeclRefExpr 0x55601e73ab50 <e_chil.c:1037:29> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+ 175: UnaryOperator 0x55601e73ab78 <e_chil.c:1037:28, col:29> 'HWCryptoHook_MPI *' prefix '&'
+`-DeclRefExpr 0x55601e73ab50 <col:29> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+&[B14.174]
+ 176: DeclRefExpr 0x55601e73ab98 <e_chil.c:1037:35> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+rmsg
+ 177: UnaryOperator 0x55601e73abc0 <e_chil.c:1037:34, col:35> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+`-DeclRefExpr 0x55601e73ab98 <col:35> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+&[B14.176]
+ 178: ImplicitCastExpr 0x55601e73ad10 <e_chil.c:1037:34, col:35> 'const HWCryptoHook_ErrMsgBuf *' <BitCast>
+`-UnaryOperator 0x55601e73abc0 <col:34, col:35> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+  `-DeclRefExpr 0x55601e73ab98 <col:35> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B14.177] (ImplicitCastExpr, BitCast, const HWCryptoHook_ErrMsgBuf *)
+ 179: CallExpr 0x55601e73abf8 <e_chil.c:1036:9, line:1037:39> 'int'
+|-ImplicitCastExpr 0x55601e73abe0 <line:1036:9> 'HWCryptoHook_ModExpCRT_t *' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73aa10 <col:9> 'HWCryptoHook_ModExpCRT_t *' lvalue Var 0x55601e71c138 'p_hwcrhk_ModExpCRT' 'HWCryptoHook_ModExpCRT_t *'
+|-ImplicitCastExpr 0x55601e73ac68 <col:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73aa38 <col:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+|-ImplicitCastExpr 0x55601e73ac80 <col:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73aa60 <col:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-ImplicitCastExpr 0x55601e73ac98 <col:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73aa88 <col:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-ImplicitCastExpr 0x55601e73acb0 <col:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73aab0 <col:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-ImplicitCastExpr 0x55601e73acc8 <line:1037:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73aad8 <col:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-ImplicitCastExpr 0x55601e73ace0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73ab00 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-ImplicitCastExpr 0x55601e73acf8 <col:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73ab28 <col:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-UnaryOperator 0x55601e73ab78 <col:28, col:29> 'HWCryptoHook_MPI *' prefix '&'
+| `-DeclRefExpr 0x55601e73ab50 <col:29> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-ImplicitCastExpr 0x55601e73ad10 <col:34, col:35> 'const HWCryptoHook_ErrMsgBuf *' <BitCast>
+  `-UnaryOperator 0x55601e73abc0 <col:34, col:35> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+    `-DeclRefExpr 0x55601e73ab98 <col:35> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B14.159]([B14.161], [B14.163], [B14.165], [B14.167], [B14.169], [B14.171], [B14.173], [B14.175], [B14.178])
+ 180: DeclRefExpr 0x55601e73a9e8 <e_chil.c:1036:3> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+ret
+ 181: BinaryOperator 0x55601e73ad28 <e_chil.c:1036:3, line:1037:39> 'int' '='
+|-DeclRefExpr 0x55601e73a9e8 <line:1036:3> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+`-CallExpr 0x55601e73abf8 <col:9, line:1037:39> 'int'
+  |-ImplicitCastExpr 0x55601e73abe0 <line:1036:9> 'HWCryptoHook_ModExpCRT_t *' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73aa10 <col:9> 'HWCryptoHook_ModExpCRT_t *' lvalue Var 0x55601e71c138 'p_hwcrhk_ModExpCRT' 'HWCryptoHook_ModExpCRT_t *'
+  |-ImplicitCastExpr 0x55601e73ac68 <col:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73aa38 <col:28> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+  |-ImplicitCastExpr 0x55601e73ac80 <col:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73aa60 <col:44> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738640 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-ImplicitCastExpr 0x55601e73ac98 <col:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73aa88 <col:49> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7386b0 'm_p' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-ImplicitCastExpr 0x55601e73acb0 <col:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73aab0 <col:54> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738720 'm_q' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-ImplicitCastExpr 0x55601e73acc8 <line:1037:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73aad8 <col:4> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738790 'm_dmp1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-ImplicitCastExpr 0x55601e73ace0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73ab00 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738800 'm_dmq1' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-ImplicitCastExpr 0x55601e73acf8 <col:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e73ab28 <col:20> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e738870 'm_iqmp' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-UnaryOperator 0x55601e73ab78 <col:28, col:29> 'HWCryptoHook_MPI *' prefix '&'
+  | `-DeclRefExpr 0x55601e73ab50 <col:29> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  `-ImplicitCastExpr 0x55601e73ad10 <col:34, col:35> 'const HWCryptoHook_ErrMsgBuf *' <BitCast>
+    `-UnaryOperator 0x55601e73abc0 <col:34, col:35> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+      `-DeclRefExpr 0x55601e73ab98 <col:35> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B14.180] = [B14.179]
+ 182: DeclRefExpr 0x55601e73adc8 <e_chil.c:1040:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+ 183: MemberExpr 0x55601e73adf0 <e_chil.c:1040:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e73adc8 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.182].size
+ 184: ImplicitCastExpr 0x55601e73ae60 <e_chil.c:1040:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+`-MemberExpr 0x55601e73adf0 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+  `-DeclRefExpr 0x55601e73adc8 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B14.183] (ImplicitCastExpr, LValueToRValue, size_t)
+ 185: UnaryExprOrTypeTraitExpr 0x55601e73ae40 <e_chil.c:1040:23, col:38> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+ 186: BinaryOperator 0x55601e73ae78 <e_chil.c:1040:12, col:38> 'unsigned long' '/'
+|-ImplicitCastExpr 0x55601e73ae60 <col:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+| `-MemberExpr 0x55601e73adf0 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+|   `-DeclRefExpr 0x55601e73adc8 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-UnaryExprOrTypeTraitExpr 0x55601e73ae40 <col:23, col:38> 'unsigned long' sizeof 'unsigned long'
+[B14.184] / [B14.185]
+ 187: ImplicitCastExpr 0x55601e73aea0 <e_chil.c:1040:12, col:38> 'int' <IntegralCast>
+`-BinaryOperator 0x55601e73ae78 <col:12, col:38> 'unsigned long' '/'
+  |-ImplicitCastExpr 0x55601e73ae60 <col:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+  | `-MemberExpr 0x55601e73adf0 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+  |   `-DeclRefExpr 0x55601e73adc8 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  `-UnaryExprOrTypeTraitExpr 0x55601e73ae40 <col:23, col:38> 'unsigned long' sizeof 'unsigned long'
+[B14.186] (ImplicitCastExpr, IntegralCast, int)
+ 188: DeclRefExpr 0x55601e73ad50 <e_chil.c:1040:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+ 189: ImplicitCastExpr 0x55601e73ad78 <e_chil.c:1040:3> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e73ad50 <col:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.188] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 190: MemberExpr 0x55601e73ad90 <e_chil.c:1040:3, col:6> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e73ad78 <col:3> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e73ad50 <col:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.189]->top
+ 191: BinaryOperator 0x55601e73aeb8 <e_chil.c:1040:3, col:38> 'int' '='
+|-MemberExpr 0x55601e73ad90 <col:3, col:6> 'int' lvalue ->top 0x55601e3cc3e0
+| `-ImplicitCastExpr 0x55601e73ad78 <col:3> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x55601e73ad50 <col:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-ImplicitCastExpr 0x55601e73aea0 <col:12, col:38> 'int' <IntegralCast>
+  `-BinaryOperator 0x55601e73ae78 <col:12, col:38> 'unsigned long' '/'
+    |-ImplicitCastExpr 0x55601e73ae60 <col:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+    | `-MemberExpr 0x55601e73adf0 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+    |   `-DeclRefExpr 0x55601e73adc8 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7388e0 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+    `-UnaryExprOrTypeTraitExpr 0x55601e73ae40 <col:23, col:38> 'unsigned long' sizeof 'unsigned long'
+[B14.190] = [B14.187]
+ 192: DeclStmt 0x55601e73af58 <../include/openssl/bn.h:180:18, line:787:22>col:19
+`-VarDecl 0x55601e73aef8 <line:180:18, line:787:19> col:19 used ftl 'unsigned long *'
+unsigned long *ftl;
+ 193: DeclRefExpr 0x55601e73afe8 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+ 194: ImplicitCastExpr 0x55601e73b030 <../include/openssl/bn.h:788:16, col:18> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x55601e73b010 <col:16, col:18> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x55601e73afe8 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+([B14.193]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+ 195: MemberExpr 0x55601e73b048 <../include/openssl/bn.h:788:16, col:21> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e73b030 <col:16, col:18> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x55601e73b010 <col:16, col:18> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x55601e73afe8 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.194]->top
+ 196: ImplicitCastExpr 0x55601e73b080 <../include/openssl/bn.h:788:16, col:21> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e73b048 <col:16, col:21> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e73b030 <col:16, col:18> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x55601e73b010 <col:16, col:18> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x55601e73afe8 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B14.195] (ImplicitCastExpr, LValueToRValue, int)
+ 197: DeclStmt 0x55601e73b098 <../include/openssl/bn.h:788:2, col:24>col:6
+`-VarDecl 0x55601e73af88 <col:2, col:21> col:6 used tmp_top 'int' cinit
+  `-ImplicitCastExpr 0x55601e73b080 <col:16, col:21> 'int' <LValueToRValue>
+    `-MemberExpr 0x55601e73b048 <col:16, col:21> 'int' lvalue ->top 0x55601e3cc3e0
+      `-ImplicitCastExpr 0x55601e73b030 <col:16, col:18> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x55601e73b010 <col:16, col:18> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x55601e73afe8 <e_chil.c:1041:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+int tmp_top = (r)->top;
+ 198: DeclRefExpr 0x55601e73b0b0 <../include/openssl/bn.h:789:6> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+tmp_top
+ 199: ImplicitCastExpr 0x55601e73b0f8 <../include/openssl/bn.h:789:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e73b0b0 <col:6> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+[B14.198] (ImplicitCastExpr, LValueToRValue, int)
+ 200: IntegerLiteral 0x55601e73b0d8 <../include/openssl/bn.h:789:16> 'int' 0
+0
+ 201: BinaryOperator 0x55601e73b110 <../include/openssl/bn.h:789:6, col:16> 'int' '>'
+|-ImplicitCastExpr 0x55601e73b0f8 <col:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e73b0b0 <col:6> 'int' lvalue Var 0x55601e73af88 'tmp_top' 'int'
+`-IntegerLiteral 0x55601e73b0d8 <col:16> 'int' 0
+[B14.199] > [B14.200]
+   T: if [B14.201]
+   Preds (1): B16
+   Succs (2): B13 B7
+
+ [B15]
+   1: DeclRefExpr 0x55601e738da8 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e738ea0 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e738da8 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B15.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e738dd0 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e738e10 <./e_chil_err.h:91:44> 'int' 105
+105
+   5: StringLiteral 0x55601e738e50 <<scratch space>:105:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e738f00 <<scratch space>:105:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e738e50 <col:1> 'char [9]' lvalue "e_chil.c"
+[B15.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e738e80 <<scratch space>:106:1> 'int' 1021
+1021
+   8: CallExpr 0x55601e738eb8 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e738ea0 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e738da8 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e738df0 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e738dd0 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e738e30 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e738e10 <line:91:44> 'int' 105
+|-ImplicitCastExpr 0x55601e738f00 <<scratch space>:105:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e738e50 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e738e80 <line:106:1> 'int' 1021
+[B15.2](([B15.3]), ([B15.4]), [B15.6], [B15.7])
+   T: goto err;
+   Preds (5): B16 B17 B18 B19 B20
+   Succs (1): B1
+
+ [B16]
+   1: DeclRefExpr 0x55601e738cd0 <e_chil.c:1018:57> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   2: ImplicitCastExpr 0x55601e738cf8 <e_chil.c:1018:57> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738cd0 <col:57> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B16.1] (ImplicitCastExpr, LValueToRValue, RSA *)
+   3: MemberExpr 0x55601e738d10 <e_chil.c:1018:57, col:62> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+`-ImplicitCastExpr 0x55601e738cf8 <col:57> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e738cd0 <col:57> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B16.2]->iqmp
+   4: ImplicitCastExpr 0x55601e738d48 <e_chil.c:1018:57, col:62> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e738d10 <col:57, col:62> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+  `-ImplicitCastExpr 0x55601e738cf8 <col:57> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e738cd0 <col:57> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B16.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: UnaryOperator 0x55601e738d60 <e_chil.c:1018:56, col:62> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e738d48 <col:57, col:62> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e738d10 <col:57, col:62> 'BIGNUM *' lvalue ->iqmp 0x55601e521190
+    `-ImplicitCastExpr 0x55601e738cf8 <col:57> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e738cd0 <col:57> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+![B16.4]
+   T: if [B20.12] || [B19.5] || [B18.5] || [B17.5] || [B16.5]
+   Preds (1): B17
+   Succs (2): B15 B14
+
+ [B17]
+   1: DeclRefExpr 0x55601e738bf8 <e_chil.c:1018:43> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   2: ImplicitCastExpr 0x55601e738c20 <e_chil.c:1018:43> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738bf8 <col:43> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B17.1] (ImplicitCastExpr, LValueToRValue, RSA *)
+   3: MemberExpr 0x55601e738c38 <e_chil.c:1018:43, col:48> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+`-ImplicitCastExpr 0x55601e738c20 <col:43> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e738bf8 <col:43> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B17.2]->dmq1
+   4: ImplicitCastExpr 0x55601e738c70 <e_chil.c:1018:43, col:48> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e738c38 <col:43, col:48> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+  `-ImplicitCastExpr 0x55601e738c20 <col:43> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e738bf8 <col:43> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B17.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: UnaryOperator 0x55601e738c88 <e_chil.c:1018:42, col:48> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e738c70 <col:43, col:48> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e738c38 <col:43, col:48> 'BIGNUM *' lvalue ->dmq1 0x55601e521138
+    `-ImplicitCastExpr 0x55601e738c20 <col:43> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e738bf8 <col:43> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+![B17.4]
+   T: [B20.12] || [B19.5] || [B18.5] || [B17.5] || ...
+   Preds (1): B18
+   Succs (2): B15 B16
+
+ [B18]
+   1: DeclRefExpr 0x55601e738b20 <e_chil.c:1018:29> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   2: ImplicitCastExpr 0x55601e738b48 <e_chil.c:1018:29> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738b20 <col:29> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B18.1] (ImplicitCastExpr, LValueToRValue, RSA *)
+   3: MemberExpr 0x55601e738b60 <e_chil.c:1018:29, col:34> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+`-ImplicitCastExpr 0x55601e738b48 <col:29> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e738b20 <col:29> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B18.2]->dmp1
+   4: ImplicitCastExpr 0x55601e738b98 <e_chil.c:1018:29, col:34> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e738b60 <col:29, col:34> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+  `-ImplicitCastExpr 0x55601e738b48 <col:29> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e738b20 <col:29> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B18.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: UnaryOperator 0x55601e738bb0 <e_chil.c:1018:28, col:34> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e738b98 <col:29, col:34> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e738b60 <col:29, col:34> 'BIGNUM *' lvalue ->dmp1 0x55601e5210e0
+    `-ImplicitCastExpr 0x55601e738b48 <col:29> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e738b20 <col:29> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+![B18.4]
+   T: [B20.12] || [B19.5] || [B18.5] || ...
+   Preds (1): B19
+   Succs (2): B15 B17
+
+ [B19]
+   1: DeclRefExpr 0x55601e738a48 <e_chil.c:1018:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   2: ImplicitCastExpr 0x55601e738a70 <e_chil.c:1018:18> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738a48 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B19.1] (ImplicitCastExpr, LValueToRValue, RSA *)
+   3: MemberExpr 0x55601e738a88 <e_chil.c:1018:18, col:23> 'BIGNUM *' lvalue ->q 0x55601e521088
+`-ImplicitCastExpr 0x55601e738a70 <col:18> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e738a48 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B19.2]->q
+   4: ImplicitCastExpr 0x55601e738ac0 <e_chil.c:1018:18, col:23> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e738a88 <col:18, col:23> 'BIGNUM *' lvalue ->q 0x55601e521088
+  `-ImplicitCastExpr 0x55601e738a70 <col:18> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e738a48 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B19.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: UnaryOperator 0x55601e738ad8 <e_chil.c:1018:17, col:23> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e738ac0 <col:18, col:23> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e738a88 <col:18, col:23> 'BIGNUM *' lvalue ->q 0x55601e521088
+    `-ImplicitCastExpr 0x55601e738a70 <col:18> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e738a48 <col:18> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+![B19.4]
+   T: [B20.12] || [B19.5] || ...
+   Preds (1): B20
+   Succs (2): B15 B18
+
+ [B20]
+   1: DeclStmt 0x55601e75a018 <e_chil.c:1016:20>col:20
+`-VarDecl 0x55601e738640 <col:3, col:20> col:20 used m_a 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_a;
+   2: DeclStmt 0x55601e75a000 <e_chil.c:1016:25>col:25
+`-VarDecl 0x55601e7386b0 <col:3, col:25> col:25 used m_p 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_p;
+   3: DeclStmt 0x55601e759fe8 <e_chil.c:1016:30>col:30
+`-VarDecl 0x55601e738720 <col:3, col:30> col:30 used m_q 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_q;
+   4: DeclStmt 0x55601e759ed0 <e_chil.c:1016:35>col:35
+`-VarDecl 0x55601e738790 <col:3, col:35> col:35 used m_dmp1 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_dmp1;
+   5: DeclStmt 0x55601e759eb8 <e_chil.c:1016:43>col:43
+`-VarDecl 0x55601e738800 <col:3, col:43> col:43 used m_dmq1 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_dmq1;
+   6: DeclStmt 0x55601e759ea0 <e_chil.c:1016:51>col:51
+`-VarDecl 0x55601e738870 <col:3, col:51> col:51 used m_iqmp 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_iqmp;
+   7: DeclStmt 0x55601e759e88 <e_chil.c:1016:59>col:59
+`-VarDecl 0x55601e7388e0 <col:3, col:59> col:59 used m_r 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_r;
+   8: DeclRefExpr 0x55601e738998 <e_chil.c:1018:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   9: ImplicitCastExpr 0x55601e7389c0 <e_chil.c:1018:7> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e738998 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B20.8] (ImplicitCastExpr, LValueToRValue, RSA *)
+  10: MemberExpr 0x55601e7389d8 <e_chil.c:1018:7, col:12> 'BIGNUM *' lvalue ->p 0x55601e521030
+`-ImplicitCastExpr 0x55601e7389c0 <col:7> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e738998 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B20.9]->p
+  11: ImplicitCastExpr 0x55601e738a10 <e_chil.c:1018:7, col:12> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e7389d8 <col:7, col:12> 'BIGNUM *' lvalue ->p 0x55601e521030
+  `-ImplicitCastExpr 0x55601e7389c0 <col:7> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e738998 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B20.10] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  12: UnaryOperator 0x55601e738a28 <e_chil.c:1018:6, col:12> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e738a10 <col:7, col:12> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e7389d8 <col:7, col:12> 'BIGNUM *' lvalue ->p 0x55601e521030
+    `-ImplicitCastExpr 0x55601e7389c0 <col:7> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e738998 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+![B20.11]
+   T: [B20.12] || ...
+   Preds (1): B35
+   Succs (2): B15 B19
+
+ [B21]
+   1: DeclRefExpr 0x55601e738438 <e_chil.c:1010:4> 'void (int, ...)' Function 0x55601e4b3e00 'ERR_add_error_data' 'void (int, ...)'
+ERR_add_error_data
+   2: ImplicitCastExpr 0x55601e7384e0 <e_chil.c:1010:4> 'void (*)(int, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e738438 <col:4> 'void (int, ...)' Function 0x55601e4b3e00 'ERR_add_error_data' 'void (int, ...)'
+[B21.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, ...))
+   3: IntegerLiteral 0x55601e738460 <e_chil.c:1010:23> 'int' 1
+1
+   4: DeclRefExpr 0x55601e738480 <e_chil.c:1010:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+rmsg
+   5: MemberExpr 0x55601e7384a8 <e_chil.c:1010:25, col:30> 'char *' lvalue .buf 0x55601e6f3a88
+`-DeclRefExpr 0x55601e738480 <col:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B21.4].buf
+   6: ImplicitCastExpr 0x55601e738530 <e_chil.c:1010:25, col:30> 'char *' <LValueToRValue>
+`-MemberExpr 0x55601e7384a8 <col:25, col:30> 'char *' lvalue .buf 0x55601e6f3a88
+  `-DeclRefExpr 0x55601e738480 <col:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B21.5] (ImplicitCastExpr, LValueToRValue, char *)
+   7: CallExpr 0x55601e7384f8 <e_chil.c:1010:4, col:33> 'void'
+|-ImplicitCastExpr 0x55601e7384e0 <col:4> 'void (*)(int, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e738438 <col:4> 'void (int, ...)' Function 0x55601e4b3e00 'ERR_add_error_data' 'void (int, ...)'
+|-IntegerLiteral 0x55601e738460 <col:23> 'int' 1
+`-ImplicitCastExpr 0x55601e738530 <col:25, col:30> 'char *' <LValueToRValue>
+  `-MemberExpr 0x55601e7384a8 <col:25, col:30> 'char *' lvalue .buf 0x55601e6f3a88
+    `-DeclRefExpr 0x55601e738480 <col:25> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B21.2]([B21.3], [B21.6])
+   T: goto err;
+   Preds (2): B22 B23
+   Succs (1): B1
+
+ [B22]
+   1: DeclRefExpr 0x55601e738278 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e738370 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e738278 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B22.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e7382a0 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e7382e0 <./e_chil_err.h:97:37> 'int' 111
+111
+   5: StringLiteral 0x55601e738320 <<scratch space>:103:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e7383d0 <<scratch space>:103:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e738320 <col:1> 'char [9]' lvalue "e_chil.c"
+[B22.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e738350 <<scratch space>:104:1> 'int' 1008
+1008
+   8: CallExpr 0x55601e738388 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e738370 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e738278 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e7382c0 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e7382a0 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e738300 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e7382e0 <line:97:37> 'int' 111
+|-ImplicitCastExpr 0x55601e7383d0 <<scratch space>:103:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e738320 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e738350 <line:104:1> 'int' 1008
+[B22.2](([B22.3]), ([B22.4]), [B22.6], [B22.7])
+   Preds (1): B24
+   Succs (1): B21
+
+ [B23]
+   1: DeclRefExpr 0x55601e7380f0 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e7381e8 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e7380f0 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B23.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e738118 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e738158 <./e_chil_err.h:98:38> 'int' 112
+112
+   5: StringLiteral 0x55601e738198 <<scratch space>:101:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e738248 <<scratch space>:101:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e738198 <col:1> 'char [9]' lvalue "e_chil.c"
+[B23.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e7381c8 <<scratch space>:102:1> 'int' 1003
+1003
+   8: CallExpr 0x55601e738200 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e7381e8 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e7380f0 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e738138 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e738118 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e738178 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e738158 <line:98:38> 'int' 112
+|-ImplicitCastExpr 0x55601e738248 <<scratch space>:101:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e738198 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e7381c8 <line:102:1> 'int' 1003
+[B23.2](([B23.3]), ([B23.4]), [B23.6], [B23.7])
+   Preds (1): B24
+   Succs (1): B21
+
+ [B24]
+   1: DeclRefExpr 0x55601e738048 <e_chil.c:1000:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+ret
+   2: ImplicitCastExpr 0x55601e7380b0 <e_chil.c:1000:7> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e738048 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+[B24.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55601e738070 <./vendor_defns/hwcryptohook.h:82:38> 'int' 2
+2
+   4: UnaryOperator 0x55601e738090 <./vendor_defns/hwcryptohook.h:82:37, col:38> 'int' prefix '-'
+`-IntegerLiteral 0x55601e738070 <col:38> 'int' 2
+-[B24.3]
+   5: BinaryOperator 0x55601e7380c8 <e_chil.c:1000:7, ./vendor_defns/hwcryptohook.h:82:38> 'int' '=='
+|-ImplicitCastExpr 0x55601e7380b0 <e_chil.c:1000:7> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e738048 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+`-UnaryOperator 0x55601e738090 <./vendor_defns/hwcryptohook.h:82:37, col:38> 'int' prefix '-'
+  `-IntegerLiteral 0x55601e738070 <col:38> 'int' 2
+[B24.2] == [B24.4]
+   T: if [B24.5]
+   Preds (1): B25
+   Succs (2): B23 B22
+
+ [B25]
+   1: DeclRefExpr 0x55601e737fc0 <e_chil.c:995:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+ret
+   2: ImplicitCastExpr 0x55601e738008 <e_chil.c:995:7> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e737fc0 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+[B25.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55601e737fe8 <e_chil.c:995:13> 'int' 0
+0
+   4: BinaryOperator 0x55601e738020 <e_chil.c:995:7, col:13> 'int' '<'
+|-ImplicitCastExpr 0x55601e738008 <col:7> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e737fc0 <col:7> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+`-IntegerLiteral 0x55601e737fe8 <col:13> 'int' 0
+[B25.2] < [B25.3]
+   T: if [B25.4]
+   Preds (2): B26 B32
+   Succs (2): B24 B2
+
+ [B26]
+   1: DeclRefExpr 0x55601e737eb0 <../include/openssl/bn.h:793:14> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+tmp_top
+   2: ImplicitCastExpr 0x55601e737ed8 <../include/openssl/bn.h:793:14> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e737eb0 <col:14> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+[B26.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: DeclRefExpr 0x55601e737e18 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+   4: ImplicitCastExpr 0x55601e737e60 <../include/openssl/bn.h:793:3, col:5> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x55601e737e40 <col:3, col:5> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x55601e737e18 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+([B26.3]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: MemberExpr 0x55601e737e78 <../include/openssl/bn.h:793:3, col:8> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e737e60 <col:3, col:5> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x55601e737e40 <col:3, col:5> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x55601e737e18 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B26.4]->top
+   6: BinaryOperator 0x55601e737ef0 <../include/openssl/bn.h:793:3, col:14> 'int' '='
+|-MemberExpr 0x55601e737e78 <col:3, col:8> 'int' lvalue ->top 0x55601e3cc3e0
+| `-ImplicitCastExpr 0x55601e737e60 <col:3, col:5> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x55601e737e40 <col:3, col:5> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x55601e737e18 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-ImplicitCastExpr 0x55601e737ed8 <../include/openssl/bn.h:793:14> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55601e737eb0 <col:14> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+[B26.5] = [B26.2]
+   Preds (2): B28 B30
+   Succs (1): B25
+
+ [B27]
+   1: DeclRefExpr 0x55601e737cb8 <../include/openssl/bn.h:791:48> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+tmp_top
+   2: UnaryOperator 0x55601e737ce0 <../include/openssl/bn.h:791:48, col:55> 'int' postfix '--'
+`-DeclRefExpr 0x55601e737cb8 <col:48> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+[B27.1]--
+   Preds (1): B29
+   Succs (1): B30
+
+ [B28]
+   T: break;
+   Preds (1): B29
+   Succs (1): B26
+
+ [B29]
+   1: DeclRefExpr 0x55601e737d00 <../include/openssl/bn.h:792:10> 'unsigned long *' lvalue Var 0x55601e737800 'ftl' 'unsigned long *'
+ftl
+   2: UnaryOperator 0x55601e737d28 <../include/openssl/bn.h:792:10, col:13> 'unsigned long *' postfix '--'
+`-DeclRefExpr 0x55601e737d00 <col:10> 'unsigned long *' lvalue Var 0x55601e737800 'ftl' 'unsigned long *'
+[B29.1]--
+   3: UnaryOperator 0x55601e737d68 <../include/openssl/bn.h:792:8, col:15> 'unsigned long' lvalue prefix '*'
+`-ParenExpr 0x55601e737d48 <col:9, col:15> 'unsigned long *'
+  `-UnaryOperator 0x55601e737d28 <col:10, col:13> 'unsigned long *' postfix '--'
+    `-DeclRefExpr 0x55601e737d00 <col:10> 'unsigned long *' lvalue Var 0x55601e737800 'ftl' 'unsigned long *'
+*([B29.2])
+   4: ImplicitCastExpr 0x55601e737d88 <../include/openssl/bn.h:792:8, col:15> 'unsigned long' <LValueToRValue>
+`-UnaryOperator 0x55601e737d68 <col:8, col:15> 'unsigned long' lvalue prefix '*'
+  `-ParenExpr 0x55601e737d48 <col:9, col:15> 'unsigned long *'
+    `-UnaryOperator 0x55601e737d28 <col:10, col:13> 'unsigned long *' postfix '--'
+      `-DeclRefExpr 0x55601e737d00 <col:10> 'unsigned long *' lvalue Var 0x55601e737800 'ftl' 'unsigned long *'
+[B29.3] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   T: if [B29.4]
+   Preds (1): B30
+   Succs (2): B28 B27
+
+ [B30]
+   1: DeclRefExpr 0x55601e737c30 <../include/openssl/bn.h:791:35> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+tmp_top
+   2: ImplicitCastExpr 0x55601e737c78 <../include/openssl/bn.h:791:35> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e737c30 <col:35> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+[B30.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55601e737c58 <../include/openssl/bn.h:791:45> 'int' 0
+0
+   4: BinaryOperator 0x55601e737c90 <../include/openssl/bn.h:791:35, col:45> 'int' '>'
+|-ImplicitCastExpr 0x55601e737c78 <col:35> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e737c30 <col:35> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+`-IntegerLiteral 0x55601e737c58 <col:45> 'int' 0
+[B30.2] > [B30.3]
+   T: for (...; [B30.4]; ...)
+   Preds (2): B27 B31
+   Succs (2): B29 B26
+
+ [B31]
+   1: DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+   2: ImplicitCastExpr 0x55601e737ab0 <../include/openssl/bn.h:791:15, col:17> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x55601e737a90 <col:15, col:17> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+([B31.1]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x55601e737ac8 <../include/openssl/bn.h:791:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e737ab0 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x55601e737a90 <col:15, col:17> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B31.2]->d
+   4: ImplicitCastExpr 0x55601e737b88 <../include/openssl/bn.h:791:15, col:20> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e737ac8 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e737ab0 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x55601e737a90 <col:15, col:17> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B31.3] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+   5: DeclRefExpr 0x55601e737b00 <../include/openssl/bn.h:791:22> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+tmp_top
+   6: ImplicitCastExpr 0x55601e737b48 <../include/openssl/bn.h:791:22> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e737b00 <col:22> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+[B31.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: IntegerLiteral 0x55601e737b28 <../include/openssl/bn.h:791:30> 'int' 1
+1
+   8: BinaryOperator 0x55601e737b60 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+|-ImplicitCastExpr 0x55601e737b48 <col:22> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e737b00 <col:22> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+`-IntegerLiteral 0x55601e737b28 <col:30> 'int' 1
+[B31.6] - [B31.7]
+   9: ArraySubscriptExpr 0x55601e737ba0 <../include/openssl/bn.h:791:15, col:31> 'unsigned long' lvalue
+|-ImplicitCastExpr 0x55601e737b88 <col:15, col:20> 'unsigned long *' <LValueToRValue>
+| `-MemberExpr 0x55601e737ac8 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+|   `-ImplicitCastExpr 0x55601e737ab0 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x55601e737a90 <col:15, col:17> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-BinaryOperator 0x55601e737b60 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+  |-ImplicitCastExpr 0x55601e737b48 <col:22> 'int' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e737b00 <col:22> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+  `-IntegerLiteral 0x55601e737b28 <col:30> 'int' 1
+[B31.4][[B31.8]]
+  10: UnaryOperator 0x55601e737be8 <../include/openssl/bn.h:791:13, col:32> 'unsigned long *' prefix '&'
+`-ParenExpr 0x55601e737bc8 <col:14, col:32> 'unsigned long' lvalue
+  `-ArraySubscriptExpr 0x55601e737ba0 <col:15, col:31> 'unsigned long' lvalue
+    |-ImplicitCastExpr 0x55601e737b88 <col:15, col:20> 'unsigned long *' <LValueToRValue>
+    | `-MemberExpr 0x55601e737ac8 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    |   `-ImplicitCastExpr 0x55601e737ab0 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+    |     `-ParenExpr 0x55601e737a90 <col:15, col:17> 'BIGNUM *' lvalue
+    |       `-DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+    `-BinaryOperator 0x55601e737b60 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+      |-ImplicitCastExpr 0x55601e737b48 <col:22> 'int' <LValueToRValue>
+      | `-DeclRefExpr 0x55601e737b00 <col:22> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+      `-IntegerLiteral 0x55601e737b28 <col:30> 'int' 1
+&([B31.9])
+  11: DeclRefExpr 0x55601e737a40 <../include/openssl/bn.h:791:8> 'unsigned long *' lvalue Var 0x55601e737800 'ftl' 'unsigned long *'
+ftl
+  12: BinaryOperator 0x55601e737c08 <../include/openssl/bn.h:791:8, col:32> 'unsigned long *' '='
+|-DeclRefExpr 0x55601e737a40 <col:8> 'unsigned long *' lvalue Var 0x55601e737800 'ftl' 'unsigned long *'
+`-UnaryOperator 0x55601e737be8 <col:13, col:32> 'unsigned long *' prefix '&'
+  `-ParenExpr 0x55601e737bc8 <col:14, col:32> 'unsigned long' lvalue
+    `-ArraySubscriptExpr 0x55601e737ba0 <col:15, col:31> 'unsigned long' lvalue
+      |-ImplicitCastExpr 0x55601e737b88 <col:15, col:20> 'unsigned long *' <LValueToRValue>
+      | `-MemberExpr 0x55601e737ac8 <col:15, col:20> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      |   `-ImplicitCastExpr 0x55601e737ab0 <col:15, col:17> 'BIGNUM *' <LValueToRValue>
+      |     `-ParenExpr 0x55601e737a90 <col:15, col:17> 'BIGNUM *' lvalue
+      |       `-DeclRefExpr 0x55601e737a68 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+      `-BinaryOperator 0x55601e737b60 <../include/openssl/bn.h:791:22, col:30> 'int' '-'
+        |-ImplicitCastExpr 0x55601e737b48 <col:22> 'int' <LValueToRValue>
+        | `-DeclRefExpr 0x55601e737b00 <col:22> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+        `-IntegerLiteral 0x55601e737b28 <col:30> 'int' 1
+[B31.11] = [B31.10]
+   Preds (1): B32
+   Succs (1): B30
+
+ [B32]
+   1: DeclRefExpr 0x55601e736c40 <e_chil.c:984:3> 'BIGNUM *(BIGNUM *, int)' Function 0x55601e3f3ec0 'bn_expand2' 'BIGNUM *(BIGNUM *, int)'
+bn_expand2
+   2: ImplicitCastExpr 0x55601e736d58 <e_chil.c:984:3> 'BIGNUM *(*)(BIGNUM *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e736c40 <col:3> 'BIGNUM *(BIGNUM *, int)' Function 0x55601e3f3ec0 'bn_expand2' 'BIGNUM *(BIGNUM *, int)'
+[B32.1] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BIGNUM *, int))
+   3: DeclRefExpr 0x55601e736c68 <e_chil.c:984:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+   4: ImplicitCastExpr 0x55601e736da8 <e_chil.c:984:14> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e736c68 <col:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x55601e736c90 <e_chil.c:984:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   6: ImplicitCastExpr 0x55601e736cb8 <e_chil.c:984:17> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e736c90 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B32.5] (ImplicitCastExpr, LValueToRValue, RSA *)
+   7: MemberExpr 0x55601e736cd0 <e_chil.c:984:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+`-ImplicitCastExpr 0x55601e736cb8 <col:17> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e736c90 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B32.6]->n
+   8: ImplicitCastExpr 0x55601e736d08 <e_chil.c:984:17, col:22> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e736cd0 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+  `-ImplicitCastExpr 0x55601e736cb8 <col:17> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e736c90 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B32.7] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   9: MemberExpr 0x55601e736d20 <e_chil.c:984:17, col:25> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e736d08 <col:17, col:22> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e736cd0 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+    `-ImplicitCastExpr 0x55601e736cb8 <col:17> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e736c90 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B32.8]->top
+  10: ImplicitCastExpr 0x55601e736dc0 <e_chil.c:984:17, col:25> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e736d20 <col:17, col:25> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e736d08 <col:17, col:22> 'BIGNUM *' <LValueToRValue>
+    `-MemberExpr 0x55601e736cd0 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+      `-ImplicitCastExpr 0x55601e736cb8 <col:17> 'RSA *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e736c90 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B32.9] (ImplicitCastExpr, LValueToRValue, int)
+  11: CallExpr 0x55601e736d70 <e_chil.c:984:3, col:28> 'BIGNUM *'
+|-ImplicitCastExpr 0x55601e736d58 <col:3> 'BIGNUM *(*)(BIGNUM *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e736c40 <col:3> 'BIGNUM *(BIGNUM *, int)' Function 0x55601e3f3ec0 'bn_expand2' 'BIGNUM *(BIGNUM *, int)'
+|-ImplicitCastExpr 0x55601e736da8 <col:14> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x55601e736c68 <col:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-ImplicitCastExpr 0x55601e736dc0 <col:17, col:25> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e736d20 <col:17, col:25> 'int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e736d08 <col:17, col:22> 'BIGNUM *' <LValueToRValue>
+      `-MemberExpr 0x55601e736cd0 <col:17, col:22> 'BIGNUM *' lvalue ->n 0x55601e520f28
+        `-ImplicitCastExpr 0x55601e736cb8 <col:17> 'RSA *' <LValueToRValue>
+          `-DeclRefExpr 0x55601e736c90 <col:17> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B32.2]([B32.4], [B32.10])
+  12: DeclRefExpr 0x55601e736e38 <e_chil.c:985:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+I
+  13: ImplicitCastExpr 0x55601e736e60 <e_chil.c:985:15> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e736e38 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.12] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  14: MemberExpr 0x55601e736e78 <e_chil.c:985:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e736e60 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e736e38 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.13]->top
+  15: ImplicitCastExpr 0x55601e736ee8 <e_chil.c:985:15, line:268:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e736e78 <line:985:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e736e60 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e736e38 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.14] (ImplicitCastExpr, LValueToRValue, int)
+  16: ImplicitCastExpr 0x55601e736f00 <e_chil.c:985:15, line:268:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e736ee8 <line:985:15, line:268:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e736e78 <line:985:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+    `-ImplicitCastExpr 0x55601e736e60 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e736e38 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.15] (ImplicitCastExpr, IntegralCast, unsigned long)
+  17: UnaryExprOrTypeTraitExpr 0x55601e736ec8 <e_chil.c:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  18: BinaryOperator 0x55601e736f18 <e_chil.c:985:15, line:268:41> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e736f00 <line:985:15, line:268:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e736ee8 <line:985:15, line:268:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e736e78 <line:985:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+|     `-ImplicitCastExpr 0x55601e736e60 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+|       `-DeclRefExpr 0x55601e736e38 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+`-UnaryExprOrTypeTraitExpr 0x55601e736ec8 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B32.16] * [B32.17]
+  19: DeclRefExpr 0x55601e736dd8 <e_chil.c:985:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_a
+  20: MemberExpr 0x55601e736e00 <e_chil.c:985:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e736dd8 <line:985:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.19].size
+  21: BinaryOperator 0x55601e736f40 <e_chil.c:985:10, line:268:41> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e736e00 <line:985:10, line:268:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e736dd8 <line:985:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e736f18 <col:15, line:268:41> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e736f00 <line:985:15, line:268:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e736ee8 <line:985:15, line:268:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e736e78 <line:985:15, line:268:20> 'const int' lvalue ->top 0x55601e3cc3e0
+  |     `-ImplicitCastExpr 0x55601e736e60 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+  |       `-DeclRefExpr 0x55601e736e38 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e736ec8 <line:268:26, col:41> 'unsigned long' sizeof 'unsigned long'
+[B32.20] = [B32.18]
+  22: DeclRefExpr 0x55601e736fc8 <e_chil.c:985:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+I
+  23: ImplicitCastExpr 0x55601e736ff0 <e_chil.c:985:15> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e736fc8 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.22] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  24: MemberExpr 0x55601e737008 <e_chil.c:985:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e736ff0 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e736fc8 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.23]->d
+  25: ImplicitCastExpr 0x55601e737058 <e_chil.c:985:15, line:268:74> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e737008 <line:985:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e736ff0 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e736fc8 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.24] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  26: CStyleCastExpr 0x55601e737070 <e_chil.c:268:53, col:74> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e737058 <line:985:15, line:268:74> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e737008 <line:985:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e736ff0 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e736fc8 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+(unsigned char *)[B32.25] (CStyleCastExpr, BitCast, unsigned char *)
+  27: DeclRefExpr 0x55601e736f68 <e_chil.c:985:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_a
+  28: MemberExpr 0x55601e736f90 <e_chil.c:985:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e736f68 <line:985:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.27].buf
+  29: BinaryOperator 0x55601e737098 <e_chil.c:985:10, line:268:74> 'unsigned char *' '='
+|-MemberExpr 0x55601e736f90 <line:985:10, line:268:47> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e736f68 <line:985:10> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e737070 <line:268:53, col:74> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e737058 <line:985:15, line:268:74> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e737008 <line:985:15, line:268:74> 'unsigned long *const' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e736ff0 <line:985:15> 'const BIGNUM *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e736fc8 <col:15> 'const BIGNUM *' lvalue ParmVar 0x55601e735c38 'I' 'const BIGNUM *'
+[B32.28] = [B32.26]
+  30: DeclRefExpr 0x55601e737150 <e_chil.c:986:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+  31: ImplicitCastExpr 0x55601e737178 <e_chil.c:986:10> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e737150 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.30] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  32: MemberExpr 0x55601e737190 <e_chil.c:986:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+`-ImplicitCastExpr 0x55601e737178 <line:986:10> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e737150 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.31]->dmax
+  33: ImplicitCastExpr 0x55601e737200 <e_chil.c:986:10, line:270:20> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e737190 <line:986:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+  `-ImplicitCastExpr 0x55601e737178 <line:986:10> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e737150 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.32] (ImplicitCastExpr, LValueToRValue, int)
+  34: ImplicitCastExpr 0x55601e737230 <e_chil.c:986:10, line:270:20> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x55601e737200 <line:986:10, line:270:20> 'int' <LValueToRValue>
+  `-MemberExpr 0x55601e737190 <line:986:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+    `-ImplicitCastExpr 0x55601e737178 <line:986:10> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e737150 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.33] (ImplicitCastExpr, IntegralCast, unsigned long)
+  35: UnaryExprOrTypeTraitExpr 0x55601e7371e0 <e_chil.c:270:27, col:42> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  36: BinaryOperator 0x55601e737248 <e_chil.c:986:10, line:270:42> 'unsigned long' '*'
+|-ImplicitCastExpr 0x55601e737230 <line:986:10, line:270:20> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x55601e737200 <line:986:10, line:270:20> 'int' <LValueToRValue>
+|   `-MemberExpr 0x55601e737190 <line:986:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+|     `-ImplicitCastExpr 0x55601e737178 <line:986:10> 'BIGNUM *' <LValueToRValue>
+|       `-DeclRefExpr 0x55601e737150 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-UnaryExprOrTypeTraitExpr 0x55601e7371e0 <line:270:27, col:42> 'unsigned long' sizeof 'unsigned long'
+[B32.34] * [B32.35]
+  37: DeclRefExpr 0x55601e7370f0 <e_chil.c:986:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+  38: MemberExpr 0x55601e737118 <e_chil.c:986:13, line:270:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e7370f0 <line:986:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.37].size
+  39: BinaryOperator 0x55601e737270 <e_chil.c:986:13, line:270:42> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e737118 <line:986:13, line:270:9> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+| `-DeclRefExpr 0x55601e7370f0 <line:986:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-BinaryOperator 0x55601e737248 <col:10, line:270:42> 'unsigned long' '*'
+  |-ImplicitCastExpr 0x55601e737230 <line:986:10, line:270:20> 'unsigned long' <IntegralCast>
+  | `-ImplicitCastExpr 0x55601e737200 <line:986:10, line:270:20> 'int' <LValueToRValue>
+  |   `-MemberExpr 0x55601e737190 <line:986:10, line:270:20> 'int' lvalue ->dmax 0x55601e3cc440
+  |     `-ImplicitCastExpr 0x55601e737178 <line:986:10> 'BIGNUM *' <LValueToRValue>
+  |       `-DeclRefExpr 0x55601e737150 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+  `-UnaryExprOrTypeTraitExpr 0x55601e7371e0 <line:270:27, col:42> 'unsigned long' sizeof 'unsigned long'
+[B32.38] = [B32.36]
+  40: DeclRefExpr 0x55601e7372f8 <e_chil.c:986:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+  41: ImplicitCastExpr 0x55601e737320 <e_chil.c:986:10> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e7372f8 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.40] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  42: MemberExpr 0x55601e737338 <e_chil.c:986:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+`-ImplicitCastExpr 0x55601e737320 <line:986:10> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e7372f8 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.41]->d
+  43: ImplicitCastExpr 0x55601e737388 <e_chil.c:986:10, line:270:75> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x55601e737338 <line:986:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+  `-ImplicitCastExpr 0x55601e737320 <line:986:10> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e7372f8 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.42] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  44: CStyleCastExpr 0x55601e7373a0 <e_chil.c:270:54, col:75> 'unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x55601e737388 <line:986:10, line:270:75> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x55601e737338 <line:986:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+    `-ImplicitCastExpr 0x55601e737320 <line:986:10> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e7372f8 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+(unsigned char *)[B32.43] (CStyleCastExpr, BitCast, unsigned char *)
+  45: DeclRefExpr 0x55601e737298 <e_chil.c:986:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+  46: MemberExpr 0x55601e7372c0 <e_chil.c:986:13, line:270:48> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+`-DeclRefExpr 0x55601e737298 <line:986:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.45].buf
+  47: BinaryOperator 0x55601e7373c8 <e_chil.c:986:13, line:270:75> 'unsigned char *' '='
+|-MemberExpr 0x55601e7372c0 <line:986:13, line:270:48> 'unsigned char *' lvalue .buf 0x55601e6f3cb8
+| `-DeclRefExpr 0x55601e737298 <line:986:13> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-CStyleCastExpr 0x55601e7373a0 <line:270:54, col:75> 'unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x55601e737388 <line:986:10, line:270:75> 'unsigned long *' <LValueToRValue>
+    `-MemberExpr 0x55601e737338 <line:986:10, line:270:75> 'unsigned long *' lvalue ->d 0x55601e3cc380
+      `-ImplicitCastExpr 0x55601e737320 <line:986:10> 'BIGNUM *' <LValueToRValue>
+        `-DeclRefExpr 0x55601e7372f8 <col:10> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.46] = [B32.44]
+  48: DeclRefExpr 0x55601e737448 <e_chil.c:989:9> 'HWCryptoHook_RSA_t *' lvalue Var 0x55601e71ba58 'p_hwcrhk_RSA' 'HWCryptoHook_RSA_t *'
+p_hwcrhk_RSA
+  49: ImplicitCastExpr 0x55601e737588 <e_chil.c:989:9> 'HWCryptoHook_RSA_t *' <LValueToRValue>
+`-DeclRefExpr 0x55601e737448 <col:9> 'HWCryptoHook_RSA_t *' lvalue Var 0x55601e71ba58 'p_hwcrhk_RSA' 'HWCryptoHook_RSA_t *'
+[B32.48] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_RSA_t *)
+  50: DeclRefExpr 0x55601e737470 <e_chil.c:989:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_a
+  51: ImplicitCastExpr 0x55601e7375e8 <e_chil.c:989:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+`-DeclRefExpr 0x55601e737470 <col:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.50] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_MPI)
+  52: DeclRefExpr 0x55601e737498 <e_chil.c:989:28> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+hptr
+  53: ImplicitCastExpr 0x55601e7374c0 <e_chil.c:989:28> 'HWCryptoHook_RSAKeyHandle *' <LValueToRValue>
+`-DeclRefExpr 0x55601e737498 <col:28> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+[B32.52] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_RSAKeyHandle *)
+  54: UnaryOperator 0x55601e7374d8 <e_chil.c:989:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' lvalue prefix '*'
+`-ImplicitCastExpr 0x55601e7374c0 <col:28> 'HWCryptoHook_RSAKeyHandle *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e737498 <col:28> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+*[B32.53]
+  55: ImplicitCastExpr 0x55601e737600 <e_chil.c:989:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' <LValueToRValue>
+`-UnaryOperator 0x55601e7374d8 <col:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' lvalue prefix '*'
+  `-ImplicitCastExpr 0x55601e7374c0 <col:28> 'HWCryptoHook_RSAKeyHandle *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e737498 <col:28> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+[B32.54] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_RSAKeyHandle)
+  56: DeclRefExpr 0x55601e7374f8 <e_chil.c:989:35> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+  57: UnaryOperator 0x55601e737520 <e_chil.c:989:34, col:35> 'HWCryptoHook_MPI *' prefix '&'
+`-DeclRefExpr 0x55601e7374f8 <col:35> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+&[B32.56]
+  58: DeclRefExpr 0x55601e737540 <e_chil.c:989:41> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+rmsg
+  59: UnaryOperator 0x55601e737568 <e_chil.c:989:40, col:41> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+`-DeclRefExpr 0x55601e737540 <col:41> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+&[B32.58]
+  60: ImplicitCastExpr 0x55601e737618 <e_chil.c:989:40, col:41> 'const HWCryptoHook_ErrMsgBuf *' <BitCast>
+`-UnaryOperator 0x55601e737568 <col:40, col:41> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+  `-DeclRefExpr 0x55601e737540 <col:41> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B32.59] (ImplicitCastExpr, BitCast, const HWCryptoHook_ErrMsgBuf *)
+  61: CallExpr 0x55601e7375a0 <e_chil.c:989:9, col:45> 'int'
+|-ImplicitCastExpr 0x55601e737588 <col:9> 'HWCryptoHook_RSA_t *' <LValueToRValue>
+| `-DeclRefExpr 0x55601e737448 <col:9> 'HWCryptoHook_RSA_t *' lvalue Var 0x55601e71ba58 'p_hwcrhk_RSA' 'HWCryptoHook_RSA_t *'
+|-ImplicitCastExpr 0x55601e7375e8 <col:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+| `-DeclRefExpr 0x55601e737470 <col:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+|-ImplicitCastExpr 0x55601e737600 <col:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' <LValueToRValue>
+| `-UnaryOperator 0x55601e7374d8 <col:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' lvalue prefix '*'
+|   `-ImplicitCastExpr 0x55601e7374c0 <col:28> 'HWCryptoHook_RSAKeyHandle *' <LValueToRValue>
+|     `-DeclRefExpr 0x55601e737498 <col:28> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+|-UnaryOperator 0x55601e737520 <col:34, col:35> 'HWCryptoHook_MPI *' prefix '&'
+| `-DeclRefExpr 0x55601e7374f8 <col:35> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-ImplicitCastExpr 0x55601e737618 <col:40, col:41> 'const HWCryptoHook_ErrMsgBuf *' <BitCast>
+  `-UnaryOperator 0x55601e737568 <col:40, col:41> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+    `-DeclRefExpr 0x55601e737540 <col:41> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B32.49]([B32.51], [B32.55], [B32.57], [B32.60])
+  62: DeclRefExpr 0x55601e737420 <e_chil.c:989:3> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+ret
+  63: BinaryOperator 0x55601e737630 <e_chil.c:989:3, col:45> 'int' '='
+|-DeclRefExpr 0x55601e737420 <col:3> 'int' lvalue Var 0x55601e7360f8 'ret' 'int'
+`-CallExpr 0x55601e7375a0 <col:9, col:45> 'int'
+  |-ImplicitCastExpr 0x55601e737588 <col:9> 'HWCryptoHook_RSA_t *' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e737448 <col:9> 'HWCryptoHook_RSA_t *' lvalue Var 0x55601e71ba58 'p_hwcrhk_RSA' 'HWCryptoHook_RSA_t *'
+  |-ImplicitCastExpr 0x55601e7375e8 <col:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' <LValueToRValue>
+  | `-DeclRefExpr 0x55601e737470 <col:22> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e7368b0 'm_a' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  |-ImplicitCastExpr 0x55601e737600 <col:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' <LValueToRValue>
+  | `-UnaryOperator 0x55601e7374d8 <col:27, col:28> 'HWCryptoHook_RSAKeyHandle':'struct HWCryptoHook_RSAKey *' lvalue prefix '*'
+  |   `-ImplicitCastExpr 0x55601e7374c0 <col:28> 'HWCryptoHook_RSAKeyHandle *' <LValueToRValue>
+  |     `-DeclRefExpr 0x55601e737498 <col:28> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+  |-UnaryOperator 0x55601e737520 <col:34, col:35> 'HWCryptoHook_MPI *' prefix '&'
+  | `-DeclRefExpr 0x55601e7374f8 <col:35> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  `-ImplicitCastExpr 0x55601e737618 <col:40, col:41> 'const HWCryptoHook_ErrMsgBuf *' <BitCast>
+    `-UnaryOperator 0x55601e737568 <col:40, col:41> 'HWCryptoHook_ErrMsgBuf *' prefix '&'
+      `-DeclRefExpr 0x55601e737540 <col:41> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B32.62] = [B32.61]
+  64: DeclRefExpr 0x55601e7376d0 <e_chil.c:992:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+m_r
+  65: MemberExpr 0x55601e7376f8 <e_chil.c:992:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+`-DeclRefExpr 0x55601e7376d0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.64].size
+  66: ImplicitCastExpr 0x55601e737768 <e_chil.c:992:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+`-MemberExpr 0x55601e7376f8 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+  `-DeclRefExpr 0x55601e7376d0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+[B32.65] (ImplicitCastExpr, LValueToRValue, size_t)
+  67: UnaryExprOrTypeTraitExpr 0x55601e737748 <e_chil.c:992:23, col:38> 'unsigned long' sizeof 'unsigned long'
+sizeof(unsigned long)
+  68: BinaryOperator 0x55601e737780 <e_chil.c:992:12, col:38> 'unsigned long' '/'
+|-ImplicitCastExpr 0x55601e737768 <col:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+| `-MemberExpr 0x55601e7376f8 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+|   `-DeclRefExpr 0x55601e7376d0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+`-UnaryExprOrTypeTraitExpr 0x55601e737748 <col:23, col:38> 'unsigned long' sizeof 'unsigned long'
+[B32.66] / [B32.67]
+  69: ImplicitCastExpr 0x55601e7377a8 <e_chil.c:992:12, col:38> 'int' <IntegralCast>
+`-BinaryOperator 0x55601e737780 <col:12, col:38> 'unsigned long' '/'
+  |-ImplicitCastExpr 0x55601e737768 <col:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+  | `-MemberExpr 0x55601e7376f8 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+  |   `-DeclRefExpr 0x55601e7376d0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+  `-UnaryExprOrTypeTraitExpr 0x55601e737748 <col:23, col:38> 'unsigned long' sizeof 'unsigned long'
+[B32.68] (ImplicitCastExpr, IntegralCast, int)
+  70: DeclRefExpr 0x55601e737658 <e_chil.c:992:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+  71: ImplicitCastExpr 0x55601e737680 <e_chil.c:992:3> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x55601e737658 <col:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.70] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  72: MemberExpr 0x55601e737698 <e_chil.c:992:3, col:6> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e737680 <col:3> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e737658 <col:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.71]->top
+  73: BinaryOperator 0x55601e7377c0 <e_chil.c:992:3, col:38> 'int' '='
+|-MemberExpr 0x55601e737698 <col:3, col:6> 'int' lvalue ->top 0x55601e3cc3e0
+| `-ImplicitCastExpr 0x55601e737680 <col:3> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x55601e737658 <col:3> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+`-ImplicitCastExpr 0x55601e7377a8 <col:12, col:38> 'int' <IntegralCast>
+  `-BinaryOperator 0x55601e737780 <col:12, col:38> 'unsigned long' '/'
+    |-ImplicitCastExpr 0x55601e737768 <col:12, col:16> 'size_t':'unsigned long' <LValueToRValue>
+    | `-MemberExpr 0x55601e7376f8 <col:12, col:16> 'size_t':'unsigned long' lvalue .size 0x55601e6f3d10
+    |   `-DeclRefExpr 0x55601e7376d0 <col:12> 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct' lvalue Var 0x55601e736920 'm_r' 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+    `-UnaryExprOrTypeTraitExpr 0x55601e737748 <col:23, col:38> 'unsigned long' sizeof 'unsigned long'
+[B32.72] = [B32.69]
+  74: DeclStmt 0x55601e737860 <../include/openssl/bn.h:180:18, line:787:22>col:19
+`-VarDecl 0x55601e737800 <line:180:18, line:787:19> col:19 used ftl 'unsigned long *'
+unsigned long *ftl;
+  75: DeclRefExpr 0x55601e7378f0 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+r
+  76: ImplicitCastExpr 0x55601e737938 <../include/openssl/bn.h:788:16, col:18> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x55601e737918 <col:16, col:18> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x55601e7378f0 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+([B32.75]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  77: MemberExpr 0x55601e737950 <../include/openssl/bn.h:788:16, col:21> 'int' lvalue ->top 0x55601e3cc3e0
+`-ImplicitCastExpr 0x55601e737938 <col:16, col:18> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x55601e737918 <col:16, col:18> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x55601e7378f0 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.76]->top
+  78: ImplicitCastExpr 0x55601e737988 <../include/openssl/bn.h:788:16, col:21> 'int' <LValueToRValue>
+`-MemberExpr 0x55601e737950 <col:16, col:21> 'int' lvalue ->top 0x55601e3cc3e0
+  `-ImplicitCastExpr 0x55601e737938 <col:16, col:18> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x55601e737918 <col:16, col:18> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x55601e7378f0 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+[B32.77] (ImplicitCastExpr, LValueToRValue, int)
+  79: DeclStmt 0x55601e7379a0 <../include/openssl/bn.h:788:2, col:24>col:6
+`-VarDecl 0x55601e737890 <col:2, col:21> col:6 used tmp_top 'int' cinit
+  `-ImplicitCastExpr 0x55601e737988 <col:16, col:21> 'int' <LValueToRValue>
+    `-MemberExpr 0x55601e737950 <col:16, col:21> 'int' lvalue ->top 0x55601e3cc3e0
+      `-ImplicitCastExpr 0x55601e737938 <col:16, col:18> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x55601e737918 <col:16, col:18> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x55601e7378f0 <e_chil.c:993:14> 'BIGNUM *' lvalue ParmVar 0x55601e735bc8 'r' 'BIGNUM *'
+int tmp_top = (r)->top;
+  80: DeclRefExpr 0x55601e7379b8 <../include/openssl/bn.h:789:6> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+tmp_top
+  81: ImplicitCastExpr 0x55601e737a00 <../include/openssl/bn.h:789:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e7379b8 <col:6> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+[B32.80] (ImplicitCastExpr, LValueToRValue, int)
+  82: IntegerLiteral 0x55601e7379e0 <../include/openssl/bn.h:789:16> 'int' 0
+0
+  83: BinaryOperator 0x55601e737a18 <../include/openssl/bn.h:789:6, col:16> 'int' '>'
+|-ImplicitCastExpr 0x55601e737a00 <col:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55601e7379b8 <col:6> 'int' lvalue Var 0x55601e737890 'tmp_top' 'int'
+`-IntegerLiteral 0x55601e7379e0 <col:16> 'int' 0
+[B32.81] > [B32.82]
+   T: if [B32.83]
+   Preds (1): B34
+   Succs (2): B31 B25
+
+ [B33]
+   1: DeclRefExpr 0x55601e736a60 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e736b58 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e736a60 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B33.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e736a88 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e736ac8 <./e_chil_err.h:91:44> 'int' 105
+105
+   5: StringLiteral 0x55601e736b08 <<scratch space>:99:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e736bb8 <<scratch space>:99:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e736b08 <col:1> 'char [9]' lvalue "e_chil.c"
+[B33.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e736b38 <<scratch space>:100:1> 'int' 979
+979
+   8: CallExpr 0x55601e736b70 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e736b58 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e736a60 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e736aa8 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e736a88 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e736ae8 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e736ac8 <line:91:44> 'int' 105
+|-ImplicitCastExpr 0x55601e736bb8 <<scratch space>:99:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e736b08 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e736b38 <line:100:1> 'int' 979
+[B33.2](([B33.3]), ([B33.4]), [B33.6], [B33.7])
+   T: goto err;
+   Preds (1): B34
+   Succs (1): B1
+
+ [B34]
+   1: DeclStmt 0x55601e793a38 <e_chil.c:974:20>col:20
+`-VarDecl 0x55601e7368b0 <col:3, col:20> col:20 used m_a 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_a;
+   2: DeclStmt 0x55601e793a20 <e_chil.c:974:25>col:25
+`-VarDecl 0x55601e736920 <col:3, col:25> col:25 used m_r 'HWCryptoHook_MPI':'struct HWCryptoHook_MPIStruct'
+HWCryptoHook_MPI m_r;
+   3: DeclRefExpr 0x55601e7369b0 <e_chil.c:976:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   4: ImplicitCastExpr 0x55601e7369d8 <e_chil.c:976:7> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e7369b0 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B34.3] (ImplicitCastExpr, LValueToRValue, RSA *)
+   5: MemberExpr 0x55601e7369f0 <e_chil.c:976:7, col:12> 'BIGNUM *' lvalue ->n 0x55601e520f28
+`-ImplicitCastExpr 0x55601e7369d8 <col:7> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e7369b0 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B34.4]->n
+   6: ImplicitCastExpr 0x55601e736a28 <e_chil.c:976:7, col:12> 'BIGNUM *' <LValueToRValue>
+`-MemberExpr 0x55601e7369f0 <col:7, col:12> 'BIGNUM *' lvalue ->n 0x55601e520f28
+  `-ImplicitCastExpr 0x55601e7369d8 <col:7> 'RSA *' <LValueToRValue>
+    `-DeclRefExpr 0x55601e7369b0 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B34.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: UnaryOperator 0x55601e736a40 <e_chil.c:976:6, col:12> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e736a28 <col:7, col:12> 'BIGNUM *' <LValueToRValue>
+  `-MemberExpr 0x55601e7369f0 <col:7, col:12> 'BIGNUM *' lvalue ->n 0x55601e520f28
+    `-ImplicitCastExpr 0x55601e7369d8 <col:7> 'RSA *' <LValueToRValue>
+      `-DeclRefExpr 0x55601e7369b0 <col:7> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+![B34.6]
+   T: if [B34.7]
+   Preds (1): B35
+   Succs (2): B33 B32
+
+ [B35]
+   1: DeclRefExpr 0x55601e7365f0 <e_chil.c:971:44> 'void *(const RSA *, int)' Function 0x55601e534d58 'RSA_get_ex_data' 'void *(const RSA *, int)'
+RSA_get_ex_data
+   2: ImplicitCastExpr 0x55601e7366c8 <e_chil.c:971:44> 'void *(*)(const RSA *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e7365f0 <col:44> 'void *(const RSA *, int)' Function 0x55601e534d58 'RSA_get_ex_data' 'void *(const RSA *, int)'
+[B35.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(const RSA *, int))
+   3: DeclRefExpr 0x55601e736618 <e_chil.c:971:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+rsa
+   4: ImplicitCastExpr 0x55601e736718 <e_chil.c:971:60> 'RSA *' <LValueToRValue>
+`-DeclRefExpr 0x55601e736618 <col:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B35.3] (ImplicitCastExpr, LValueToRValue, RSA *)
+   5: ImplicitCastExpr 0x55601e736730 <e_chil.c:971:60> 'const RSA *' <BitCast>
+`-ImplicitCastExpr 0x55601e736718 <col:60> 'RSA *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e736618 <col:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+[B35.4] (ImplicitCastExpr, BitCast, const RSA *)
+   6: DeclRefExpr 0x55601e736640 <e_chil.c:971:65> 'int' lvalue Var 0x55601e7197e0 'hndidx_rsa' 'int'
+hndidx_rsa
+   7: ImplicitCastExpr 0x55601e736748 <e_chil.c:971:65> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55601e736640 <col:65> 'int' lvalue Var 0x55601e7197e0 'hndidx_rsa' 'int'
+[B35.6] (ImplicitCastExpr, LValueToRValue, int)
+   8: CallExpr 0x55601e7366e0 <e_chil.c:971:44, col:75> 'void *'
+|-ImplicitCastExpr 0x55601e7366c8 <col:44> 'void *(*)(const RSA *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e7365f0 <col:44> 'void *(const RSA *, int)' Function 0x55601e534d58 'RSA_get_ex_data' 'void *(const RSA *, int)'
+|-ImplicitCastExpr 0x55601e736730 <col:60> 'const RSA *' <BitCast>
+| `-ImplicitCastExpr 0x55601e736718 <col:60> 'RSA *' <LValueToRValue>
+|   `-DeclRefExpr 0x55601e736618 <col:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+`-ImplicitCastExpr 0x55601e736748 <col:65> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55601e736640 <col:65> 'int' lvalue Var 0x55601e7197e0 'hndidx_rsa' 'int'
+[B35.2]([B35.5], [B35.7])
+   9: CStyleCastExpr 0x55601e736770 <e_chil.c:971:14, col:75> 'HWCryptoHook_RSAKeyHandle *' <BitCast>
+`-CallExpr 0x55601e7366e0 <col:44, col:75> 'void *'
+  |-ImplicitCastExpr 0x55601e7366c8 <col:44> 'void *(*)(const RSA *, int)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55601e7365f0 <col:44> 'void *(const RSA *, int)' Function 0x55601e534d58 'RSA_get_ex_data' 'void *(const RSA *, int)'
+  |-ImplicitCastExpr 0x55601e736730 <col:60> 'const RSA *' <BitCast>
+  | `-ImplicitCastExpr 0x55601e736718 <col:60> 'RSA *' <LValueToRValue>
+  |   `-DeclRefExpr 0x55601e736618 <col:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+  `-ImplicitCastExpr 0x55601e736748 <col:65> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x55601e736640 <col:65> 'int' lvalue Var 0x55601e7197e0 'hndidx_rsa' 'int'
+(HWCryptoHook_RSAKeyHandle *)[B35.8] (CStyleCastExpr, BitCast, HWCryptoHook_RSAKeyHandle *)
+  10: DeclRefExpr 0x55601e7365c8 <e_chil.c:971:7> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+hptr
+  11: BinaryOperator 0x55601e736798 <e_chil.c:971:7, col:75> 'HWCryptoHook_RSAKeyHandle *' '='
+|-DeclRefExpr 0x55601e7365c8 <col:7> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+`-CStyleCastExpr 0x55601e736770 <col:14, col:75> 'HWCryptoHook_RSAKeyHandle *' <BitCast>
+  `-CallExpr 0x55601e7366e0 <col:44, col:75> 'void *'
+    |-ImplicitCastExpr 0x55601e7366c8 <col:44> 'void *(*)(const RSA *, int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55601e7365f0 <col:44> 'void *(const RSA *, int)' Function 0x55601e534d58 'RSA_get_ex_data' 'void *(const RSA *, int)'
+    |-ImplicitCastExpr 0x55601e736730 <col:60> 'const RSA *' <BitCast>
+    | `-ImplicitCastExpr 0x55601e736718 <col:60> 'RSA *' <LValueToRValue>
+    |   `-DeclRefExpr 0x55601e736618 <col:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+    `-ImplicitCastExpr 0x55601e736748 <col:65> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x55601e736640 <col:65> 'int' lvalue Var 0x55601e7197e0 'hndidx_rsa' 'int'
+[B35.10] = [B35.9]
+  12: IntegerLiteral 0x55601e7367e0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  13: CStyleCastExpr 0x55601e736818 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55601e7367e0 <col:24> 'int' 0
+(void *)[B35.12] (CStyleCastExpr, NullToPointer, void *)
+  14: ImplicitCastExpr 0x55601e736860 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'HWCryptoHook_RSAKeyHandle *' <BitCast>
+`-ParenExpr 0x55601e736840 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55601e736818 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55601e7367e0 <col:24> 'int' 0
+([B35.13]) (ImplicitCastExpr, BitCast, HWCryptoHook_RSAKeyHandle *)
+  15: BinaryOperator 0x55601e736878 <e_chil.c:971:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ParenExpr 0x55601e7367c0 <e_chil.c:971:6, col:76> 'HWCryptoHook_RSAKeyHandle *'
+| `-BinaryOperator 0x55601e736798 <col:7, col:75> 'HWCryptoHook_RSAKeyHandle *' '='
+|   |-DeclRefExpr 0x55601e7365c8 <col:7> 'HWCryptoHook_RSAKeyHandle *' lvalue Var 0x55601e735fd0 'hptr' 'HWCryptoHook_RSAKeyHandle *'
+|   `-CStyleCastExpr 0x55601e736770 <col:14, col:75> 'HWCryptoHook_RSAKeyHandle *' <BitCast>
+|     `-CallExpr 0x55601e7366e0 <col:44, col:75> 'void *'
+|       |-ImplicitCastExpr 0x55601e7366c8 <col:44> 'void *(*)(const RSA *, int)' <FunctionToPointerDecay>
+|       | `-DeclRefExpr 0x55601e7365f0 <col:44> 'void *(const RSA *, int)' Function 0x55601e534d58 'RSA_get_ex_data' 'void *(const RSA *, int)'
+|       |-ImplicitCastExpr 0x55601e736730 <col:60> 'const RSA *' <BitCast>
+|       | `-ImplicitCastExpr 0x55601e736718 <col:60> 'RSA *' <LValueToRValue>
+|       |   `-DeclRefExpr 0x55601e736618 <col:60> 'RSA *' lvalue ParmVar 0x55601e735ca8 'rsa' 'RSA *'
+|       `-ImplicitCastExpr 0x55601e736748 <col:65> 'int' <LValueToRValue>
+|         `-DeclRefExpr 0x55601e736640 <col:65> 'int' lvalue Var 0x55601e7197e0 'hndidx_rsa' 'int'
+`-ImplicitCastExpr 0x55601e736860 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'HWCryptoHook_RSAKeyHandle *' <BitCast>
+  `-ParenExpr 0x55601e736840 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55601e736818 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55601e7367e0 <col:24> 'int' 0
+([B35.11]) != [B35.14]
+   T: if [B35.15]
+   Preds (1): B37
+   Succs (2): B34 B20
+
+ [B36]
+   1: DeclRefExpr 0x55601e7363a0 <./e_chil_err.h:69:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+ERR_HWCRHK_error
+   2: ImplicitCastExpr 0x55601e736498 <./e_chil_err.h:69:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55601e7363a0 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+[B36.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, char *, int))
+   3: IntegerLiteral 0x55601e7363c8 <./e_chil_err.h:83:40> 'int' 109
+109
+   4: IntegerLiteral 0x55601e736408 <./e_chil_err.h:92:37> 'int' 106
+106
+   5: StringLiteral 0x55601e736448 <<scratch space>:97:1> 'char [9]' lvalue "e_chil.c"
+"e_chil.c"
+   6: ImplicitCastExpr 0x55601e7364f8 <<scratch space>:97:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55601e736448 <col:1> 'char [9]' lvalue "e_chil.c"
+[B36.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: IntegerLiteral 0x55601e736478 <<scratch space>:98:1> 'int' 964
+964
+   8: CallExpr 0x55601e7364b0 <./e_chil_err.h:69:24, col:66> 'void'
+|-ImplicitCastExpr 0x55601e736498 <col:24> 'void (*)(int, int, char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55601e7363a0 <col:24> 'void (int, int, char *, int)' Function 0x55601e70d0c8 'ERR_HWCRHK_error' 'void (int, int, char *, int)'
+|-ParenExpr 0x55601e7363e8 <col:41, col:43> 'int'
+| `-IntegerLiteral 0x55601e7363c8 <line:83:40> 'int' 109
+|-ParenExpr 0x55601e736428 <line:69:45, col:47> 'int'
+| `-IntegerLiteral 0x55601e736408 <line:92:37> 'int' 106
+|-ImplicitCastExpr 0x55601e7364f8 <<scratch space>:97:1> 'char *' <ArrayToPointerDecay>
+| `-StringLiteral 0x55601e736448 <col:1> 'char [9]' lvalue "e_chil.c"
+`-IntegerLiteral 0x55601e736478 <line:98:1> 'int' 964
+[B36.2](([B36.3]), ([B36.4]), [B36.6], [B36.7])
+   T: goto err;
+   Preds (1): B37
+   Succs (1): B1
+
+ [B37]
+   1: DeclStmt 0x55601e735f20 <e_chil.c:954:2, col:20>col:7
+`-VarDecl 0x55601e735ec0 <col:2, col:19> col:7 used tempbuf 'char [1024]'
+char tempbuf[1024];
+   2: DeclStmt 0x55601e735fa8 <e_chil.c:955:2, col:29>col:25
+`-VarDecl 0x55601e735f48 <col:2, col:25> col:25 used rmsg 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+HWCryptoHook_ErrMsgBuf rmsg;
+   3: DeclStmt 0x55601e736030 <e_chil.c:956:2, col:33>col:29
+`-VarDecl 0x55601e735fd0 <col:2, col:29> col:29 used hptr 'HWCryptoHook_RSAKeyHandle *'
+HWCryptoHook_RSAKeyHandle *hptr;
+   4: IntegerLiteral 0x55601e7360c0 <e_chil.c:957:18> 'int' 0
+0
+   5: DeclStmt 0x55601e7940f8 <e_chil.c:957:6, col:18>col:6
+`-VarDecl 0x55601e736060 <col:2, col:18> col:6 used to_return 'int' cinit
+  `-IntegerLiteral 0x55601e7360c0 <col:18> 'int' 0
+int to_return = 0;
+   6: DeclStmt 0x55601e7940e0 <e_chil.c:957:21>col:21
+`-VarDecl 0x55601e7360f8 <col:2, col:21> col:21 used ret 'int'
+int ret;
+   7: DeclRefExpr 0x55601e7361e8 <e_chil.c:959:13> 'char [1024]' lvalue Var 0x55601e735ec0 'tempbuf' 'char [1024]'
+tempbuf
+   8: ImplicitCastExpr 0x55601e736210 <e_chil.c:959:13> 'char *' <ArrayToPointerDecay>
+`-DeclRefExpr 0x55601e7361e8 <col:13> 'char [1024]' lvalue Var 0x55601e735ec0 'tempbuf' 'char [1024]'
+[B37.7] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   9: DeclRefExpr 0x55601e736188 <e_chil.c:959:2> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+rmsg
+  10: MemberExpr 0x55601e7361b0 <e_chil.c:959:2, col:7> 'char *' lvalue .buf 0x55601e6f3a88
+`-DeclRefExpr 0x55601e736188 <col:2> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B37.9].buf
+  11: BinaryOperator 0x55601e736228 <e_chil.c:959:2, col:13> 'char *' '='
+|-MemberExpr 0x55601e7361b0 <col:2, col:7> 'char *' lvalue .buf 0x55601e6f3a88
+| `-DeclRefExpr 0x55601e736188 <col:2> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+`-ImplicitCastExpr 0x55601e736210 <col:13> 'char *' <ArrayToPointerDecay>
+  `-DeclRefExpr 0x55601e7361e8 <col:13> 'char [1024]' lvalue Var 0x55601e735ec0 'tempbuf' 'char [1024]'
+[B37.10] = [B37.8]
+  12: UnaryExprOrTypeTraitExpr 0x55601e7362f8 <e_chil.c:960:14, col:28> 'unsigned long' sizeof
+`-ParenExpr 0x55601e7362d8 <col:20, col:28> 'char [1024]' lvalue
+  `-DeclRefExpr 0x55601e7362b0 <col:21> 'char [1024]' lvalue Var 0x55601e735ec0 'tempbuf' 'char [1024]'
+sizeof (tempbuf)
+  13: DeclRefExpr 0x55601e736250 <e_chil.c:960:2> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+rmsg
+  14: MemberExpr 0x55601e736278 <e_chil.c:960:2, col:7> 'size_t':'unsigned long' lvalue .size 0x55601e6f3ae0
+`-DeclRefExpr 0x55601e736250 <col:2> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+[B37.13].size
+  15: BinaryOperator 0x55601e736318 <e_chil.c:960:2, col:28> 'size_t':'unsigned long' '='
+|-MemberExpr 0x55601e736278 <col:2, col:7> 'size_t':'unsigned long' lvalue .size 0x55601e6f3ae0
+| `-DeclRefExpr 0x55601e736250 <col:2> 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf' lvalue Var 0x55601e735f48 'rmsg' 'HWCryptoHook_ErrMsgBuf':'HWCryptoHook_ErrMsgBuf'
+`-UnaryExprOrTypeTraitExpr 0x55601e7362f8 <col:14, col:28> 'unsigned long' sizeof
+  `-ParenExpr 0x55601e7362d8 <col:20, col:28> 'char [1024]' lvalue
+    `-DeclRefExpr 0x55601e7362b0 <col:21> 'char [1024]' lvalue Var 0x55601e735ec0 'tempbuf' 'char [1024]'
+[B37.14] = [B37.12]
+  16: DeclRefExpr 0x55601e736340 <e_chil.c:962:6> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+hwcrhk_context
+  17: ImplicitCastExpr 0x55601e736368 <e_chil.c:962:6> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' <LValueToRValue>
+`-DeclRefExpr 0x55601e736340 <col:6> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+[B37.16] (ImplicitCastExpr, LValueToRValue, HWCryptoHook_ContextHandle)
+  18: UnaryOperator 0x55601e736380 <e_chil.c:962:5, col:6> 'int' prefix '!'
+`-ImplicitCastExpr 0x55601e736368 <col:6> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' <LValueToRValue>
+  `-DeclRefExpr 0x55601e736340 <col:6> 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *' lvalue Var 0x55601e719730 'hwcrhk_context' 'HWCryptoHook_ContextHandle':'struct HWCryptoHook_Context *'
+![B37.17]
+   T: if [B37.18]
+   Preds (1): B38
+   Succs (2): B36 B35
+
+ [B0 (EXIT)]
+   Preds (1): B1

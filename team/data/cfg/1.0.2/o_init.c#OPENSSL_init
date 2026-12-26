@@ -1,0 +1,49 @@
+void OPENSSL_init()
+ [B6 (ENTRY)]
+   Succs (1): B5
+
+ [B1]
+   1: IntegerLiteral 0x563819adb898 <o_init.c:73:12> 'int' 1
+1
+   2: DeclRefExpr 0x563819adb870 <o_init.c:73:5> 'int' lvalue Var 0x563819adb748 'done' 'int'
+done
+   3: BinaryOperator 0x563819adb8b8 <o_init.c:73:5, col:12> 'int' '='
+|-DeclRefExpr 0x563819adb870 <col:5> 'int' lvalue Var 0x563819adb748 'done' 'int'
+`-IntegerLiteral 0x563819adb898 <col:12> 'int' 1
+[B1.2] = [B1.1]
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: ReturnStmt 0x563819adb820 <o_init.c:72:9>
+return;
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x563819adb7e0 <o_init.c:71:9> 'int' lvalue Var 0x563819adb748 'done' 'int'
+done
+   2: ImplicitCastExpr 0x563819adb808 <o_init.c:71:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x563819adb7e0 <col:9> 'int' lvalue Var 0x563819adb748 'done' 'int'
+[B3.1] (ImplicitCastExpr, LValueToRValue, int)
+   T: if [B3.2]
+   Preds (2): B4 B5
+   Succs (2): B2 B1
+
+ [B4]
+   1: IntegerLiteral 0x563819adb7a8 <o_init.c:70:23> 'int' 0
+0
+   2: DeclStmt 0x563819adb7c8 <o_init.c:70:5, col:24>col:16
+`-VarDecl 0x563819adb748 <col:5, col:23> col:16 used done 'int' static cinit
+  `-IntegerLiteral 0x563819adb7a8 <col:23> 'int' 0
+static int done = 0;
+   Preds (1): B5
+   Succs (1): B3
+
+ [B5]
+   T: static init done
+   Preds (1): B6
+   Succs (2): B3 B4
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

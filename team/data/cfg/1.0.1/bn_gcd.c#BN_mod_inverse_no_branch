@@ -1,0 +1,2722 @@
+static BIGNUM *BN_mod_inverse_no_branch(BIGNUM *in, const BIGNUM *a, const BIGNUM *n, BN_CTX *ctx)
+ [B46 (ENTRY)]
+   Succs (1): B45
+
+ [B1]
+   1: DeclRefExpr 0x5651b87d4680 <bn_gcd.c:651:2> 'void (BN_CTX *)' Function 0x5651b878d240 'BN_CTX_end' 'void (BN_CTX *)'
+BN_CTX_end
+   2: ImplicitCastExpr 0x5651b87d46d0 <bn_gcd.c:651:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d4680 <col:2> 'void (BN_CTX *)' Function 0x5651b878d240 'BN_CTX_end' 'void (BN_CTX *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BN_CTX *))
+   3: DeclRefExpr 0x5651b87d46a8 <bn_gcd.c:651:13> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5651b87d4718 <bn_gcd.c:651:13> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d46a8 <col:13> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+   5: CallExpr 0x5651b87d46e8 <bn_gcd.c:651:2, col:16> 'void'
+|-ImplicitCastExpr 0x5651b87d46d0 <col:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d4680 <col:2> 'void (BN_CTX *)' Function 0x5651b878d240 'BN_CTX_end' 'void (BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87d4718 <col:13> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d46a8 <col:13> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B1.2]([B1.4])
+   6: DeclRefExpr 0x5651b87d4740 <bn_gcd.c:653:9> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+ret
+   7: ImplicitCastExpr 0x5651b87d4788 <bn_gcd.c:653:8, col:12> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d4768 <col:8, col:12> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d4740 <col:9> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+([B1.6]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   8: ReturnStmt 0x5651b87d47a0 <bn_gcd.c:653:2, col:12>
+`-ImplicitCastExpr 0x5651b87d4788 <col:8, col:12> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d4768 <col:8, col:12> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d4740 <col:9> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+return [B1.7];
+   Preds (3): B2 B3 B4
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x5651b87d4580 <bn_gcd.c:650:37> 'void (BIGNUM *)' Function 0x5651b8796330 'BN_free' 'void (BIGNUM *)'
+BN_free
+   2: ImplicitCastExpr 0x5651b87d45d0 <bn_gcd.c:650:37> 'void (*)(BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d4580 <col:37> 'void (BIGNUM *)' Function 0x5651b8796330 'BN_free' 'void (BIGNUM *)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BIGNUM *))
+   3: DeclRefExpr 0x5651b87d45a8 <bn_gcd.c:650:45> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   4: ImplicitCastExpr 0x5651b87d4618 <bn_gcd.c:650:45> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d45a8 <col:45> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: CallExpr 0x5651b87d45e8 <bn_gcd.c:650:37, col:46> 'void'
+|-ImplicitCastExpr 0x5651b87d45d0 <col:37> 'void (*)(BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d4580 <col:37> 'void (BIGNUM *)' Function 0x5651b8796330 'BN_free' 'void (BIGNUM *)'
+`-ImplicitCastExpr 0x5651b87d4618 <col:45> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d45a8 <col:45> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B2.2]([B2.4])
+   Preds (1): B3
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x5651b87d4438 <bn_gcd.c:650:24> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+in
+   2: ImplicitCastExpr 0x5651b87d44e0 <bn_gcd.c:650:24> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d4438 <col:24> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: IntegerLiteral 0x5651b87d4460 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5651b87d4498 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87d4460 <col:24> 'int' 0
+(void *)[B3.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5651b87d44f8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87d44c0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87d4498 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87d4460 <col:24> 'int' 0
+([B3.4]) (ImplicitCastExpr, BitCast, BIGNUM *)
+   6: BinaryOperator 0x5651b87d4510 <bn_gcd.c:650:24, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5651b87d44e0 <bn_gcd.c:650:24> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d4438 <col:24> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d44f8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87d44c0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87d4498 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87d4460 <col:24> 'int' 0
+[B3.2] == [B3.5]
+   T: if ([B4.6]) && ([B3.6])
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+  err:
+   1: DeclRefExpr 0x5651b87d4318 <bn_gcd.c:650:7> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+ret
+   2: ImplicitCastExpr 0x5651b87d43c0 <bn_gcd.c:650:7> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d4318 <col:7> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+[B4.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: IntegerLiteral 0x5651b87d4340 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5651b87d4378 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87d4340 <col:24> 'int' 0
+(void *)[B4.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5651b87d43d8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87d43a0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87d4378 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87d4340 <col:24> 'int' 0
+([B4.4]) (ImplicitCastExpr, BitCast, BIGNUM *)
+   6: BinaryOperator 0x5651b87d43f0 <bn_gcd.c:650:7, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5651b87d43c0 <bn_gcd.c:650:7> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d4318 <col:7> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d43d8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87d43a0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87d4378 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87d4340 <col:24> 'int' 0
+[B4.2] == [B4.5]
+   T: ([B4.6]) && ...
+   Preds (13): B5 B6 B7 B9 B18 B23 B25 B27
+      B31 B35 B37 B39 B44
+   Succs (2): B3 B1
+
+ [B5]
+   1: DeclRefExpr 0x5651b87d42b0 <bn_gcd.c:648:6> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   2: ImplicitCastExpr 0x5651b87d42d8 <bn_gcd.c:648:6> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d42b0 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B5.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: DeclRefExpr 0x5651b87d4288 <bn_gcd.c:648:2> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+ret
+   4: BinaryOperator 0x5651b87d42f0 <bn_gcd.c:648:2, col:6> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d4288 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce778 'ret' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d42d8 <col:6> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d42b0 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B5.3] = [B5.2]
+   Preds (2): B8 B10
+   Succs (1): B4
+
+ [B6]
+   1: DeclRefExpr 0x5651b87d4068 <../../include/openssl/err.h:135:34> 'void (int, int, int, const char *, int)' Function 0x5651b8759ad0 'ERR_put_error' 'void (int, int, int, const char *, int)'
+ERR_put_error
+   2: ImplicitCastExpr 0x5651b87d4180 <../../include/openssl/err.h:135:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d4068 <col:34> 'void (int, int, int, const char *, int)' Function 0x5651b8759ad0 'ERR_put_error' 'void (int, int, int, const char *, int)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, int, const char *, int))
+   3: IntegerLiteral 0x5651b87d4090 <../../include/openssl/err.h:163:21> 'int' 3
+3
+   4: IntegerLiteral 0x5651b87d40b0 <../../include/openssl/bn.h:859:42> 'int' 139
+139
+   5: IntegerLiteral 0x5651b87d40f0 <../../include/openssl/bn.h:882:30> 'int' 108
+108
+   6: StringLiteral 0x5651b87d4130 <<scratch space>:85:1> 'char [9]' lvalue "bn_gcd.c"
+"bn_gcd.c"
+   7: ImplicitCastExpr 0x5651b87d41e8 <<scratch space>:85:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x5651b87d4130 <col:1> 'char [9]' lvalue "bn_gcd.c"
+[B6.6] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   8: ImplicitCastExpr 0x5651b87d4200 <<scratch space>:85:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d41e8 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x5651b87d4130 <col:1> 'char [9]' lvalue "bn_gcd.c"
+[B6.7] (ImplicitCastExpr, BitCast, const char *)
+   9: IntegerLiteral 0x5651b87d4160 <<scratch space>:86:1> 'int' 645
+645
+  10: CallExpr 0x5651b87d4198 <../../include/openssl/err.h:135:34, col:57> 'void'
+|-ImplicitCastExpr 0x5651b87d4180 <col:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d4068 <col:34> 'void (int, int, int, const char *, int)' Function 0x5651b8759ad0 'ERR_put_error' 'void (int, int, int, const char *, int)'
+|-IntegerLiteral 0x5651b87d4090 <line:163:21> 'int' 3
+|-ParenExpr 0x5651b87d40d0 <line:205:47, col:49> 'int'
+| `-IntegerLiteral 0x5651b87d40b0 <../../include/openssl/bn.h:859:42> 'int' 139
+|-ParenExpr 0x5651b87d4110 <../../include/openssl/err.h:205:51, col:53> 'int'
+| `-IntegerLiteral 0x5651b87d40f0 <../../include/openssl/bn.h:882:30> 'int' 108
+|-ImplicitCastExpr 0x5651b87d4200 <<scratch space>:85:1> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d41e8 <col:1> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x5651b87d4130 <col:1> 'char [9]' lvalue "bn_gcd.c"
+`-IntegerLiteral 0x5651b87d4160 <line:86:1> 'int' 645
+[B6.2]([B6.3], ([B6.4]), ([B6.5]), [B6.8], [B6.9])
+   T: goto err;
+   Preds (3): B13 B14 B15
+   Succs (1): B4
+
+ [B7]
+   T: goto err;
+   Preds (1): B8
+   Succs (1): B4
+
+ [B8]
+   1: DeclRefExpr 0x5651b87d3df0 <bn_gcd.c:640:9> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+BN_nnmod
+   2: ImplicitCastExpr 0x5651b87d3eb8 <bn_gcd.c:640:9> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d3df0 <col:9> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *))
+   3: DeclRefExpr 0x5651b87d3e18 <bn_gcd.c:640:18> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   4: ImplicitCastExpr 0x5651b87d3f18 <bn_gcd.c:640:18> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3e18 <col:18> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B8.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x5651b87d3e40 <bn_gcd.c:640:20> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   6: ImplicitCastExpr 0x5651b87d3f30 <bn_gcd.c:640:20> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3e40 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B8.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: ImplicitCastExpr 0x5651b87d3f48 <bn_gcd.c:640:20> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d3f30 <col:20> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3e40 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B8.6] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   8: DeclRefExpr 0x5651b87d3e68 <bn_gcd.c:640:22> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+n
+   9: ImplicitCastExpr 0x5651b87d3f60 <bn_gcd.c:640:22> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3e68 <col:22> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+[B8.8] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  10: DeclRefExpr 0x5651b87d3e90 <bn_gcd.c:640:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  11: ImplicitCastExpr 0x5651b87d3f78 <bn_gcd.c:640:24> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3e90 <col:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B8.10] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  12: CallExpr 0x5651b87d3ed0 <bn_gcd.c:640:9, col:27> 'int'
+|-ImplicitCastExpr 0x5651b87d3eb8 <col:9> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d3df0 <col:9> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5651b87d3f18 <col:18> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d3e18 <col:18> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d3f48 <col:20> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d3f30 <col:20> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d3e40 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d3f60 <col:22> 'const BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d3e68 <col:22> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d3f78 <col:24> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3e90 <col:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B8.2]([B8.4], [B8.7], [B8.9], [B8.11])
+  13: UnaryOperator 0x5651b87d3f90 <bn_gcd.c:640:8, col:27> 'int' prefix '!'
+`-CallExpr 0x5651b87d3ed0 <col:9, col:27> 'int'
+  |-ImplicitCastExpr 0x5651b87d3eb8 <col:9> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d3df0 <col:9> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5651b87d3f18 <col:18> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d3e18 <col:18> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d3f48 <col:20> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d3f30 <col:20> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d3e40 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d3f60 <col:22> 'const BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d3e68 <col:22> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d3f78 <col:24> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d3e90 <col:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+![B8.12]
+   T: if [B8.13]
+   Preds (2): B11 B12
+   Succs (2): B7 B5
+
+ [B9]
+   T: goto err;
+   Preds (1): B10
+   Succs (1): B4
+
+ [B10]
+   1: DeclRefExpr 0x5651b87d3c58 <bn_gcd.c:636:9> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+BN_copy
+   2: ImplicitCastExpr 0x5651b87d3cd0 <bn_gcd.c:636:9> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d3c58 <col:9> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+[B10.1] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5651b87d3c80 <bn_gcd.c:636:17> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   4: ImplicitCastExpr 0x5651b87d3d20 <bn_gcd.c:636:17> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3c80 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B10.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x5651b87d3ca8 <bn_gcd.c:636:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   6: ImplicitCastExpr 0x5651b87d3d38 <bn_gcd.c:636:19> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3ca8 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B10.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: ImplicitCastExpr 0x5651b87d3d50 <bn_gcd.c:636:19> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d3d38 <col:19> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3ca8 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B10.6] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   8: CallExpr 0x5651b87d3ce8 <bn_gcd.c:636:9, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d3cd0 <col:9> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d3c58 <col:9> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d3d20 <col:17> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d3c80 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d3d50 <col:19> 'const BIGNUM *' <BitCast>
+  `-ImplicitCastExpr 0x5651b87d3d38 <col:19> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d3ca8 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B10.2]([B10.4], [B10.7])
+   9: UnaryOperator 0x5651b87d3d68 <bn_gcd.c:636:8, col:20> 'int' prefix '!'
+`-CallExpr 0x5651b87d3ce8 <col:9, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d3cd0 <col:9> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d3c58 <col:9> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+  |-ImplicitCastExpr 0x5651b87d3d20 <col:17> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d3c80 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d3d50 <col:19> 'const BIGNUM *' <BitCast>
+    `-ImplicitCastExpr 0x5651b87d3d38 <col:19> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x5651b87d3ca8 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+![B10.8]
+   T: if [B10.9]
+   Preds (1): B11
+   Succs (2): B9 B5
+
+ [B11]
+   1: DeclRefExpr 0x5651b87d3ad8 <bn_gcd.c:634:18> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+BN_ucmp
+   2: ImplicitCastExpr 0x5651b87d3b50 <bn_gcd.c:634:18> 'int (*)(const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d3ad8 <col:18> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+[B11.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5651b87d3b00 <bn_gcd.c:634:26> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   4: ImplicitCastExpr 0x5651b87d3ba0 <bn_gcd.c:634:26> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3b00 <col:26> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B11.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: ImplicitCastExpr 0x5651b87d3bb8 <bn_gcd.c:634:26> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d3ba0 <col:26> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3b00 <col:26> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B11.4] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   6: DeclRefExpr 0x5651b87d3b28 <bn_gcd.c:634:28> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+n
+   7: ImplicitCastExpr 0x5651b87d3bd0 <bn_gcd.c:634:28> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3b28 <col:28> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+[B11.6] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   8: CallExpr 0x5651b87d3b68 <bn_gcd.c:634:18, col:29> 'int'
+|-ImplicitCastExpr 0x5651b87d3b50 <col:18> 'int (*)(const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d3ad8 <col:18> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d3bb8 <col:26> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d3ba0 <col:26> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d3b00 <col:26> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d3bd0 <col:28> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3b28 <col:28> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+[B11.2]([B11.5], [B11.7])
+   9: IntegerLiteral 0x5651b87d3be8 <bn_gcd.c:634:33> 'int' 0
+0
+  10: BinaryOperator 0x5651b87d3c08 <bn_gcd.c:634:18, col:33> 'int' '<'
+|-CallExpr 0x5651b87d3b68 <col:18, col:29> 'int'
+| |-ImplicitCastExpr 0x5651b87d3b50 <col:18> 'int (*)(const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5651b87d3ad8 <col:18> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+| |-ImplicitCastExpr 0x5651b87d3bb8 <col:26> 'const BIGNUM *' <BitCast>
+| | `-ImplicitCastExpr 0x5651b87d3ba0 <col:26> 'BIGNUM *' <LValueToRValue>
+| |   `-DeclRefExpr 0x5651b87d3b00 <col:26> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+| `-ImplicitCastExpr 0x5651b87d3bd0 <col:28> 'const BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d3b28 <col:28> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+`-IntegerLiteral 0x5651b87d3be8 <col:33> 'int' 0
+[B11.8] < [B11.9]
+   T: if [B12.5] && [B11.10]
+   Preds (1): B12
+   Succs (2): B10 B8
+
+ [B12]
+   1: DeclRefExpr 0x5651b87d3a28 <bn_gcd.c:634:8> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   2: ImplicitCastExpr 0x5651b87d3a50 <bn_gcd.c:634:8> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3a28 <col:8> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B12.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x5651b87d3a68 <bn_gcd.c:634:8, col:11> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d3a50 <col:8> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3a28 <col:8> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B12.2]->neg
+   4: ImplicitCastExpr 0x5651b87d3aa0 <bn_gcd.c:634:8, col:11> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d3a68 <col:8, col:11> 'int' lvalue ->neg 0x5651b8781390
+  `-ImplicitCastExpr 0x5651b87d3a50 <col:8> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d3a28 <col:8> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B12.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: UnaryOperator 0x5651b87d3ab8 <bn_gcd.c:634:7, col:11> 'int' prefix '!'
+`-ImplicitCastExpr 0x5651b87d3aa0 <col:8, col:11> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d3a68 <col:8, col:11> 'int' lvalue ->neg 0x5651b8781390
+    `-ImplicitCastExpr 0x5651b87d3a50 <col:8> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x5651b87d3a28 <col:8> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+![B12.4]
+   T: [B12.5] && ...
+   Preds (1): B13
+   Succs (2): B11 B8
+
+ [B13]
+   1: DeclRefExpr 0x5651b87d3910 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   2: ImplicitCastExpr 0x5651b87d3958 <../../include/openssl/bn.h:408:56, col:58> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d3938 <col:56, col:58> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d3910 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+([B13.1]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x5651b87d3970 <../../include/openssl/bn.h:408:56, col:61> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d3958 <col:56, col:58> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d3938 <col:56, col:58> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d3910 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B13.2]->neg
+   4: ImplicitCastExpr 0x5651b87d39a8 <../../include/openssl/bn.h:408:56, col:61> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d3970 <col:56, col:61> 'int' lvalue ->neg 0x5651b8781390
+  `-ImplicitCastExpr 0x5651b87d3958 <col:56, col:58> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d3938 <col:56, col:58> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d3910 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B13.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: UnaryOperator 0x5651b87d39c0 <../../include/openssl/bn.h:408:55, col:61> 'int' prefix '!'
+`-ImplicitCastExpr 0x5651b87d39a8 <col:56, col:61> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d3970 <col:56, col:61> 'int' lvalue ->neg 0x5651b8781390
+    `-ImplicitCastExpr 0x5651b87d3958 <col:56, col:58> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d3938 <col:56, col:58> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d3910 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+![B13.4]
+   T: if (((([B17.6]) && ([B16.10])) || (([B15.3]) && ([B14.6]))) && [B13.5])
+   Preds (2): B14(Unreachable) B16
+   Succs (2): B12 B6
+
+ [B14]
+   1: DeclRefExpr 0x5651b87d3728 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   2: ImplicitCastExpr 0x5651b87d3790 <../../include/openssl/bn.h:406:21, col:23> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d3770 <col:21, col:23> 'BIGNUM *' lvalue
+  `-ParenExpr 0x5651b87d3750 <line:408:45, col:47> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d3728 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+(([B14.1])) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x5651b87d37a8 <../../include/openssl/bn.h:406:21, col:26> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d3790 <col:21, col:23> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d3770 <col:21, col:23> 'BIGNUM *' lvalue
+    `-ParenExpr 0x5651b87d3750 <line:408:45, col:47> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d3728 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B14.2]->top
+   4: ImplicitCastExpr 0x5651b87d3820 <../../include/openssl/bn.h:406:21, col:26> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d37a8 <col:21, col:26> 'int' lvalue ->top 0x5651b87812d0
+  `-ImplicitCastExpr 0x5651b87d3790 <col:21, col:23> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d3770 <col:21, col:23> 'BIGNUM *' lvalue
+      `-ParenExpr 0x5651b87d3750 <line:408:45, col:47> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d3728 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B14.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: IntegerLiteral 0x5651b87d37e0 <../../include/openssl/bn.h:406:33> 'int' 0
+0
+   6: BinaryOperator 0x5651b87d3838 <../../include/openssl/bn.h:406:21, col:33> 'int' '=='
+|-ImplicitCastExpr 0x5651b87d3820 <col:21, col:26> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d37a8 <col:21, col:26> 'int' lvalue ->top 0x5651b87812d0
+|   `-ImplicitCastExpr 0x5651b87d3790 <col:21, col:23> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d3770 <col:21, col:23> 'BIGNUM *' lvalue
+|       `-ParenExpr 0x5651b87d3750 <line:408:45, col:47> 'BIGNUM *' lvalue
+|         `-DeclRefExpr 0x5651b87d3728 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d37e0 <../../include/openssl/bn.h:406:33> 'int' 0
+[B14.4] == [B14.5]
+   T: ((([B17.6]) && ([B16.10])) || (([B15.3]) && ([B14.6]))) && ...
+   Preds (1): B15(Unreachable)
+   Succs (2): B13(Unreachable) B6
+
+ [B15]
+   1: IntegerLiteral 0x5651b87d3680 <../../include/openssl/bn.h:408:49> 'int' 1
+1
+   2: IntegerLiteral 0x5651b87d36c0 <../../include/openssl/bn.h:406:14> 'int' 0
+0
+   3: BinaryOperator 0x5651b87d36e0 <../../include/openssl/bn.h:406:7, col:14> 'int' '=='
+|-ParenExpr 0x5651b87d36a0 <col:7, col:9> 'int'
+| `-IntegerLiteral 0x5651b87d3680 <line:408:49> 'int' 1
+`-IntegerLiteral 0x5651b87d36c0 <line:406:14> 'int' 0
+([B15.1]) == [B15.2]
+   T: ([B15.3]) && ...
+   Preds (2): B16 B17
+   Succs (2): B14(Unreachable) B6
+
+ [B16]
+   1: DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   2: ImplicitCastExpr 0x5651b87d3478 <../../include/openssl/bn.h:405:51, col:53> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d3458 <col:51, col:53> 'BIGNUM *' lvalue
+  `-ParenExpr 0x5651b87d3438 <line:408:45, col:47> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+(([B16.1])) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x5651b87d3490 <../../include/openssl/bn.h:405:51, col:56> 'unsigned long *' lvalue ->d 0x5651b8781270
+`-ImplicitCastExpr 0x5651b87d3478 <col:51, col:53> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d3458 <col:51, col:53> 'BIGNUM *' lvalue
+    `-ParenExpr 0x5651b87d3438 <line:408:45, col:47> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B16.2]->d
+   4: ImplicitCastExpr 0x5651b87d34e8 <../../include/openssl/bn.h:405:51, col:56> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x5651b87d3490 <col:51, col:56> 'unsigned long *' lvalue ->d 0x5651b8781270
+  `-ImplicitCastExpr 0x5651b87d3478 <col:51, col:53> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d3458 <col:51, col:53> 'BIGNUM *' lvalue
+      `-ParenExpr 0x5651b87d3438 <line:408:45, col:47> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B16.3] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+   5: IntegerLiteral 0x5651b87d34c8 <../../include/openssl/bn.h:405:58> 'int' 0
+0
+   6: ArraySubscriptExpr 0x5651b87d3500 <../../include/openssl/bn.h:405:51, col:59> 'unsigned long' lvalue
+|-ImplicitCastExpr 0x5651b87d34e8 <col:51, col:56> 'unsigned long *' <LValueToRValue>
+| `-MemberExpr 0x5651b87d3490 <col:51, col:56> 'unsigned long *' lvalue ->d 0x5651b8781270
+|   `-ImplicitCastExpr 0x5651b87d3478 <col:51, col:53> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d3458 <col:51, col:53> 'BIGNUM *' lvalue
+|       `-ParenExpr 0x5651b87d3438 <line:408:45, col:47> 'BIGNUM *' lvalue
+|         `-DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d34c8 <../../include/openssl/bn.h:405:58> 'int' 0
+[B16.4][[B16.5]]
+   7: ImplicitCastExpr 0x5651b87d35d8 <../../include/openssl/bn.h:405:51, col:59> 'unsigned long' <LValueToRValue>
+`-ArraySubscriptExpr 0x5651b87d3500 <col:51, col:59> 'unsigned long' lvalue
+  |-ImplicitCastExpr 0x5651b87d34e8 <col:51, col:56> 'unsigned long *' <LValueToRValue>
+  | `-MemberExpr 0x5651b87d3490 <col:51, col:56> 'unsigned long *' lvalue ->d 0x5651b8781270
+  |   `-ImplicitCastExpr 0x5651b87d3478 <col:51, col:53> 'BIGNUM *' <LValueToRValue>
+  |     `-ParenExpr 0x5651b87d3458 <col:51, col:53> 'BIGNUM *' lvalue
+  |       `-ParenExpr 0x5651b87d3438 <line:408:45, col:47> 'BIGNUM *' lvalue
+  |         `-DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+  `-IntegerLiteral 0x5651b87d34c8 <../../include/openssl/bn.h:405:58> 'int' 0
+[B16.6] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   8: IntegerLiteral 0x5651b87d3528 <../../include/openssl/bn.h:408:49> 'int' 1
+1
+   9: CStyleCastExpr 0x5651b87d35b0 <../../include/openssl/bn.h:405:64, col:76> 'unsigned long' <IntegralCast>
+`-ParenExpr 0x5651b87d3590 <col:74, col:76> 'int'
+  `-IntegerLiteral 0x5651b87d3528 <line:408:49> 'int' 1
+(unsigned long)([B16.8]) (CStyleCastExpr, IntegralCast, unsigned long)
+  10: BinaryOperator 0x5651b87d35f0 <../../include/openssl/bn.h:405:51, col:76> 'int' '=='
+|-ImplicitCastExpr 0x5651b87d35d8 <col:51, col:59> 'unsigned long' <LValueToRValue>
+| `-ArraySubscriptExpr 0x5651b87d3500 <col:51, col:59> 'unsigned long' lvalue
+|   |-ImplicitCastExpr 0x5651b87d34e8 <col:51, col:56> 'unsigned long *' <LValueToRValue>
+|   | `-MemberExpr 0x5651b87d3490 <col:51, col:56> 'unsigned long *' lvalue ->d 0x5651b8781270
+|   |   `-ImplicitCastExpr 0x5651b87d3478 <col:51, col:53> 'BIGNUM *' <LValueToRValue>
+|   |     `-ParenExpr 0x5651b87d3458 <col:51, col:53> 'BIGNUM *' lvalue
+|   |       `-ParenExpr 0x5651b87d3438 <line:408:45, col:47> 'BIGNUM *' lvalue
+|   |         `-DeclRefExpr 0x5651b87d3410 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+|   `-IntegerLiteral 0x5651b87d34c8 <../../include/openssl/bn.h:405:58> 'int' 0
+`-CStyleCastExpr 0x5651b87d35b0 <col:64, col:76> 'unsigned long' <IntegralCast>
+  `-ParenExpr 0x5651b87d3590 <col:74, col:76> 'int'
+    `-IntegerLiteral 0x5651b87d3528 <line:408:49> 'int' 1
+[B16.7] == [B16.9]
+   T: (([B17.6]) && ([B16.10])) || ...
+   Preds (1): B17
+   Succs (2): B13 B15
+
+ [B17]
+   1: DeclRefExpr 0x5651b87d32d8 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   2: ImplicitCastExpr 0x5651b87d3340 <../../include/openssl/bn.h:405:32, col:34> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d3320 <col:32, col:34> 'BIGNUM *' lvalue
+  `-ParenExpr 0x5651b87d3300 <line:408:45, col:47> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d32d8 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+(([B17.1])) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x5651b87d3358 <../../include/openssl/bn.h:405:32, col:37> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d3340 <col:32, col:34> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d3320 <col:32, col:34> 'BIGNUM *' lvalue
+    `-ParenExpr 0x5651b87d3300 <line:408:45, col:47> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d32d8 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B17.2]->top
+   4: ImplicitCastExpr 0x5651b87d33b0 <../../include/openssl/bn.h:405:32, col:37> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d3358 <col:32, col:37> 'int' lvalue ->top 0x5651b87812d0
+  `-ImplicitCastExpr 0x5651b87d3340 <col:32, col:34> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d3320 <col:32, col:34> 'BIGNUM *' lvalue
+      `-ParenExpr 0x5651b87d3300 <line:408:45, col:47> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d32d8 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B17.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: IntegerLiteral 0x5651b87d3390 <../../include/openssl/bn.h:405:44> 'int' 1
+1
+   6: BinaryOperator 0x5651b87d33c8 <../../include/openssl/bn.h:405:32, col:44> 'int' '=='
+|-ImplicitCastExpr 0x5651b87d33b0 <col:32, col:37> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d3358 <col:32, col:37> 'int' lvalue ->top 0x5651b87812d0
+|   `-ImplicitCastExpr 0x5651b87d3340 <col:32, col:34> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d3320 <col:32, col:34> 'BIGNUM *' lvalue
+|       `-ParenExpr 0x5651b87d3300 <line:408:45, col:47> 'BIGNUM *' lvalue
+|         `-DeclRefExpr 0x5651b87d32d8 <bn_gcd.c:631:16> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d3390 <../../include/openssl/bn.h:405:44> 'int' 1
+[B17.4] == [B17.5]
+   T: ([B17.6]) && ...
+   Preds (2): B19 B20
+   Succs (2): B16 B15
+
+ [B18]
+   T: goto err;
+   Preds (1): B19
+   Succs (1): B4
+
+ [B19]
+   1: DeclRefExpr 0x5651b87d30c0 <bn_gcd.c:627:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878f588 'BN_sub' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+BN_sub
+   2: ImplicitCastExpr 0x5651b87d3160 <bn_gcd.c:627:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d30c0 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878f588 'BN_sub' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+[B19.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5651b87d30e8 <bn_gcd.c:627:15> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   4: ImplicitCastExpr 0x5651b87d31b8 <bn_gcd.c:627:15> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d30e8 <col:15> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B19.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x5651b87d3110 <bn_gcd.c:627:17> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+n
+   6: ImplicitCastExpr 0x5651b87d31d0 <bn_gcd.c:627:17> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3110 <col:17> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+[B19.5] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   7: DeclRefExpr 0x5651b87d3138 <bn_gcd.c:627:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   8: ImplicitCastExpr 0x5651b87d31e8 <bn_gcd.c:627:19> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3138 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B19.7] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   9: ImplicitCastExpr 0x5651b87d3200 <bn_gcd.c:627:19> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d31e8 <col:19> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d3138 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B19.8] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  10: CallExpr 0x5651b87d3178 <bn_gcd.c:627:8, col:20> 'int'
+|-ImplicitCastExpr 0x5651b87d3160 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d30c0 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878f588 'BN_sub' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d31b8 <col:15> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d30e8 <col:15> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d31d0 <col:17> 'const BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d3110 <col:17> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d3200 <col:19> 'const BIGNUM *' <BitCast>
+  `-ImplicitCastExpr 0x5651b87d31e8 <col:19> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d3138 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B19.2]([B19.4], [B19.6], [B19.9])
+  11: UnaryOperator 0x5651b87d3218 <bn_gcd.c:627:7, col:20> 'int' prefix '!'
+`-CallExpr 0x5651b87d3178 <col:8, col:20> 'int'
+  |-ImplicitCastExpr 0x5651b87d3160 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d30c0 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878f588 'BN_sub' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+  |-ImplicitCastExpr 0x5651b87d31b8 <col:15> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d30e8 <col:15> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d31d0 <col:17> 'const BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d3110 <col:17> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d3200 <col:19> 'const BIGNUM *' <BitCast>
+    `-ImplicitCastExpr 0x5651b87d31e8 <col:19> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x5651b87d3138 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+![B19.10]
+   T: if [B19.11]
+   Preds (1): B20
+   Succs (2): B18 B17
+
+ [B20]
+   1: DeclRefExpr 0x5651b87d3038 <bn_gcd.c:625:6> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+sign
+   2: ImplicitCastExpr 0x5651b87d3080 <bn_gcd.c:625:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d3038 <col:6> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+[B20.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5651b87d3060 <bn_gcd.c:625:13> 'int' 0
+0
+   4: BinaryOperator 0x5651b87d3098 <bn_gcd.c:625:6, col:13> 'int' '<'
+|-ImplicitCastExpr 0x5651b87d3080 <col:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d3038 <col:6> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+`-IntegerLiteral 0x5651b87d3060 <col:13> 'int' 0
+[B20.2] < [B20.3]
+   T: if [B20.4]
+   Preds (1): B29
+   Succs (2): B19 B17
+
+ [B21]
+   Preds (1): B22
+   Succs (1): B29
+
+ [B22]
+   1: DeclRefExpr 0x5651b87d2d68 <bn_gcd.c:611:5> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   2: ImplicitCastExpr 0x5651b87d2d90 <bn_gcd.c:611:5> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2d68 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B22.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: DeclRefExpr 0x5651b87d2d40 <bn_gcd.c:611:3> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+M
+   4: BinaryOperator 0x5651b87d2da8 <bn_gcd.c:611:3, col:5> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d2d40 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2d90 <col:5> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2d68 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B22.3] = [B22.2]
+   5: DeclRefExpr 0x5651b87d2df8 <bn_gcd.c:612:5> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+X
+   6: ImplicitCastExpr 0x5651b87d2e20 <bn_gcd.c:612:5> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2df8 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+[B22.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: DeclRefExpr 0x5651b87d2dd0 <bn_gcd.c:612:3> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   8: BinaryOperator 0x5651b87d2e38 <bn_gcd.c:612:3, col:5> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d2dd0 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2e20 <col:5> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2df8 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+[B22.7] = [B22.6]
+   9: DeclRefExpr 0x5651b87d2e88 <bn_gcd.c:613:5> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+tmp
+  10: ImplicitCastExpr 0x5651b87d2eb0 <bn_gcd.c:613:5> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2e88 <col:5> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+[B22.9] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: DeclRefExpr 0x5651b87d2e60 <bn_gcd.c:613:3> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+X
+  12: BinaryOperator 0x5651b87d2ec8 <bn_gcd.c:613:3, col:5> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d2e60 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2eb0 <col:5> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2e88 <col:5> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+[B22.11] = [B22.10]
+  13: DeclRefExpr 0x5651b87d2f18 <bn_gcd.c:614:11> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+sign
+  14: ImplicitCastExpr 0x5651b87d2f40 <bn_gcd.c:614:11> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2f18 <col:11> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+[B22.13] (ImplicitCastExpr, LValueToRValue, int)
+  15: UnaryOperator 0x5651b87d2f58 <bn_gcd.c:614:10, col:11> 'int' prefix '-'
+`-ImplicitCastExpr 0x5651b87d2f40 <col:11> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2f18 <col:11> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+-[B22.14]
+  16: DeclRefExpr 0x5651b87d2ef0 <bn_gcd.c:614:3> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+sign
+  17: BinaryOperator 0x5651b87d2f78 <bn_gcd.c:614:3, col:11> 'int' '='
+|-DeclRefExpr 0x5651b87d2ef0 <col:3> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+`-UnaryOperator 0x5651b87d2f58 <col:10, col:11> 'int' prefix '-'
+  `-ImplicitCastExpr 0x5651b87d2f40 <col:11> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d2f18 <col:11> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+[B22.16] = [B22.15]
+   Preds (1): B24
+   Succs (1): B21
+
+ [B23]
+   T: goto err;
+   Preds (1): B24
+   Succs (1): B4
+
+ [B24]
+   1: DeclRefExpr 0x5651b87d2b60 <bn_gcd.c:609:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878fc60 'BN_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+BN_add
+   2: ImplicitCastExpr 0x5651b87d2c00 <bn_gcd.c:609:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d2b60 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878fc60 'BN_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+[B24.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5651b87d2b88 <bn_gcd.c:609:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+tmp
+   4: ImplicitCastExpr 0x5651b87d2c58 <bn_gcd.c:609:15> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2b88 <col:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+[B24.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x5651b87d2bb0 <bn_gcd.c:609:19> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+tmp
+   6: ImplicitCastExpr 0x5651b87d2c70 <bn_gcd.c:609:19> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2bb0 <col:19> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+[B24.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: ImplicitCastExpr 0x5651b87d2c88 <bn_gcd.c:609:19> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d2c70 <col:19> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2bb0 <col:19> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+[B24.6] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   8: DeclRefExpr 0x5651b87d2bd8 <bn_gcd.c:609:23> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+   9: ImplicitCastExpr 0x5651b87d2ca0 <bn_gcd.c:609:23> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2bd8 <col:23> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B24.8] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  10: ImplicitCastExpr 0x5651b87d2cb8 <bn_gcd.c:609:23> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d2ca0 <col:23> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2bd8 <col:23> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B24.9] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  11: CallExpr 0x5651b87d2c18 <bn_gcd.c:609:8, col:24> 'int'
+|-ImplicitCastExpr 0x5651b87d2c00 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d2b60 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878fc60 'BN_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d2c58 <col:15> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d2b88 <col:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d2c88 <col:19> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d2c70 <col:19> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d2bb0 <col:19> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2cb8 <col:23> 'const BIGNUM *' <BitCast>
+  `-ImplicitCastExpr 0x5651b87d2ca0 <col:23> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d2bd8 <col:23> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+[B24.2]([B24.4], [B24.7], [B24.10])
+  12: UnaryOperator 0x5651b87d2cd0 <bn_gcd.c:609:7, col:24> 'int' prefix '!'
+`-CallExpr 0x5651b87d2c18 <col:8, col:24> 'int'
+  |-ImplicitCastExpr 0x5651b87d2c00 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d2b60 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5651b878fc60 'BN_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+  |-ImplicitCastExpr 0x5651b87d2c58 <col:15> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d2b88 <col:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d2c88 <col:19> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d2c70 <col:19> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d2bb0 <col:19> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d2cb8 <col:23> 'const BIGNUM *' <BitCast>
+    `-ImplicitCastExpr 0x5651b87d2ca0 <col:23> 'BIGNUM *' <LValueToRValue>
+      `-DeclRefExpr 0x5651b87d2bd8 <col:23> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+![B24.11]
+   T: if [B24.12]
+   Preds (1): B26
+   Succs (2): B23 B22
+
+ [B25]
+   T: goto err;
+   Preds (1): B26
+   Succs (1): B4
+
+ [B26]
+   1: DeclRefExpr 0x5651b87d27b0 <bn_gcd.c:582:7> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   2: ImplicitCastExpr 0x5651b87d27d8 <bn_gcd.c:582:7> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d27b0 <col:7> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B26.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: DeclRefExpr 0x5651b87d2788 <bn_gcd.c:582:3> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+tmp
+   4: BinaryOperator 0x5651b87d27f0 <bn_gcd.c:582:3, col:7> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d2788 <col:3> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d27d8 <col:7> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d27b0 <col:7> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B26.3] = [B26.2]
+   5: DeclRefExpr 0x5651b87d2840 <bn_gcd.c:585:5> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+   6: ImplicitCastExpr 0x5651b87d2868 <bn_gcd.c:585:5> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2840 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B26.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: DeclRefExpr 0x5651b87d2818 <bn_gcd.c:585:3> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   8: BinaryOperator 0x5651b87d2880 <bn_gcd.c:585:3, col:5> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d2818 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2868 <col:5> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2840 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B26.7] = [B26.6]
+   9: DeclRefExpr 0x5651b87d28d0 <bn_gcd.c:586:5> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+M
+  10: ImplicitCastExpr 0x5651b87d28f8 <bn_gcd.c:586:5> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d28d0 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+[B26.9] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: DeclRefExpr 0x5651b87d28a8 <bn_gcd.c:586:3> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  12: BinaryOperator 0x5651b87d2910 <bn_gcd.c:586:3, col:5> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d28a8 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d28f8 <col:5> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d28d0 <col:5> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+[B26.11] = [B26.10]
+  13: DeclRefExpr 0x5651b87d2938 <bn_gcd.c:608:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b878ffc8 'BN_mul' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+BN_mul
+  14: ImplicitCastExpr 0x5651b87d2a00 <bn_gcd.c:608:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d2938 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b878ffc8 'BN_mul' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+[B26.13] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *))
+  15: DeclRefExpr 0x5651b87d2960 <bn_gcd.c:608:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+tmp
+  16: ImplicitCastExpr 0x5651b87d2a60 <bn_gcd.c:608:15> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2960 <col:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+[B26.15] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  17: DeclRefExpr 0x5651b87d2988 <bn_gcd.c:608:19> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+D
+  18: ImplicitCastExpr 0x5651b87d2a78 <bn_gcd.c:608:19> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2988 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+[B26.17] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  19: ImplicitCastExpr 0x5651b87d2a90 <bn_gcd.c:608:19> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d2a78 <col:19> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2988 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+[B26.18] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  20: DeclRefExpr 0x5651b87d29b0 <bn_gcd.c:608:21> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+X
+  21: ImplicitCastExpr 0x5651b87d2aa8 <bn_gcd.c:608:21> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d29b0 <col:21> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+[B26.20] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  22: ImplicitCastExpr 0x5651b87d2ac0 <bn_gcd.c:608:21> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d2aa8 <col:21> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d29b0 <col:21> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+[B26.21] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  23: DeclRefExpr 0x5651b87d29d8 <bn_gcd.c:608:23> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  24: ImplicitCastExpr 0x5651b87d2ad8 <bn_gcd.c:608:23> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d29d8 <col:23> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B26.23] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  25: CallExpr 0x5651b87d2a18 <bn_gcd.c:608:8, col:26> 'int'
+|-ImplicitCastExpr 0x5651b87d2a00 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d2938 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b878ffc8 'BN_mul' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5651b87d2a60 <col:15> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d2960 <col:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d2a90 <col:19> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d2a78 <col:19> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d2988 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d2ac0 <col:21> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d2aa8 <col:21> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d29b0 <col:21> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2ad8 <col:23> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d29d8 <col:23> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B26.14]([B26.16], [B26.19], [B26.22], [B26.24])
+  26: UnaryOperator 0x5651b87d2af0 <bn_gcd.c:608:7, col:26> 'int' prefix '!'
+`-CallExpr 0x5651b87d2a18 <col:8, col:26> 'int'
+  |-ImplicitCastExpr 0x5651b87d2a00 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d2938 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b878ffc8 'BN_mul' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5651b87d2a60 <col:15> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d2960 <col:15> 'BIGNUM *' lvalue Var 0x5651b87d1980 'tmp' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d2a90 <col:19> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d2a78 <col:19> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d2988 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d2ac0 <col:21> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d2aa8 <col:21> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d29b0 <col:21> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d2ad8 <col:23> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d29d8 <col:23> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+![B26.25]
+   T: if [B26.26]
+   Preds (1): B28
+   Succs (2): B25 B24
+
+ [B27]
+   T: goto err;
+   Preds (1): B28
+   Succs (1): B4
+
+ [B28]
+   1: DeclStmt 0x5651b87d19e0 <bn_gcd.c:559:3, col:14>col:11
+`-VarDecl 0x5651b87d1980 <col:3, col:11> col:11 used tmp 'BIGNUM *'
+BIGNUM *tmp;
+   2: DeclRefExpr 0x5651b87d1a20 <bn_gcd.c:570:9> 'BIGNUM':'struct bignum_st' lvalue Var 0x5651b87ce558 'local_A' 'BIGNUM':'struct bignum_st'
+local_A
+   3: UnaryOperator 0x5651b87d1a48 <bn_gcd.c:570:8, col:9> 'BIGNUM *' prefix '&'
+`-DeclRefExpr 0x5651b87d1a20 <col:9> 'BIGNUM':'struct bignum_st' lvalue Var 0x5651b87ce558 'local_A' 'BIGNUM':'struct bignum_st'
+&[B28.2]
+   4: DeclRefExpr 0x5651b87d19f8 <bn_gcd.c:570:3> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+   5: BinaryOperator 0x5651b87d1a68 <bn_gcd.c:570:3, col:9> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d19f8 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-UnaryOperator 0x5651b87d1a48 <col:8, col:9> 'BIGNUM *' prefix '&'
+  `-DeclRefExpr 0x5651b87d1a20 <col:9> 'BIGNUM':'struct bignum_st' lvalue Var 0x5651b87ce558 'local_A' 'BIGNUM':'struct bignum_st'
+[B28.4] = [B28.3]
+   6: DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   7: ImplicitCastExpr 0x5651b87d1b70 <../../include/openssl/bn.h:298:45, col:47> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+([B28.6]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   8: MemberExpr 0x5651b87d1b88 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+`-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.7]->d
+   9: ImplicitCastExpr 0x5651b87d1bc0 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x5651b87d1b88 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+  `-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.8] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  10: DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  11: ImplicitCastExpr 0x5651b87d1ad8 <../../include/openssl/bn.h:298:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+([B28.10]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  12: MemberExpr 0x5651b87d1af0 <../../include/openssl/bn.h:298:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+`-ImplicitCastExpr 0x5651b87d1ad8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.11]->d
+  13: BinaryOperator 0x5651b87d1bd8 <../../include/openssl/bn.h:298:35, col:50> 'unsigned long *' '='
+|-MemberExpr 0x5651b87d1af0 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| `-ImplicitCastExpr 0x5651b87d1ad8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d1bc0 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x5651b87d1b88 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+    `-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.12] = [B28.9]
+  14: DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+  15: ImplicitCastExpr 0x5651b87d1ce0 <../../include/openssl/bn.h:299:47, col:49> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+([B28.14]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  16: MemberExpr 0x5651b87d1cf8 <../../include/openssl/bn.h:299:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.15]->top
+  17: ImplicitCastExpr 0x5651b87d1d30 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d1cf8 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+  `-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.16] (ImplicitCastExpr, LValueToRValue, int)
+  18: DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  19: ImplicitCastExpr 0x5651b87d1c48 <../../include/openssl/bn.h:299:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+([B28.18]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  20: MemberExpr 0x5651b87d1c60 <../../include/openssl/bn.h:299:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d1c48 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.19]->top
+  21: BinaryOperator 0x5651b87d1d48 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+|-MemberExpr 0x5651b87d1c60 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+| `-ImplicitCastExpr 0x5651b87d1c48 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d1d30 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d1cf8 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+    `-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.20] = [B28.17]
+  22: BinaryOperator 0x5651b87d1d70 <../../include/openssl/bn.h:298:35, line:299:52> 'int' ','
+|-BinaryOperator 0x5651b87d1bd8 <line:298:35, col:50> 'unsigned long *' '='
+| |-MemberExpr 0x5651b87d1af0 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | `-ImplicitCastExpr 0x5651b87d1ad8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| |   `-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+| |     `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| `-ImplicitCastExpr 0x5651b87d1bc0 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+|   `-MemberExpr 0x5651b87d1b88 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+|     `-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+|       `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+|         `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d1d48 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+  |-MemberExpr 0x5651b87d1c60 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+  | `-ImplicitCastExpr 0x5651b87d1c48 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d1d30 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+    `-MemberExpr 0x5651b87d1cf8 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+      `-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+... , [B28.21]
+  23: DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+  24: ImplicitCastExpr 0x5651b87d1e78 <../../include/openssl/bn.h:300:48, col:50> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+([B28.23]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  25: MemberExpr 0x5651b87d1e90 <../../include/openssl/bn.h:300:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+`-ImplicitCastExpr 0x5651b87d1e78 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.24]->dmax
+  26: ImplicitCastExpr 0x5651b87d1ec8 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d1e90 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+  `-ImplicitCastExpr 0x5651b87d1e78 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.25] (ImplicitCastExpr, LValueToRValue, int)
+  27: DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  28: ImplicitCastExpr 0x5651b87d1de0 <../../include/openssl/bn.h:300:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1dc0 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+([B28.27]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  29: MemberExpr 0x5651b87d1df8 <../../include/openssl/bn.h:300:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+`-ImplicitCastExpr 0x5651b87d1de0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1dc0 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.28]->dmax
+  30: BinaryOperator 0x5651b87d1ee0 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+|-MemberExpr 0x5651b87d1df8 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+| `-ImplicitCastExpr 0x5651b87d1de0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d1dc0 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d1ec8 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d1e90 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+    `-ImplicitCastExpr 0x5651b87d1e78 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.29] = [B28.26]
+  31: BinaryOperator 0x5651b87d1f08 <../../include/openssl/bn.h:298:35, line:300:53> 'int' ','
+|-BinaryOperator 0x5651b87d1d70 <line:298:35, line:299:52> 'int' ','
+| |-BinaryOperator 0x5651b87d1bd8 <line:298:35, col:50> 'unsigned long *' '='
+| | |-MemberExpr 0x5651b87d1af0 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | `-ImplicitCastExpr 0x5651b87d1ad8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | |   `-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+| | |     `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| | `-ImplicitCastExpr 0x5651b87d1bc0 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+| |   `-MemberExpr 0x5651b87d1b88 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+| |     `-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+| |       `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+| |         `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| `-BinaryOperator 0x5651b87d1d48 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+|   |-MemberExpr 0x5651b87d1c60 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+|   | `-ImplicitCastExpr 0x5651b87d1c48 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   |   `-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+|   |     `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+|   `-ImplicitCastExpr 0x5651b87d1d30 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+|     `-MemberExpr 0x5651b87d1cf8 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+|       `-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+|         `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+|           `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d1ee0 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+  |-MemberExpr 0x5651b87d1df8 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+  | `-ImplicitCastExpr 0x5651b87d1de0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d1dc0 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d1ec8 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+    `-MemberExpr 0x5651b87d1e90 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+      `-ImplicitCastExpr 0x5651b87d1e78 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+... , [B28.30]
+  32: DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+  33: ImplicitCastExpr 0x5651b87d2010 <../../include/openssl/bn.h:301:47, col:49> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1ff0 <col:47, col:49> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+([B28.32]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  34: MemberExpr 0x5651b87d2028 <../../include/openssl/bn.h:301:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d2010 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1ff0 <col:47, col:49> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.33]->neg
+  35: ImplicitCastExpr 0x5651b87d2060 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d2028 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+  `-ImplicitCastExpr 0x5651b87d2010 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1ff0 <col:47, col:49> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.34] (ImplicitCastExpr, LValueToRValue, int)
+  36: DeclRefExpr 0x5651b87d1f30 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  37: ImplicitCastExpr 0x5651b87d1f78 <../../include/openssl/bn.h:301:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1f58 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1f30 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+([B28.36]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  38: MemberExpr 0x5651b87d1f90 <../../include/openssl/bn.h:301:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d1f78 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1f58 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1f30 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.37]->neg
+  39: BinaryOperator 0x5651b87d2078 <../../include/openssl/bn.h:301:35, col:52> 'int' '='
+|-MemberExpr 0x5651b87d1f90 <col:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+| `-ImplicitCastExpr 0x5651b87d1f78 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d1f58 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d1f30 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2060 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d2028 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+    `-ImplicitCastExpr 0x5651b87d2010 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d1ff0 <col:47, col:49> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.38] = [B28.35]
+  40: BinaryOperator 0x5651b87d20a0 <../../include/openssl/bn.h:298:35, line:301:52> 'int' ','
+|-BinaryOperator 0x5651b87d1f08 <line:298:35, line:300:53> 'int' ','
+| |-BinaryOperator 0x5651b87d1d70 <line:298:35, line:299:52> 'int' ','
+| | |-BinaryOperator 0x5651b87d1bd8 <line:298:35, col:50> 'unsigned long *' '='
+| | | |-MemberExpr 0x5651b87d1af0 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | | `-ImplicitCastExpr 0x5651b87d1ad8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | | |   `-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+| | | |     `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| | | `-ImplicitCastExpr 0x5651b87d1bc0 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+| | |   `-MemberExpr 0x5651b87d1b88 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | |     `-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+| | |       `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+| | |         `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| | `-BinaryOperator 0x5651b87d1d48 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+| |   |-MemberExpr 0x5651b87d1c60 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+| |   | `-ImplicitCastExpr 0x5651b87d1c48 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| |   |   `-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+| |   |     `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| |   `-ImplicitCastExpr 0x5651b87d1d30 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+| |     `-MemberExpr 0x5651b87d1cf8 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+| |       `-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+| |         `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+| |           `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| `-BinaryOperator 0x5651b87d1ee0 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+|   |-MemberExpr 0x5651b87d1df8 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+|   | `-ImplicitCastExpr 0x5651b87d1de0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   |   `-ParenExpr 0x5651b87d1dc0 <col:35, col:40> 'BIGNUM *' lvalue
+|   |     `-DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+|   `-ImplicitCastExpr 0x5651b87d1ec8 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+|     `-MemberExpr 0x5651b87d1e90 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+|       `-ImplicitCastExpr 0x5651b87d1e78 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+|         `-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+|           `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d2078 <../../include/openssl/bn.h:301:35, col:52> 'int' '='
+  |-MemberExpr 0x5651b87d1f90 <col:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+  | `-ImplicitCastExpr 0x5651b87d1f78 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d1f58 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d1f30 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d2060 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+    `-MemberExpr 0x5651b87d2028 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+      `-ImplicitCastExpr 0x5651b87d2010 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x5651b87d1ff0 <col:47, col:49> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+... , [B28.39]
+  41: DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  42: ImplicitCastExpr 0x5651b87d21a8 <../../include/openssl/bn.h:302:51, col:56> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+([B28.41]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  43: MemberExpr 0x5651b87d21c0 <../../include/openssl/bn.h:302:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+`-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.42]->flags
+  44: ImplicitCastExpr 0x5651b87d2218 <../../include/openssl/bn.h:302:51, col:59> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+  `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.43] (ImplicitCastExpr, LValueToRValue, int)
+  45: IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+1
+  46: BinaryOperator 0x5651b87d2230 <../../include/openssl/bn.h:302:51, line:276:26> 'int' '&'
+|-ImplicitCastExpr 0x5651b87d2218 <line:302:51, col:59> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|   `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+[B28.44] & [B28.45]
+  47: DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+  48: ImplicitCastExpr 0x5651b87d22c0 <../../include/openssl/bn.h:303:54, col:56> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+([B28.47]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  49: MemberExpr 0x5651b87d22d8 <../../include/openssl/bn.h:303:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+`-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.48]->flags
+  50: ImplicitCastExpr 0x5651b87d2350 <../../include/openssl/bn.h:303:54, col:59> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+  `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B28.49] (ImplicitCastExpr, LValueToRValue, int)
+  51: IntegerLiteral 0x5651b87d2310 <../../include/openssl/bn.h:276:26> 'int' 1
+1
+  52: UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+`-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+~[B28.51]
+  53: BinaryOperator 0x5651b87d2368 <../../include/openssl/bn.h:303:54, line:276:26> 'int' '&'
+|-ImplicitCastExpr 0x5651b87d2350 <line:303:54, col:59> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|   `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+  `-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+[B28.50] & [B28.52]
+  54: BinaryOperator 0x5651b87d23b0 <../../include/openssl/bn.h:302:50, line:303:83> 'int' '|'
+|-ParenExpr 0x5651b87d2258 <line:302:50, col:82> 'int'
+| `-BinaryOperator 0x5651b87d2230 <col:51, line:276:26> 'int' '&'
+|   |-ImplicitCastExpr 0x5651b87d2218 <line:302:51, col:59> 'int' <LValueToRValue>
+|   | `-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|   |   `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+|   |     `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+|   |       `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+|   `-IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+`-ParenExpr 0x5651b87d2390 <line:303:53, col:83> 'int'
+  `-BinaryOperator 0x5651b87d2368 <col:54, line:276:26> 'int' '&'
+    |-ImplicitCastExpr 0x5651b87d2350 <line:303:54, col:59> 'int' <LValueToRValue>
+    | `-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+    |   `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+    |     `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+    |       `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+    `-UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+      `-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+([B28.46]) | ([B28.53])
+  55: IntegerLiteral 0x5651b87d23d8 <../../include/openssl/bn.h:277:28> 'int' 2
+2
+  56: BinaryOperator 0x5651b87d23f8 <../../include/openssl/bn.h:302:50, line:277:28> 'int' '|'
+|-BinaryOperator 0x5651b87d23b0 <line:302:50, line:303:83> 'int' '|'
+| |-ParenExpr 0x5651b87d2258 <line:302:50, col:82> 'int'
+| | `-BinaryOperator 0x5651b87d2230 <col:51, line:276:26> 'int' '&'
+| |   |-ImplicitCastExpr 0x5651b87d2218 <line:302:51, col:59> 'int' <LValueToRValue>
+| |   | `-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+| |   |   `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+| |   |     `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+| |   |       `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| |   `-IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+| `-ParenExpr 0x5651b87d2390 <line:303:53, col:83> 'int'
+|   `-BinaryOperator 0x5651b87d2368 <col:54, line:276:26> 'int' '&'
+|     |-ImplicitCastExpr 0x5651b87d2350 <line:303:54, col:59> 'int' <LValueToRValue>
+|     | `-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|     |   `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+|     |     `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+|     |       `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+|     `-UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+|       `-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+`-IntegerLiteral 0x5651b87d23d8 <line:277:28> 'int' 2
+[B28.54] | [B28.55]
+  57: IntegerLiteral 0x5651b87d2420 <../../include/openssl/bn.h:278:26> 'int' 4
+4
+  58: BinaryOperator 0x5651b87d2460 <../../include/openssl/bn.h:302:50, line:305:55> 'int' '|'
+|-BinaryOperator 0x5651b87d23f8 <line:302:50, line:277:28> 'int' '|'
+| |-BinaryOperator 0x5651b87d23b0 <line:302:50, line:303:83> 'int' '|'
+| | |-ParenExpr 0x5651b87d2258 <line:302:50, col:82> 'int'
+| | | `-BinaryOperator 0x5651b87d2230 <col:51, line:276:26> 'int' '&'
+| | |   |-ImplicitCastExpr 0x5651b87d2218 <line:302:51, col:59> 'int' <LValueToRValue>
+| | |   | `-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+| | |   |   `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+| | |   |     `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+| | |   |       `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| | |   `-IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+| | `-ParenExpr 0x5651b87d2390 <line:303:53, col:83> 'int'
+| |   `-BinaryOperator 0x5651b87d2368 <col:54, line:276:26> 'int' '&'
+| |     |-ImplicitCastExpr 0x5651b87d2350 <line:303:54, col:59> 'int' <LValueToRValue>
+| |     | `-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+| |     |   `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+| |     |     `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+| |     |       `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| |     `-UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+| |       `-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+| `-IntegerLiteral 0x5651b87d23d8 <line:277:28> 'int' 2
+`-ParenExpr 0x5651b87d2440 <line:305:53, col:55> 'int'
+  `-IntegerLiteral 0x5651b87d2420 <line:278:26> 'int' 4
+[B28.56] | ([B28.57])
+  59: DeclRefExpr 0x5651b87d20c8 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  60: ImplicitCastExpr 0x5651b87d2110 <../../include/openssl/bn.h:302:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d20f0 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d20c8 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+([B28.59]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  61: MemberExpr 0x5651b87d2128 <../../include/openssl/bn.h:302:35, col:43> 'int' lvalue ->flags 0x5651b87813f0
+`-ImplicitCastExpr 0x5651b87d2110 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d20f0 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d20c8 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.60]->flags
+  62: BinaryOperator 0x5651b87d24a8 <../../include/openssl/bn.h:302:35, line:305:56> 'int' '='
+|-MemberExpr 0x5651b87d2128 <line:302:35, col:43> 'int' lvalue ->flags 0x5651b87813f0
+| `-ImplicitCastExpr 0x5651b87d2110 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d20f0 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d20c8 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+`-ParenExpr 0x5651b87d2488 <../../include/openssl/bn.h:302:49, line:305:56> 'int'
+  `-BinaryOperator 0x5651b87d2460 <line:302:50, line:305:55> 'int' '|'
+    |-BinaryOperator 0x5651b87d23f8 <line:302:50, line:277:28> 'int' '|'
+    | |-BinaryOperator 0x5651b87d23b0 <line:302:50, line:303:83> 'int' '|'
+    | | |-ParenExpr 0x5651b87d2258 <line:302:50, col:82> 'int'
+    | | | `-BinaryOperator 0x5651b87d2230 <col:51, line:276:26> 'int' '&'
+    | | |   |-ImplicitCastExpr 0x5651b87d2218 <line:302:51, col:59> 'int' <LValueToRValue>
+    | | |   | `-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+    | | |   |   `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+    | | |   |     `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+    | | |   |       `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+    | | |   `-IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+    | | `-ParenExpr 0x5651b87d2390 <line:303:53, col:83> 'int'
+    | |   `-BinaryOperator 0x5651b87d2368 <col:54, line:276:26> 'int' '&'
+    | |     |-ImplicitCastExpr 0x5651b87d2350 <line:303:54, col:59> 'int' <LValueToRValue>
+    | |     | `-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+    | |     |   `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+    | |     |     `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+    | |     |       `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+    | |     `-UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+    | |       `-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+    | `-IntegerLiteral 0x5651b87d23d8 <line:277:28> 'int' 2
+    `-ParenExpr 0x5651b87d2440 <line:305:53, col:55> 'int'
+      `-IntegerLiteral 0x5651b87d2420 <line:278:26> 'int' 4
+[B28.61] = ([B28.58])
+  63: BinaryOperator 0x5651b87d24d0 <../../include/openssl/bn.h:298:35, line:305:56> 'int' ','
+|-BinaryOperator 0x5651b87d20a0 <line:298:35, line:301:52> 'int' ','
+| |-BinaryOperator 0x5651b87d1f08 <line:298:35, line:300:53> 'int' ','
+| | |-BinaryOperator 0x5651b87d1d70 <line:298:35, line:299:52> 'int' ','
+| | | |-BinaryOperator 0x5651b87d1bd8 <line:298:35, col:50> 'unsigned long *' '='
+| | | | |-MemberExpr 0x5651b87d1af0 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | | | `-ImplicitCastExpr 0x5651b87d1ad8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | | | |   `-ParenExpr 0x5651b87d1ab8 <col:35, col:40> 'BIGNUM *' lvalue
+| | | | |     `-DeclRefExpr 0x5651b87d1a90 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| | | | `-ImplicitCastExpr 0x5651b87d1bc0 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+| | | |   `-MemberExpr 0x5651b87d1b88 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | |     `-ImplicitCastExpr 0x5651b87d1b70 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+| | | |       `-ParenExpr 0x5651b87d1b50 <col:45, col:47> 'BIGNUM *' lvalue
+| | | |         `-DeclRefExpr 0x5651b87d1b28 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| | | `-BinaryOperator 0x5651b87d1d48 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+| | |   |-MemberExpr 0x5651b87d1c60 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+| | |   | `-ImplicitCastExpr 0x5651b87d1c48 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | |   |   `-ParenExpr 0x5651b87d1c28 <col:35, col:40> 'BIGNUM *' lvalue
+| | |   |     `-DeclRefExpr 0x5651b87d1c00 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| | |   `-ImplicitCastExpr 0x5651b87d1d30 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+| | |     `-MemberExpr 0x5651b87d1cf8 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+| | |       `-ImplicitCastExpr 0x5651b87d1ce0 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+| | |         `-ParenExpr 0x5651b87d1cc0 <col:47, col:49> 'BIGNUM *' lvalue
+| | |           `-DeclRefExpr 0x5651b87d1c98 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| | `-BinaryOperator 0x5651b87d1ee0 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+| |   |-MemberExpr 0x5651b87d1df8 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+| |   | `-ImplicitCastExpr 0x5651b87d1de0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| |   |   `-ParenExpr 0x5651b87d1dc0 <col:35, col:40> 'BIGNUM *' lvalue
+| |   |     `-DeclRefExpr 0x5651b87d1d98 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+| |   `-ImplicitCastExpr 0x5651b87d1ec8 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+| |     `-MemberExpr 0x5651b87d1e90 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+| |       `-ImplicitCastExpr 0x5651b87d1e78 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+| |         `-ParenExpr 0x5651b87d1e58 <col:48, col:50> 'BIGNUM *' lvalue
+| |           `-DeclRefExpr 0x5651b87d1e30 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| `-BinaryOperator 0x5651b87d2078 <../../include/openssl/bn.h:301:35, col:52> 'int' '='
+|   |-MemberExpr 0x5651b87d1f90 <col:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+|   | `-ImplicitCastExpr 0x5651b87d1f78 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   |   `-ParenExpr 0x5651b87d1f58 <col:35, col:40> 'BIGNUM *' lvalue
+|   |     `-DeclRefExpr 0x5651b87d1f30 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+|   `-ImplicitCastExpr 0x5651b87d2060 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+|     `-MemberExpr 0x5651b87d2028 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+|       `-ImplicitCastExpr 0x5651b87d2010 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+|         `-ParenExpr 0x5651b87d1ff0 <col:47, col:49> 'BIGNUM *' lvalue
+|           `-DeclRefExpr 0x5651b87d1fc8 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d24a8 <../../include/openssl/bn.h:302:35, line:305:56> 'int' '='
+  |-MemberExpr 0x5651b87d2128 <line:302:35, col:43> 'int' lvalue ->flags 0x5651b87813f0
+  | `-ImplicitCastExpr 0x5651b87d2110 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d20f0 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d20c8 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+  `-ParenExpr 0x5651b87d2488 <../../include/openssl/bn.h:302:49, line:305:56> 'int'
+    `-BinaryOperator 0x5651b87d2460 <line:302:50, line:305:55> 'int' '|'
+      |-BinaryOperator 0x5651b87d23f8 <line:302:50, line:277:28> 'int' '|'
+      | |-BinaryOperator 0x5651b87d23b0 <line:302:50, line:303:83> 'int' '|'
+      | | |-ParenExpr 0x5651b87d2258 <line:302:50, col:82> 'int'
+      | | | `-BinaryOperator 0x5651b87d2230 <col:51, line:276:26> 'int' '&'
+      | | |   |-ImplicitCastExpr 0x5651b87d2218 <line:302:51, col:59> 'int' <LValueToRValue>
+      | | |   | `-MemberExpr 0x5651b87d21c0 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+      | | |   |   `-ImplicitCastExpr 0x5651b87d21a8 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+      | | |   |     `-ParenExpr 0x5651b87d2188 <col:51, col:56> 'BIGNUM *' lvalue
+      | | |   |       `-DeclRefExpr 0x5651b87d2160 <bn_gcd.c:571:17> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+      | | |   `-IntegerLiteral 0x5651b87d21f8 <../../include/openssl/bn.h:276:26> 'int' 1
+      | | `-ParenExpr 0x5651b87d2390 <line:303:53, col:83> 'int'
+      | |   `-BinaryOperator 0x5651b87d2368 <col:54, line:276:26> 'int' '&'
+      | |     |-ImplicitCastExpr 0x5651b87d2350 <line:303:54, col:59> 'int' <LValueToRValue>
+      | |     | `-MemberExpr 0x5651b87d22d8 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+      | |     |   `-ImplicitCastExpr 0x5651b87d22c0 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+      | |     |     `-ParenExpr 0x5651b87d22a0 <col:54, col:56> 'BIGNUM *' lvalue
+      | |     |       `-DeclRefExpr 0x5651b87d2278 <bn_gcd.c:571:21> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+      | |     `-UnaryOperator 0x5651b87d2330 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+      | |       `-IntegerLiteral 0x5651b87d2310 <col:26> 'int' 1
+      | `-IntegerLiteral 0x5651b87d23d8 <line:277:28> 'int' 2
+      `-ParenExpr 0x5651b87d2440 <line:305:53, col:55> 'int'
+        `-IntegerLiteral 0x5651b87d2420 <line:278:26> 'int' 4
+... , [B28.62]
+  64: DeclRefExpr 0x5651b87d2518 <bn_gcd.c:574:8> 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8790948 'BN_div' 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+BN_div
+  65: ImplicitCastExpr 0x5651b87d2608 <bn_gcd.c:574:8> 'int (*)(BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d2518 <col:8> 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8790948 'BN_div' 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+[B28.64] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *))
+  66: DeclRefExpr 0x5651b87d2540 <bn_gcd.c:574:15> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+D
+  67: ImplicitCastExpr 0x5651b87d2670 <bn_gcd.c:574:15> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2540 <col:15> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+[B28.66] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  68: DeclRefExpr 0x5651b87d2568 <bn_gcd.c:574:17> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+M
+  69: ImplicitCastExpr 0x5651b87d2688 <bn_gcd.c:574:17> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2568 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+[B28.68] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  70: DeclRefExpr 0x5651b87d2590 <bn_gcd.c:574:19> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+pA
+  71: ImplicitCastExpr 0x5651b87d26a0 <bn_gcd.c:574:19> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d2590 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.70] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  72: ImplicitCastExpr 0x5651b87d26b8 <bn_gcd.c:574:19> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d26a0 <col:19> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d2590 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+[B28.71] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  73: DeclRefExpr 0x5651b87d25b8 <bn_gcd.c:574:22> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  74: ImplicitCastExpr 0x5651b87d26d0 <bn_gcd.c:574:22> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d25b8 <col:22> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B28.73] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  75: ImplicitCastExpr 0x5651b87d26e8 <bn_gcd.c:574:22> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d26d0 <col:22> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d25b8 <col:22> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B28.74] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  76: DeclRefExpr 0x5651b87d25e0 <bn_gcd.c:574:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  77: ImplicitCastExpr 0x5651b87d2700 <bn_gcd.c:574:24> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d25e0 <col:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B28.76] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  78: CallExpr 0x5651b87d2620 <bn_gcd.c:574:8, col:27> 'int'
+|-ImplicitCastExpr 0x5651b87d2608 <col:8> 'int (*)(BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d2518 <col:8> 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8790948 'BN_div' 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5651b87d2670 <col:15> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d2540 <col:15> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d2688 <col:17> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d2568 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d26b8 <col:19> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d26a0 <col:19> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d2590 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d26e8 <col:22> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d26d0 <col:22> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d25b8 <col:22> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d2700 <col:24> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d25e0 <col:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B28.65]([B28.67], [B28.69], [B28.72], [B28.75], [B28.77])
+  79: UnaryOperator 0x5651b87d2718 <bn_gcd.c:574:7, col:27> 'int' prefix '!'
+`-CallExpr 0x5651b87d2620 <col:8, col:27> 'int'
+  |-ImplicitCastExpr 0x5651b87d2608 <col:8> 'int (*)(BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d2518 <col:8> 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8790948 'BN_div' 'int (BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5651b87d2670 <col:15> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d2540 <col:15> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d2688 <col:17> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d2568 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d26b8 <col:19> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d26a0 <col:19> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d2590 <col:19> 'BIGNUM *' lvalue Var 0x5651b87ce668 'pA' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d26e8 <col:22> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d26d0 <col:22> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d25b8 <col:22> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d2700 <col:24> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d25e0 <col:24> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+![B28.78]
+   T: if [B28.79]
+   Preds (1): B29
+   Succs (2): B27 B26
+
+ [B29]
+   1: DeclRefExpr 0x5651b87d1838 <bn_gcd.c:557:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+   2: ImplicitCastExpr 0x5651b87d1880 <../../include/openssl/bn.h:407:30, col:32> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1860 <col:30, col:32> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1838 <bn_gcd.c:557:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+([B29.1]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: MemberExpr 0x5651b87d1898 <../../include/openssl/bn.h:407:30, col:35> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d1880 <col:30, col:32> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1860 <col:30, col:32> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1838 <bn_gcd.c:557:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B29.2]->top
+   4: ImplicitCastExpr 0x5651b87d18f0 <../../include/openssl/bn.h:407:30, col:35> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d1898 <col:30, col:35> 'int' lvalue ->top 0x5651b87812d0
+  `-ImplicitCastExpr 0x5651b87d1880 <col:30, col:32> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1860 <col:30, col:32> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1838 <bn_gcd.c:557:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B29.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: IntegerLiteral 0x5651b87d18d0 <../../include/openssl/bn.h:407:42> 'int' 0
+0
+   6: BinaryOperator 0x5651b87d1908 <../../include/openssl/bn.h:407:30, col:42> 'int' '=='
+|-ImplicitCastExpr 0x5651b87d18f0 <col:30, col:35> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d1898 <col:30, col:35> 'int' lvalue ->top 0x5651b87812d0
+|   `-ImplicitCastExpr 0x5651b87d1880 <col:30, col:32> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d1860 <col:30, col:32> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x5651b87d1838 <bn_gcd.c:557:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d18d0 <../../include/openssl/bn.h:407:42> 'int' 0
+[B29.4] == [B29.5]
+   7: UnaryOperator 0x5651b87d1950 <bn_gcd.c:557:9, ../../include/openssl/bn.h:407:43> 'int' prefix '!'
+`-ParenExpr 0x5651b87d1930 <col:29, col:43> 'int'
+  `-BinaryOperator 0x5651b87d1908 <col:30, col:42> 'int' '=='
+    |-ImplicitCastExpr 0x5651b87d18f0 <col:30, col:35> 'int' <LValueToRValue>
+    | `-MemberExpr 0x5651b87d1898 <col:30, col:35> 'int' lvalue ->top 0x5651b87812d0
+    |   `-ImplicitCastExpr 0x5651b87d1880 <col:30, col:32> 'BIGNUM *' <LValueToRValue>
+    |     `-ParenExpr 0x5651b87d1860 <col:30, col:32> 'BIGNUM *' lvalue
+    |       `-DeclRefExpr 0x5651b87d1838 <bn_gcd.c:557:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+    `-IntegerLiteral 0x5651b87d18d0 <../../include/openssl/bn.h:407:42> 'int' 0
+!([B29.6])
+   T: while [B29.7]
+   Preds (2): B21 B30
+   Succs (2): B28 B20
+
+ [B30]
+   1: IntegerLiteral 0x5651b87d17b0 <bn_gcd.c:549:10> 'int' 1
+1
+   2: UnaryOperator 0x5651b87d17d0 <bn_gcd.c:549:9, col:10> 'int' prefix '-'
+`-IntegerLiteral 0x5651b87d17b0 <col:10> 'int' 1
+-[B30.1]
+   3: DeclRefExpr 0x5651b87d1788 <bn_gcd.c:549:2> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+sign
+   4: BinaryOperator 0x5651b87d1810 <bn_gcd.c:549:2, col:10> 'int' '='
+|-DeclRefExpr 0x5651b87d1788 <col:2> 'int' lvalue Var 0x5651b87ce8a0 'sign' 'int'
+`-UnaryOperator 0x5651b87d17d0 <col:9, col:10> 'int' prefix '-'
+  `-IntegerLiteral 0x5651b87d17b0 <col:10> 'int' 1
+[B30.3] = [B30.2]
+   Preds (2): B32 B33
+   Succs (1): B29
+
+ [B31]
+   T: goto err;
+   Preds (1): B32
+   Succs (1): B4
+
+ [B32]
+   1: DeclRefExpr 0x5651b87d0a08 <bn_gcd.c:545:9> 'BIGNUM':'struct bignum_st' lvalue Var 0x5651b87ce5c8 'local_B' 'BIGNUM':'struct bignum_st'
+local_B
+   2: UnaryOperator 0x5651b87d0a30 <bn_gcd.c:545:8, col:9> 'BIGNUM *' prefix '&'
+`-DeclRefExpr 0x5651b87d0a08 <col:9> 'BIGNUM':'struct bignum_st' lvalue Var 0x5651b87ce5c8 'local_B' 'BIGNUM':'struct bignum_st'
+&[B32.1]
+   3: DeclRefExpr 0x5651b87d09e0 <bn_gcd.c:545:3> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+   4: BinaryOperator 0x5651b87d0a50 <bn_gcd.c:545:3, col:9> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87d09e0 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-UnaryOperator 0x5651b87d0a30 <col:8, col:9> 'BIGNUM *' prefix '&'
+  `-DeclRefExpr 0x5651b87d0a08 <col:9> 'BIGNUM':'struct bignum_st' lvalue Var 0x5651b87ce5c8 'local_B' 'BIGNUM':'struct bignum_st'
+[B32.3] = [B32.2]
+   5: DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+   6: ImplicitCastExpr 0x5651b87d0b58 <../../include/openssl/bn.h:298:45, col:47> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+([B32.5]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: MemberExpr 0x5651b87d0b70 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+`-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.6]->d
+   8: ImplicitCastExpr 0x5651b87d0ba8 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x5651b87d0b70 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+  `-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.7] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+   9: DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  10: ImplicitCastExpr 0x5651b87d0ac0 <../../include/openssl/bn.h:298:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+([B32.9]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: MemberExpr 0x5651b87d0ad8 <../../include/openssl/bn.h:298:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+`-ImplicitCastExpr 0x5651b87d0ac0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.10]->d
+  12: BinaryOperator 0x5651b87d0bc0 <../../include/openssl/bn.h:298:35, col:50> 'unsigned long *' '='
+|-MemberExpr 0x5651b87d0ad8 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| `-ImplicitCastExpr 0x5651b87d0ac0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0ba8 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+  `-MemberExpr 0x5651b87d0b70 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+    `-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.11] = [B32.8]
+  13: DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  14: ImplicitCastExpr 0x5651b87d0cc8 <../../include/openssl/bn.h:299:47, col:49> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+([B32.13]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  15: MemberExpr 0x5651b87d0ce0 <../../include/openssl/bn.h:299:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.14]->top
+  16: ImplicitCastExpr 0x5651b87d0d18 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d0ce0 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+  `-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.15] (ImplicitCastExpr, LValueToRValue, int)
+  17: DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  18: ImplicitCastExpr 0x5651b87d0c30 <../../include/openssl/bn.h:299:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+([B32.17]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  19: MemberExpr 0x5651b87d0c48 <../../include/openssl/bn.h:299:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+`-ImplicitCastExpr 0x5651b87d0c30 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.18]->top
+  20: BinaryOperator 0x5651b87d0d30 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+|-MemberExpr 0x5651b87d0c48 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+| `-ImplicitCastExpr 0x5651b87d0c30 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0d18 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d0ce0 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+    `-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.19] = [B32.16]
+  21: BinaryOperator 0x5651b87d0d58 <../../include/openssl/bn.h:298:35, line:299:52> 'int' ','
+|-BinaryOperator 0x5651b87d0bc0 <line:298:35, col:50> 'unsigned long *' '='
+| |-MemberExpr 0x5651b87d0ad8 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | `-ImplicitCastExpr 0x5651b87d0ac0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| |   `-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+| |     `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| `-ImplicitCastExpr 0x5651b87d0ba8 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+|   `-MemberExpr 0x5651b87d0b70 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+|     `-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+|       `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+|         `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d0d30 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+  |-MemberExpr 0x5651b87d0c48 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+  | `-ImplicitCastExpr 0x5651b87d0c30 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d0d18 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+    `-MemberExpr 0x5651b87d0ce0 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+      `-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+... , [B32.20]
+  22: DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  23: ImplicitCastExpr 0x5651b87d0e60 <../../include/openssl/bn.h:300:48, col:50> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+([B32.22]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  24: MemberExpr 0x5651b87d0e78 <../../include/openssl/bn.h:300:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+`-ImplicitCastExpr 0x5651b87d0e60 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.23]->dmax
+  25: ImplicitCastExpr 0x5651b87d0eb0 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d0e78 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+  `-ImplicitCastExpr 0x5651b87d0e60 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.24] (ImplicitCastExpr, LValueToRValue, int)
+  26: DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  27: ImplicitCastExpr 0x5651b87d0dc8 <../../include/openssl/bn.h:300:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0da8 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+([B32.26]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  28: MemberExpr 0x5651b87d0de0 <../../include/openssl/bn.h:300:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+`-ImplicitCastExpr 0x5651b87d0dc8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0da8 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.27]->dmax
+  29: BinaryOperator 0x5651b87d0ec8 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+|-MemberExpr 0x5651b87d0de0 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+| `-ImplicitCastExpr 0x5651b87d0dc8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d0da8 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0eb0 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d0e78 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+    `-ImplicitCastExpr 0x5651b87d0e60 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.28] = [B32.25]
+  30: BinaryOperator 0x5651b87d0ef0 <../../include/openssl/bn.h:298:35, line:300:53> 'int' ','
+|-BinaryOperator 0x5651b87d0d58 <line:298:35, line:299:52> 'int' ','
+| |-BinaryOperator 0x5651b87d0bc0 <line:298:35, col:50> 'unsigned long *' '='
+| | |-MemberExpr 0x5651b87d0ad8 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | `-ImplicitCastExpr 0x5651b87d0ac0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | |   `-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+| | |     `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| | `-ImplicitCastExpr 0x5651b87d0ba8 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+| |   `-MemberExpr 0x5651b87d0b70 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+| |     `-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+| |       `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+| |         `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| `-BinaryOperator 0x5651b87d0d30 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+|   |-MemberExpr 0x5651b87d0c48 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+|   | `-ImplicitCastExpr 0x5651b87d0c30 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   |   `-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+|   |     `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+|   `-ImplicitCastExpr 0x5651b87d0d18 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+|     `-MemberExpr 0x5651b87d0ce0 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+|       `-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+|         `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+|           `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d0ec8 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+  |-MemberExpr 0x5651b87d0de0 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+  | `-ImplicitCastExpr 0x5651b87d0dc8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d0da8 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d0eb0 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+    `-MemberExpr 0x5651b87d0e78 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+      `-ImplicitCastExpr 0x5651b87d0e60 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+... , [B32.29]
+  31: DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  32: ImplicitCastExpr 0x5651b87d0ff8 <../../include/openssl/bn.h:301:47, col:49> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0fd8 <col:47, col:49> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+([B32.31]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  33: MemberExpr 0x5651b87d1010 <../../include/openssl/bn.h:301:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d0ff8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0fd8 <col:47, col:49> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.32]->neg
+  34: ImplicitCastExpr 0x5651b87d1048 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d1010 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+  `-ImplicitCastExpr 0x5651b87d0ff8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d0fd8 <col:47, col:49> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.33] (ImplicitCastExpr, LValueToRValue, int)
+  35: DeclRefExpr 0x5651b87d0f18 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  36: ImplicitCastExpr 0x5651b87d0f60 <../../include/openssl/bn.h:301:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d0f40 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0f18 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+([B32.35]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  37: MemberExpr 0x5651b87d0f78 <../../include/openssl/bn.h:301:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d0f60 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d0f40 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d0f18 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.36]->neg
+  38: BinaryOperator 0x5651b87d1060 <../../include/openssl/bn.h:301:35, col:52> 'int' '='
+|-MemberExpr 0x5651b87d0f78 <col:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+| `-ImplicitCastExpr 0x5651b87d0f60 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d0f40 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d0f18 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d1048 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+  `-MemberExpr 0x5651b87d1010 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+    `-ImplicitCastExpr 0x5651b87d0ff8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+      `-ParenExpr 0x5651b87d0fd8 <col:47, col:49> 'BIGNUM *' lvalue
+        `-DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.37] = [B32.34]
+  39: BinaryOperator 0x5651b87d1088 <../../include/openssl/bn.h:298:35, line:301:52> 'int' ','
+|-BinaryOperator 0x5651b87d0ef0 <line:298:35, line:300:53> 'int' ','
+| |-BinaryOperator 0x5651b87d0d58 <line:298:35, line:299:52> 'int' ','
+| | |-BinaryOperator 0x5651b87d0bc0 <line:298:35, col:50> 'unsigned long *' '='
+| | | |-MemberExpr 0x5651b87d0ad8 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | | `-ImplicitCastExpr 0x5651b87d0ac0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | | |   `-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+| | | |     `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| | | `-ImplicitCastExpr 0x5651b87d0ba8 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+| | |   `-MemberExpr 0x5651b87d0b70 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | |     `-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+| | |       `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+| | |         `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| | `-BinaryOperator 0x5651b87d0d30 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+| |   |-MemberExpr 0x5651b87d0c48 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+| |   | `-ImplicitCastExpr 0x5651b87d0c30 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| |   |   `-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+| |   |     `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| |   `-ImplicitCastExpr 0x5651b87d0d18 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+| |     `-MemberExpr 0x5651b87d0ce0 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+| |       `-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+| |         `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+| |           `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| `-BinaryOperator 0x5651b87d0ec8 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+|   |-MemberExpr 0x5651b87d0de0 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+|   | `-ImplicitCastExpr 0x5651b87d0dc8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   |   `-ParenExpr 0x5651b87d0da8 <col:35, col:40> 'BIGNUM *' lvalue
+|   |     `-DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+|   `-ImplicitCastExpr 0x5651b87d0eb0 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+|     `-MemberExpr 0x5651b87d0e78 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+|       `-ImplicitCastExpr 0x5651b87d0e60 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+|         `-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+|           `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d1060 <../../include/openssl/bn.h:301:35, col:52> 'int' '='
+  |-MemberExpr 0x5651b87d0f78 <col:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+  | `-ImplicitCastExpr 0x5651b87d0f60 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d0f40 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d0f18 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d1048 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+    `-MemberExpr 0x5651b87d1010 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+      `-ImplicitCastExpr 0x5651b87d0ff8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+        `-ParenExpr 0x5651b87d0fd8 <col:47, col:49> 'BIGNUM *' lvalue
+          `-DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+... , [B32.38]
+  40: DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  41: ImplicitCastExpr 0x5651b87d1190 <../../include/openssl/bn.h:302:51, col:56> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+([B32.40]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  42: MemberExpr 0x5651b87d11a8 <../../include/openssl/bn.h:302:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+`-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.41]->flags
+  43: ImplicitCastExpr 0x5651b87d1200 <../../include/openssl/bn.h:302:51, col:59> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+  `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.42] (ImplicitCastExpr, LValueToRValue, int)
+  44: IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+1
+  45: BinaryOperator 0x5651b87d1218 <../../include/openssl/bn.h:302:51, line:276:26> 'int' '&'
+|-ImplicitCastExpr 0x5651b87d1200 <line:302:51, col:59> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|   `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+[B32.43] & [B32.44]
+  46: DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  47: ImplicitCastExpr 0x5651b87d12a8 <../../include/openssl/bn.h:303:54, col:56> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+([B32.46]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  48: MemberExpr 0x5651b87d12c0 <../../include/openssl/bn.h:303:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+`-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.47]->flags
+  49: ImplicitCastExpr 0x5651b87d1338 <../../include/openssl/bn.h:303:54, col:59> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+  `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+      `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.48] (ImplicitCastExpr, LValueToRValue, int)
+  50: IntegerLiteral 0x5651b87d12f8 <../../include/openssl/bn.h:276:26> 'int' 1
+1
+  51: UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+`-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+~[B32.50]
+  52: BinaryOperator 0x5651b87d1350 <../../include/openssl/bn.h:303:54, line:276:26> 'int' '&'
+|-ImplicitCastExpr 0x5651b87d1338 <line:303:54, col:59> 'int' <LValueToRValue>
+| `-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|   `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+|       `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+  `-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+[B32.49] & [B32.51]
+  53: BinaryOperator 0x5651b87d1398 <../../include/openssl/bn.h:302:50, line:303:83> 'int' '|'
+|-ParenExpr 0x5651b87d1240 <line:302:50, col:82> 'int'
+| `-BinaryOperator 0x5651b87d1218 <col:51, line:276:26> 'int' '&'
+|   |-ImplicitCastExpr 0x5651b87d1200 <line:302:51, col:59> 'int' <LValueToRValue>
+|   | `-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|   |   `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+|   |     `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+|   |       `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+|   `-IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+`-ParenExpr 0x5651b87d1378 <line:303:53, col:83> 'int'
+  `-BinaryOperator 0x5651b87d1350 <col:54, line:276:26> 'int' '&'
+    |-ImplicitCastExpr 0x5651b87d1338 <line:303:54, col:59> 'int' <LValueToRValue>
+    | `-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+    |   `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+    |     `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+    |       `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+    `-UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+      `-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+([B32.45]) | ([B32.52])
+  54: IntegerLiteral 0x5651b87d13c0 <../../include/openssl/bn.h:277:28> 'int' 2
+2
+  55: BinaryOperator 0x5651b87d13e0 <../../include/openssl/bn.h:302:50, line:277:28> 'int' '|'
+|-BinaryOperator 0x5651b87d1398 <line:302:50, line:303:83> 'int' '|'
+| |-ParenExpr 0x5651b87d1240 <line:302:50, col:82> 'int'
+| | `-BinaryOperator 0x5651b87d1218 <col:51, line:276:26> 'int' '&'
+| |   |-ImplicitCastExpr 0x5651b87d1200 <line:302:51, col:59> 'int' <LValueToRValue>
+| |   | `-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+| |   |   `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+| |   |     `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+| |   |       `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| |   `-IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+| `-ParenExpr 0x5651b87d1378 <line:303:53, col:83> 'int'
+|   `-BinaryOperator 0x5651b87d1350 <col:54, line:276:26> 'int' '&'
+|     |-ImplicitCastExpr 0x5651b87d1338 <line:303:54, col:59> 'int' <LValueToRValue>
+|     | `-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+|     |   `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+|     |     `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+|     |       `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+|     `-UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+|       `-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+`-IntegerLiteral 0x5651b87d13c0 <line:277:28> 'int' 2
+[B32.53] | [B32.54]
+  56: IntegerLiteral 0x5651b87d1408 <../../include/openssl/bn.h:278:26> 'int' 4
+4
+  57: BinaryOperator 0x5651b87d1448 <../../include/openssl/bn.h:302:50, line:305:55> 'int' '|'
+|-BinaryOperator 0x5651b87d13e0 <line:302:50, line:277:28> 'int' '|'
+| |-BinaryOperator 0x5651b87d1398 <line:302:50, line:303:83> 'int' '|'
+| | |-ParenExpr 0x5651b87d1240 <line:302:50, col:82> 'int'
+| | | `-BinaryOperator 0x5651b87d1218 <col:51, line:276:26> 'int' '&'
+| | |   |-ImplicitCastExpr 0x5651b87d1200 <line:302:51, col:59> 'int' <LValueToRValue>
+| | |   | `-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+| | |   |   `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+| | |   |     `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+| | |   |       `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| | |   `-IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+| | `-ParenExpr 0x5651b87d1378 <line:303:53, col:83> 'int'
+| |   `-BinaryOperator 0x5651b87d1350 <col:54, line:276:26> 'int' '&'
+| |     |-ImplicitCastExpr 0x5651b87d1338 <line:303:54, col:59> 'int' <LValueToRValue>
+| |     | `-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+| |     |   `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+| |     |     `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+| |     |       `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| |     `-UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+| |       `-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+| `-IntegerLiteral 0x5651b87d13c0 <line:277:28> 'int' 2
+`-ParenExpr 0x5651b87d1428 <line:305:53, col:55> 'int'
+  `-IntegerLiteral 0x5651b87d1408 <line:278:26> 'int' 4
+[B32.55] | ([B32.56])
+  58: DeclRefExpr 0x5651b87d10b0 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  59: ImplicitCastExpr 0x5651b87d10f8 <../../include/openssl/bn.h:302:35, col:40> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d10d8 <col:35, col:40> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d10b0 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+([B32.58]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  60: MemberExpr 0x5651b87d1110 <../../include/openssl/bn.h:302:35, col:43> 'int' lvalue ->flags 0x5651b87813f0
+`-ImplicitCastExpr 0x5651b87d10f8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5651b87d10d8 <col:35, col:40> 'BIGNUM *' lvalue
+    `-DeclRefExpr 0x5651b87d10b0 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.59]->flags
+  61: BinaryOperator 0x5651b87d1490 <../../include/openssl/bn.h:302:35, line:305:56> 'int' '='
+|-MemberExpr 0x5651b87d1110 <line:302:35, col:43> 'int' lvalue ->flags 0x5651b87813f0
+| `-ImplicitCastExpr 0x5651b87d10f8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   `-ParenExpr 0x5651b87d10d8 <col:35, col:40> 'BIGNUM *' lvalue
+|     `-DeclRefExpr 0x5651b87d10b0 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+`-ParenExpr 0x5651b87d1470 <../../include/openssl/bn.h:302:49, line:305:56> 'int'
+  `-BinaryOperator 0x5651b87d1448 <line:302:50, line:305:55> 'int' '|'
+    |-BinaryOperator 0x5651b87d13e0 <line:302:50, line:277:28> 'int' '|'
+    | |-BinaryOperator 0x5651b87d1398 <line:302:50, line:303:83> 'int' '|'
+    | | |-ParenExpr 0x5651b87d1240 <line:302:50, col:82> 'int'
+    | | | `-BinaryOperator 0x5651b87d1218 <col:51, line:276:26> 'int' '&'
+    | | |   |-ImplicitCastExpr 0x5651b87d1200 <line:302:51, col:59> 'int' <LValueToRValue>
+    | | |   | `-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+    | | |   |   `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+    | | |   |     `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+    | | |   |       `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+    | | |   `-IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+    | | `-ParenExpr 0x5651b87d1378 <line:303:53, col:83> 'int'
+    | |   `-BinaryOperator 0x5651b87d1350 <col:54, line:276:26> 'int' '&'
+    | |     |-ImplicitCastExpr 0x5651b87d1338 <line:303:54, col:59> 'int' <LValueToRValue>
+    | |     | `-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+    | |     |   `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+    | |     |     `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+    | |     |       `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+    | |     `-UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+    | |       `-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+    | `-IntegerLiteral 0x5651b87d13c0 <line:277:28> 'int' 2
+    `-ParenExpr 0x5651b87d1428 <line:305:53, col:55> 'int'
+      `-IntegerLiteral 0x5651b87d1408 <line:278:26> 'int' 4
+[B32.60] = ([B32.57])
+  62: BinaryOperator 0x5651b87d14b8 <../../include/openssl/bn.h:298:35, line:305:56> 'int' ','
+|-BinaryOperator 0x5651b87d1088 <line:298:35, line:301:52> 'int' ','
+| |-BinaryOperator 0x5651b87d0ef0 <line:298:35, line:300:53> 'int' ','
+| | |-BinaryOperator 0x5651b87d0d58 <line:298:35, line:299:52> 'int' ','
+| | | |-BinaryOperator 0x5651b87d0bc0 <line:298:35, col:50> 'unsigned long *' '='
+| | | | |-MemberExpr 0x5651b87d0ad8 <col:35, col:43> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | | | `-ImplicitCastExpr 0x5651b87d0ac0 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | | | |   `-ParenExpr 0x5651b87d0aa0 <col:35, col:40> 'BIGNUM *' lvalue
+| | | | |     `-DeclRefExpr 0x5651b87d0a78 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| | | | `-ImplicitCastExpr 0x5651b87d0ba8 <../../include/openssl/bn.h:298:45, col:50> 'unsigned long *' <LValueToRValue>
+| | | |   `-MemberExpr 0x5651b87d0b70 <col:45, col:50> 'unsigned long *' lvalue ->d 0x5651b8781270
+| | | |     `-ImplicitCastExpr 0x5651b87d0b58 <col:45, col:47> 'BIGNUM *' <LValueToRValue>
+| | | |       `-ParenExpr 0x5651b87d0b38 <col:45, col:47> 'BIGNUM *' lvalue
+| | | |         `-DeclRefExpr 0x5651b87d0b10 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| | | `-BinaryOperator 0x5651b87d0d30 <../../include/openssl/bn.h:299:35, col:52> 'int' '='
+| | |   |-MemberExpr 0x5651b87d0c48 <col:35, col:43> 'int' lvalue ->top 0x5651b87812d0
+| | |   | `-ImplicitCastExpr 0x5651b87d0c30 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| | |   |   `-ParenExpr 0x5651b87d0c10 <col:35, col:40> 'BIGNUM *' lvalue
+| | |   |     `-DeclRefExpr 0x5651b87d0be8 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| | |   `-ImplicitCastExpr 0x5651b87d0d18 <../../include/openssl/bn.h:299:47, col:52> 'int' <LValueToRValue>
+| | |     `-MemberExpr 0x5651b87d0ce0 <col:47, col:52> 'int' lvalue ->top 0x5651b87812d0
+| | |       `-ImplicitCastExpr 0x5651b87d0cc8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+| | |         `-ParenExpr 0x5651b87d0ca8 <col:47, col:49> 'BIGNUM *' lvalue
+| | |           `-DeclRefExpr 0x5651b87d0c80 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| | `-BinaryOperator 0x5651b87d0ec8 <../../include/openssl/bn.h:300:35, col:53> 'int' '='
+| |   |-MemberExpr 0x5651b87d0de0 <col:35, col:43> 'int' lvalue ->dmax 0x5651b8781330
+| |   | `-ImplicitCastExpr 0x5651b87d0dc8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+| |   |   `-ParenExpr 0x5651b87d0da8 <col:35, col:40> 'BIGNUM *' lvalue
+| |   |     `-DeclRefExpr 0x5651b87d0d80 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+| |   `-ImplicitCastExpr 0x5651b87d0eb0 <../../include/openssl/bn.h:300:48, col:53> 'int' <LValueToRValue>
+| |     `-MemberExpr 0x5651b87d0e78 <col:48, col:53> 'int' lvalue ->dmax 0x5651b8781330
+| |       `-ImplicitCastExpr 0x5651b87d0e60 <col:48, col:50> 'BIGNUM *' <LValueToRValue>
+| |         `-ParenExpr 0x5651b87d0e40 <col:48, col:50> 'BIGNUM *' lvalue
+| |           `-DeclRefExpr 0x5651b87d0e18 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| `-BinaryOperator 0x5651b87d1060 <../../include/openssl/bn.h:301:35, col:52> 'int' '='
+|   |-MemberExpr 0x5651b87d0f78 <col:35, col:43> 'int' lvalue ->neg 0x5651b8781390
+|   | `-ImplicitCastExpr 0x5651b87d0f60 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+|   |   `-ParenExpr 0x5651b87d0f40 <col:35, col:40> 'BIGNUM *' lvalue
+|   |     `-DeclRefExpr 0x5651b87d0f18 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+|   `-ImplicitCastExpr 0x5651b87d1048 <../../include/openssl/bn.h:301:47, col:52> 'int' <LValueToRValue>
+|     `-MemberExpr 0x5651b87d1010 <col:47, col:52> 'int' lvalue ->neg 0x5651b8781390
+|       `-ImplicitCastExpr 0x5651b87d0ff8 <col:47, col:49> 'BIGNUM *' <LValueToRValue>
+|         `-ParenExpr 0x5651b87d0fd8 <col:47, col:49> 'BIGNUM *' lvalue
+|           `-DeclRefExpr 0x5651b87d0fb0 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-BinaryOperator 0x5651b87d1490 <../../include/openssl/bn.h:302:35, line:305:56> 'int' '='
+  |-MemberExpr 0x5651b87d1110 <line:302:35, col:43> 'int' lvalue ->flags 0x5651b87813f0
+  | `-ImplicitCastExpr 0x5651b87d10f8 <col:35, col:40> 'BIGNUM *' <LValueToRValue>
+  |   `-ParenExpr 0x5651b87d10d8 <col:35, col:40> 'BIGNUM *' lvalue
+  |     `-DeclRefExpr 0x5651b87d10b0 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+  `-ParenExpr 0x5651b87d1470 <../../include/openssl/bn.h:302:49, line:305:56> 'int'
+    `-BinaryOperator 0x5651b87d1448 <line:302:50, line:305:55> 'int' '|'
+      |-BinaryOperator 0x5651b87d13e0 <line:302:50, line:277:28> 'int' '|'
+      | |-BinaryOperator 0x5651b87d1398 <line:302:50, line:303:83> 'int' '|'
+      | | |-ParenExpr 0x5651b87d1240 <line:302:50, col:82> 'int'
+      | | | `-BinaryOperator 0x5651b87d1218 <col:51, line:276:26> 'int' '&'
+      | | |   |-ImplicitCastExpr 0x5651b87d1200 <line:302:51, col:59> 'int' <LValueToRValue>
+      | | |   | `-MemberExpr 0x5651b87d11a8 <col:51, col:59> 'int' lvalue ->flags 0x5651b87813f0
+      | | |   |   `-ImplicitCastExpr 0x5651b87d1190 <col:51, col:56> 'BIGNUM *' <LValueToRValue>
+      | | |   |     `-ParenExpr 0x5651b87d1170 <col:51, col:56> 'BIGNUM *' lvalue
+      | | |   |       `-DeclRefExpr 0x5651b87d1148 <bn_gcd.c:546:17> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+      | | |   `-IntegerLiteral 0x5651b87d11e0 <../../include/openssl/bn.h:276:26> 'int' 1
+      | | `-ParenExpr 0x5651b87d1378 <line:303:53, col:83> 'int'
+      | |   `-BinaryOperator 0x5651b87d1350 <col:54, line:276:26> 'int' '&'
+      | |     |-ImplicitCastExpr 0x5651b87d1338 <line:303:54, col:59> 'int' <LValueToRValue>
+      | |     | `-MemberExpr 0x5651b87d12c0 <col:54, col:59> 'int' lvalue ->flags 0x5651b87813f0
+      | |     |   `-ImplicitCastExpr 0x5651b87d12a8 <col:54, col:56> 'BIGNUM *' <LValueToRValue>
+      | |     |     `-ParenExpr 0x5651b87d1288 <col:54, col:56> 'BIGNUM *' lvalue
+      | |     |       `-DeclRefExpr 0x5651b87d1260 <bn_gcd.c:546:21> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+      | |     `-UnaryOperator 0x5651b87d1318 <../../include/openssl/bn.h:303:67, line:276:26> 'int' prefix '~'
+      | |       `-IntegerLiteral 0x5651b87d12f8 <col:26> 'int' 1
+      | `-IntegerLiteral 0x5651b87d13c0 <line:277:28> 'int' 2
+      `-ParenExpr 0x5651b87d1428 <line:305:53, col:55> 'int'
+        `-IntegerLiteral 0x5651b87d1408 <line:278:26> 'int' 4
+... , [B32.61]
+  63: DeclRefExpr 0x5651b87d1500 <bn_gcd.c:547:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+BN_nnmod
+  64: ImplicitCastExpr 0x5651b87d15c8 <bn_gcd.c:547:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d1500 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+[B32.63] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *))
+  65: DeclRefExpr 0x5651b87d1528 <bn_gcd.c:547:17> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  66: ImplicitCastExpr 0x5651b87d1628 <bn_gcd.c:547:17> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d1528 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B32.65] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  67: DeclRefExpr 0x5651b87d1550 <bn_gcd.c:547:20> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+pB
+  68: ImplicitCastExpr 0x5651b87d1640 <bn_gcd.c:547:20> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d1550 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.67] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  69: ImplicitCastExpr 0x5651b87d1658 <bn_gcd.c:547:20> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d1640 <col:20> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d1550 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+[B32.68] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  70: DeclRefExpr 0x5651b87d1578 <bn_gcd.c:547:24> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+  71: ImplicitCastExpr 0x5651b87d1670 <bn_gcd.c:547:24> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d1578 <col:24> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B32.70] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  72: ImplicitCastExpr 0x5651b87d1688 <bn_gcd.c:547:24> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d1670 <col:24> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d1578 <col:24> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B32.71] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  73: DeclRefExpr 0x5651b87d15a0 <bn_gcd.c:547:27> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  74: ImplicitCastExpr 0x5651b87d16a0 <bn_gcd.c:547:27> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d15a0 <col:27> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B32.73] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  75: CallExpr 0x5651b87d15e0 <bn_gcd.c:547:8, col:30> 'int'
+|-ImplicitCastExpr 0x5651b87d15c8 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d1500 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5651b87d1628 <col:17> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d1528 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d1658 <col:20> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d1640 <col:20> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d1550 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d1688 <col:24> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d1670 <col:24> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d1578 <col:24> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d16a0 <col:27> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d15a0 <col:27> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B32.64]([B32.66], [B32.69], [B32.72], [B32.74])
+  76: UnaryOperator 0x5651b87d16b8 <bn_gcd.c:547:7, col:30> 'int' prefix '!'
+`-CallExpr 0x5651b87d15e0 <col:8, col:30> 'int'
+  |-ImplicitCastExpr 0x5651b87d15c8 <col:8> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87d1500 <col:8> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5651b8793128 'BN_nnmod' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5651b87d1628 <col:17> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5651b87d1528 <col:17> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d1658 <col:20> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d1640 <col:20> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d1550 <col:20> 'BIGNUM *' lvalue Var 0x5651b87ce6d8 'pB' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87d1688 <col:24> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5651b87d1670 <col:24> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5651b87d1578 <col:24> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87d16a0 <col:27> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d15a0 <col:27> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+![B32.75]
+   T: if [B32.76]
+   Preds (2): B33 B34
+   Succs (2): B31 B30
+
+ [B33]
+   1: DeclRefExpr 0x5651b87d0810 <bn_gcd.c:540:17> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+BN_ucmp
+   2: ImplicitCastExpr 0x5651b87d0888 <bn_gcd.c:540:17> 'int (*)(const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d0810 <col:17> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+[B33.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5651b87d0838 <bn_gcd.c:540:25> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+   4: ImplicitCastExpr 0x5651b87d08d8 <bn_gcd.c:540:25> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d0838 <col:25> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B33.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: ImplicitCastExpr 0x5651b87d08f0 <bn_gcd.c:540:25> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d08d8 <col:25> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d0838 <col:25> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B33.4] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   6: DeclRefExpr 0x5651b87d0860 <bn_gcd.c:540:28> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   7: ImplicitCastExpr 0x5651b87d0908 <bn_gcd.c:540:28> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d0860 <col:28> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B33.6] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   8: ImplicitCastExpr 0x5651b87d0920 <bn_gcd.c:540:28> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5651b87d0908 <col:28> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d0860 <col:28> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B33.7] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   9: CallExpr 0x5651b87d08a0 <bn_gcd.c:540:17, col:29> 'int'
+|-ImplicitCastExpr 0x5651b87d0888 <col:17> 'int (*)(const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d0810 <col:17> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d08f0 <col:25> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5651b87d08d8 <col:25> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d0838 <col:25> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0920 <col:28> 'const BIGNUM *' <BitCast>
+  `-ImplicitCastExpr 0x5651b87d0908 <col:28> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d0860 <col:28> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B33.2]([B33.5], [B33.8])
+  10: IntegerLiteral 0x5651b87d0938 <bn_gcd.c:540:34> 'int' 0
+0
+  11: BinaryOperator 0x5651b87d0958 <bn_gcd.c:540:17, col:34> 'int' '>='
+|-CallExpr 0x5651b87d08a0 <col:17, col:29> 'int'
+| |-ImplicitCastExpr 0x5651b87d0888 <col:17> 'int (*)(const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5651b87d0810 <col:17> 'int (const BIGNUM *, const BIGNUM *)' Function 0x5651b8799c80 'BN_ucmp' 'int (const BIGNUM *, const BIGNUM *)'
+| |-ImplicitCastExpr 0x5651b87d08f0 <col:25> 'const BIGNUM *' <BitCast>
+| | `-ImplicitCastExpr 0x5651b87d08d8 <col:25> 'BIGNUM *' <LValueToRValue>
+| |   `-DeclRefExpr 0x5651b87d0838 <col:25> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| `-ImplicitCastExpr 0x5651b87d0920 <col:28> 'const BIGNUM *' <BitCast>
+|   `-ImplicitCastExpr 0x5651b87d0908 <col:28> 'BIGNUM *' <LValueToRValue>
+|     `-DeclRefExpr 0x5651b87d0860 <col:28> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d0938 <col:34> 'int' 0
+[B33.9] >= [B33.10]
+   T: if [B34.9] || ([B33.11])
+   Preds (1): B34
+   Succs (2): B32 B30
+
+ [B34]
+   1: IntegerLiteral 0x5651b87d0750 <bn_gcd.c:538:11> 'int' 0
+0
+   2: DeclRefExpr 0x5651b87d06d8 <bn_gcd.c:538:2> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   3: ImplicitCastExpr 0x5651b87d0700 <bn_gcd.c:538:2> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d06d8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B34.2] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   4: MemberExpr 0x5651b87d0718 <bn_gcd.c:538:2, col:5> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d0700 <col:2> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d06d8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B34.3]->neg
+   5: BinaryOperator 0x5651b87d0770 <bn_gcd.c:538:2, col:11> 'int' '='
+|-MemberExpr 0x5651b87d0718 <col:2, col:5> 'int' lvalue ->neg 0x5651b8781390
+| `-ImplicitCastExpr 0x5651b87d0700 <col:2> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d06d8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-IntegerLiteral 0x5651b87d0750 <col:11> 'int' 0
+[B34.4] = [B34.1]
+   6: DeclRefExpr 0x5651b87d0798 <bn_gcd.c:540:6> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+   7: ImplicitCastExpr 0x5651b87d07c0 <bn_gcd.c:540:6> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d0798 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B34.6] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   8: MemberExpr 0x5651b87d07d8 <bn_gcd.c:540:6, col:9> 'int' lvalue ->neg 0x5651b8781390
+`-ImplicitCastExpr 0x5651b87d07c0 <col:6> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d0798 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B34.7]->neg
+   9: ImplicitCastExpr 0x5651b87d09a0 <bn_gcd.c:540:6, col:9> 'int' <LValueToRValue>
+`-MemberExpr 0x5651b87d07d8 <col:6, col:9> 'int' lvalue ->neg 0x5651b8781390
+  `-ImplicitCastExpr 0x5651b87d07c0 <col:6> 'BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87d0798 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B34.8] (ImplicitCastExpr, LValueToRValue, int)
+   T: [B34.9] || ...
+   Preds (1): B36
+   Succs (2): B32 B33
+
+ [B35]
+   T: goto err;
+   Preds (1): B36
+   Succs (1): B4
+
+ [B36]
+   1: DeclRefExpr 0x5651b87d04d0 <bn_gcd.c:537:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+BN_copy
+   2: ImplicitCastExpr 0x5651b87d0548 <bn_gcd.c:537:6> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d04d0 <col:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+[B36.1] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5651b87d04f8 <bn_gcd.c:537:14> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+   4: ImplicitCastExpr 0x5651b87d0598 <bn_gcd.c:537:14> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d04f8 <col:14> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+[B36.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x5651b87d0520 <bn_gcd.c:537:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+n
+   6: ImplicitCastExpr 0x5651b87d05b0 <bn_gcd.c:537:16> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d0520 <col:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+[B36.5] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   7: CallExpr 0x5651b87d0560 <bn_gcd.c:537:6, col:17> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d0548 <col:6> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d04d0 <col:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d0598 <col:14> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d04f8 <col:14> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d05b0 <col:16> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d0520 <col:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+[B36.2]([B36.4], [B36.6])
+   8: IntegerLiteral 0x5651b87d05c8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   9: CStyleCastExpr 0x5651b87d0600 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87d05c8 <col:24> 'int' 0
+(void *)[B36.8] (CStyleCastExpr, NullToPointer, void *)
+  10: ImplicitCastExpr 0x5651b87d0648 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87d0628 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87d0600 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87d05c8 <col:24> 'int' 0
+([B36.9]) (ImplicitCastExpr, BitCast, BIGNUM *)
+  11: BinaryOperator 0x5651b87d0660 <bn_gcd.c:537:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-CallExpr 0x5651b87d0560 <bn_gcd.c:537:6, col:17> 'BIGNUM *'
+| |-ImplicitCastExpr 0x5651b87d0548 <col:6> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5651b87d04d0 <col:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+| |-ImplicitCastExpr 0x5651b87d0598 <col:14> 'BIGNUM *' <LValueToRValue>
+| | `-DeclRefExpr 0x5651b87d04f8 <col:14> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+| `-ImplicitCastExpr 0x5651b87d05b0 <col:16> 'const BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d0520 <col:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cdf00 'n' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0648 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87d0628 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87d0600 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87d05c8 <col:24> 'int' 0
+[B36.7] == [B36.10]
+   T: if [B36.11]
+   Preds (1): B38
+   Succs (2): B35 B34
+
+ [B37]
+   T: goto err;
+   Preds (1): B38
+   Succs (1): B4
+
+ [B38]
+   1: DeclRefExpr 0x5651b87d0068 <../../include/openssl/bn.h:412:20> 'int (BIGNUM *, unsigned long)' Function 0x5651b8795dd8 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+BN_set_word
+   2: ImplicitCastExpr 0x5651b87d00f8 <../../include/openssl/bn.h:412:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d0068 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5651b8795dd8 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+[B38.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, unsigned long))
+   3: DeclRefExpr 0x5651b87d0090 <bn_gcd.c:534:9> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+X
+   4: ImplicitCastExpr 0x5651b87d0148 <../../include/openssl/bn.h:412:32, col:34> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d00b8 <col:32, col:34> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d0090 <bn_gcd.c:534:9> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+([B38.3]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: IntegerLiteral 0x5651b87d00d8 <../../include/openssl/bn.h:412:36> 'int' 1
+1
+   6: ImplicitCastExpr 0x5651b87d0160 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5651b87d00d8 <col:36> 'int' 1
+[B38.5] (ImplicitCastExpr, IntegralCast, unsigned long)
+   7: CallExpr 0x5651b87d0110 <../../include/openssl/bn.h:412:20, col:37> 'int'
+|-ImplicitCastExpr 0x5651b87d00f8 <col:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d0068 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5651b8795dd8 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+|-ImplicitCastExpr 0x5651b87d0148 <col:32, col:34> 'BIGNUM *' <LValueToRValue>
+| `-ParenExpr 0x5651b87d00b8 <col:32, col:34> 'BIGNUM *' lvalue
+|   `-DeclRefExpr 0x5651b87d0090 <bn_gcd.c:534:9> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0160 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5651b87d00d8 <col:36> 'int' 1
+[B38.2]([B38.4], [B38.6])
+   8: DeclRefExpr 0x5651b87d0198 <../../include/openssl/bn.h:422:21> 'int (BIGNUM *, unsigned long)' Function 0x5651b8795dd8 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+BN_set_word
+   9: ImplicitCastExpr 0x5651b87d0228 <../../include/openssl/bn.h:422:21> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d0198 <col:21> 'int (BIGNUM *, unsigned long)' Function 0x5651b8795dd8 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+[B38.8] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, unsigned long))
+  10: DeclRefExpr 0x5651b87d01c0 <bn_gcd.c:535:10> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+  11: ImplicitCastExpr 0x5651b87d0278 <../../include/openssl/bn.h:422:33, col:35> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5651b87d01e8 <col:33, col:35> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5651b87d01c0 <bn_gcd.c:535:10> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+([B38.10]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  12: IntegerLiteral 0x5651b87d0208 <../../include/openssl/bn.h:422:37> 'int' 0
+0
+  13: ImplicitCastExpr 0x5651b87d0290 <../../include/openssl/bn.h:422:37> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5651b87d0208 <col:37> 'int' 0
+[B38.12] (ImplicitCastExpr, IntegralCast, unsigned long)
+  14: CallExpr 0x5651b87d0240 <../../include/openssl/bn.h:422:21, col:38> 'int'
+|-ImplicitCastExpr 0x5651b87d0228 <col:21> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d0198 <col:21> 'int (BIGNUM *, unsigned long)' Function 0x5651b8795dd8 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+|-ImplicitCastExpr 0x5651b87d0278 <col:33, col:35> 'BIGNUM *' <LValueToRValue>
+| `-ParenExpr 0x5651b87d01e8 <col:33, col:35> 'BIGNUM *' lvalue
+|   `-DeclRefExpr 0x5651b87d01c0 <bn_gcd.c:535:10> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0290 <../../include/openssl/bn.h:422:37> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5651b87d0208 <col:37> 'int' 0
+[B38.9]([B38.11], [B38.13])
+  15: DeclRefExpr 0x5651b87d02c8 <bn_gcd.c:536:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+BN_copy
+  16: ImplicitCastExpr 0x5651b87d0340 <bn_gcd.c:536:6> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87d02c8 <col:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+[B38.15] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BIGNUM *, const BIGNUM *))
+  17: DeclRefExpr 0x5651b87d02f0 <bn_gcd.c:536:14> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  18: ImplicitCastExpr 0x5651b87d0390 <bn_gcd.c:536:14> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d02f0 <col:14> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+[B38.17] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  19: DeclRefExpr 0x5651b87d0318 <bn_gcd.c:536:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cde90 'a' 'const BIGNUM *'
+a
+  20: ImplicitCastExpr 0x5651b87d03a8 <bn_gcd.c:536:16> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87d0318 <col:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cde90 'a' 'const BIGNUM *'
+[B38.19] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  21: CallExpr 0x5651b87d0358 <bn_gcd.c:536:6, col:17> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87d0340 <col:6> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87d02c8 <col:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5651b87d0390 <col:14> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87d02f0 <col:14> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d03a8 <col:16> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87d0318 <col:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cde90 'a' 'const BIGNUM *'
+[B38.16]([B38.18], [B38.20])
+  22: IntegerLiteral 0x5651b87d03c0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  23: CStyleCastExpr 0x5651b87d03f8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87d03c0 <col:24> 'int' 0
+(void *)[B38.22] (CStyleCastExpr, NullToPointer, void *)
+  24: ImplicitCastExpr 0x5651b87d0440 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87d0420 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87d03f8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87d03c0 <col:24> 'int' 0
+([B38.23]) (ImplicitCastExpr, BitCast, BIGNUM *)
+  25: BinaryOperator 0x5651b87d0458 <bn_gcd.c:536:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-CallExpr 0x5651b87d0358 <bn_gcd.c:536:6, col:17> 'BIGNUM *'
+| |-ImplicitCastExpr 0x5651b87d0340 <col:6> 'BIGNUM *(*)(BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x5651b87d02c8 <col:6> 'BIGNUM *(BIGNUM *, const BIGNUM *)' Function 0x5651b878e6d0 'BN_copy' 'BIGNUM *(BIGNUM *, const BIGNUM *)'
+| |-ImplicitCastExpr 0x5651b87d0390 <col:14> 'BIGNUM *' <LValueToRValue>
+| | `-DeclRefExpr 0x5651b87d02f0 <col:14> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+| `-ImplicitCastExpr 0x5651b87d03a8 <col:16> 'const BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5651b87d0318 <col:16> 'const BIGNUM *' lvalue ParmVar 0x5651b87cde90 'a' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5651b87d0440 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87d0420 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87d03f8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87d03c0 <col:24> 'int' 0
+[B38.21] == [B38.24]
+   T: if [B38.25]
+   Preds (1): B40
+   Succs (2): B37 B36
+
+ [B39]
+   T: goto err;
+   Preds (1): B40
+   Succs (1): B4
+
+ [B40]
+   1: DeclRefExpr 0x5651b87cff18 <bn_gcd.c:532:6> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   2: ImplicitCastExpr 0x5651b87cffc0 <bn_gcd.c:532:6> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cff18 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+[B40.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: IntegerLiteral 0x5651b87cff40 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5651b87cff78 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87cff40 <col:24> 'int' 0
+(void *)[B40.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5651b87cffd8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87cffa0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87cff78 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87cff40 <col:24> 'int' 0
+([B40.4]) (ImplicitCastExpr, BitCast, BIGNUM *)
+   6: BinaryOperator 0x5651b87cfff0 <bn_gcd.c:532:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5651b87cffc0 <bn_gcd.c:532:6> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87cff18 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87cffd8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87cffa0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87cff78 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87cff40 <col:24> 'int' 0
+[B40.2] == [B40.5]
+   T: if [B40.6]
+   Preds (2): B41 B42
+   Succs (2): B39 B38
+
+ [B41]
+   1: DeclRefExpr 0x5651b87cfe78 <bn_gcd.c:531:5> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+in
+   2: ImplicitCastExpr 0x5651b87cfea0 <bn_gcd.c:531:5> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cfe78 <col:5> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+[B41.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: DeclRefExpr 0x5651b87cfe50 <bn_gcd.c:531:3> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   4: BinaryOperator 0x5651b87cfeb8 <bn_gcd.c:531:3, col:5> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cfe50 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87cfea0 <col:5> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87cfe78 <col:5> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+[B41.3] = [B41.2]
+   Preds (1): B43
+   Succs (1): B40
+
+ [B42]
+   1: DeclRefExpr 0x5651b87cfdc0 <bn_gcd.c:529:5> 'BIGNUM *(void)' Function 0x5651b878e1a0 'BN_new' 'BIGNUM *(void)'
+BN_new
+   2: ImplicitCastExpr 0x5651b87cfde8 <bn_gcd.c:529:5> 'BIGNUM *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87cfdc0 <col:5> 'BIGNUM *(void)' Function 0x5651b878e1a0 'BN_new' 'BIGNUM *(void)'
+[B42.1] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(void))
+   3: CallExpr 0x5651b87cfe00 <bn_gcd.c:529:5, col:12> 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87cfde8 <col:5> 'BIGNUM *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x5651b87cfdc0 <col:5> 'BIGNUM *(void)' Function 0x5651b878e1a0 'BN_new' 'BIGNUM *(void)'
+[B42.2]()
+   4: DeclRefExpr 0x5651b87cfd98 <bn_gcd.c:529:3> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+R
+   5: BinaryOperator 0x5651b87cfe28 <bn_gcd.c:529:3, col:12> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cfd98 <col:3> 'BIGNUM *' lvalue Var 0x5651b87ce3f0 'R' 'BIGNUM *'
+`-CallExpr 0x5651b87cfe00 <col:5, col:12> 'BIGNUM *'
+  `-ImplicitCastExpr 0x5651b87cfde8 <col:5> 'BIGNUM *(*)(void)' <FunctionToPointerDecay>
+    `-DeclRefExpr 0x5651b87cfdc0 <col:5> 'BIGNUM *(void)' Function 0x5651b878e1a0 'BN_new' 'BIGNUM *(void)'
+[B42.4] = [B42.3]
+   Preds (1): B43
+   Succs (1): B40
+
+ [B43]
+   1: DeclRefExpr 0x5651b87cfc98 <bn_gcd.c:528:6> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+in
+   2: ImplicitCastExpr 0x5651b87cfd40 <bn_gcd.c:528:6> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cfc98 <col:6> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+[B43.1] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   3: IntegerLiteral 0x5651b87cfcc0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5651b87cfcf8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87cfcc0 <col:24> 'int' 0
+(void *)[B43.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5651b87cfd58 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87cfd20 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87cfcf8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87cfcc0 <col:24> 'int' 0
+([B43.4]) (ImplicitCastExpr, BitCast, BIGNUM *)
+   6: BinaryOperator 0x5651b87cfd70 <bn_gcd.c:528:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5651b87cfd40 <bn_gcd.c:528:6> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87cfc98 <col:6> 'BIGNUM *' lvalue ParmVar 0x5651b87cde20 'in' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87cfd58 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87cfd20 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87cfcf8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87cfcc0 <col:24> 'int' 0
+[B43.2] == [B43.5]
+   T: if [B43.6]
+   Preds (1): B45
+   Succs (2): B42 B41
+
+ [B44]
+   T: goto err;
+   Preds (1): B45
+   Succs (1): B4
+
+ [B45]
+   1: DeclStmt 0x5651b87eb8b8 <bn_gcd.c:509:10>col:10
+`-VarDecl 0x5651b87ce0e0 <col:2, col:10> col:10 used A 'BIGNUM *'
+BIGNUM *A;
+   2: DeclStmt 0x5651b87eb8a0 <bn_gcd.c:509:13>col:13
+`-VarDecl 0x5651b87ce150 <col:2, col:13> col:13 used B 'BIGNUM *'
+BIGNUM *B;
+   3: DeclStmt 0x5651b87eb888 <bn_gcd.c:509:16>col:16
+`-VarDecl 0x5651b87ce1c0 <col:2, col:16> col:16 used X 'BIGNUM *'
+BIGNUM *X;
+   4: DeclStmt 0x5651b87eb870 <bn_gcd.c:509:19>col:19
+`-VarDecl 0x5651b87ce230 <col:2, col:19> col:19 used Y 'BIGNUM *'
+BIGNUM *Y;
+   5: DeclStmt 0x5651b87eb858 <bn_gcd.c:509:22>col:22
+`-VarDecl 0x5651b87ce2a0 <col:2, col:22> col:22 used M 'BIGNUM *'
+BIGNUM *M;
+   6: DeclStmt 0x5651b87eb840 <bn_gcd.c:509:25>col:25
+`-VarDecl 0x5651b87ce310 <col:2, col:25> col:25 used D 'BIGNUM *'
+BIGNUM *D;
+   7: DeclStmt 0x5651b87eb828 <bn_gcd.c:509:28>col:28
+`-VarDecl 0x5651b87ce380 <col:2, col:28> col:28 used T 'BIGNUM *'
+BIGNUM *T;
+   8: IntegerLiteral 0x5651b87ce450 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   9: CStyleCastExpr 0x5651b87ce488 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87ce450 <col:24> 'int' 0
+(void *)[B45.8] (CStyleCastExpr, NullToPointer, void *)
+  10: ImplicitCastExpr 0x5651b87ce4d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <NullToPointer>
+`-ParenExpr 0x5651b87ce4b0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87ce488 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87ce450 <col:24> 'int' 0
+([B45.9]) (ImplicitCastExpr, NullToPointer, BIGNUM *)
+  11: DeclStmt 0x5651b87eb810 <bn_gcd.c:509:31, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25>bn_gcd.c:509:31
+`-VarDecl 0x5651b87ce3f0 <col:2, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> bn_gcd.c:509:31 used R 'BIGNUM *' cinit
+  `-ImplicitCastExpr 0x5651b87ce4d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <NullToPointer>
+    `-ParenExpr 0x5651b87ce4b0 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x5651b87ce488 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x5651b87ce450 <col:24> 'int' 0
+BIGNUM *R = ((void *)0);
+  12: DeclStmt 0x5651b87eb7f8 <bn_gcd.c:510:9>col:9
+`-VarDecl 0x5651b87ce558 <col:2, col:9> col:9 used local_A 'BIGNUM':'struct bignum_st'
+BIGNUM local_A;
+  13: DeclStmt 0x5651b87eb7e0 <bn_gcd.c:510:18>col:18
+`-VarDecl 0x5651b87ce5c8 <col:2, col:18> col:18 used local_B 'BIGNUM':'struct bignum_st'
+BIGNUM local_B;
+  14: DeclStmt 0x5651b87eb7c8 <bn_gcd.c:511:10>col:10
+`-VarDecl 0x5651b87ce668 <col:2, col:10> col:10 used pA 'BIGNUM *'
+BIGNUM *pA;
+  15: DeclStmt 0x5651b87eb7b0 <bn_gcd.c:511:15>col:15
+`-VarDecl 0x5651b87ce6d8 <col:2, col:15> col:15 used pB 'BIGNUM *'
+BIGNUM *pB;
+  16: IntegerLiteral 0x5651b87ce7d8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  17: CStyleCastExpr 0x5651b87ce810 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87ce7d8 <col:24> 'int' 0
+(void *)[B45.16] (CStyleCastExpr, NullToPointer, void *)
+  18: ImplicitCastExpr 0x5651b87ce858 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <NullToPointer>
+`-ParenExpr 0x5651b87ce838 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87ce810 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87ce7d8 <col:24> 'int' 0
+([B45.17]) (ImplicitCastExpr, NullToPointer, BIGNUM *)
+  19: DeclStmt 0x5651b87ce870 <bn_gcd.c:512:2, col:18>col:10
+`-VarDecl 0x5651b87ce778 <col:2, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> bn_gcd.c:512:10 used ret 'BIGNUM *' cinit
+  `-ImplicitCastExpr 0x5651b87ce858 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <NullToPointer>
+    `-ParenExpr 0x5651b87ce838 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x5651b87ce810 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x5651b87ce7d8 <col:24> 'int' 0
+BIGNUM *ret = ((void *)0);
+  20: DeclStmt 0x5651b87ce900 <bn_gcd.c:513:2, col:10>col:6
+`-VarDecl 0x5651b87ce8a0 <col:2, col:6> col:6 used sign 'int'
+int sign;
+  21: DeclRefExpr 0x5651b87ce938 <bn_gcd.c:518:2> 'void (BN_CTX *)' Function 0x5651b878cee0 'BN_CTX_start' 'void (BN_CTX *)'
+BN_CTX_start
+  22: ImplicitCastExpr 0x5651b87ce988 <bn_gcd.c:518:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87ce938 <col:2> 'void (BN_CTX *)' Function 0x5651b878cee0 'BN_CTX_start' 'void (BN_CTX *)'
+[B45.21] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BN_CTX *))
+  23: DeclRefExpr 0x5651b87ce960 <bn_gcd.c:518:15> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  24: ImplicitCastExpr 0x5651b87ce9d0 <bn_gcd.c:518:15> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87ce960 <col:15> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.23] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  25: CallExpr 0x5651b87ce9a0 <bn_gcd.c:518:2, col:18> 'void'
+|-ImplicitCastExpr 0x5651b87ce988 <col:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87ce938 <col:2> 'void (BN_CTX *)' Function 0x5651b878cee0 'BN_CTX_start' 'void (BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87ce9d0 <col:15> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87ce960 <col:15> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.22]([B45.24])
+  26: DeclRefExpr 0x5651b87cea10 <bn_gcd.c:519:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  27: ImplicitCastExpr 0x5651b87cea60 <bn_gcd.c:519:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87cea10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.26] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  28: DeclRefExpr 0x5651b87cea38 <bn_gcd.c:519:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  29: ImplicitCastExpr 0x5651b87ceaa8 <bn_gcd.c:519:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cea38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.28] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  30: CallExpr 0x5651b87cea78 <bn_gcd.c:519:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87cea60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87cea10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87ceaa8 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87cea38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.27]([B45.29])
+  31: DeclRefExpr 0x5651b87ce9e8 <bn_gcd.c:519:2> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+A
+  32: BinaryOperator 0x5651b87ceac0 <bn_gcd.c:519:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87ce9e8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce0e0 'A' 'BIGNUM *'
+`-CallExpr 0x5651b87cea78 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87cea60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87cea10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87ceaa8 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87cea38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.31] = [B45.30]
+  33: DeclRefExpr 0x5651b87ceb10 <bn_gcd.c:520:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  34: ImplicitCastExpr 0x5651b87ceb60 <bn_gcd.c:520:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87ceb10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.33] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  35: DeclRefExpr 0x5651b87ceb38 <bn_gcd.c:520:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  36: ImplicitCastExpr 0x5651b87ceba8 <bn_gcd.c:520:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87ceb38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.35] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  37: CallExpr 0x5651b87ceb78 <bn_gcd.c:520:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87ceb60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87ceb10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87ceba8 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87ceb38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.34]([B45.36])
+  38: DeclRefExpr 0x5651b87ceae8 <bn_gcd.c:520:2> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+B
+  39: BinaryOperator 0x5651b87cebc0 <bn_gcd.c:520:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87ceae8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce150 'B' 'BIGNUM *'
+`-CallExpr 0x5651b87ceb78 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87ceb60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87ceb10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87ceba8 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87ceb38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.38] = [B45.37]
+  40: DeclRefExpr 0x5651b87cec10 <bn_gcd.c:521:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  41: ImplicitCastExpr 0x5651b87cec60 <bn_gcd.c:521:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87cec10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.40] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  42: DeclRefExpr 0x5651b87cec38 <bn_gcd.c:521:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  43: ImplicitCastExpr 0x5651b87ceca8 <bn_gcd.c:521:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cec38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.42] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  44: CallExpr 0x5651b87cec78 <bn_gcd.c:521:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87cec60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87cec10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87ceca8 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87cec38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.41]([B45.43])
+  45: DeclRefExpr 0x5651b87cebe8 <bn_gcd.c:521:2> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+X
+  46: BinaryOperator 0x5651b87cecc0 <bn_gcd.c:521:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cebe8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce1c0 'X' 'BIGNUM *'
+`-CallExpr 0x5651b87cec78 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87cec60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87cec10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87ceca8 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87cec38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.45] = [B45.44]
+  47: DeclRefExpr 0x5651b87ced10 <bn_gcd.c:522:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  48: ImplicitCastExpr 0x5651b87ced60 <bn_gcd.c:522:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87ced10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.47] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  49: DeclRefExpr 0x5651b87ced38 <bn_gcd.c:522:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  50: ImplicitCastExpr 0x5651b87ceda8 <bn_gcd.c:522:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87ced38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.49] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  51: CallExpr 0x5651b87ced78 <bn_gcd.c:522:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87ced60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87ced10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87ceda8 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87ced38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.48]([B45.50])
+  52: DeclRefExpr 0x5651b87cece8 <bn_gcd.c:522:2> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+D
+  53: BinaryOperator 0x5651b87cedc0 <bn_gcd.c:522:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cece8 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce310 'D' 'BIGNUM *'
+`-CallExpr 0x5651b87ced78 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87ced60 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87ced10 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87ceda8 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87ced38 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.52] = [B45.51]
+  54: DeclRefExpr 0x5651b87cf828 <bn_gcd.c:523:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  55: ImplicitCastExpr 0x5651b87cf878 <bn_gcd.c:523:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87cf828 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.54] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  56: DeclRefExpr 0x5651b87cf850 <bn_gcd.c:523:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  57: ImplicitCastExpr 0x5651b87cf8c0 <bn_gcd.c:523:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cf850 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.56] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  58: CallExpr 0x5651b87cf890 <bn_gcd.c:523:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87cf878 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87cf828 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87cf8c0 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87cf850 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.55]([B45.57])
+  59: DeclRefExpr 0x5651b87cf800 <bn_gcd.c:523:2> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+M
+  60: BinaryOperator 0x5651b87cf8d8 <bn_gcd.c:523:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cf800 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce2a0 'M' 'BIGNUM *'
+`-CallExpr 0x5651b87cf890 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87cf878 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87cf828 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87cf8c0 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87cf850 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.59] = [B45.58]
+  61: DeclRefExpr 0x5651b87cf928 <bn_gcd.c:524:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  62: ImplicitCastExpr 0x5651b87cf978 <bn_gcd.c:524:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87cf928 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.61] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  63: DeclRefExpr 0x5651b87cf950 <bn_gcd.c:524:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  64: ImplicitCastExpr 0x5651b87cf9c0 <bn_gcd.c:524:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cf950 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.63] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  65: CallExpr 0x5651b87cf990 <bn_gcd.c:524:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87cf978 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87cf928 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87cf9c0 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87cf950 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.62]([B45.64])
+  66: DeclRefExpr 0x5651b87cf900 <bn_gcd.c:524:2> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+Y
+  67: BinaryOperator 0x5651b87cf9d8 <bn_gcd.c:524:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cf900 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce230 'Y' 'BIGNUM *'
+`-CallExpr 0x5651b87cf990 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87cf978 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87cf928 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87cf9c0 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87cf950 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.66] = [B45.65]
+  68: DeclRefExpr 0x5651b87cfa28 <bn_gcd.c:525:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  69: ImplicitCastExpr 0x5651b87cfa78 <bn_gcd.c:525:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5651b87cfa28 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B45.68] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  70: DeclRefExpr 0x5651b87cfa50 <bn_gcd.c:525:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+ctx
+  71: ImplicitCastExpr 0x5651b87cfac0 <bn_gcd.c:525:17> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cfa50 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.70] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  72: CallExpr 0x5651b87cfa90 <bn_gcd.c:525:6, col:20> 'BIGNUM *'
+|-ImplicitCastExpr 0x5651b87cfa78 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5651b87cfa28 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5651b87cfac0 <col:17> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5651b87cfa50 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.69]([B45.71])
+  73: DeclRefExpr 0x5651b87cfa00 <bn_gcd.c:525:2> 'BIGNUM *' lvalue Var 0x5651b87ce380 'T' 'BIGNUM *'
+T
+  74: BinaryOperator 0x5651b87cfad8 <bn_gcd.c:525:2, col:20> 'BIGNUM *' '='
+|-DeclRefExpr 0x5651b87cfa00 <col:2> 'BIGNUM *' lvalue Var 0x5651b87ce380 'T' 'BIGNUM *'
+`-CallExpr 0x5651b87cfa90 <col:6, col:20> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5651b87cfa78 <col:6> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5651b87cfa28 <col:6> 'BIGNUM *(BN_CTX *)' Function 0x5651b878d100 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5651b87cfac0 <col:17> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5651b87cfa50 <col:17> 'BN_CTX *' lvalue ParmVar 0x5651b87cdf70 'ctx' 'BN_CTX *'
+[B45.73] = [B45.72]
+  75: DeclRefExpr 0x5651b87cfb00 <bn_gcd.c:526:6> 'BIGNUM *' lvalue Var 0x5651b87ce380 'T' 'BIGNUM *'
+T
+  76: ImplicitCastExpr 0x5651b87cfba8 <bn_gcd.c:526:6> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5651b87cfb00 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce380 'T' 'BIGNUM *'
+[B45.75] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  77: IntegerLiteral 0x5651b87cfb28 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  78: CStyleCastExpr 0x5651b87cfb60 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5651b87cfb28 <col:24> 'int' 0
+(void *)[B45.77] (CStyleCastExpr, NullToPointer, void *)
+  79: ImplicitCastExpr 0x5651b87cfbc0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5651b87cfb88 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5651b87cfb60 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5651b87cfb28 <col:24> 'int' 0
+([B45.78]) (ImplicitCastExpr, BitCast, BIGNUM *)
+  80: BinaryOperator 0x5651b87cfbd8 <bn_gcd.c:526:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5651b87cfba8 <bn_gcd.c:526:6> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5651b87cfb00 <col:6> 'BIGNUM *' lvalue Var 0x5651b87ce380 'T' 'BIGNUM *'
+`-ImplicitCastExpr 0x5651b87cfbc0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5651b87cfb88 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5651b87cfb60 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5651b87cfb28 <col:24> 'int' 0
+[B45.76] == [B45.79]
+   T: if [B45.80]
+   Preds (1): B46
+   Succs (2): B44 B43
+
+ [B0 (EXIT)]
+   Preds (1): B1

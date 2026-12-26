@@ -1,0 +1,1863 @@
+static int ec_GF2m_montgomery_point_multiply(const EC_GROUP *group, EC_POINT *r, const BIGNUM *scalar, const EC_POINT *point, BN_CTX *ctx)
+ [B54 (ENTRY)]
+   Succs (1): B53
+
+ [B1]
+  err:
+   1: DeclRefExpr 0x5596ea5e5188 <ec2_mult.c:308:2> 'void (BN_CTX *)' Function 0x5596ea908ba0 'BN_CTX_end' 'void (BN_CTX *)'
+BN_CTX_end
+   2: ImplicitCastExpr 0x5596ea5e51d8 <ec2_mult.c:308:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e5188 <col:2> 'void (BN_CTX *)' Function 0x5596ea908ba0 'BN_CTX_end' 'void (BN_CTX *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e51b0 <ec2_mult.c:308:13> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5596ea5e5220 <ec2_mult.c:308:13> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e51b0 <col:13> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+   5: CallExpr 0x5596ea5e51f0 <ec2_mult.c:308:2, col:16> 'void'
+|-ImplicitCastExpr 0x5596ea5e51d8 <col:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e5188 <col:2> 'void (BN_CTX *)' Function 0x5596ea908ba0 'BN_CTX_end' 'void (BN_CTX *)'
+`-ImplicitCastExpr 0x5596ea5e5220 <col:13> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e51b0 <col:13> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B1.2]([B1.4])
+   6: DeclRefExpr 0x5596ea5e5250 <ec2_mult.c:309:9> 'int' lvalue Var 0x5596ea5e0cd8 'ret' 'int'
+ret
+   7: ImplicitCastExpr 0x5596ea5e5278 <ec2_mult.c:309:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e5250 <col:9> 'int' lvalue Var 0x5596ea5e0cd8 'ret' 'int'
+[B1.6] (ImplicitCastExpr, LValueToRValue, int)
+   8: ReturnStmt 0x5596ea5e5290 <ec2_mult.c:309:2, col:9>
+`-ImplicitCastExpr 0x5596ea5e5278 <col:9> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e5250 <col:9> 'int' lvalue Var 0x5596ea5e0cd8 'ret' 'int'
+return [B1.7];
+   Preds (14): B2 B4 B6 B9 B15 B17 B19 B21
+      B33 B35 B37 B39 B41 B43
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x5596ea5e4e40 <ec2_mult.c:302:2> 'void (BIGNUM *, int)' Function 0x5596ea912ec0 'BN_set_negative' 'void (BIGNUM *, int)'
+BN_set_negative
+   2: ImplicitCastExpr 0x5596ea5e4f98 <ec2_mult.c:302:2> 'void (*)(BIGNUM *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e4e40 <col:2> 'void (BIGNUM *, int)' Function 0x5596ea912ec0 'BN_set_negative' 'void (BIGNUM *, int)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BIGNUM *, int))
+   3: DeclRefExpr 0x5596ea5e4e68 <ec2_mult.c:302:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   4: ImplicitCastExpr 0x5596ea5e4e90 <ec2_mult.c:302:19> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4e68 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   5: MemberExpr 0x5596ea5e4ea8 <ec2_mult.c:302:19, col:22> 'BIGNUM':'struct bignum_st' lvalue ->X 0x5596ea9d50f0
+`-ImplicitCastExpr 0x5596ea5e4e90 <col:19> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e4e68 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B2.4]->X
+   6: UnaryOperator 0x5596ea5e4ee0 <ec2_mult.c:302:18, col:22> 'BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e4ea8 <col:19, col:22> 'BIGNUM':'struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  `-ImplicitCastExpr 0x5596ea5e4e90 <col:19> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e4e68 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+&[B2.5]
+   7: IntegerLiteral 0x5596ea5e4f00 <ec2_mult.c:302:25> 'int' 0
+0
+   8: CallExpr 0x5596ea5e4fb0 <ec2_mult.c:302:2, col:26> 'void'
+|-ImplicitCastExpr 0x5596ea5e4f98 <col:2> 'void (*)(BIGNUM *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e4e40 <col:2> 'void (BIGNUM *, int)' Function 0x5596ea912ec0 'BN_set_negative' 'void (BIGNUM *, int)'
+|-UnaryOperator 0x5596ea5e4ee0 <col:18, col:22> 'BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e4ea8 <col:19, col:22> 'BIGNUM':'struct bignum_st' lvalue ->X 0x5596ea9d50f0
+|   `-ImplicitCastExpr 0x5596ea5e4e90 <col:19> 'EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e4e68 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+`-IntegerLiteral 0x5596ea5e4f00 <col:25> 'int' 0
+[B2.2]([B2.6], [B2.7])
+   9: DeclRefExpr 0x5596ea5e4fe8 <ec2_mult.c:303:2> 'void (BIGNUM *, int)' Function 0x5596ea912ec0 'BN_set_negative' 'void (BIGNUM *, int)'
+BN_set_negative
+  10: ImplicitCastExpr 0x5596ea5e50c8 <ec2_mult.c:303:2> 'void (*)(BIGNUM *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e4fe8 <col:2> 'void (BIGNUM *, int)' Function 0x5596ea912ec0 'BN_set_negative' 'void (BIGNUM *, int)'
+[B2.9] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BIGNUM *, int))
+  11: DeclRefExpr 0x5596ea5e5010 <ec2_mult.c:303:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+  12: ImplicitCastExpr 0x5596ea5e5038 <ec2_mult.c:303:19> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e5010 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B2.11] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+  13: MemberExpr 0x5596ea5e5050 <ec2_mult.c:303:19, col:22> 'BIGNUM':'struct bignum_st' lvalue ->Y 0x5596ea9d5148
+`-ImplicitCastExpr 0x5596ea5e5038 <col:19> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e5010 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B2.12]->Y
+  14: UnaryOperator 0x5596ea5e5088 <ec2_mult.c:303:18, col:22> 'BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e5050 <col:19, col:22> 'BIGNUM':'struct bignum_st' lvalue ->Y 0x5596ea9d5148
+  `-ImplicitCastExpr 0x5596ea5e5038 <col:19> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e5010 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+&[B2.13]
+  15: IntegerLiteral 0x5596ea5e50a8 <ec2_mult.c:303:25> 'int' 0
+0
+  16: CallExpr 0x5596ea5e50e0 <ec2_mult.c:303:2, col:26> 'void'
+|-ImplicitCastExpr 0x5596ea5e50c8 <col:2> 'void (*)(BIGNUM *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e4fe8 <col:2> 'void (BIGNUM *, int)' Function 0x5596ea912ec0 'BN_set_negative' 'void (BIGNUM *, int)'
+|-UnaryOperator 0x5596ea5e5088 <col:18, col:22> 'BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e5050 <col:19, col:22> 'BIGNUM':'struct bignum_st' lvalue ->Y 0x5596ea9d5148
+|   `-ImplicitCastExpr 0x5596ea5e5038 <col:19> 'EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e5010 <col:19> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+`-IntegerLiteral 0x5596ea5e50a8 <col:25> 'int' 0
+[B2.10]([B2.14], [B2.15])
+  17: IntegerLiteral 0x5596ea5e5140 <ec2_mult.c:305:8> 'int' 1
+1
+  18: DeclRefExpr 0x5596ea5e5118 <ec2_mult.c:305:2> 'int' lvalue Var 0x5596ea5e0cd8 'ret' 'int'
+ret
+  19: BinaryOperator 0x5596ea5e5160 <ec2_mult.c:305:2, col:8> 'int' '='
+|-DeclRefExpr 0x5596ea5e5118 <col:2> 'int' lvalue Var 0x5596ea5e0cd8 'ret' 'int'
+`-IntegerLiteral 0x5596ea5e5140 <col:8> 'int' 1
+[B2.18] = [B2.17]
+   Preds (2): B3 B7
+   Succs (1): B1
+
+ [B3]
+   1: IntegerLiteral 0x5596ea5e4d68 <ec2_mult.c:298:17> 'int' 1
+1
+   2: DeclRefExpr 0x5596ea5e4cf0 <ec2_mult.c:298:3> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   3: ImplicitCastExpr 0x5596ea5e4d18 <ec2_mult.c:298:3> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4cf0 <col:3> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B3.2] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   4: MemberExpr 0x5596ea5e4d30 <ec2_mult.c:298:3, col:6> 'int' lvalue ->Z_is_one 0x5596ea9d5200
+`-ImplicitCastExpr 0x5596ea5e4d18 <col:3> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e4cf0 <col:3> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B3.3]->Z_is_one
+   5: BinaryOperator 0x5596ea5e4d88 <ec2_mult.c:298:3, col:17> 'int' '='
+|-MemberExpr 0x5596ea5e4d30 <col:3, col:6> 'int' lvalue ->Z_is_one 0x5596ea9d5200
+| `-ImplicitCastExpr 0x5596ea5e4d18 <col:3> 'EC_POINT *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e4cf0 <col:3> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+`-IntegerLiteral 0x5596ea5e4d68 <col:17> 'int' 1
+[B3.4] = [B3.1]
+   Preds (1): B5
+   Succs (1): B2
+
+ [B4]
+   T: goto err;
+   Preds (1): B5
+   Succs (1): B1
+
+ [B5]
+   1: DeclRefExpr 0x5596ea5e4af8 <../../include/openssl/bn.h:412:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+BN_set_word
+   2: ImplicitCastExpr 0x5596ea5e4bf8 <../../include/openssl/bn.h:412:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e4af8 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+[B5.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, unsigned long))
+   3: DeclRefExpr 0x5596ea5e4b20 <ec2_mult.c:297:16> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   4: ImplicitCastExpr 0x5596ea5e4b48 <ec2_mult.c:297:16> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4b20 <col:16> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B5.3] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   5: MemberExpr 0x5596ea5e4b60 <ec2_mult.c:297:16, col:19> 'BIGNUM':'struct bignum_st' lvalue ->Z 0x5596ea9d51a0
+`-ImplicitCastExpr 0x5596ea5e4b48 <col:16> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e4b20 <col:16> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B5.4]->Z
+   6: UnaryOperator 0x5596ea5e4b98 <ec2_mult.c:297:15, col:19> 'BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e4b60 <col:16, col:19> 'BIGNUM':'struct bignum_st' lvalue ->Z 0x5596ea9d51a0
+  `-ImplicitCastExpr 0x5596ea5e4b48 <col:16> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e4b20 <col:16> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+&[B5.5]
+   7: IntegerLiteral 0x5596ea5e4bd8 <../../include/openssl/bn.h:412:36> 'int' 1
+1
+   8: ImplicitCastExpr 0x5596ea5e4c48 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5596ea5e4bd8 <col:36> 'int' 1
+[B5.7] (ImplicitCastExpr, IntegralCast, unsigned long)
+   9: CallExpr 0x5596ea5e4c10 <../../include/openssl/bn.h:412:20, col:37> 'int'
+|-ImplicitCastExpr 0x5596ea5e4bf8 <col:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e4af8 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+|-ParenExpr 0x5596ea5e4bb8 <col:32, col:34> 'BIGNUM *'
+| `-UnaryOperator 0x5596ea5e4b98 <ec2_mult.c:297:15, col:19> 'BIGNUM *' prefix '&'
+|   `-MemberExpr 0x5596ea5e4b60 <col:16, col:19> 'BIGNUM':'struct bignum_st' lvalue ->Z 0x5596ea9d51a0
+|     `-ImplicitCastExpr 0x5596ea5e4b48 <col:16> 'EC_POINT *' <LValueToRValue>
+|       `-DeclRefExpr 0x5596ea5e4b20 <col:16> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+`-ImplicitCastExpr 0x5596ea5e4c48 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5596ea5e4bd8 <col:36> 'int' 1
+[B5.2](([B5.6]), [B5.8])
+  10: UnaryOperator 0x5596ea5e4c80 <ec2_mult.c:297:7, ../../include/openssl/bn.h:412:38> 'int' prefix '!'
+`-ParenExpr 0x5596ea5e4c60 <col:19, col:38> 'int'
+  `-CallExpr 0x5596ea5e4c10 <col:20, col:37> 'int'
+    |-ImplicitCastExpr 0x5596ea5e4bf8 <col:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x5596ea5e4af8 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+    |-ParenExpr 0x5596ea5e4bb8 <col:32, col:34> 'BIGNUM *'
+    | `-UnaryOperator 0x5596ea5e4b98 <ec2_mult.c:297:15, col:19> 'BIGNUM *' prefix '&'
+    |   `-MemberExpr 0x5596ea5e4b60 <col:16, col:19> 'BIGNUM':'struct bignum_st' lvalue ->Z 0x5596ea9d51a0
+    |     `-ImplicitCastExpr 0x5596ea5e4b48 <col:16> 'EC_POINT *' <LValueToRValue>
+    |       `-DeclRefExpr 0x5596ea5e4b20 <col:16> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+    `-ImplicitCastExpr 0x5596ea5e4c48 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+      `-IntegerLiteral 0x5596ea5e4bd8 <col:36> 'int' 1
+!([B5.9])
+   T: if [B5.10]
+   Preds (1): B8
+   Succs (2): B4 B3
+
+ [B6]
+   T: goto err;
+   Preds (1): B7
+   Succs (1): B1
+
+ [B7]
+   1: DeclRefExpr 0x5596ea5e4978 <ec2_mult.c:293:8> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+EC_POINT_set_to_infinity
+   2: ImplicitCastExpr 0x5596ea5e49f0 <ec2_mult.c:293:8> 'int (*)(const EC_GROUP *, EC_POINT *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e4978 <col:8> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+[B7.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, EC_POINT *))
+   3: DeclRefExpr 0x5596ea5e49a0 <ec2_mult.c:293:33> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e4a40 <ec2_mult.c:293:33> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e49a0 <col:33> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B7.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e49c8 <ec2_mult.c:293:40> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   6: ImplicitCastExpr 0x5596ea5e4a58 <ec2_mult.c:293:40> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e49c8 <col:40> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B7.5] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   7: CallExpr 0x5596ea5e4a08 <ec2_mult.c:293:8, col:41> 'int'
+|-ImplicitCastExpr 0x5596ea5e49f0 <col:8> 'int (*)(const EC_GROUP *, EC_POINT *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e4978 <col:8> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+|-ImplicitCastExpr 0x5596ea5e4a40 <col:33> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e49a0 <col:33> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+`-ImplicitCastExpr 0x5596ea5e4a58 <col:40> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e49c8 <col:40> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B7.2]([B7.4], [B7.6])
+   8: UnaryOperator 0x5596ea5e4a70 <ec2_mult.c:293:7, col:41> 'int' prefix '!'
+`-CallExpr 0x5596ea5e4a08 <col:8, col:41> 'int'
+  |-ImplicitCastExpr 0x5596ea5e49f0 <col:8> 'int (*)(const EC_GROUP *, EC_POINT *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e4978 <col:8> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+  |-ImplicitCastExpr 0x5596ea5e4a40 <col:33> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e49a0 <col:33> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  `-ImplicitCastExpr 0x5596ea5e4a58 <col:40> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e49c8 <col:40> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+![B7.7]
+   T: if [B7.8]
+   Preds (1): B8
+   Succs (2): B6 B2
+
+ [B8]
+   1: DeclRefExpr 0x5596ea5e48f0 <ec2_mult.c:291:11> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+   2: ImplicitCastExpr 0x5596ea5e4938 <ec2_mult.c:291:11> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e48f0 <col:11> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B8.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5596ea5e4918 <ec2_mult.c:291:16> 'int' 1
+1
+   4: BinaryOperator 0x5596ea5e4950 <ec2_mult.c:291:11, col:16> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e4938 <col:11> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e48f0 <col:11> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+`-IntegerLiteral 0x5596ea5e4918 <col:16> 'int' 1
+[B8.2] == [B8.3]
+   T: if [B8.4]
+   Preds (1): B10
+   Succs (2): B7 B5
+
+ [B9]
+   T: goto err;
+   Preds (1): B10
+   Succs (1): B1
+
+ [B10]
+   1: DeclRefExpr 0x5596ea5e4470 <ec2_mult.c:289:6> 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9f2ef8 'gf2m_Mxy' 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)'
+gf2m_Mxy
+   2: ImplicitCastExpr 0x5596ea5e4718 <ec2_mult.c:289:6> 'int (*)(const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e4470 <col:6> 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9f2ef8 'gf2m_Mxy' 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)'
+[B10.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e4498 <ec2_mult.c:289:15> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e4798 <ec2_mult.c:289:15> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4498 <col:15> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B10.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e44c0 <ec2_mult.c:289:23> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+   6: ImplicitCastExpr 0x5596ea5e44e8 <ec2_mult.c:289:23> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e44c0 <col:23> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B10.5] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+   7: MemberExpr 0x5596ea5e4500 <ec2_mult.c:289:23, col:30> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+`-ImplicitCastExpr 0x5596ea5e44e8 <col:23> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e44c0 <col:23> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B10.6]->X
+   8: UnaryOperator 0x5596ea5e4538 <ec2_mult.c:289:22, col:30> 'const BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e4500 <col:23, col:30> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  `-ImplicitCastExpr 0x5596ea5e44e8 <col:23> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e44c0 <col:23> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+&[B10.7]
+   9: DeclRefExpr 0x5596ea5e4558 <ec2_mult.c:289:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+  10: ImplicitCastExpr 0x5596ea5e4580 <ec2_mult.c:289:34> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4558 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B10.9] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+  11: MemberExpr 0x5596ea5e4598 <ec2_mult.c:289:34, col:41> 'const BIGNUM':'const struct bignum_st' lvalue ->Y 0x5596ea9d5148
+`-ImplicitCastExpr 0x5596ea5e4580 <col:34> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e4558 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B10.10]->Y
+  12: UnaryOperator 0x5596ea5e45d0 <ec2_mult.c:289:33, col:41> 'const BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e4598 <col:34, col:41> 'const BIGNUM':'const struct bignum_st' lvalue ->Y 0x5596ea9d5148
+  `-ImplicitCastExpr 0x5596ea5e4580 <col:34> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e4558 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+&[B10.11]
+  13: DeclRefExpr 0x5596ea5e45f0 <ec2_mult.c:289:44> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+  14: ImplicitCastExpr 0x5596ea5e47b0 <ec2_mult.c:289:44> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e45f0 <col:44> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B10.13] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  15: DeclRefExpr 0x5596ea5e4618 <ec2_mult.c:289:48> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+  16: ImplicitCastExpr 0x5596ea5e47c8 <ec2_mult.c:289:48> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4618 <col:48> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+[B10.15] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  17: DeclRefExpr 0x5596ea5e4640 <ec2_mult.c:289:52> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+  18: ImplicitCastExpr 0x5596ea5e47e0 <ec2_mult.c:289:52> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4640 <col:52> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B10.17] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  19: DeclRefExpr 0x5596ea5e4668 <ec2_mult.c:289:56> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+  20: ImplicitCastExpr 0x5596ea5e47f8 <ec2_mult.c:289:56> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4668 <col:56> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B10.19] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  21: DeclRefExpr 0x5596ea5e4690 <ec2_mult.c:289:60> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  22: ImplicitCastExpr 0x5596ea5e4810 <ec2_mult.c:289:60> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4690 <col:60> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B10.21] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  23: CallExpr 0x5596ea5e4730 <ec2_mult.c:289:6, col:63> 'int'
+|-ImplicitCastExpr 0x5596ea5e4718 <col:6> 'int (*)(const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e4470 <col:6> 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9f2ef8 'gf2m_Mxy' 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5596ea5e4798 <col:15> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4498 <col:15> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-UnaryOperator 0x5596ea5e4538 <col:22, col:30> 'const BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e4500 <col:23, col:30> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+|   `-ImplicitCastExpr 0x5596ea5e44e8 <col:23> 'const EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e44c0 <col:23> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+|-UnaryOperator 0x5596ea5e45d0 <col:33, col:41> 'const BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e4598 <col:34, col:41> 'const BIGNUM':'const struct bignum_st' lvalue ->Y 0x5596ea9d5148
+|   `-ImplicitCastExpr 0x5596ea5e4580 <col:34> 'const EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e4558 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+|-ImplicitCastExpr 0x5596ea5e47b0 <col:44> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e45f0 <col:44> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e47c8 <col:48> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4618 <col:48> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e47e0 <col:52> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4640 <col:52> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e47f8 <col:56> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4668 <col:56> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e4810 <col:60> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e4690 <col:60> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B10.2]([B10.4], [B10.8], [B10.12], [B10.14], [B10.16], [B10.18], [B10.20], [B10.22])
+  24: DeclRefExpr 0x5596ea5e4448 <ec2_mult.c:289:2> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+  25: BinaryOperator 0x5596ea5e4828 <ec2_mult.c:289:2, col:63> 'int' '='
+|-DeclRefExpr 0x5596ea5e4448 <col:2> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+`-CallExpr 0x5596ea5e4730 <col:6, col:63> 'int'
+  |-ImplicitCastExpr 0x5596ea5e4718 <col:6> 'int (*)(const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e4470 <col:6> 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9f2ef8 'gf2m_Mxy' 'int (const EC_GROUP *, const BIGNUM *, const BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5596ea5e4798 <col:15> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e4498 <col:15> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-UnaryOperator 0x5596ea5e4538 <col:22, col:30> 'const BIGNUM *' prefix '&'
+  | `-MemberExpr 0x5596ea5e4500 <col:23, col:30> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  |   `-ImplicitCastExpr 0x5596ea5e44e8 <col:23> 'const EC_POINT *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e44c0 <col:23> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+  |-UnaryOperator 0x5596ea5e45d0 <col:33, col:41> 'const BIGNUM *' prefix '&'
+  | `-MemberExpr 0x5596ea5e4598 <col:34, col:41> 'const BIGNUM':'const struct bignum_st' lvalue ->Y 0x5596ea9d5148
+  |   `-ImplicitCastExpr 0x5596ea5e4580 <col:34> 'const EC_POINT *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e4558 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+  |-ImplicitCastExpr 0x5596ea5e47b0 <col:44> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e45f0 <col:44> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e47c8 <col:48> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e4618 <col:48> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e47e0 <col:52> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e4640 <col:52> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e47f8 <col:56> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e4668 <col:56> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e4810 <col:60> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e4690 <col:60> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B10.24] = [B10.23]
+  26: DeclRefExpr 0x5596ea5e4850 <ec2_mult.c:290:6> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+  27: ImplicitCastExpr 0x5596ea5e4898 <ec2_mult.c:290:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4850 <col:6> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B10.26] (ImplicitCastExpr, LValueToRValue, int)
+  28: IntegerLiteral 0x5596ea5e4878 <ec2_mult.c:290:11> 'int' 0
+0
+  29: BinaryOperator 0x5596ea5e48b0 <ec2_mult.c:290:6, col:11> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e4898 <col:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4850 <col:6> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+`-IntegerLiteral 0x5596ea5e4878 <col:11> 'int' 0
+[B10.27] == [B10.28]
+   T: if [B10.29]
+   Preds (1): B26
+   Succs (2): B9 B8
+
+ [B11]
+   1: DeclRefExpr 0x5596ea5e3418 <ec2_mult.c:268:17> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+   2: UnaryOperator 0x5596ea5e3440 <ec2_mult.c:268:17, col:18> 'int' postfix '--'
+`-DeclRefExpr 0x5596ea5e3418 <col:17> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B11.1]--
+   Preds (1): B12
+   Succs (1): B26
+
+ [B12]
+   1: IntegerLiteral 0x5596ea5e4380 <../../include/openssl/bn.h:191:19> 'unsigned long' 9223372036854775808
+9223372036854775808UL
+   2: DeclRefExpr 0x5596ea5e4358 <ec2_mult.c:285:3> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   3: BinaryOperator 0x5596ea5e43c0 <ec2_mult.c:285:3, ../../include/openssl/bn.h:191:38> 'unsigned long' '='
+|-DeclRefExpr 0x5596ea5e4358 <ec2_mult.c:285:3> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+`-ParenExpr 0x5596ea5e43a0 <../../include/openssl/bn.h:191:18, col:38> 'unsigned long'
+  `-IntegerLiteral 0x5596ea5e4380 <col:19> 'unsigned long' 9223372036854775808
+[B12.2] = ([B12.1])
+   Preds (1): B24
+   Succs (1): B11
+
+ [B13]
+   Preds (1): B14
+   Succs (1): B24
+
+ [B14]
+   1: DeclRefExpr 0x5596ea5e4280 <ec2_mult.c:283:4> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   2: IntegerLiteral 0x5596ea5e42a8 <ec2_mult.c:283:13> 'int' 1
+1
+   3: CompoundAssignOperator 0x5596ea5e42e0 <ec2_mult.c:283:4, col:13> 'unsigned long' '>>=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x5596ea5e4280 <col:4> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+`-IntegerLiteral 0x5596ea5e42a8 <col:13> 'int' 1
+[B14.1] >>= [B14.2]
+   Preds (2): B16 B20
+   Succs (1): B13
+
+ [B15]
+   T: goto err;
+   Preds (1): B16
+   Succs (1): B1
+
+ [B16]
+   1: DeclRefExpr 0x5596ea5e4030 <ec2_mult.c:281:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+gf2m_Mdouble
+   2: ImplicitCastExpr 0x5596ea5e40f8 <ec2_mult.c:281:10> 'int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e4030 <col:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+[B16.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e4058 <ec2_mult.c:281:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e4158 <ec2_mult.c:281:23> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4058 <col:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B16.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e4080 <ec2_mult.c:281:30> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+   6: ImplicitCastExpr 0x5596ea5e4170 <ec2_mult.c:281:30> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e4080 <col:30> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B16.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: DeclRefExpr 0x5596ea5e40a8 <ec2_mult.c:281:34> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+   8: ImplicitCastExpr 0x5596ea5e4188 <ec2_mult.c:281:34> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e40a8 <col:34> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+[B16.7] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   9: DeclRefExpr 0x5596ea5e40d0 <ec2_mult.c:281:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  10: ImplicitCastExpr 0x5596ea5e41a0 <ec2_mult.c:281:38> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e40d0 <col:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B16.9] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  11: CallExpr 0x5596ea5e4110 <ec2_mult.c:281:10, col:41> 'int'
+|-ImplicitCastExpr 0x5596ea5e40f8 <col:10> 'int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e4030 <col:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5596ea5e4158 <col:23> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4058 <col:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-ImplicitCastExpr 0x5596ea5e4170 <col:30> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e4080 <col:30> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e4188 <col:34> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e40a8 <col:34> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e41a0 <col:38> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e40d0 <col:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B16.2]([B16.4], [B16.6], [B16.8], [B16.10])
+  12: UnaryOperator 0x5596ea5e41b8 <ec2_mult.c:281:9, col:41> 'int' prefix '!'
+`-CallExpr 0x5596ea5e4110 <col:10, col:41> 'int'
+  |-ImplicitCastExpr 0x5596ea5e40f8 <col:10> 'int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e4030 <col:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5596ea5e4158 <col:23> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e4058 <col:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-ImplicitCastExpr 0x5596ea5e4170 <col:30> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e4080 <col:30> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e4188 <col:34> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e40a8 <col:34> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e41a0 <col:38> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e40d0 <col:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+![B16.11]
+   T: if [B16.12]
+   Preds (1): B18
+   Succs (2): B15 B14
+
+ [B17]
+   T: goto err;
+   Preds (1): B18
+   Succs (1): B1
+
+ [B18]
+   1: DeclRefExpr 0x5596ea5e3cd8 <ec2_mult.c:280:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+gf2m_Madd
+   2: ImplicitCastExpr 0x5596ea5e3e88 <ec2_mult.c:280:10> 'int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e3cd8 <col:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+[B18.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e3d00 <ec2_mult.c:280:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e3f00 <ec2_mult.c:280:20> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3d00 <col:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B18.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e3d28 <ec2_mult.c:280:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+   6: ImplicitCastExpr 0x5596ea5e3d50 <ec2_mult.c:280:28> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3d28 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B18.5] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+   7: MemberExpr 0x5596ea5e3d68 <ec2_mult.c:280:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+`-ImplicitCastExpr 0x5596ea5e3d50 <col:28> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3d28 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B18.6]->X
+   8: UnaryOperator 0x5596ea5e3da0 <ec2_mult.c:280:27, col:35> 'const BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e3d68 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  `-ImplicitCastExpr 0x5596ea5e3d50 <col:28> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e3d28 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+&[B18.7]
+   9: DeclRefExpr 0x5596ea5e3dc0 <ec2_mult.c:280:38> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+  10: ImplicitCastExpr 0x5596ea5e3f18 <ec2_mult.c:280:38> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3dc0 <col:38> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B18.9] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: DeclRefExpr 0x5596ea5e3de8 <ec2_mult.c:280:42> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+  12: ImplicitCastExpr 0x5596ea5e3f30 <ec2_mult.c:280:42> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3de8 <col:42> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B18.11] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  13: DeclRefExpr 0x5596ea5e3e10 <ec2_mult.c:280:46> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+  14: ImplicitCastExpr 0x5596ea5e3f48 <ec2_mult.c:280:46> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3e10 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B18.13] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  15: ImplicitCastExpr 0x5596ea5e3f60 <ec2_mult.c:280:46> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e3f48 <col:46> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3e10 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B18.14] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  16: DeclRefExpr 0x5596ea5e3e38 <ec2_mult.c:280:50> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+  17: ImplicitCastExpr 0x5596ea5e3f78 <ec2_mult.c:280:50> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3e38 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+[B18.16] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  18: ImplicitCastExpr 0x5596ea5e3f90 <ec2_mult.c:280:50> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e3f78 <col:50> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3e38 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+[B18.17] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  19: DeclRefExpr 0x5596ea5e3e60 <ec2_mult.c:280:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  20: ImplicitCastExpr 0x5596ea5e3fa8 <ec2_mult.c:280:54> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3e60 <col:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B18.19] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  21: CallExpr 0x5596ea5e3ea0 <ec2_mult.c:280:10, col:57> 'int'
+|-ImplicitCastExpr 0x5596ea5e3e88 <col:10> 'int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e3cd8 <col:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5596ea5e3f00 <col:20> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3d00 <col:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-UnaryOperator 0x5596ea5e3da0 <col:27, col:35> 'const BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e3d68 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+|   `-ImplicitCastExpr 0x5596ea5e3d50 <col:28> 'const EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e3d28 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+|-ImplicitCastExpr 0x5596ea5e3f18 <col:38> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3dc0 <col:38> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e3f30 <col:42> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3de8 <col:42> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e3f60 <col:46> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e3f48 <col:46> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e3e10 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e3f90 <col:50> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e3f78 <col:50> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e3e38 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e3fa8 <col:54> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3e60 <col:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B18.2]([B18.4], [B18.8], [B18.10], [B18.12], [B18.15], [B18.18], [B18.20])
+  22: UnaryOperator 0x5596ea5e3fc0 <ec2_mult.c:280:9, col:57> 'int' prefix '!'
+`-CallExpr 0x5596ea5e3ea0 <col:10, col:57> 'int'
+  |-ImplicitCastExpr 0x5596ea5e3e88 <col:10> 'int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e3cd8 <col:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5596ea5e3f00 <col:20> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3d00 <col:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-UnaryOperator 0x5596ea5e3da0 <col:27, col:35> 'const BIGNUM *' prefix '&'
+  | `-MemberExpr 0x5596ea5e3d68 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  |   `-ImplicitCastExpr 0x5596ea5e3d50 <col:28> 'const EC_POINT *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e3d28 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+  |-ImplicitCastExpr 0x5596ea5e3f18 <col:38> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3dc0 <col:38> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e3f30 <col:42> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3de8 <col:42> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e3f60 <col:46> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e3f48 <col:46> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e3e10 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e3f90 <col:50> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e3f78 <col:50> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e3e38 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e3fa8 <col:54> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e3e60 <col:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+![B18.21]
+   T: if [B18.22]
+   Preds (1): B23
+   Succs (2): B17 B16
+
+ [B19]
+   T: goto err;
+   Preds (1): B20
+   Succs (1): B1
+
+ [B20]
+   1: DeclRefExpr 0x5596ea5e3a60 <ec2_mult.c:276:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+gf2m_Mdouble
+   2: ImplicitCastExpr 0x5596ea5e3b88 <ec2_mult.c:276:10> 'int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e3a60 <col:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+[B20.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e3a88 <ec2_mult.c:276:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e3be8 <ec2_mult.c:276:23> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3a88 <col:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B20.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e3ab0 <ec2_mult.c:276:30> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+   6: ImplicitCastExpr 0x5596ea5e3c00 <ec2_mult.c:276:30> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3ab0 <col:30> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B20.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: DeclRefExpr 0x5596ea5e3ad8 <ec2_mult.c:276:34> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+   8: ImplicitCastExpr 0x5596ea5e3c18 <ec2_mult.c:276:34> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3ad8 <col:34> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B20.7] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   9: DeclRefExpr 0x5596ea5e3b00 <ec2_mult.c:276:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  10: ImplicitCastExpr 0x5596ea5e3c30 <ec2_mult.c:276:38> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3b00 <col:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B20.9] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  11: CallExpr 0x5596ea5e3ba0 <ec2_mult.c:276:10, col:41> 'int'
+|-ImplicitCastExpr 0x5596ea5e3b88 <col:10> 'int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e3a60 <col:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5596ea5e3be8 <col:23> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3a88 <col:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-ImplicitCastExpr 0x5596ea5e3c00 <col:30> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3ab0 <col:30> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e3c18 <col:34> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3ad8 <col:34> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e3c30 <col:38> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3b00 <col:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B20.2]([B20.4], [B20.6], [B20.8], [B20.10])
+  12: UnaryOperator 0x5596ea5e3c48 <ec2_mult.c:276:9, col:41> 'int' prefix '!'
+`-CallExpr 0x5596ea5e3ba0 <col:10, col:41> 'int'
+  |-ImplicitCastExpr 0x5596ea5e3b88 <col:10> 'int (*)(const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e3a60 <col:10> 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)' Function 0x5596ea9eecd8 'gf2m_Mdouble' 'int (const EC_GROUP *, BIGNUM *, BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5596ea5e3be8 <col:23> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3a88 <col:23> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-ImplicitCastExpr 0x5596ea5e3c00 <col:30> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3ab0 <col:30> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e3c18 <col:34> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3ad8 <col:34> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e3c30 <col:38> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e3b00 <col:38> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+![B20.11]
+   T: if [B20.12]
+   Preds (1): B22
+   Succs (2): B19 B14
+
+ [B21]
+   T: goto err;
+   Preds (1): B22
+   Succs (1): B1
+
+ [B22]
+   1: DeclRefExpr 0x5596ea5e36a8 <ec2_mult.c:275:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+gf2m_Madd
+   2: ImplicitCastExpr 0x5596ea5e38b8 <ec2_mult.c:275:10> 'int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e36a8 <col:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+[B22.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e36d0 <ec2_mult.c:275:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e3930 <ec2_mult.c:275:20> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e36d0 <col:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B22.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e36f8 <ec2_mult.c:275:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+   6: ImplicitCastExpr 0x5596ea5e3720 <ec2_mult.c:275:28> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e36f8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B22.5] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+   7: MemberExpr 0x5596ea5e3738 <ec2_mult.c:275:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+`-ImplicitCastExpr 0x5596ea5e3720 <col:28> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e36f8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B22.6]->X
+   8: UnaryOperator 0x5596ea5e3770 <ec2_mult.c:275:27, col:35> 'const BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e3738 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  `-ImplicitCastExpr 0x5596ea5e3720 <col:28> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e36f8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+&[B22.7]
+   9: DeclRefExpr 0x5596ea5e3790 <ec2_mult.c:275:38> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+  10: ImplicitCastExpr 0x5596ea5e3948 <ec2_mult.c:275:38> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3790 <col:38> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B22.9] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: DeclRefExpr 0x5596ea5e37b8 <ec2_mult.c:275:42> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+  12: ImplicitCastExpr 0x5596ea5e3960 <ec2_mult.c:275:42> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e37b8 <col:42> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+[B22.11] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  13: DeclRefExpr 0x5596ea5e37e0 <ec2_mult.c:275:46> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+  14: ImplicitCastExpr 0x5596ea5e3978 <ec2_mult.c:275:46> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e37e0 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B22.13] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  15: ImplicitCastExpr 0x5596ea5e3990 <ec2_mult.c:275:46> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e3978 <col:46> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e37e0 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B22.14] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  16: DeclRefExpr 0x5596ea5e3808 <ec2_mult.c:275:50> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+  17: ImplicitCastExpr 0x5596ea5e39a8 <ec2_mult.c:275:50> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3808 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B22.16] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  18: ImplicitCastExpr 0x5596ea5e39c0 <ec2_mult.c:275:50> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e39a8 <col:50> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3808 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B22.17] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  19: DeclRefExpr 0x5596ea5e3830 <ec2_mult.c:275:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  20: ImplicitCastExpr 0x5596ea5e39d8 <ec2_mult.c:275:54> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3830 <col:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B22.19] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  21: CallExpr 0x5596ea5e38d0 <ec2_mult.c:275:10, col:57> 'int'
+|-ImplicitCastExpr 0x5596ea5e38b8 <col:10> 'int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e36a8 <col:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+|-ImplicitCastExpr 0x5596ea5e3930 <col:20> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e36d0 <col:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-UnaryOperator 0x5596ea5e3770 <col:27, col:35> 'const BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e3738 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+|   `-ImplicitCastExpr 0x5596ea5e3720 <col:28> 'const EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e36f8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+|-ImplicitCastExpr 0x5596ea5e3948 <col:38> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3790 <col:38> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e3960 <col:42> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e37b8 <col:42> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e3990 <col:46> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e3978 <col:46> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e37e0 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e39c0 <col:50> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e39a8 <col:50> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e3808 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e39d8 <col:54> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3830 <col:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B22.2]([B22.4], [B22.8], [B22.10], [B22.12], [B22.15], [B22.18], [B22.20])
+  22: UnaryOperator 0x5596ea5e39f0 <ec2_mult.c:275:9, col:57> 'int' prefix '!'
+`-CallExpr 0x5596ea5e38d0 <col:10, col:57> 'int'
+  |-ImplicitCastExpr 0x5596ea5e38b8 <col:10> 'int (*)(const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e36a8 <col:10> 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)' Function 0x5596ea9f0cb8 'gf2m_Madd' 'int (const EC_GROUP *, const BIGNUM *, BIGNUM *, BIGNUM *, const BIGNUM *, const BIGNUM *, BN_CTX *)'
+  |-ImplicitCastExpr 0x5596ea5e3930 <col:20> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e36d0 <col:20> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-UnaryOperator 0x5596ea5e3770 <col:27, col:35> 'const BIGNUM *' prefix '&'
+  | `-MemberExpr 0x5596ea5e3738 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  |   `-ImplicitCastExpr 0x5596ea5e3720 <col:28> 'const EC_POINT *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e36f8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+  |-ImplicitCastExpr 0x5596ea5e3948 <col:38> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e3790 <col:38> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e3960 <col:42> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e37b8 <col:42> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e3990 <col:46> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e3978 <col:46> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e37e0 <col:46> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e39c0 <col:50> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e39a8 <col:50> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e3808 <col:50> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e39d8 <col:54> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e3830 <col:54> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+![B22.21]
+   T: if [B22.22]
+   Preds (1): B23
+   Succs (2): B21 B20
+
+ [B23]
+   1: DeclRefExpr 0x5596ea5e3600 <ec2_mult.c:273:8> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+word
+   2: ImplicitCastExpr 0x5596ea5e3650 <ec2_mult.c:273:8> 'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3600 <col:8> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+[B23.1] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   3: DeclRefExpr 0x5596ea5e3628 <ec2_mult.c:273:15> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   4: ImplicitCastExpr 0x5596ea5e3668 <ec2_mult.c:273:15> 'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3628 <col:15> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+[B23.3] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   5: BinaryOperator 0x5596ea5e3680 <ec2_mult.c:273:8, col:15> 'unsigned long' '&'
+|-ImplicitCastExpr 0x5596ea5e3650 <col:8> 'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3600 <col:8> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+`-ImplicitCastExpr 0x5596ea5e3668 <col:15> 'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3628 <col:15> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+[B23.2] & [B23.4]
+   T: if [B23.5]
+   Preds (1): B24
+   Succs (2): B22 B18
+
+ [B24]
+   1: DeclRefExpr 0x5596ea5e35c0 <ec2_mult.c:271:10> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   2: ImplicitCastExpr 0x5596ea5e35e8 <ec2_mult.c:271:10> 'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e35c0 <col:10> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+[B24.1] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   T: while [B24.2]
+   Preds (2): B13 B25
+   Succs (2): B23 B12
+
+ [B25]
+   1: DeclRefExpr 0x5596ea5e3488 <ec2_mult.c:270:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+scalar
+   2: ImplicitCastExpr 0x5596ea5e34b0 <ec2_mult.c:270:10> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3488 <col:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B25.1] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   3: MemberExpr 0x5596ea5e34c8 <ec2_mult.c:270:10, col:18> 'unsigned long *const' lvalue ->d 0x5596ea903980
+`-ImplicitCastExpr 0x5596ea5e34b0 <col:10> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3488 <col:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B25.2]->d
+   4: ImplicitCastExpr 0x5596ea5e3528 <ec2_mult.c:270:10, col:18> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x5596ea5e34c8 <col:10, col:18> 'unsigned long *const' lvalue ->d 0x5596ea903980
+  `-ImplicitCastExpr 0x5596ea5e34b0 <col:10> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e3488 <col:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B25.3] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+   5: DeclRefExpr 0x5596ea5e3500 <ec2_mult.c:270:20> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+   6: ImplicitCastExpr 0x5596ea5e3540 <ec2_mult.c:270:20> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3500 <col:20> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B25.5] (ImplicitCastExpr, LValueToRValue, int)
+   7: ArraySubscriptExpr 0x5596ea5e3558 <ec2_mult.c:270:10, col:21> 'unsigned long' lvalue
+|-ImplicitCastExpr 0x5596ea5e3528 <col:10, col:18> 'unsigned long *' <LValueToRValue>
+| `-MemberExpr 0x5596ea5e34c8 <col:10, col:18> 'unsigned long *const' lvalue ->d 0x5596ea903980
+|   `-ImplicitCastExpr 0x5596ea5e34b0 <col:10> 'const BIGNUM *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e3488 <col:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e3540 <col:20> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3500 <col:20> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B25.4][[B25.6]]
+   8: ImplicitCastExpr 0x5596ea5e3580 <ec2_mult.c:270:10, col:21> 'unsigned long' <LValueToRValue>
+`-ArraySubscriptExpr 0x5596ea5e3558 <col:10, col:21> 'unsigned long' lvalue
+  |-ImplicitCastExpr 0x5596ea5e3528 <col:10, col:18> 'unsigned long *' <LValueToRValue>
+  | `-MemberExpr 0x5596ea5e34c8 <col:10, col:18> 'unsigned long *const' lvalue ->d 0x5596ea903980
+  |   `-ImplicitCastExpr 0x5596ea5e34b0 <col:10> 'const BIGNUM *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e3488 <col:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e3540 <col:20> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e3500 <col:20> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B25.7] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   9: DeclRefExpr 0x5596ea5e3460 <ec2_mult.c:270:3> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+word
+  10: BinaryOperator 0x5596ea5e3598 <ec2_mult.c:270:3, col:21> 'unsigned long' '='
+|-DeclRefExpr 0x5596ea5e3460 <col:3> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+`-ImplicitCastExpr 0x5596ea5e3580 <col:10, col:21> 'unsigned long' <LValueToRValue>
+  `-ArraySubscriptExpr 0x5596ea5e3558 <col:10, col:21> 'unsigned long' lvalue
+    |-ImplicitCastExpr 0x5596ea5e3528 <col:10, col:18> 'unsigned long *' <LValueToRValue>
+    | `-MemberExpr 0x5596ea5e34c8 <col:10, col:18> 'unsigned long *const' lvalue ->d 0x5596ea903980
+    |   `-ImplicitCastExpr 0x5596ea5e34b0 <col:10> 'const BIGNUM *' <LValueToRValue>
+    |     `-DeclRefExpr 0x5596ea5e3488 <col:10> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+    `-ImplicitCastExpr 0x5596ea5e3540 <col:20> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e3500 <col:20> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B25.9] = [B25.8]
+   Preds (1): B26
+   Succs (1): B24
+
+ [B26]
+   1: DeclRefExpr 0x5596ea5e3390 <ec2_mult.c:268:9> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+   2: ImplicitCastExpr 0x5596ea5e33d8 <ec2_mult.c:268:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3390 <col:9> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B26.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x5596ea5e33b8 <ec2_mult.c:268:14> 'int' 0
+0
+   4: BinaryOperator 0x5596ea5e33f0 <ec2_mult.c:268:9, col:14> 'int' '>='
+|-ImplicitCastExpr 0x5596ea5e33d8 <col:9> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e3390 <col:9> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+`-IntegerLiteral 0x5596ea5e33b8 <col:14> 'int' 0
+[B26.2] >= [B26.3]
+   T: for (; [B26.4]; ...)
+   Preds (3): B11 B27 B28
+   Succs (2): B25 B10
+
+ [B27]
+   1: DeclRefExpr 0x5596ea5e3260 <ec2_mult.c:264:3> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+   2: UnaryOperator 0x5596ea5e3288 <ec2_mult.c:264:3, col:4> 'int' postfix '--'
+`-DeclRefExpr 0x5596ea5e3260 <col:3> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B27.1]--
+   3: IntegerLiteral 0x5596ea5e32d0 <../../include/openssl/bn.h:191:19> 'unsigned long' 9223372036854775808
+9223372036854775808UL
+   4: DeclRefExpr 0x5596ea5e32a8 <ec2_mult.c:265:3> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   5: BinaryOperator 0x5596ea5e3310 <ec2_mult.c:265:3, ../../include/openssl/bn.h:191:38> 'unsigned long' '='
+|-DeclRefExpr 0x5596ea5e32a8 <ec2_mult.c:265:3> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+`-ParenExpr 0x5596ea5e32f0 <../../include/openssl/bn.h:191:18, col:38> 'unsigned long'
+  `-IntegerLiteral 0x5596ea5e32d0 <col:19> 'unsigned long' 9223372036854775808
+[B27.4] = ([B27.3])
+   Preds (1): B28
+   Succs (1): B26
+
+ [B28]
+   1: DeclRefExpr 0x5596ea5e3168 <ec2_mult.c:260:2> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   2: IntegerLiteral 0x5596ea5e3190 <ec2_mult.c:260:11> 'int' 1
+1
+   3: CompoundAssignOperator 0x5596ea5e31c8 <ec2_mult.c:260:2, col:11> 'unsigned long' '>>=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x5596ea5e3168 <col:2> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+`-IntegerLiteral 0x5596ea5e3190 <col:11> 'int' 1
+[B28.1] >>= [B28.2]
+   4: DeclRefExpr 0x5596ea5e3200 <ec2_mult.c:262:7> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   5: ImplicitCastExpr 0x5596ea5e3228 <ec2_mult.c:262:7> 'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e3200 <col:7> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+[B28.4] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   6: UnaryOperator 0x5596ea5e3240 <ec2_mult.c:262:6, col:7> 'int' prefix '!'
+`-ImplicitCastExpr 0x5596ea5e3228 <col:7> 'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e3200 <col:7> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+![B28.5]
+   T: if [B28.6]
+   Preds (1): B31
+   Succs (2): B27 B26
+
+ [B29]
+   Preds (1): B30
+   Succs (1): B31
+
+ [B30]
+   1: DeclRefExpr 0x5596ea5e30b0 <ec2_mult.c:259:25> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   2: IntegerLiteral 0x5596ea5e30d8 <ec2_mult.c:259:34> 'int' 1
+1
+   3: CompoundAssignOperator 0x5596ea5e3110 <ec2_mult.c:259:25, col:34> 'unsigned long' '>>=' ComputeLHSTy='unsigned long' ComputeResultTy='unsigned long'
+|-DeclRefExpr 0x5596ea5e30b0 <col:25> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+`-IntegerLiteral 0x5596ea5e30d8 <col:34> 'int' 1
+[B30.1] >>= [B30.2]
+   Preds (1): B31
+   Succs (1): B29
+
+ [B31]
+   1: DeclRefExpr 0x5596ea5e2fc8 <ec2_mult.c:259:11> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+word
+   2: ImplicitCastExpr 0x5596ea5e3018 <ec2_mult.c:259:11> 'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2fc8 <col:11> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+[B31.1] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   3: DeclRefExpr 0x5596ea5e2ff0 <ec2_mult.c:259:18> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+   4: ImplicitCastExpr 0x5596ea5e3030 <ec2_mult.c:259:18> 'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2ff0 <col:18> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+[B31.3] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   5: BinaryOperator 0x5596ea5e3048 <ec2_mult.c:259:11, col:18> 'unsigned long' '&'
+|-ImplicitCastExpr 0x5596ea5e3018 <col:11> 'unsigned long' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e2fc8 <col:11> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+`-ImplicitCastExpr 0x5596ea5e3030 <col:18> 'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2ff0 <col:18> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+[B31.2] & [B31.4]
+   6: UnaryOperator 0x5596ea5e3090 <ec2_mult.c:259:9, col:22> 'int' prefix '!'
+`-ParenExpr 0x5596ea5e3070 <col:10, col:22> 'unsigned long'
+  `-BinaryOperator 0x5596ea5e3048 <col:11, col:18> 'unsigned long' '&'
+    |-ImplicitCastExpr 0x5596ea5e3018 <col:11> 'unsigned long' <LValueToRValue>
+    | `-DeclRefExpr 0x5596ea5e2fc8 <col:11> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+    `-ImplicitCastExpr 0x5596ea5e3030 <col:18> 'unsigned long' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e2ff0 <col:18> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+!([B31.5])
+   T: while [B31.6]
+   Preds (2): B29 B32
+   Succs (2): B30 B28
+
+ [B32]
+   1: DeclRefExpr 0x5596ea5e2cb8 <ec2_mult.c:256:6> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+scalar
+   2: ImplicitCastExpr 0x5596ea5e2ce0 <ec2_mult.c:256:6> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2cb8 <col:6> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B32.1] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   3: MemberExpr 0x5596ea5e2cf8 <ec2_mult.c:256:6, col:14> 'const int' lvalue ->top 0x5596ea9039e0
+`-ImplicitCastExpr 0x5596ea5e2ce0 <col:6> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2cb8 <col:6> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B32.2]->top
+   4: ImplicitCastExpr 0x5596ea5e2d50 <ec2_mult.c:256:6, col:14> 'int' <LValueToRValue>
+`-MemberExpr 0x5596ea5e2cf8 <col:6, col:14> 'const int' lvalue ->top 0x5596ea9039e0
+  `-ImplicitCastExpr 0x5596ea5e2ce0 <col:6> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2cb8 <col:6> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B32.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: IntegerLiteral 0x5596ea5e2d30 <ec2_mult.c:256:20> 'int' 1
+1
+   6: BinaryOperator 0x5596ea5e2d68 <ec2_mult.c:256:6, col:20> 'int' '-'
+|-ImplicitCastExpr 0x5596ea5e2d50 <col:6, col:14> 'int' <LValueToRValue>
+| `-MemberExpr 0x5596ea5e2cf8 <col:6, col:14> 'const int' lvalue ->top 0x5596ea9039e0
+|   `-ImplicitCastExpr 0x5596ea5e2ce0 <col:6> 'const BIGNUM *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e2cb8 <col:6> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+`-IntegerLiteral 0x5596ea5e2d30 <col:20> 'int' 1
+[B32.4] - [B32.5]
+   7: DeclRefExpr 0x5596ea5e2c90 <ec2_mult.c:256:2> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+   8: BinaryOperator 0x5596ea5e2d90 <ec2_mult.c:256:2, col:20> 'int' '='
+|-DeclRefExpr 0x5596ea5e2c90 <col:2> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+`-BinaryOperator 0x5596ea5e2d68 <col:6, col:20> 'int' '-'
+  |-ImplicitCastExpr 0x5596ea5e2d50 <col:6, col:14> 'int' <LValueToRValue>
+  | `-MemberExpr 0x5596ea5e2cf8 <col:6, col:14> 'const int' lvalue ->top 0x5596ea9039e0
+  |   `-ImplicitCastExpr 0x5596ea5e2ce0 <col:6> 'const BIGNUM *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e2cb8 <col:6> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+  `-IntegerLiteral 0x5596ea5e2d30 <col:20> 'int' 1
+[B32.7] = [B32.6]
+   9: IntegerLiteral 0x5596ea5e2de0 <../../include/openssl/bn.h:191:19> 'unsigned long' 9223372036854775808
+9223372036854775808UL
+  10: DeclRefExpr 0x5596ea5e2db8 <ec2_mult.c:257:2> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+mask
+  11: BinaryOperator 0x5596ea5e2e20 <ec2_mult.c:257:2, ../../include/openssl/bn.h:191:38> 'unsigned long' '='
+|-DeclRefExpr 0x5596ea5e2db8 <ec2_mult.c:257:2> 'unsigned long' lvalue Var 0x5596ea5e0e18 'mask' 'unsigned long'
+`-ParenExpr 0x5596ea5e2e00 <../../include/openssl/bn.h:191:18, col:38> 'unsigned long'
+  `-IntegerLiteral 0x5596ea5e2de0 <col:19> 'unsigned long' 9223372036854775808
+[B32.10] = ([B32.9])
+  12: DeclRefExpr 0x5596ea5e2e70 <ec2_mult.c:258:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+scalar
+  13: ImplicitCastExpr 0x5596ea5e2e98 <ec2_mult.c:258:9> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2e70 <col:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B32.12] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+  14: MemberExpr 0x5596ea5e2eb0 <ec2_mult.c:258:9, col:17> 'unsigned long *const' lvalue ->d 0x5596ea903980
+`-ImplicitCastExpr 0x5596ea5e2e98 <col:9> 'const BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2e70 <col:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B32.13]->d
+  15: ImplicitCastExpr 0x5596ea5e2f10 <ec2_mult.c:258:9, col:17> 'unsigned long *' <LValueToRValue>
+`-MemberExpr 0x5596ea5e2eb0 <col:9, col:17> 'unsigned long *const' lvalue ->d 0x5596ea903980
+  `-ImplicitCastExpr 0x5596ea5e2e98 <col:9> 'const BIGNUM *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2e70 <col:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B32.14] (ImplicitCastExpr, LValueToRValue, unsigned long *)
+  16: DeclRefExpr 0x5596ea5e2ee8 <ec2_mult.c:258:19> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+i
+  17: ImplicitCastExpr 0x5596ea5e2f28 <ec2_mult.c:258:19> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2ee8 <col:19> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B32.16] (ImplicitCastExpr, LValueToRValue, int)
+  18: ArraySubscriptExpr 0x5596ea5e2f60 <ec2_mult.c:258:9, col:20> 'unsigned long' lvalue
+|-ImplicitCastExpr 0x5596ea5e2f10 <col:9, col:17> 'unsigned long *' <LValueToRValue>
+| `-MemberExpr 0x5596ea5e2eb0 <col:9, col:17> 'unsigned long *const' lvalue ->d 0x5596ea903980
+|   `-ImplicitCastExpr 0x5596ea5e2e98 <col:9> 'const BIGNUM *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e2e70 <col:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e2f28 <col:19> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2ee8 <col:19> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B32.15][[B32.17]]
+  19: ImplicitCastExpr 0x5596ea5e2f88 <ec2_mult.c:258:9, col:20> 'unsigned long' <LValueToRValue>
+`-ArraySubscriptExpr 0x5596ea5e2f60 <col:9, col:20> 'unsigned long' lvalue
+  |-ImplicitCastExpr 0x5596ea5e2f10 <col:9, col:17> 'unsigned long *' <LValueToRValue>
+  | `-MemberExpr 0x5596ea5e2eb0 <col:9, col:17> 'unsigned long *const' lvalue ->d 0x5596ea903980
+  |   `-ImplicitCastExpr 0x5596ea5e2e98 <col:9> 'const BIGNUM *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e2e70 <col:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e2f28 <col:19> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2ee8 <col:19> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B32.18] (ImplicitCastExpr, LValueToRValue, unsigned long)
+  20: DeclRefExpr 0x5596ea5e2e48 <ec2_mult.c:258:2> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+word
+  21: BinaryOperator 0x5596ea5e2fa0 <ec2_mult.c:258:2, col:20> 'unsigned long' '='
+|-DeclRefExpr 0x5596ea5e2e48 <col:2> 'unsigned long' lvalue Var 0x5596ea5e0e90 'word' 'unsigned long'
+`-ImplicitCastExpr 0x5596ea5e2f88 <col:9, col:20> 'unsigned long' <LValueToRValue>
+  `-ArraySubscriptExpr 0x5596ea5e2f60 <col:9, col:20> 'unsigned long' lvalue
+    |-ImplicitCastExpr 0x5596ea5e2f10 <col:9, col:17> 'unsigned long *' <LValueToRValue>
+    | `-MemberExpr 0x5596ea5e2eb0 <col:9, col:17> 'unsigned long *const' lvalue ->d 0x5596ea903980
+    |   `-ImplicitCastExpr 0x5596ea5e2e98 <col:9> 'const BIGNUM *' <LValueToRValue>
+    |     `-DeclRefExpr 0x5596ea5e2e70 <col:9> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+    `-ImplicitCastExpr 0x5596ea5e2f28 <col:19> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e2ee8 <col:19> 'int' lvalue Var 0x5596ea5e0d70 'i' 'int'
+[B32.20] = [B32.19]
+   Preds (1): B34
+   Succs (1): B31
+
+ [B33]
+   T: goto err;
+   Preds (1): B34
+   Succs (1): B1
+
+ [B34]
+   1: DeclRefExpr 0x5596ea5e2a70 <ec2_mult.c:253:7> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5596ea926f10 'BN_GF2m_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+BN_GF2m_add
+   2: ImplicitCastExpr 0x5596ea5e2b80 <ec2_mult.c:253:7> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e2a70 <col:7> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5596ea926f10 'BN_GF2m_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+[B34.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *))
+   3: DeclRefExpr 0x5596ea5e2a98 <ec2_mult.c:253:19> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+   4: ImplicitCastExpr 0x5596ea5e2bd8 <ec2_mult.c:253:19> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2a98 <col:19> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B34.3] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: DeclRefExpr 0x5596ea5e2ac0 <ec2_mult.c:253:23> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+   6: ImplicitCastExpr 0x5596ea5e2bf0 <ec2_mult.c:253:23> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2ac0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B34.5] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   7: ImplicitCastExpr 0x5596ea5e2c08 <ec2_mult.c:253:23> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e2bf0 <col:23> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2ac0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B34.6] (ImplicitCastExpr, BitCast, const BIGNUM *)
+   8: DeclRefExpr 0x5596ea5e2ae8 <ec2_mult.c:253:28> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   9: ImplicitCastExpr 0x5596ea5e2b10 <ec2_mult.c:253:28> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2ae8 <col:28> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B34.8] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+  10: MemberExpr 0x5596ea5e2b28 <ec2_mult.c:253:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->b 0x5596ea9d2eb0
+`-ImplicitCastExpr 0x5596ea5e2b10 <col:28> 'const EC_GROUP *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2ae8 <col:28> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B34.9]->b
+  11: UnaryOperator 0x5596ea5e2b60 <ec2_mult.c:253:27, col:35> 'const BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e2b28 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->b 0x5596ea9d2eb0
+  `-ImplicitCastExpr 0x5596ea5e2b10 <col:28> 'const EC_GROUP *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2ae8 <col:28> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+&[B34.10]
+  12: CallExpr 0x5596ea5e2b98 <ec2_mult.c:253:7, col:36> 'int'
+|-ImplicitCastExpr 0x5596ea5e2b80 <col:7> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e2a70 <col:7> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5596ea926f10 'BN_GF2m_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+|-ImplicitCastExpr 0x5596ea5e2bd8 <col:19> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e2a98 <col:19> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e2c08 <col:23> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e2bf0 <col:23> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e2ac0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+`-UnaryOperator 0x5596ea5e2b60 <col:27, col:35> 'const BIGNUM *' prefix '&'
+  `-MemberExpr 0x5596ea5e2b28 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->b 0x5596ea9d2eb0
+    `-ImplicitCastExpr 0x5596ea5e2b10 <col:28> 'const EC_GROUP *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e2ae8 <col:28> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B34.2]([B34.4], [B34.7], [B34.11])
+  13: UnaryOperator 0x5596ea5e2c20 <ec2_mult.c:253:6, col:36> 'int' prefix '!'
+`-CallExpr 0x5596ea5e2b98 <col:7, col:36> 'int'
+  |-ImplicitCastExpr 0x5596ea5e2b80 <col:7> 'int (*)(BIGNUM *, const BIGNUM *, const BIGNUM *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e2a70 <col:7> 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)' Function 0x5596ea926f10 'BN_GF2m_add' 'int (BIGNUM *, const BIGNUM *, const BIGNUM *)'
+  |-ImplicitCastExpr 0x5596ea5e2bd8 <col:19> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e2a98 <col:19> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e2c08 <col:23> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e2bf0 <col:23> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e2ac0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  `-UnaryOperator 0x5596ea5e2b60 <col:27, col:35> 'const BIGNUM *' prefix '&'
+    `-MemberExpr 0x5596ea5e2b28 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->b 0x5596ea9d2eb0
+      `-ImplicitCastExpr 0x5596ea5e2b10 <col:28> 'const EC_GROUP *' <LValueToRValue>
+        `-DeclRefExpr 0x5596ea5e2ae8 <col:28> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+![B34.12]
+   T: if [B34.13]
+   Preds (1): B36
+   Succs (2): B33 B32
+
+ [B35]
+   T: goto err;
+   Preds (1): B36
+   Succs (1): B1
+
+ [B36]
+   1: DeclRefExpr 0x5596ea5e27c0 <ec2_mult.c:252:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   2: ImplicitCastExpr 0x5596ea5e27e8 <ec2_mult.c:252:7> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B36.1] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   3: MemberExpr 0x5596ea5e2800 <ec2_mult.c:252:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+`-ImplicitCastExpr 0x5596ea5e27e8 <col:7> 'const EC_GROUP *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B36.2]->meth
+   4: ImplicitCastExpr 0x5596ea5e2838 <ec2_mult.c:252:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+`-MemberExpr 0x5596ea5e2800 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+  `-ImplicitCastExpr 0x5596ea5e27e8 <col:7> 'const EC_GROUP *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B36.3] (ImplicitCastExpr, LValueToRValue, const EC_METHOD *)
+   5: MemberExpr 0x5596ea5e2850 <ec2_mult.c:252:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+`-ImplicitCastExpr 0x5596ea5e2838 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+  `-MemberExpr 0x5596ea5e2800 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+    `-ImplicitCastExpr 0x5596ea5e27e8 <col:7> 'const EC_GROUP *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B36.4]->field_sqr
+   6: ImplicitCastExpr 0x5596ea5e2928 <ec2_mult.c:252:7, col:20> 'int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' <LValueToRValue>
+`-MemberExpr 0x5596ea5e2850 <col:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+  `-ImplicitCastExpr 0x5596ea5e2838 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+    `-MemberExpr 0x5596ea5e2800 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+      `-ImplicitCastExpr 0x5596ea5e27e8 <col:7> 'const EC_GROUP *' <LValueToRValue>
+        `-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B36.5] (ImplicitCastExpr, LValueToRValue, int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *))
+   7: DeclRefExpr 0x5596ea5e2888 <ec2_mult.c:252:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   8: ImplicitCastExpr 0x5596ea5e2988 <ec2_mult.c:252:30> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2888 <col:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B36.7] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   9: DeclRefExpr 0x5596ea5e28b0 <ec2_mult.c:252:37> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+  10: ImplicitCastExpr 0x5596ea5e29a0 <ec2_mult.c:252:37> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e28b0 <col:37> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+[B36.9] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: DeclRefExpr 0x5596ea5e28d8 <ec2_mult.c:252:41> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+  12: ImplicitCastExpr 0x5596ea5e29b8 <ec2_mult.c:252:41> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e28d8 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B36.11] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  13: ImplicitCastExpr 0x5596ea5e29d0 <ec2_mult.c:252:41> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e29b8 <col:41> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e28d8 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B36.12] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  14: DeclRefExpr 0x5596ea5e2900 <ec2_mult.c:252:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  15: ImplicitCastExpr 0x5596ea5e29e8 <ec2_mult.c:252:45> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2900 <col:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B36.14] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  16: CallExpr 0x5596ea5e2940 <ec2_mult.c:252:7, col:48> 'int'
+|-ImplicitCastExpr 0x5596ea5e2928 <col:7, col:20> 'int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' <LValueToRValue>
+| `-MemberExpr 0x5596ea5e2850 <col:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+|   `-ImplicitCastExpr 0x5596ea5e2838 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+|     `-MemberExpr 0x5596ea5e2800 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+|       `-ImplicitCastExpr 0x5596ea5e27e8 <col:7> 'const EC_GROUP *' <LValueToRValue>
+|         `-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-ImplicitCastExpr 0x5596ea5e2988 <col:30> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e2888 <col:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-ImplicitCastExpr 0x5596ea5e29a0 <col:37> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e28b0 <col:37> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e29d0 <col:41> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e29b8 <col:41> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e28d8 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e29e8 <col:45> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2900 <col:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B36.6]([B36.8], [B36.10], [B36.13], [B36.15])
+  17: UnaryOperator 0x5596ea5e2a00 <ec2_mult.c:252:6, col:48> 'int' prefix '!'
+`-CallExpr 0x5596ea5e2940 <col:7, col:48> 'int'
+  |-ImplicitCastExpr 0x5596ea5e2928 <col:7, col:20> 'int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' <LValueToRValue>
+  | `-MemberExpr 0x5596ea5e2850 <col:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+  |   `-ImplicitCastExpr 0x5596ea5e2838 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+  |     `-MemberExpr 0x5596ea5e2800 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+  |       `-ImplicitCastExpr 0x5596ea5e27e8 <col:7> 'const EC_GROUP *' <LValueToRValue>
+  |         `-DeclRefExpr 0x5596ea5e27c0 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-ImplicitCastExpr 0x5596ea5e2988 <col:30> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e2888 <col:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-ImplicitCastExpr 0x5596ea5e29a0 <col:37> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e28b0 <col:37> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e29d0 <col:41> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e29b8 <col:41> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e28d8 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e29e8 <col:45> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2900 <col:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+![B36.16]
+   T: if [B36.17]
+   Preds (1): B38
+   Succs (2): B35 B34
+
+ [B37]
+   T: goto err;
+   Preds (1): B38
+   Succs (1): B1
+
+ [B38]
+   1: DeclRefExpr 0x5596ea5e2510 <ec2_mult.c:251:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   2: ImplicitCastExpr 0x5596ea5e2538 <ec2_mult.c:251:7> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B38.1] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   3: MemberExpr 0x5596ea5e2550 <ec2_mult.c:251:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+`-ImplicitCastExpr 0x5596ea5e2538 <col:7> 'const EC_GROUP *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B38.2]->meth
+   4: ImplicitCastExpr 0x5596ea5e2588 <ec2_mult.c:251:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+`-MemberExpr 0x5596ea5e2550 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+  `-ImplicitCastExpr 0x5596ea5e2538 <col:7> 'const EC_GROUP *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B38.3] (ImplicitCastExpr, LValueToRValue, const EC_METHOD *)
+   5: MemberExpr 0x5596ea5e25a0 <ec2_mult.c:251:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+`-ImplicitCastExpr 0x5596ea5e2588 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+  `-MemberExpr 0x5596ea5e2550 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+    `-ImplicitCastExpr 0x5596ea5e2538 <col:7> 'const EC_GROUP *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B38.4]->field_sqr
+   6: ImplicitCastExpr 0x5596ea5e2678 <ec2_mult.c:251:7, col:20> 'int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' <LValueToRValue>
+`-MemberExpr 0x5596ea5e25a0 <col:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+  `-ImplicitCastExpr 0x5596ea5e2588 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+    `-MemberExpr 0x5596ea5e2550 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+      `-ImplicitCastExpr 0x5596ea5e2538 <col:7> 'const EC_GROUP *' <LValueToRValue>
+        `-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B38.5] (ImplicitCastExpr, LValueToRValue, int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *))
+   7: DeclRefExpr 0x5596ea5e25d8 <ec2_mult.c:251:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   8: ImplicitCastExpr 0x5596ea5e26d8 <ec2_mult.c:251:30> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e25d8 <col:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B38.7] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   9: DeclRefExpr 0x5596ea5e2600 <ec2_mult.c:251:37> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+  10: ImplicitCastExpr 0x5596ea5e26f0 <ec2_mult.c:251:37> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2600 <col:37> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+[B38.9] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  11: DeclRefExpr 0x5596ea5e2628 <ec2_mult.c:251:41> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+  12: ImplicitCastExpr 0x5596ea5e2708 <ec2_mult.c:251:41> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2628 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B38.11] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  13: ImplicitCastExpr 0x5596ea5e2720 <ec2_mult.c:251:41> 'const BIGNUM *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e2708 <col:41> 'BIGNUM *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2628 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B38.12] (ImplicitCastExpr, BitCast, const BIGNUM *)
+  14: DeclRefExpr 0x5596ea5e2650 <ec2_mult.c:251:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  15: ImplicitCastExpr 0x5596ea5e2738 <ec2_mult.c:251:45> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2650 <col:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B38.14] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  16: CallExpr 0x5596ea5e2690 <ec2_mult.c:251:7, col:48> 'int'
+|-ImplicitCastExpr 0x5596ea5e2678 <col:7, col:20> 'int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' <LValueToRValue>
+| `-MemberExpr 0x5596ea5e25a0 <col:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+|   `-ImplicitCastExpr 0x5596ea5e2588 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+|     `-MemberExpr 0x5596ea5e2550 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+|       `-ImplicitCastExpr 0x5596ea5e2538 <col:7> 'const EC_GROUP *' <LValueToRValue>
+|         `-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-ImplicitCastExpr 0x5596ea5e26d8 <col:30> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e25d8 <col:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+|-ImplicitCastExpr 0x5596ea5e26f0 <col:37> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e2600 <col:37> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e2720 <col:41> 'const BIGNUM *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e2708 <col:41> 'BIGNUM *' <LValueToRValue>
+|   `-DeclRefExpr 0x5596ea5e2628 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e2738 <col:45> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2650 <col:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B38.6]([B38.8], [B38.10], [B38.13], [B38.15])
+  17: UnaryOperator 0x5596ea5e2750 <ec2_mult.c:251:6, col:48> 'int' prefix '!'
+`-CallExpr 0x5596ea5e2690 <col:7, col:48> 'int'
+  |-ImplicitCastExpr 0x5596ea5e2678 <col:7, col:20> 'int (*)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' <LValueToRValue>
+  | `-MemberExpr 0x5596ea5e25a0 <col:7, col:20> 'int (*const)(const EC_GROUP *, BIGNUM *, const BIGNUM *, BN_CTX *)' lvalue ->field_sqr 0x5596ea9d18a0
+  |   `-ImplicitCastExpr 0x5596ea5e2588 <col:7, col:14> 'const EC_METHOD *' <LValueToRValue>
+  |     `-MemberExpr 0x5596ea5e2550 <col:7, col:14> 'const EC_METHOD *const' lvalue ->meth 0x5596ea9d2960
+  |       `-ImplicitCastExpr 0x5596ea5e2538 <col:7> 'const EC_GROUP *' <LValueToRValue>
+  |         `-DeclRefExpr 0x5596ea5e2510 <col:7> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-ImplicitCastExpr 0x5596ea5e26d8 <col:30> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e25d8 <col:30> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  |-ImplicitCastExpr 0x5596ea5e26f0 <col:37> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e2600 <col:37> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e2720 <col:41> 'const BIGNUM *' <BitCast>
+  | `-ImplicitCastExpr 0x5596ea5e2708 <col:41> 'BIGNUM *' <LValueToRValue>
+  |   `-DeclRefExpr 0x5596ea5e2628 <col:41> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+  `-ImplicitCastExpr 0x5596ea5e2738 <col:45> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2650 <col:45> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+![B38.16]
+   T: if [B38.17]
+   Preds (1): B40
+   Succs (2): B37 B36
+
+ [B39]
+   T: goto err;
+   Preds (1): B40
+   Succs (1): B1
+
+ [B40]
+   1: DeclRefExpr 0x5596ea5e2370 <../../include/openssl/bn.h:412:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+BN_set_word
+   2: ImplicitCastExpr 0x5596ea5e2400 <../../include/openssl/bn.h:412:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e2370 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+[B40.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, unsigned long))
+   3: DeclRefExpr 0x5596ea5e2398 <ec2_mult.c:250:14> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+   4: ImplicitCastExpr 0x5596ea5e2450 <../../include/openssl/bn.h:412:32, col:34> 'BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5596ea5e23c0 <col:32, col:34> 'BIGNUM *' lvalue
+  `-DeclRefExpr 0x5596ea5e2398 <ec2_mult.c:250:14> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+([B40.3]) (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+   5: IntegerLiteral 0x5596ea5e23e0 <../../include/openssl/bn.h:412:36> 'int' 1
+1
+   6: ImplicitCastExpr 0x5596ea5e2468 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5596ea5e23e0 <col:36> 'int' 1
+[B40.5] (ImplicitCastExpr, IntegralCast, unsigned long)
+   7: CallExpr 0x5596ea5e2418 <../../include/openssl/bn.h:412:20, col:37> 'int'
+|-ImplicitCastExpr 0x5596ea5e2400 <col:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e2370 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+|-ImplicitCastExpr 0x5596ea5e2450 <col:32, col:34> 'BIGNUM *' <LValueToRValue>
+| `-ParenExpr 0x5596ea5e23c0 <col:32, col:34> 'BIGNUM *' lvalue
+|   `-DeclRefExpr 0x5596ea5e2398 <ec2_mult.c:250:14> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e2468 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5596ea5e23e0 <col:36> 'int' 1
+[B40.2]([B40.4], [B40.6])
+   8: UnaryOperator 0x5596ea5e24a0 <ec2_mult.c:250:6, ../../include/openssl/bn.h:412:38> 'int' prefix '!'
+`-ParenExpr 0x5596ea5e2480 <col:19, col:38> 'int'
+  `-CallExpr 0x5596ea5e2418 <col:20, col:37> 'int'
+    |-ImplicitCastExpr 0x5596ea5e2400 <col:20> 'int (*)(BIGNUM *, unsigned long)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x5596ea5e2370 <col:20> 'int (BIGNUM *, unsigned long)' Function 0x5596ea916840 'BN_set_word' 'int (BIGNUM *, unsigned long)'
+    |-ImplicitCastExpr 0x5596ea5e2450 <col:32, col:34> 'BIGNUM *' <LValueToRValue>
+    | `-ParenExpr 0x5596ea5e23c0 <col:32, col:34> 'BIGNUM *' lvalue
+    |   `-DeclRefExpr 0x5596ea5e2398 <ec2_mult.c:250:14> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+    `-ImplicitCastExpr 0x5596ea5e2468 <../../include/openssl/bn.h:412:36> 'unsigned long' <IntegralCast>
+      `-IntegerLiteral 0x5596ea5e23e0 <col:36> 'int' 1
+!([B40.7])
+   T: if [B40.8]
+   Preds (1): B42
+   Succs (2): B39 B38
+
+ [B41]
+   T: goto err;
+   Preds (1): B42
+   Succs (1): B1
+
+ [B42]
+   1: DeclRefExpr 0x5596ea5e1ed0 <ec2_mult.c:246:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   2: ImplicitCastExpr 0x5596ea5e1ef8 <ec2_mult.c:246:8> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1ed0 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B42.1] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   3: MemberExpr 0x5596ea5e1f10 <ec2_mult.c:246:8, col:11> 'BIGNUM':'struct bignum_st' lvalue ->X 0x5596ea9d50f0
+`-ImplicitCastExpr 0x5596ea5e1ef8 <col:8> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1ed0 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B42.2]->X
+   4: UnaryOperator 0x5596ea5e1f48 <ec2_mult.c:246:7, col:11> 'BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e1f10 <col:8, col:11> 'BIGNUM':'struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  `-ImplicitCastExpr 0x5596ea5e1ef8 <col:8> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e1ed0 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+&[B42.3]
+   5: DeclRefExpr 0x5596ea5e1ea8 <ec2_mult.c:246:2> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+x2
+   6: BinaryOperator 0x5596ea5e1f68 <ec2_mult.c:246:2, col:11> 'BIGNUM *' '='
+|-DeclRefExpr 0x5596ea5e1ea8 <col:2> 'BIGNUM *' lvalue Var 0x5596ea5e0b40 'x2' 'BIGNUM *'
+`-UnaryOperator 0x5596ea5e1f48 <col:7, col:11> 'BIGNUM *' prefix '&'
+  `-MemberExpr 0x5596ea5e1f10 <col:8, col:11> 'BIGNUM':'struct bignum_st' lvalue ->X 0x5596ea9d50f0
+    `-ImplicitCastExpr 0x5596ea5e1ef8 <col:8> 'EC_POINT *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e1ed0 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B42.5] = [B42.4]
+   7: DeclRefExpr 0x5596ea5e1fb8 <ec2_mult.c:247:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   8: ImplicitCastExpr 0x5596ea5e1fe0 <ec2_mult.c:247:8> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1fb8 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B42.7] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   9: MemberExpr 0x5596ea5e1ff8 <ec2_mult.c:247:8, col:11> 'BIGNUM':'struct bignum_st' lvalue ->Y 0x5596ea9d5148
+`-ImplicitCastExpr 0x5596ea5e1fe0 <col:8> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1fb8 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B42.8]->Y
+  10: UnaryOperator 0x5596ea5e2030 <ec2_mult.c:247:7, col:11> 'BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e1ff8 <col:8, col:11> 'BIGNUM':'struct bignum_st' lvalue ->Y 0x5596ea9d5148
+  `-ImplicitCastExpr 0x5596ea5e1fe0 <col:8> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e1fb8 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+&[B42.9]
+  11: DeclRefExpr 0x5596ea5e1f90 <ec2_mult.c:247:2> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+z2
+  12: BinaryOperator 0x5596ea5e2050 <ec2_mult.c:247:2, col:11> 'BIGNUM *' '='
+|-DeclRefExpr 0x5596ea5e1f90 <col:2> 'BIGNUM *' lvalue Var 0x5596ea5e0c20 'z2' 'BIGNUM *'
+`-UnaryOperator 0x5596ea5e2030 <col:7, col:11> 'BIGNUM *' prefix '&'
+  `-MemberExpr 0x5596ea5e1ff8 <col:8, col:11> 'BIGNUM':'struct bignum_st' lvalue ->Y 0x5596ea9d5148
+    `-ImplicitCastExpr 0x5596ea5e1fe0 <col:8> 'EC_POINT *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e1fb8 <col:8> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B42.11] = [B42.10]
+  13: DeclRefExpr 0x5596ea5e2078 <ec2_mult.c:249:7> 'int (BIGNUM *, const BIGNUM *, const int *)' Function 0x5596ea928a28 'BN_GF2m_mod_arr' 'int (BIGNUM *, const BIGNUM *, const int *)'
+BN_GF2m_mod_arr
+  14: ImplicitCastExpr 0x5596ea5e2238 <ec2_mult.c:249:7> 'int (*)(BIGNUM *, const BIGNUM *, const int *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e2078 <col:7> 'int (BIGNUM *, const BIGNUM *, const int *)' Function 0x5596ea928a28 'BN_GF2m_mod_arr' 'int (BIGNUM *, const BIGNUM *, const int *)'
+[B42.13] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIGNUM *, const BIGNUM *, const int *))
+  15: DeclRefExpr 0x5596ea5e20a0 <ec2_mult.c:249:23> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+  16: ImplicitCastExpr 0x5596ea5e2290 <ec2_mult.c:249:23> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e20a0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+[B42.15] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  17: DeclRefExpr 0x5596ea5e20c8 <ec2_mult.c:249:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+  18: ImplicitCastExpr 0x5596ea5e20f0 <ec2_mult.c:249:28> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e20c8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B42.17] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+  19: MemberExpr 0x5596ea5e2108 <ec2_mult.c:249:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+`-ImplicitCastExpr 0x5596ea5e20f0 <col:28> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e20c8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B42.18]->X
+  20: UnaryOperator 0x5596ea5e2140 <ec2_mult.c:249:27, col:35> 'const BIGNUM *' prefix '&'
+`-MemberExpr 0x5596ea5e2108 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  `-ImplicitCastExpr 0x5596ea5e20f0 <col:28> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e20c8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+&[B42.19]
+  21: DeclRefExpr 0x5596ea5e2160 <ec2_mult.c:249:38> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+  22: ImplicitCastExpr 0x5596ea5e2188 <ec2_mult.c:249:38> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e2160 <col:38> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B42.21] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+  23: MemberExpr 0x5596ea5e21a0 <ec2_mult.c:249:38, col:45> 'int const[6]' lvalue ->poly 0x5596ea9d2e00
+`-ImplicitCastExpr 0x5596ea5e2188 <col:38> 'const EC_GROUP *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e2160 <col:38> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B42.22]->poly
+  24: ImplicitCastExpr 0x5596ea5e22e8 <ec2_mult.c:249:38, col:45> 'const int *' <ArrayToPointerDecay>
+`-MemberExpr 0x5596ea5e21a0 <col:38, col:45> 'int const[6]' lvalue ->poly 0x5596ea9d2e00
+  `-ImplicitCastExpr 0x5596ea5e2188 <col:38> 'const EC_GROUP *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e2160 <col:38> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B42.23] (ImplicitCastExpr, ArrayToPointerDecay, const int *)
+  25: CallExpr 0x5596ea5e2250 <ec2_mult.c:249:7, col:49> 'int'
+|-ImplicitCastExpr 0x5596ea5e2238 <col:7> 'int (*)(BIGNUM *, const BIGNUM *, const int *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e2078 <col:7> 'int (BIGNUM *, const BIGNUM *, const int *)' Function 0x5596ea928a28 'BN_GF2m_mod_arr' 'int (BIGNUM *, const BIGNUM *, const int *)'
+|-ImplicitCastExpr 0x5596ea5e2290 <col:23> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e20a0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+|-UnaryOperator 0x5596ea5e2140 <col:27, col:35> 'const BIGNUM *' prefix '&'
+| `-MemberExpr 0x5596ea5e2108 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+|   `-ImplicitCastExpr 0x5596ea5e20f0 <col:28> 'const EC_POINT *' <LValueToRValue>
+|     `-DeclRefExpr 0x5596ea5e20c8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+`-ImplicitCastExpr 0x5596ea5e22e8 <col:38, col:45> 'const int *' <ArrayToPointerDecay>
+  `-MemberExpr 0x5596ea5e21a0 <col:38, col:45> 'int const[6]' lvalue ->poly 0x5596ea9d2e00
+    `-ImplicitCastExpr 0x5596ea5e2188 <col:38> 'const EC_GROUP *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e2160 <col:38> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B42.14]([B42.16], [B42.20], [B42.24])
+  26: UnaryOperator 0x5596ea5e2300 <ec2_mult.c:249:6, col:49> 'int' prefix '!'
+`-CallExpr 0x5596ea5e2250 <col:7, col:49> 'int'
+  |-ImplicitCastExpr 0x5596ea5e2238 <col:7> 'int (*)(BIGNUM *, const BIGNUM *, const int *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e2078 <col:7> 'int (BIGNUM *, const BIGNUM *, const int *)' Function 0x5596ea928a28 'BN_GF2m_mod_arr' 'int (BIGNUM *, const BIGNUM *, const int *)'
+  |-ImplicitCastExpr 0x5596ea5e2290 <col:23> 'BIGNUM *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e20a0 <col:23> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+  |-UnaryOperator 0x5596ea5e2140 <col:27, col:35> 'const BIGNUM *' prefix '&'
+  | `-MemberExpr 0x5596ea5e2108 <col:28, col:35> 'const BIGNUM':'const struct bignum_st' lvalue ->X 0x5596ea9d50f0
+  |   `-ImplicitCastExpr 0x5596ea5e20f0 <col:28> 'const EC_POINT *' <LValueToRValue>
+  |     `-DeclRefExpr 0x5596ea5e20c8 <col:28> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+  `-ImplicitCastExpr 0x5596ea5e22e8 <col:38, col:45> 'const int *' <ArrayToPointerDecay>
+    `-MemberExpr 0x5596ea5e21a0 <col:38, col:45> 'int const[6]' lvalue ->poly 0x5596ea9d2e00
+      `-ImplicitCastExpr 0x5596ea5e2188 <col:38> 'const EC_GROUP *' <LValueToRValue>
+        `-DeclRefExpr 0x5596ea5e2160 <col:38> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+![B42.25]
+   T: if [B42.26]
+   Preds (1): B44
+   Succs (2): B41 B40
+
+ [B43]
+   T: goto err;
+   Preds (1): B44
+   Succs (1): B1
+
+ [B44]
+   1: DeclRefExpr 0x5596ea5e1a60 <ec2_mult.c:241:2> 'void (BN_CTX *)' Function 0x5596ea908840 'BN_CTX_start' 'void (BN_CTX *)'
+BN_CTX_start
+   2: ImplicitCastExpr 0x5596ea5e1ab0 <ec2_mult.c:241:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e1a60 <col:2> 'void (BN_CTX *)' Function 0x5596ea908840 'BN_CTX_start' 'void (BN_CTX *)'
+[B44.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(BN_CTX *))
+   3: DeclRefExpr 0x5596ea5e1a88 <ec2_mult.c:241:15> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+   4: ImplicitCastExpr 0x5596ea5e1af8 <ec2_mult.c:241:15> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1a88 <col:15> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.3] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+   5: CallExpr 0x5596ea5e1ac8 <ec2_mult.c:241:2, col:18> 'void'
+|-ImplicitCastExpr 0x5596ea5e1ab0 <col:2> 'void (*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e1a60 <col:2> 'void (BN_CTX *)' Function 0x5596ea908840 'BN_CTX_start' 'void (BN_CTX *)'
+`-ImplicitCastExpr 0x5596ea5e1af8 <col:15> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1a88 <col:15> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.2]([B44.4])
+   6: DeclRefExpr 0x5596ea5e1b38 <ec2_mult.c:242:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+   7: ImplicitCastExpr 0x5596ea5e1b88 <ec2_mult.c:242:7> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e1b38 <col:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B44.6] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+   8: DeclRefExpr 0x5596ea5e1b60 <ec2_mult.c:242:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+   9: ImplicitCastExpr 0x5596ea5e1bd0 <ec2_mult.c:242:18> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1b60 <col:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.8] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  10: CallExpr 0x5596ea5e1ba0 <ec2_mult.c:242:7, col:21> 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e1b88 <col:7> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e1b38 <col:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5596ea5e1bd0 <col:18> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1b60 <col:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.7]([B44.9])
+  11: DeclRefExpr 0x5596ea5e1b10 <ec2_mult.c:242:2> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+x1
+  12: BinaryOperator 0x5596ea5e1be8 <ec2_mult.c:242:2, col:21> 'BIGNUM *' '='
+|-DeclRefExpr 0x5596ea5e1b10 <col:2> 'BIGNUM *' lvalue Var 0x5596ea5e0ad0 'x1' 'BIGNUM *'
+`-CallExpr 0x5596ea5e1ba0 <col:7, col:21> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e1b88 <col:7> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e1b38 <col:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5596ea5e1bd0 <col:18> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e1b60 <col:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.11] = [B44.10]
+  13: DeclRefExpr 0x5596ea5e1c38 <ec2_mult.c:243:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+BN_CTX_get
+  14: ImplicitCastExpr 0x5596ea5e1c88 <ec2_mult.c:243:7> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e1c38 <col:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+[B44.13] (ImplicitCastExpr, FunctionToPointerDecay, BIGNUM *(*)(BN_CTX *))
+  15: DeclRefExpr 0x5596ea5e1c60 <ec2_mult.c:243:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+ctx
+  16: ImplicitCastExpr 0x5596ea5e1cd0 <ec2_mult.c:243:18> 'BN_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1c60 <col:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.15] (ImplicitCastExpr, LValueToRValue, BN_CTX *)
+  17: CallExpr 0x5596ea5e1ca0 <ec2_mult.c:243:7, col:21> 'BIGNUM *'
+|-ImplicitCastExpr 0x5596ea5e1c88 <col:7> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e1c38 <col:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+`-ImplicitCastExpr 0x5596ea5e1cd0 <col:18> 'BN_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1c60 <col:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.14]([B44.16])
+  18: DeclRefExpr 0x5596ea5e1c10 <ec2_mult.c:243:2> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+  19: BinaryOperator 0x5596ea5e1ce8 <ec2_mult.c:243:2, col:21> 'BIGNUM *' '='
+|-DeclRefExpr 0x5596ea5e1c10 <col:2> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+`-CallExpr 0x5596ea5e1ca0 <col:7, col:21> 'BIGNUM *'
+  |-ImplicitCastExpr 0x5596ea5e1c88 <col:7> 'BIGNUM *(*)(BN_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e1c38 <col:7> 'BIGNUM *(BN_CTX *)' Function 0x5596ea908a60 'BN_CTX_get' 'BIGNUM *(BN_CTX *)'
+  `-ImplicitCastExpr 0x5596ea5e1cd0 <col:18> 'BN_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e1c60 <col:18> 'BN_CTX *' lvalue ParmVar 0x5596ea5e0888 'ctx' 'BN_CTX *'
+[B44.18] = [B44.17]
+  20: DeclRefExpr 0x5596ea5e1d10 <ec2_mult.c:244:6> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+z1
+  21: ImplicitCastExpr 0x5596ea5e1db8 <ec2_mult.c:244:6> 'BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1d10 <col:6> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+[B44.20] (ImplicitCastExpr, LValueToRValue, BIGNUM *)
+  22: IntegerLiteral 0x5596ea5e1d38 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  23: CStyleCastExpr 0x5596ea5e1d70 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5596ea5e1d38 <col:24> 'int' 0
+(void *)[B44.22] (CStyleCastExpr, NullToPointer, void *)
+  24: ImplicitCastExpr 0x5596ea5e1dd0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+`-ParenExpr 0x5596ea5e1d98 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5596ea5e1d70 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5596ea5e1d38 <col:24> 'int' 0
+([B44.23]) (ImplicitCastExpr, BitCast, BIGNUM *)
+  25: BinaryOperator 0x5596ea5e1de8 <ec2_mult.c:244:6, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e1db8 <ec2_mult.c:244:6> 'BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e1d10 <col:6> 'BIGNUM *' lvalue Var 0x5596ea5e0bb0 'z1' 'BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e1dd0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIGNUM *' <BitCast>
+  `-ParenExpr 0x5596ea5e1d98 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5596ea5e1d70 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5596ea5e1d38 <col:24> 'int' 0
+[B44.21] == [B44.24]
+   T: if [B44.25]
+   Preds (1): B46
+   Succs (2): B43 B42
+
+ [B45]
+   1: IntegerLiteral 0x5596ea5e19f0 <ec2_mult.c:238:31> 'int' 0
+0
+   2: ReturnStmt 0x5596ea5e1a10 <ec2_mult.c:238:24, col:31>
+`-IntegerLiteral 0x5596ea5e19f0 <col:31> 'int' 0
+return [B45.1];
+   Preds (1): B46
+   Succs (1): B0
+
+ [B46]
+   1: DeclRefExpr 0x5596ea5e1940 <ec2_mult.c:238:7> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+   2: ImplicitCastExpr 0x5596ea5e1968 <ec2_mult.c:238:7> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1940 <col:7> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B46.1] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+   3: MemberExpr 0x5596ea5e1980 <ec2_mult.c:238:7, col:14> 'const int' lvalue ->Z_is_one 0x5596ea9d5200
+`-ImplicitCastExpr 0x5596ea5e1968 <col:7> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1940 <col:7> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B46.2]->Z_is_one
+   4: ImplicitCastExpr 0x5596ea5e19b8 <ec2_mult.c:238:7, col:14> 'int' <LValueToRValue>
+`-MemberExpr 0x5596ea5e1980 <col:7, col:14> 'const int' lvalue ->Z_is_one 0x5596ea9d5200
+  `-ImplicitCastExpr 0x5596ea5e1968 <col:7> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e1940 <col:7> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B46.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: UnaryOperator 0x5596ea5e19d0 <ec2_mult.c:238:6, col:14> 'int' prefix '!'
+`-ImplicitCastExpr 0x5596ea5e19b8 <col:7, col:14> 'int' <LValueToRValue>
+  `-MemberExpr 0x5596ea5e1980 <col:7, col:14> 'const int' lvalue ->Z_is_one 0x5596ea9d5200
+    `-ImplicitCastExpr 0x5596ea5e1968 <col:7> 'const EC_POINT *' <LValueToRValue>
+      `-DeclRefExpr 0x5596ea5e1940 <col:7> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+![B46.4]
+   T: if [B46.5]
+   Preds (1): B48
+   Succs (2): B45 B44
+
+ [B47]
+   1: DeclRefExpr 0x5596ea5e17b0 <ec2_mult.c:234:10> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+EC_POINT_set_to_infinity
+   2: ImplicitCastExpr 0x5596ea5e1858 <ec2_mult.c:234:10> 'int (*)(const EC_GROUP *, EC_POINT *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e17b0 <col:10> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+[B47.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, EC_POINT *))
+   3: DeclRefExpr 0x5596ea5e17d8 <ec2_mult.c:234:35> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e18a8 <ec2_mult.c:234:35> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e17d8 <col:35> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B47.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e1800 <ec2_mult.c:234:42> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+   6: ImplicitCastExpr 0x5596ea5e18c0 <ec2_mult.c:234:42> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1800 <col:42> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B47.5] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+   7: CallExpr 0x5596ea5e1870 <ec2_mult.c:234:10, col:43> 'int'
+|-ImplicitCastExpr 0x5596ea5e1858 <col:10> 'int (*)(const EC_GROUP *, EC_POINT *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e17b0 <col:10> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+|-ImplicitCastExpr 0x5596ea5e18a8 <col:35> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e17d8 <col:35> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+`-ImplicitCastExpr 0x5596ea5e18c0 <col:42> 'EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e1800 <col:42> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B47.2]([B47.4], [B47.6])
+   8: ReturnStmt 0x5596ea5e18d8 <ec2_mult.c:234:3, col:43>
+`-CallExpr 0x5596ea5e1870 <col:10, col:43> 'int'
+  |-ImplicitCastExpr 0x5596ea5e1858 <col:10> 'int (*)(const EC_GROUP *, EC_POINT *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5596ea5e17b0 <col:10> 'int (const EC_GROUP *, EC_POINT *)' Function 0x5596ea9a2098 'EC_POINT_set_to_infinity' 'int (const EC_GROUP *, EC_POINT *)'
+  |-ImplicitCastExpr 0x5596ea5e18a8 <col:35> 'const EC_GROUP *' <LValueToRValue>
+  | `-DeclRefExpr 0x5596ea5e17d8 <col:35> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+  `-ImplicitCastExpr 0x5596ea5e18c0 <col:42> 'EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e1800 <col:42> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+return [B47.7];
+   Preds (4): B48 B49 B50 B51
+   Succs (1): B0
+
+ [B48]
+   1: DeclRefExpr 0x5596ea5e1668 <ec2_mult.c:232:3> 'int (const EC_GROUP *, const EC_POINT *)' Function 0x5596ea9ad048 'EC_POINT_is_at_infinity' 'int (const EC_GROUP *, const EC_POINT *)'
+EC_POINT_is_at_infinity
+   2: ImplicitCastExpr 0x5596ea5e1708 <ec2_mult.c:232:3> 'int (*)(const EC_GROUP *, const EC_POINT *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e1668 <col:3> 'int (const EC_GROUP *, const EC_POINT *)' Function 0x5596ea9ad048 'EC_POINT_is_at_infinity' 'int (const EC_GROUP *, const EC_POINT *)'
+[B48.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const EC_GROUP *, const EC_POINT *))
+   3: DeclRefExpr 0x5596ea5e1690 <ec2_mult.c:232:27> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+group
+   4: ImplicitCastExpr 0x5596ea5e1758 <ec2_mult.c:232:27> 'const EC_GROUP *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1690 <col:27> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+[B48.3] (ImplicitCastExpr, LValueToRValue, const EC_GROUP *)
+   5: DeclRefExpr 0x5596ea5e16b8 <ec2_mult.c:232:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+   6: ImplicitCastExpr 0x5596ea5e1770 <ec2_mult.c:232:34> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e16b8 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B48.5] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+   7: CallExpr 0x5596ea5e1720 <ec2_mult.c:232:3, col:39> 'int'
+|-ImplicitCastExpr 0x5596ea5e1708 <col:3> 'int (*)(const EC_GROUP *, const EC_POINT *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e1668 <col:3> 'int (const EC_GROUP *, const EC_POINT *)' Function 0x5596ea9ad048 'EC_POINT_is_at_infinity' 'int (const EC_GROUP *, const EC_POINT *)'
+|-ImplicitCastExpr 0x5596ea5e1758 <col:27> 'const EC_GROUP *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e1690 <col:27> 'const EC_GROUP *' lvalue ParmVar 0x5596ea5e06c8 'group' 'const EC_GROUP *'
+`-ImplicitCastExpr 0x5596ea5e1770 <col:34> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e16b8 <col:34> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B48.2]([B48.4], [B48.6])
+   T: if ([B51.6]) || ([B50.6]) || ([B49.6]) || [B48.7]
+   Preds (1): B49
+   Succs (2): B47 B46
+
+ [B49]
+   1: DeclRefExpr 0x5596ea5e1520 <ec2_mult.c:231:49> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+   2: ImplicitCastExpr 0x5596ea5e15c8 <ec2_mult.c:231:49> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e1520 <col:49> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B49.1] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+   3: IntegerLiteral 0x5596ea5e1548 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5596ea5e1580 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5596ea5e1548 <col:24> 'int' 0
+(void *)[B49.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5596ea5e15e0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const EC_POINT *' <BitCast>
+`-ParenExpr 0x5596ea5e15a8 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5596ea5e1580 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5596ea5e1548 <col:24> 'int' 0
+([B49.4]) (ImplicitCastExpr, BitCast, const EC_POINT *)
+   6: BinaryOperator 0x5596ea5e15f8 <ec2_mult.c:231:49, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e15c8 <ec2_mult.c:231:49> 'const EC_POINT *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e1520 <col:49> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+`-ImplicitCastExpr 0x5596ea5e15e0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const EC_POINT *' <BitCast>
+  `-ParenExpr 0x5596ea5e15a8 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5596ea5e1580 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5596ea5e1548 <col:24> 'int' 0
+[B49.2] == [B49.5]
+   T: ([B51.6]) || ([B50.6]) || ([B49.6]) || ...
+   Preds (1): B50
+   Succs (2): B47 B48
+
+ [B50]
+   1: DeclRefExpr 0x5596ea5e13e0 <ec2_mult.c:231:37> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+scalar
+   2: ImplicitCastExpr 0x5596ea5e1428 <../../include/openssl/bn.h:407:30, col:32> 'const BIGNUM *' <LValueToRValue>
+`-ParenExpr 0x5596ea5e1408 <col:30, col:32> 'const BIGNUM *' lvalue
+  `-DeclRefExpr 0x5596ea5e13e0 <ec2_mult.c:231:37> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+([B50.1]) (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   3: MemberExpr 0x5596ea5e1440 <../../include/openssl/bn.h:407:30, col:35> 'const int' lvalue ->top 0x5596ea9039e0
+`-ImplicitCastExpr 0x5596ea5e1428 <col:30, col:32> 'const BIGNUM *' <LValueToRValue>
+  `-ParenExpr 0x5596ea5e1408 <col:30, col:32> 'const BIGNUM *' lvalue
+    `-DeclRefExpr 0x5596ea5e13e0 <ec2_mult.c:231:37> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B50.2]->top
+   4: ImplicitCastExpr 0x5596ea5e1498 <../../include/openssl/bn.h:407:30, col:35> 'int' <LValueToRValue>
+`-MemberExpr 0x5596ea5e1440 <col:30, col:35> 'const int' lvalue ->top 0x5596ea9039e0
+  `-ImplicitCastExpr 0x5596ea5e1428 <col:30, col:32> 'const BIGNUM *' <LValueToRValue>
+    `-ParenExpr 0x5596ea5e1408 <col:30, col:32> 'const BIGNUM *' lvalue
+      `-DeclRefExpr 0x5596ea5e13e0 <ec2_mult.c:231:37> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B50.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: IntegerLiteral 0x5596ea5e1478 <../../include/openssl/bn.h:407:42> 'int' 0
+0
+   6: BinaryOperator 0x5596ea5e14b0 <../../include/openssl/bn.h:407:30, col:42> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e1498 <col:30, col:35> 'int' <LValueToRValue>
+| `-MemberExpr 0x5596ea5e1440 <col:30, col:35> 'const int' lvalue ->top 0x5596ea9039e0
+|   `-ImplicitCastExpr 0x5596ea5e1428 <col:30, col:32> 'const BIGNUM *' <LValueToRValue>
+|     `-ParenExpr 0x5596ea5e1408 <col:30, col:32> 'const BIGNUM *' lvalue
+|       `-DeclRefExpr 0x5596ea5e13e0 <ec2_mult.c:231:37> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+`-IntegerLiteral 0x5596ea5e1478 <../../include/openssl/bn.h:407:42> 'int' 0
+[B50.4] == [B50.5]
+   T: ([B51.6]) || ([B50.6]) || ...
+   Preds (1): B51
+   Succs (2): B47 B49
+
+ [B51]
+   1: DeclRefExpr 0x5596ea5e12c0 <ec2_mult.c:231:7> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+scalar
+   2: ImplicitCastExpr 0x5596ea5e1368 <ec2_mult.c:231:7> 'const BIGNUM *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e12c0 <col:7> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+[B51.1] (ImplicitCastExpr, LValueToRValue, const BIGNUM *)
+   3: IntegerLiteral 0x5596ea5e12e8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5596ea5e1320 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5596ea5e12e8 <col:24> 'int' 0
+(void *)[B51.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5596ea5e1380 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const BIGNUM *' <BitCast>
+`-ParenExpr 0x5596ea5e1348 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5596ea5e1320 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5596ea5e12e8 <col:24> 'int' 0
+([B51.4]) (ImplicitCastExpr, BitCast, const BIGNUM *)
+   6: BinaryOperator 0x5596ea5e1398 <ec2_mult.c:231:7, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e1368 <ec2_mult.c:231:7> 'const BIGNUM *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e12c0 <col:7> 'const BIGNUM *' lvalue ParmVar 0x5596ea5e07a8 'scalar' 'const BIGNUM *'
+`-ImplicitCastExpr 0x5596ea5e1380 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const BIGNUM *' <BitCast>
+  `-ParenExpr 0x5596ea5e1348 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5596ea5e1320 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5596ea5e12e8 <col:24> 'int' 0
+[B51.2] == [B51.5]
+   T: ([B51.6]) || ...
+   Preds (1): B53
+   Succs (2): B47 B50
+
+ [B52]
+   1: DeclRefExpr 0x5596ea5e1010 <../../include/openssl/err.h:135:34> 'void (int, int, int, const char *, int)' Function 0x5596ea7fd110 'ERR_put_error' 'void (int, int, int, const char *, int)'
+ERR_put_error
+   2: ImplicitCastExpr 0x5596ea5e1198 <../../include/openssl/err.h:135:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5596ea5e1010 <col:34> 'void (int, int, int, const char *, int)' Function 0x5596ea7fd110 'ERR_put_error' 'void (int, int, int, const char *, int)'
+[B52.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, int, const char *, int))
+   3: IntegerLiteral 0x5596ea5e1038 <../../include/openssl/err.h:176:21> 'int' 16
+16
+   4: IntegerLiteral 0x5596ea5e1058 <../../include/openssl/ec.h:998:50> 'int' 208
+208
+   5: IntegerLiteral 0x5596ea5e1098 <../../include/openssl/ec.h:1122:35> 'int' 112
+112
+   6: StringLiteral 0x5596ea5e1118 <<scratch space>:194:1> 'char [11]' lvalue "ec2_mult.c"
+"ec2_mult.c"
+   7: ImplicitCastExpr 0x5596ea5e1200 <<scratch space>:194:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x5596ea5e1118 <col:1> 'char [11]' lvalue "ec2_mult.c"
+[B52.6] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   8: ImplicitCastExpr 0x5596ea5e1218 <<scratch space>:194:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e1200 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x5596ea5e1118 <col:1> 'char [11]' lvalue "ec2_mult.c"
+[B52.7] (ImplicitCastExpr, BitCast, const char *)
+   9: IntegerLiteral 0x5596ea5e1150 <<scratch space>:195:1> 'int' 226
+226
+  10: CallExpr 0x5596ea5e11b0 <../../include/openssl/err.h:135:34, col:57> 'void'
+|-ImplicitCastExpr 0x5596ea5e1198 <col:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5596ea5e1010 <col:34> 'void (int, int, int, const char *, int)' Function 0x5596ea7fd110 'ERR_put_error' 'void (int, int, int, const char *, int)'
+|-IntegerLiteral 0x5596ea5e1038 <line:176:21> 'int' 16
+|-ParenExpr 0x5596ea5e1078 <line:217:47, col:49> 'int'
+| `-IntegerLiteral 0x5596ea5e1058 <../../include/openssl/ec.h:998:50> 'int' 208
+|-ParenExpr 0x5596ea5e10b8 <../../include/openssl/err.h:217:51, col:53> 'int'
+| `-IntegerLiteral 0x5596ea5e1098 <../../include/openssl/ec.h:1122:35> 'int' 112
+|-ImplicitCastExpr 0x5596ea5e1218 <<scratch space>:194:1> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x5596ea5e1200 <col:1> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x5596ea5e1118 <col:1> 'char [11]' lvalue "ec2_mult.c"
+`-IntegerLiteral 0x5596ea5e1150 <line:195:1> 'int' 226
+[B52.2]([B52.3], ([B52.4]), ([B52.5]), [B52.8], [B52.9])
+  11: IntegerLiteral 0x5596ea5e1230 <ec2_mult.c:227:10> 'int' 0
+0
+  12: ReturnStmt 0x5596ea5e1250 <ec2_mult.c:227:3, col:10>
+`-IntegerLiteral 0x5596ea5e1230 <col:10> 'int' 0
+return [B52.11];
+   Preds (1): B53
+   Succs (1): B0
+
+ [B53]
+   1: DeclStmt 0x5596eaa19950 <ec2_mult.c:220:10>col:10
+`-VarDecl 0x5596ea5e0ad0 <col:2, col:10> col:10 used x1 'BIGNUM *'
+BIGNUM *x1;
+   2: DeclStmt 0x5596eaa19938 <ec2_mult.c:220:15>col:15
+`-VarDecl 0x5596ea5e0b40 <col:2, col:15> col:15 used x2 'BIGNUM *'
+BIGNUM *x2;
+   3: DeclStmt 0x5596eaa19920 <ec2_mult.c:220:20>col:20
+`-VarDecl 0x5596ea5e0bb0 <col:2, col:20> col:20 used z1 'BIGNUM *'
+BIGNUM *z1;
+   4: DeclStmt 0x5596eaa19908 <ec2_mult.c:220:25>col:25
+`-VarDecl 0x5596ea5e0c20 <col:2, col:25> col:25 used z2 'BIGNUM *'
+BIGNUM *z2;
+   5: IntegerLiteral 0x5596ea5e0d38 <ec2_mult.c:221:12> 'int' 0
+0
+   6: DeclStmt 0x5596eaa198f0 <ec2_mult.c:221:6, col:12>col:6
+`-VarDecl 0x5596ea5e0cd8 <col:2, col:12> col:6 used ret 'int' cinit
+  `-IntegerLiteral 0x5596ea5e0d38 <col:12> 'int' 0
+int ret = 0;
+   7: DeclStmt 0x5596eaa197d8 <ec2_mult.c:221:15>col:15
+`-VarDecl 0x5596ea5e0d70 <col:2, col:15> col:15 used i 'int'
+int i;
+   8: DeclStmt 0x5596eaa197c0 <ec2_mult.c:222:11>col:11
+`-VarDecl 0x5596ea5e0e18 <../../include/openssl/bn.h:180:18, ec2_mult.c:222:11> col:11 used mask 'unsigned long'
+unsigned long mask;
+   9: DeclStmt 0x5596eaa197a8 <ec2_mult.c:222:16>col:16
+`-VarDecl 0x5596ea5e0e90 <../../include/openssl/bn.h:180:18, ec2_mult.c:222:16> col:16 used word 'unsigned long'
+unsigned long word;
+  10: DeclRefExpr 0x5596ea5e0f50 <ec2_mult.c:224:6> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+r
+  11: ImplicitCastExpr 0x5596ea5e0fa0 <ec2_mult.c:224:6> 'EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e0f50 <col:6> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+[B53.10] (ImplicitCastExpr, LValueToRValue, EC_POINT *)
+  12: DeclRefExpr 0x5596ea5e0f78 <ec2_mult.c:224:11> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+point
+  13: ImplicitCastExpr 0x5596ea5e0fb8 <ec2_mult.c:224:11> 'const EC_POINT *' <LValueToRValue>
+`-DeclRefExpr 0x5596ea5e0f78 <col:11> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B53.12] (ImplicitCastExpr, LValueToRValue, const EC_POINT *)
+  14: ImplicitCastExpr 0x5596ea5e0fd0 <ec2_mult.c:224:11> 'EC_POINT *' <BitCast>
+`-ImplicitCastExpr 0x5596ea5e0fb8 <col:11> 'const EC_POINT *' <LValueToRValue>
+  `-DeclRefExpr 0x5596ea5e0f78 <col:11> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B53.13] (ImplicitCastExpr, BitCast, EC_POINT *)
+  15: BinaryOperator 0x5596ea5e0fe8 <ec2_mult.c:224:6, col:11> 'int' '=='
+|-ImplicitCastExpr 0x5596ea5e0fa0 <col:6> 'EC_POINT *' <LValueToRValue>
+| `-DeclRefExpr 0x5596ea5e0f50 <col:6> 'EC_POINT *' lvalue ParmVar 0x5596ea5e0738 'r' 'EC_POINT *'
+`-ImplicitCastExpr 0x5596ea5e0fd0 <col:11> 'EC_POINT *' <BitCast>
+  `-ImplicitCastExpr 0x5596ea5e0fb8 <col:11> 'const EC_POINT *' <LValueToRValue>
+    `-DeclRefExpr 0x5596ea5e0f78 <col:11> 'const EC_POINT *' lvalue ParmVar 0x5596ea5e0818 'point' 'const EC_POINT *'
+[B53.11] == [B53.14]
+   T: if [B53.15]
+   Preds (1): B54
+   Succs (2): B52 B51
+
+ [B0 (EXIT)]
+   Preds (4): B1 B45 B47 B52

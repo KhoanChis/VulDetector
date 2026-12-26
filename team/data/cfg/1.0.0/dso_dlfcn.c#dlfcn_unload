@@ -1,0 +1,561 @@
+static int dlfcn_unload(DSO *dso)
+ [B20 (ENTRY)]
+   Succs (1): B19
+
+ [B1]
+   1: DeclRefExpr 0x55b085defad0 <dso_dlfcn.c:226:2> 'int (void *)' Function 0x55b08609e138 'dlclose' 'int (void *)'
+dlclose
+   2: ImplicitCastExpr 0x55b085defb20 <dso_dlfcn.c:226:2> 'int (*)(void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b085defad0 <col:2> 'int (void *)' Function 0x55b08609e138 'dlclose' 'int (void *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(void *))
+   3: DeclRefExpr 0x55b085defaf8 <dso_dlfcn.c:226:10> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+ptr
+   4: ImplicitCastExpr 0x55b085defb68 <dso_dlfcn.c:226:10> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x55b085defaf8 <col:10> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, void *)
+   5: CallExpr 0x55b085defb38 <dso_dlfcn.c:226:2, col:13> 'int'
+|-ImplicitCastExpr 0x55b085defb20 <col:2> 'int (*)(void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b085defad0 <col:2> 'int (void *)' Function 0x55b08609e138 'dlclose' 'int (void *)'
+`-ImplicitCastExpr 0x55b085defb68 <col:10> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x55b085defaf8 <col:10> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+[B1.2]([B1.4])
+   6: IntegerLiteral 0x55b085defb80 <dso_dlfcn.c:227:9> 'int' 1
+1
+   7: ReturnStmt 0x55b085defbc0 <dso_dlfcn.c:227:2, col:10>
+`-ParenExpr 0x55b085defba0 <col:8, col:10> 'int'
+  `-IntegerLiteral 0x55b085defb80 <col:9> 'int' 1
+return ([B1.6]);
+   Preds (1): B9
+   Succs (1): B0
+
+ [B2]
+   1: ConditionalOperator 0x55b0860b04c8 <../../include/openssl/safestack.h:62:15, col:30> 'void *'
+|-IntegerLiteral 0x55b0860b03e8 <col:15> 'int' 1
+|-ImplicitCastExpr 0x55b0860b04b0 <line:2018:55, col:59> 'void *' <LValueToRValue>
+| `-ParenExpr 0x55b0860b0430 <col:55, col:59> 'void *' lvalue
+|   `-DeclRefExpr 0x55b0860b0408 <dso_dlfcn.c:222:32> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+`-CStyleCastExpr 0x55b0860b0488 <../../include/openssl/safestack.h:62:23, col:30> 'void *' <NullToPointer>
+  `-IntegerLiteral 0x55b0860b0450 <col:30> 'int' 0
+[B5.3] ? [B3.2] : [B4.2]
+   2: CStyleCastExpr 0x55b085def980 <../../include/openssl/safestack.h:62:6, col:31> 'void *' <NoOp>
+`-ParenExpr 0x55b085def960 <col:14, col:31> 'void *'
+  `-ConditionalOperator 0x55b0860b04c8 <col:15, col:30> 'void *'
+    |-IntegerLiteral 0x55b0860b03e8 <col:15> 'int' 1
+    |-ImplicitCastExpr 0x55b0860b04b0 <line:2018:55, col:59> 'void *' <LValueToRValue>
+    | `-ParenExpr 0x55b0860b0430 <col:55, col:59> 'void *' lvalue
+    |   `-DeclRefExpr 0x55b0860b0408 <dso_dlfcn.c:222:32> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+    `-CStyleCastExpr 0x55b0860b0488 <../../include/openssl/safestack.h:62:23, col:30> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55b0860b0450 <col:30> 'int' 0
+(void *)([B2.1]) (CStyleCastExpr, NoOp, void *)
+   3: CallExpr 0x55b085def9e0 <../../include/openssl/safestack.h:151:2, col:63> 'int'
+|-ImplicitCastExpr 0x55b085def9c8 <col:2> 'int (*)(_STACK *, void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b0860b01a8 <col:2> 'int (_STACK *, void *)' Function 0x55b085e91788 'sk_push' 'int (_STACK *, void *)'
+|-ParenExpr 0x55b0860b03c8 <line:71:5, col:44> '_STACK *'
+| `-CStyleCastExpr 0x55b0860b03a0 <col:6, col:43> '_STACK *' <BitCast>
+|   `-ParenExpr 0x55b0860b0380 <col:16, col:43> 'struct stack_st_void *'
+|     `-ConditionalOperator 0x55b0860b0310 <col:17, col:42> 'struct stack_st_void *'
+|       |-IntegerLiteral 0x55b0860b01d0 <col:17> 'int' 1
+|       |-ImplicitCastExpr 0x55b0860b02f8 <line:2018:49, col:52> 'struct stack_st_void *' <LValueToRValue>
+|       | `-ParenExpr 0x55b0860b0268 <col:49, col:52> 'struct stack_st_void *' lvalue
+|       |   `-MemberExpr 0x55b0860b0230 <dso_dlfcn.c:222:16, col:21> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+|       |     `-ImplicitCastExpr 0x55b0860b0218 <col:16> 'DSO *' <LValueToRValue>
+|       |       `-DeclRefExpr 0x55b0860b01f0 <col:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+|       `-CStyleCastExpr 0x55b0860b02d0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+|         `-IntegerLiteral 0x55b0860b0288 <col:42> 'int' 0
+`-ParenExpr 0x55b085def9a8 <line:62:5, col:32> 'void *'
+  `-CStyleCastExpr 0x55b085def980 <col:6, col:31> 'void *' <NoOp>
+    `-ParenExpr 0x55b085def960 <col:14, col:31> 'void *'
+      `-ConditionalOperator 0x55b0860b04c8 <col:15, col:30> 'void *'
+        |-IntegerLiteral 0x55b0860b03e8 <col:15> 'int' 1
+        |-ImplicitCastExpr 0x55b0860b04b0 <line:2018:55, col:59> 'void *' <LValueToRValue>
+        | `-ParenExpr 0x55b0860b0430 <col:55, col:59> 'void *' lvalue
+        |   `-DeclRefExpr 0x55b0860b0408 <dso_dlfcn.c:222:32> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+        `-CStyleCastExpr 0x55b0860b0488 <../../include/openssl/safestack.h:62:23, col:30> 'void *' <NullToPointer>
+          `-IntegerLiteral 0x55b0860b0450 <col:30> 'int' 0
+[B8.12](([B5.2]), ([B2.2]))
+   4: IntegerLiteral 0x55b085defa18 <dso_dlfcn.c:223:10> 'int' 0
+0
+   5: ReturnStmt 0x55b085defa58 <dso_dlfcn.c:223:3, col:11>
+`-ParenExpr 0x55b085defa38 <col:9, col:11> 'int'
+  `-IntegerLiteral 0x55b085defa18 <col:10> 'int' 0
+return ([B2.4]);
+   Preds (2): B3 B4
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x55b0860b0408 <dso_dlfcn.c:222:32> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+ptr
+   2: ImplicitCastExpr 0x55b0860b04b0 <../../include/openssl/safestack.h:2018:55, col:59> 'void *' <LValueToRValue>
+`-ParenExpr 0x55b0860b0430 <col:55, col:59> 'void *' lvalue
+  `-DeclRefExpr 0x55b0860b0408 <dso_dlfcn.c:222:32> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+([B3.1]) (ImplicitCastExpr, LValueToRValue, void *)
+   Preds (1): B5
+   Succs (1): B2
+
+ [B4]
+   1: IntegerLiteral 0x55b0860b0450 <../../include/openssl/safestack.h:62:30> 'int' 0
+0
+   2: CStyleCastExpr 0x55b0860b0488 <../../include/openssl/safestack.h:62:23, col:30> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55b0860b0450 <col:30> 'int' 0
+(void *)[B4.1] (CStyleCastExpr, NullToPointer, void *)
+   Preds (1): B5(Unreachable)
+   Succs (1): B2
+
+ [B5]
+   1: ConditionalOperator 0x55b0860b0310 <../../include/openssl/safestack.h:71:17, col:42> 'struct stack_st_void *'
+|-IntegerLiteral 0x55b0860b01d0 <col:17> 'int' 1
+|-ImplicitCastExpr 0x55b0860b02f8 <line:2018:49, col:52> 'struct stack_st_void *' <LValueToRValue>
+| `-ParenExpr 0x55b0860b0268 <col:49, col:52> 'struct stack_st_void *' lvalue
+|   `-MemberExpr 0x55b0860b0230 <dso_dlfcn.c:222:16, col:21> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+|     `-ImplicitCastExpr 0x55b0860b0218 <col:16> 'DSO *' <LValueToRValue>
+|       `-DeclRefExpr 0x55b0860b01f0 <col:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+`-CStyleCastExpr 0x55b0860b02d0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+  `-IntegerLiteral 0x55b0860b0288 <col:42> 'int' 0
+[B8.13] ? [B6.4] : [B7.2]
+   2: CStyleCastExpr 0x55b0860b03a0 <../../include/openssl/safestack.h:71:6, col:43> '_STACK *' <BitCast>
+`-ParenExpr 0x55b0860b0380 <col:16, col:43> 'struct stack_st_void *'
+  `-ConditionalOperator 0x55b0860b0310 <col:17, col:42> 'struct stack_st_void *'
+    |-IntegerLiteral 0x55b0860b01d0 <col:17> 'int' 1
+    |-ImplicitCastExpr 0x55b0860b02f8 <line:2018:49, col:52> 'struct stack_st_void *' <LValueToRValue>
+    | `-ParenExpr 0x55b0860b0268 <col:49, col:52> 'struct stack_st_void *' lvalue
+    |   `-MemberExpr 0x55b0860b0230 <dso_dlfcn.c:222:16, col:21> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+    |     `-ImplicitCastExpr 0x55b0860b0218 <col:16> 'DSO *' <LValueToRValue>
+    |       `-DeclRefExpr 0x55b0860b01f0 <col:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+    `-CStyleCastExpr 0x55b0860b02d0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+      `-IntegerLiteral 0x55b0860b0288 <col:42> 'int' 0
+(_STACK *)([B5.1]) (CStyleCastExpr, BitCast, _STACK *)
+   3: IntegerLiteral 0x55b0860b03e8 <../../include/openssl/safestack.h:62:15> 'int' 1
+1
+   T: [B5.3] ? ... : ...
+   Preds (2): B6 B7
+   Succs (2): B3 B4(Unreachable)
+
+ [B6]
+   1: DeclRefExpr 0x55b0860b01f0 <dso_dlfcn.c:222:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+dso
+   2: ImplicitCastExpr 0x55b0860b0218 <dso_dlfcn.c:222:16> 'DSO *' <LValueToRValue>
+`-DeclRefExpr 0x55b0860b01f0 <col:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B6.1] (ImplicitCastExpr, LValueToRValue, DSO *)
+   3: MemberExpr 0x55b0860b0230 <dso_dlfcn.c:222:16, col:21> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+`-ImplicitCastExpr 0x55b0860b0218 <col:16> 'DSO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b0860b01f0 <col:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B6.2]->meth_data
+   4: ImplicitCastExpr 0x55b0860b02f8 <../../include/openssl/safestack.h:2018:49, col:52> 'struct stack_st_void *' <LValueToRValue>
+`-ParenExpr 0x55b0860b0268 <col:49, col:52> 'struct stack_st_void *' lvalue
+  `-MemberExpr 0x55b0860b0230 <dso_dlfcn.c:222:16, col:21> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+    `-ImplicitCastExpr 0x55b0860b0218 <col:16> 'DSO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b0860b01f0 <col:16> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+([B6.3]) (ImplicitCastExpr, LValueToRValue, struct stack_st_void *)
+   Preds (1): B8
+   Succs (1): B5
+
+ [B7]
+   1: IntegerLiteral 0x55b0860b0288 <../../include/openssl/safestack.h:71:42> 'int' 0
+0
+   2: CStyleCastExpr 0x55b0860b02d0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+`-IntegerLiteral 0x55b0860b0288 <col:42> 'int' 0
+(struct stack_st_void *)[B7.1] (CStyleCastExpr, NullToPointer, struct stack_st_void *)
+   Preds (1): B8(Unreachable)
+   Succs (1): B5
+
+ [B8]
+   1: DeclRefExpr 0x55b0860afff0 <../../include/openssl/err.h:135:34> 'void (int, int, int, const char *, int)' Function 0x55b086090e70 'ERR_put_error' 'void (int, int, int, const char *, int)'
+ERR_put_error
+   2: ImplicitCastExpr 0x55b0860b0110 <../../include/openssl/err.h:135:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b0860afff0 <col:34> 'void (int, int, int, const char *, int)' Function 0x55b086090e70 'ERR_put_error' 'void (int, int, int, const char *, int)'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, int, const char *, int))
+   3: IntegerLiteral 0x55b0860b0018 <../../include/openssl/err.h:188:22> 'int' 37
+37
+   4: IntegerLiteral 0x55b0860b0038 <../../include/openssl/dso.h:347:32> 'int' 103
+103
+   5: IntegerLiteral 0x55b0860b0078 <../../include/openssl/dso.h:399:31> 'int' 104
+104
+   6: StringLiteral 0x55b0860b00b8 <<scratch space>:94:1> 'char [12]' lvalue "dso_dlfcn.c"
+"dso_dlfcn.c"
+   7: ImplicitCastExpr 0x55b0860b0178 <<scratch space>:94:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b0860b00b8 <col:1> 'char [12]' lvalue "dso_dlfcn.c"
+[B8.6] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   8: ImplicitCastExpr 0x55b0860b0190 <<scratch space>:94:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b0860b0178 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b0860b00b8 <col:1> 'char [12]' lvalue "dso_dlfcn.c"
+[B8.7] (ImplicitCastExpr, BitCast, const char *)
+   9: IntegerLiteral 0x55b0860b00f0 <<scratch space>:95:1> 'int' 219
+219
+  10: CallExpr 0x55b0860b0128 <../../include/openssl/err.h:135:34, col:57> 'void'
+|-ImplicitCastExpr 0x55b0860b0110 <col:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b0860afff0 <col:34> 'void (int, int, int, const char *, int)' Function 0x55b086090e70 'ERR_put_error' 'void (int, int, int, const char *, int)'
+|-IntegerLiteral 0x55b0860b0018 <line:188:22> 'int' 37
+|-ParenExpr 0x55b0860b0058 <line:224:47, col:49> 'int'
+| `-IntegerLiteral 0x55b0860b0038 <../../include/openssl/dso.h:347:32> 'int' 103
+|-ParenExpr 0x55b0860b0098 <../../include/openssl/err.h:224:51, col:53> 'int'
+| `-IntegerLiteral 0x55b0860b0078 <../../include/openssl/dso.h:399:31> 'int' 104
+|-ImplicitCastExpr 0x55b0860b0190 <<scratch space>:94:1> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b0860b0178 <col:1> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b0860b00b8 <col:1> 'char [12]' lvalue "dso_dlfcn.c"
+`-IntegerLiteral 0x55b0860b00f0 <line:95:1> 'int' 219
+[B8.2]([B8.3], ([B8.4]), ([B8.5]), [B8.8], [B8.9])
+  11: DeclRefExpr 0x55b0860b01a8 <../../include/openssl/safestack.h:151:2> 'int (_STACK *, void *)' Function 0x55b085e91788 'sk_push' 'int (_STACK *, void *)'
+sk_push
+  12: ImplicitCastExpr 0x55b085def9c8 <../../include/openssl/safestack.h:151:2> 'int (*)(_STACK *, void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b0860b01a8 <col:2> 'int (_STACK *, void *)' Function 0x55b085e91788 'sk_push' 'int (_STACK *, void *)'
+[B8.11] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(_STACK *, void *))
+  13: IntegerLiteral 0x55b0860b01d0 <../../include/openssl/safestack.h:71:17> 'int' 1
+1
+   T: [B8.13] ? ... : ...
+   Preds (1): B9
+   Succs (2): B6 B7(Unreachable)
+
+ [B9]
+   1: ConditionalOperator 0x55b0860afd20 <../../include/openssl/safestack.h:71:17, col:42> 'struct stack_st_void *'
+|-IntegerLiteral 0x55b0860afbe0 <col:17> 'int' 1
+|-ImplicitCastExpr 0x55b0860afd08 <line:2029:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+| `-ParenExpr 0x55b0860afc78 <col:42, col:45> 'struct stack_st_void *' lvalue
+|   `-MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+|     `-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+|       `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+`-CStyleCastExpr 0x55b0860afce0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+  `-IntegerLiteral 0x55b0860afc98 <col:42> 'int' 0
+[B12.3] ? [B10.4] : [B11.2]
+   2: CStyleCastExpr 0x55b0860afdb0 <../../include/openssl/safestack.h:71:6, col:43> '_STACK *' <BitCast>
+`-ParenExpr 0x55b0860afd90 <col:16, col:43> 'struct stack_st_void *'
+  `-ConditionalOperator 0x55b0860afd20 <col:17, col:42> 'struct stack_st_void *'
+    |-IntegerLiteral 0x55b0860afbe0 <col:17> 'int' 1
+    |-ImplicitCastExpr 0x55b0860afd08 <line:2029:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+    | `-ParenExpr 0x55b0860afc78 <col:42, col:45> 'struct stack_st_void *' lvalue
+    |   `-MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+    |     `-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+    |       `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+    `-CStyleCastExpr 0x55b0860afce0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+      `-IntegerLiteral 0x55b0860afc98 <col:42> 'int' 0
+(_STACK *)([B9.1]) (CStyleCastExpr, BitCast, _STACK *)
+   3: CallExpr 0x55b0860afe70 <../../include/openssl/safestack.h:175:10, col:43> 'void *'
+|-ImplicitCastExpr 0x55b0860afe58 <col:10> 'void *(*)(_STACK *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b0860afbb8 <col:10> 'void *(_STACK *)' Function 0x55b085e91cc0 'sk_pop' 'void *(_STACK *)'
+`-ParenExpr 0x55b0860afdd8 <line:71:5, col:44> '_STACK *'
+  `-CStyleCastExpr 0x55b0860afdb0 <col:6, col:43> '_STACK *' <BitCast>
+    `-ParenExpr 0x55b0860afd90 <col:16, col:43> 'struct stack_st_void *'
+      `-ConditionalOperator 0x55b0860afd20 <col:17, col:42> 'struct stack_st_void *'
+        |-IntegerLiteral 0x55b0860afbe0 <col:17> 'int' 1
+        |-ImplicitCastExpr 0x55b0860afd08 <line:2029:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+        | `-ParenExpr 0x55b0860afc78 <col:42, col:45> 'struct stack_st_void *' lvalue
+        |   `-MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+        |     `-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+        |       `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+        `-CStyleCastExpr 0x55b0860afce0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+          `-IntegerLiteral 0x55b0860afc98 <col:42> 'int' 0
+[B12.2](([B9.2]))
+   4: CStyleCastExpr 0x55b0860afeb8 <../../include/openssl/safestack.h:175:2, col:43> 'void *' <NoOp>
+`-CallExpr 0x55b0860afe70 <col:10, col:43> 'void *'
+  |-ImplicitCastExpr 0x55b0860afe58 <col:10> 'void *(*)(_STACK *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55b0860afbb8 <col:10> 'void *(_STACK *)' Function 0x55b085e91cc0 'sk_pop' 'void *(_STACK *)'
+  `-ParenExpr 0x55b0860afdd8 <line:71:5, col:44> '_STACK *'
+    `-CStyleCastExpr 0x55b0860afdb0 <col:6, col:43> '_STACK *' <BitCast>
+      `-ParenExpr 0x55b0860afd90 <col:16, col:43> 'struct stack_st_void *'
+        `-ConditionalOperator 0x55b0860afd20 <col:17, col:42> 'struct stack_st_void *'
+          |-IntegerLiteral 0x55b0860afbe0 <col:17> 'int' 1
+          |-ImplicitCastExpr 0x55b0860afd08 <line:2029:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+          | `-ParenExpr 0x55b0860afc78 <col:42, col:45> 'struct stack_st_void *' lvalue
+          |   `-MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+          |     `-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+          |       `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+          `-CStyleCastExpr 0x55b0860afce0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+            `-IntegerLiteral 0x55b0860afc98 <col:42> 'int' 0
+(void *)[B9.3] (CStyleCastExpr, NoOp, void *)
+   5: DeclRefExpr 0x55b0860afb90 <dso_dlfcn.c:216:2> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+ptr
+   6: BinaryOperator 0x55b0860afee0 <dso_dlfcn.c:216:2, ../../include/openssl/safestack.h:175:43> 'void *' '='
+|-DeclRefExpr 0x55b0860afb90 <dso_dlfcn.c:216:2> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+`-CStyleCastExpr 0x55b0860afeb8 <../../include/openssl/safestack.h:175:2, col:43> 'void *' <NoOp>
+  `-CallExpr 0x55b0860afe70 <col:10, col:43> 'void *'
+    |-ImplicitCastExpr 0x55b0860afe58 <col:10> 'void *(*)(_STACK *)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55b0860afbb8 <col:10> 'void *(_STACK *)' Function 0x55b085e91cc0 'sk_pop' 'void *(_STACK *)'
+    `-ParenExpr 0x55b0860afdd8 <line:71:5, col:44> '_STACK *'
+      `-CStyleCastExpr 0x55b0860afdb0 <col:6, col:43> '_STACK *' <BitCast>
+        `-ParenExpr 0x55b0860afd90 <col:16, col:43> 'struct stack_st_void *'
+          `-ConditionalOperator 0x55b0860afd20 <col:17, col:42> 'struct stack_st_void *'
+            |-IntegerLiteral 0x55b0860afbe0 <col:17> 'int' 1
+            |-ImplicitCastExpr 0x55b0860afd08 <line:2029:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+            | `-ParenExpr 0x55b0860afc78 <col:42, col:45> 'struct stack_st_void *' lvalue
+            |   `-MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+            |     `-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+            |       `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+            `-CStyleCastExpr 0x55b0860afce0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+              `-IntegerLiteral 0x55b0860afc98 <col:42> 'int' 0
+[B9.5] = [B9.4]
+   7: DeclRefExpr 0x55b0860aff08 <dso_dlfcn.c:217:5> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+ptr
+   8: ImplicitCastExpr 0x55b0860affb0 <dso_dlfcn.c:217:5> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x55b0860aff08 <col:5> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+[B9.7] (ImplicitCastExpr, LValueToRValue, void *)
+   9: IntegerLiteral 0x55b0860aff30 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  10: CStyleCastExpr 0x55b0860aff68 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55b0860aff30 <col:24> 'int' 0
+(void *)[B9.9] (CStyleCastExpr, NullToPointer, void *)
+  11: BinaryOperator 0x55b0860affc8 <dso_dlfcn.c:217:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x55b0860affb0 <dso_dlfcn.c:217:5> 'void *' <LValueToRValue>
+| `-DeclRefExpr 0x55b0860aff08 <col:5> 'void *' lvalue Var 0x55b0860af370 'ptr' 'void *'
+`-ParenExpr 0x55b0860aff90 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55b0860aff68 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55b0860aff30 <col:24> 'int' 0
+[B9.8] == ([B9.10])
+   T: if [B9.11]
+   Preds (2): B10 B11
+   Succs (2): B8 B1
+
+ [B10]
+   1: DeclRefExpr 0x55b0860afc00 <dso_dlfcn.c:216:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+dso
+   2: ImplicitCastExpr 0x55b0860afc28 <dso_dlfcn.c:216:20> 'DSO *' <LValueToRValue>
+`-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B10.1] (ImplicitCastExpr, LValueToRValue, DSO *)
+   3: MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+`-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B10.2]->meth_data
+   4: ImplicitCastExpr 0x55b0860afd08 <../../include/openssl/safestack.h:2029:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+`-ParenExpr 0x55b0860afc78 <col:42, col:45> 'struct stack_st_void *' lvalue
+  `-MemberExpr 0x55b0860afc40 <dso_dlfcn.c:216:20, col:25> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+    `-ImplicitCastExpr 0x55b0860afc28 <col:20> 'DSO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b0860afc00 <col:20> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+([B10.3]) (ImplicitCastExpr, LValueToRValue, struct stack_st_void *)
+   Preds (1): B12
+   Succs (1): B9
+
+ [B11]
+   1: IntegerLiteral 0x55b0860afc98 <../../include/openssl/safestack.h:71:42> 'int' 0
+0
+   2: CStyleCastExpr 0x55b0860afce0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+`-IntegerLiteral 0x55b0860afc98 <col:42> 'int' 0
+(struct stack_st_void *)[B11.1] (CStyleCastExpr, NullToPointer, struct stack_st_void *)
+   Preds (1): B12(Unreachable)
+   Succs (1): B9
+
+ [B12]
+   1: DeclRefExpr 0x55b0860afbb8 <../../include/openssl/safestack.h:175:10> 'void *(_STACK *)' Function 0x55b085e91cc0 'sk_pop' 'void *(_STACK *)'
+sk_pop
+   2: ImplicitCastExpr 0x55b0860afe58 <../../include/openssl/safestack.h:175:10> 'void *(*)(_STACK *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b0860afbb8 <col:10> 'void *(_STACK *)' Function 0x55b085e91cc0 'sk_pop' 'void *(_STACK *)'
+[B12.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(_STACK *))
+   3: IntegerLiteral 0x55b0860afbe0 <../../include/openssl/safestack.h:71:17> 'int' 1
+1
+   T: [B12.3] ? ... : ...
+   Preds (1): B14
+   Succs (2): B10 B11(Unreachable)
+
+ [B13]
+   1: IntegerLiteral 0x55b0860afb00 <dso_dlfcn.c:215:10> 'int' 1
+1
+   2: ReturnStmt 0x55b0860afb40 <dso_dlfcn.c:215:3, col:11>
+`-ParenExpr 0x55b0860afb20 <col:9, col:11> 'int'
+  `-IntegerLiteral 0x55b0860afb00 <col:10> 'int' 1
+return ([B13.1]);
+   Preds (1): B14
+   Succs (1): B0
+
+ [B14]
+   1: ConditionalOperator 0x55b0860af920 <../../include/openssl/safestack.h:71:17, col:42> 'struct stack_st_void *'
+|-IntegerLiteral 0x55b0860af7e0 <col:17> 'int' 1
+|-ImplicitCastExpr 0x55b0860af908 <line:2014:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+| `-ParenExpr 0x55b0860af878 <col:42, col:45> 'struct stack_st_void *' lvalue
+|   `-MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+|     `-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+|       `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+`-CStyleCastExpr 0x55b0860af8e0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+  `-IntegerLiteral 0x55b0860af898 <col:42> 'int' 0
+[B17.3] ? [B15.4] : [B16.2]
+   2: CStyleCastExpr 0x55b0860af9b0 <../../include/openssl/safestack.h:71:6, col:43> '_STACK *' <BitCast>
+`-ParenExpr 0x55b0860af990 <col:16, col:43> 'struct stack_st_void *'
+  `-ConditionalOperator 0x55b0860af920 <col:17, col:42> 'struct stack_st_void *'
+    |-IntegerLiteral 0x55b0860af7e0 <col:17> 'int' 1
+    |-ImplicitCastExpr 0x55b0860af908 <line:2014:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+    | `-ParenExpr 0x55b0860af878 <col:42, col:45> 'struct stack_st_void *' lvalue
+    |   `-MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+    |     `-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+    |       `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+    `-CStyleCastExpr 0x55b0860af8e0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+      `-IntegerLiteral 0x55b0860af898 <col:42> 'int' 0
+(_STACK *)([B14.1]) (CStyleCastExpr, BitCast, _STACK *)
+   3: ImplicitCastExpr 0x55b0860afaa0 <../../include/openssl/safestack.h:71:5, col:44> 'const _STACK *' <BitCast>
+`-ParenExpr 0x55b0860af9d8 <col:5, col:44> '_STACK *'
+  `-CStyleCastExpr 0x55b0860af9b0 <col:6, col:43> '_STACK *' <BitCast>
+    `-ParenExpr 0x55b0860af990 <col:16, col:43> 'struct stack_st_void *'
+      `-ConditionalOperator 0x55b0860af920 <col:17, col:42> 'struct stack_st_void *'
+        |-IntegerLiteral 0x55b0860af7e0 <col:17> 'int' 1
+        |-ImplicitCastExpr 0x55b0860af908 <line:2014:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+        | `-ParenExpr 0x55b0860af878 <col:42, col:45> 'struct stack_st_void *' lvalue
+        |   `-MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+        |     `-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+        |       `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+        `-CStyleCastExpr 0x55b0860af8e0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+          `-IntegerLiteral 0x55b0860af898 <col:42> 'int' 0
+([B14.2]) (ImplicitCastExpr, BitCast, const _STACK *)
+   4: CallExpr 0x55b0860afa70 <../../include/openssl/safestack.h:143:2, col:35> 'int'
+|-ImplicitCastExpr 0x55b0860afa58 <col:2> 'int (*)(const _STACK *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b0860af7b8 <col:2> 'int (const _STACK *)' Function 0x55b085e8c8a8 'sk_num' 'int (const _STACK *)'
+`-ImplicitCastExpr 0x55b0860afaa0 <line:71:5, col:44> 'const _STACK *' <BitCast>
+  `-ParenExpr 0x55b0860af9d8 <col:5, col:44> '_STACK *'
+    `-CStyleCastExpr 0x55b0860af9b0 <col:6, col:43> '_STACK *' <BitCast>
+      `-ParenExpr 0x55b0860af990 <col:16, col:43> 'struct stack_st_void *'
+        `-ConditionalOperator 0x55b0860af920 <col:17, col:42> 'struct stack_st_void *'
+          |-IntegerLiteral 0x55b0860af7e0 <col:17> 'int' 1
+          |-ImplicitCastExpr 0x55b0860af908 <line:2014:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+          | `-ParenExpr 0x55b0860af878 <col:42, col:45> 'struct stack_st_void *' lvalue
+          |   `-MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+          |     `-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+          |       `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+          `-CStyleCastExpr 0x55b0860af8e0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+            `-IntegerLiteral 0x55b0860af898 <col:42> 'int' 0
+[B17.2]([B14.3])
+   5: IntegerLiteral 0x55b0860afab8 <dso_dlfcn.c:214:35> 'int' 1
+1
+   6: BinaryOperator 0x55b0860afad8 <../../include/openssl/safestack.h:143:2, dso_dlfcn.c:214:35> 'int' '<'
+|-CallExpr 0x55b0860afa70 <../../include/openssl/safestack.h:143:2, col:35> 'int'
+| |-ImplicitCastExpr 0x55b0860afa58 <col:2> 'int (*)(const _STACK *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x55b0860af7b8 <col:2> 'int (const _STACK *)' Function 0x55b085e8c8a8 'sk_num' 'int (const _STACK *)'
+| `-ImplicitCastExpr 0x55b0860afaa0 <line:71:5, col:44> 'const _STACK *' <BitCast>
+|   `-ParenExpr 0x55b0860af9d8 <col:5, col:44> '_STACK *'
+|     `-CStyleCastExpr 0x55b0860af9b0 <col:6, col:43> '_STACK *' <BitCast>
+|       `-ParenExpr 0x55b0860af990 <col:16, col:43> 'struct stack_st_void *'
+|         `-ConditionalOperator 0x55b0860af920 <col:17, col:42> 'struct stack_st_void *'
+|           |-IntegerLiteral 0x55b0860af7e0 <col:17> 'int' 1
+|           |-ImplicitCastExpr 0x55b0860af908 <line:2014:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+|           | `-ParenExpr 0x55b0860af878 <col:42, col:45> 'struct stack_st_void *' lvalue
+|           |   `-MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+|           |     `-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+|           |       `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+|           `-CStyleCastExpr 0x55b0860af8e0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+|             `-IntegerLiteral 0x55b0860af898 <col:42> 'int' 0
+`-IntegerLiteral 0x55b0860afab8 <dso_dlfcn.c:214:35> 'int' 1
+[B14.4] < [B14.5]
+   T: if [B14.6]
+   Preds (2): B15 B16
+   Succs (2): B13 B12
+
+ [B15]
+   1: DeclRefExpr 0x55b0860af800 <dso_dlfcn.c:214:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+dso
+   2: ImplicitCastExpr 0x55b0860af828 <dso_dlfcn.c:214:17> 'DSO *' <LValueToRValue>
+`-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B15.1] (ImplicitCastExpr, LValueToRValue, DSO *)
+   3: MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+`-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+  `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B15.2]->meth_data
+   4: ImplicitCastExpr 0x55b0860af908 <../../include/openssl/safestack.h:2014:42, col:45> 'struct stack_st_void *' <LValueToRValue>
+`-ParenExpr 0x55b0860af878 <col:42, col:45> 'struct stack_st_void *' lvalue
+  `-MemberExpr 0x55b0860af840 <dso_dlfcn.c:214:17, col:22> 'struct stack_st_void *' lvalue ->meth_data 0x55b086097c58
+    `-ImplicitCastExpr 0x55b0860af828 <col:17> 'DSO *' <LValueToRValue>
+      `-DeclRefExpr 0x55b0860af800 <col:17> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+([B15.3]) (ImplicitCastExpr, LValueToRValue, struct stack_st_void *)
+   Preds (1): B17
+   Succs (1): B14
+
+ [B16]
+   1: IntegerLiteral 0x55b0860af898 <../../include/openssl/safestack.h:71:42> 'int' 0
+0
+   2: CStyleCastExpr 0x55b0860af8e0 <../../include/openssl/safestack.h:71:25, col:42> 'struct stack_st_void *' <NullToPointer>
+`-IntegerLiteral 0x55b0860af898 <col:42> 'int' 0
+(struct stack_st_void *)[B16.1] (CStyleCastExpr, NullToPointer, struct stack_st_void *)
+   Preds (1): B17(Unreachable)
+   Succs (1): B14
+
+ [B17]
+   1: DeclRefExpr 0x55b0860af7b8 <../../include/openssl/safestack.h:143:2> 'int (const _STACK *)' Function 0x55b085e8c8a8 'sk_num' 'int (const _STACK *)'
+sk_num
+   2: ImplicitCastExpr 0x55b0860afa58 <../../include/openssl/safestack.h:143:2> 'int (*)(const _STACK *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b0860af7b8 <col:2> 'int (const _STACK *)' Function 0x55b085e8c8a8 'sk_num' 'int (const _STACK *)'
+[B17.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const _STACK *))
+   3: IntegerLiteral 0x55b0860af7e0 <../../include/openssl/safestack.h:71:17> 'int' 1
+1
+   T: [B17.3] ? ... : ...
+   Preds (1): B19
+   Succs (2): B15 B16(Unreachable)
+
+ [B18]
+   1: DeclRefExpr 0x55b0860af4e8 <../../include/openssl/err.h:135:34> 'void (int, int, int, const char *, int)' Function 0x55b086090e70 'ERR_put_error' 'void (int, int, int, const char *, int)'
+ERR_put_error
+   2: ImplicitCastExpr 0x55b0860af670 <../../include/openssl/err.h:135:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55b0860af4e8 <col:34> 'void (int, int, int, const char *, int)' Function 0x55b086090e70 'ERR_put_error' 'void (int, int, int, const char *, int)'
+[B18.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, int, const char *, int))
+   3: IntegerLiteral 0x55b0860af510 <../../include/openssl/err.h:188:22> 'int' 37
+37
+   4: IntegerLiteral 0x55b0860af530 <../../include/openssl/dso.h:347:32> 'int' 103
+103
+   5: IntegerLiteral 0x55b0860af570 <../../include/openssl/err.h:305:39> 'int' 3
+3
+   6: IntegerLiteral 0x55b0860af590 <../../include/openssl/err.h:302:24> 'int' 64
+64
+   7: BinaryOperator 0x55b0860af5b0 <../../include/openssl/err.h:305:39, line:302:24> 'int' '|'
+|-IntegerLiteral 0x55b0860af570 <line:305:39> 'int' 3
+`-IntegerLiteral 0x55b0860af590 <line:302:24> 'int' 64
+[B18.5] | [B18.6]
+   8: StringLiteral 0x55b0860af618 <<scratch space>:90:1> 'char [12]' lvalue "dso_dlfcn.c"
+"dso_dlfcn.c"
+   9: ImplicitCastExpr 0x55b0860af6d8 <<scratch space>:90:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55b0860af618 <col:1> 'char [12]' lvalue "dso_dlfcn.c"
+[B18.8] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  10: ImplicitCastExpr 0x55b0860af6f0 <<scratch space>:90:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55b0860af6d8 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55b0860af618 <col:1> 'char [12]' lvalue "dso_dlfcn.c"
+[B18.9] (ImplicitCastExpr, BitCast, const char *)
+  11: IntegerLiteral 0x55b0860af650 <<scratch space>:91:1> 'int' 211
+211
+  12: CallExpr 0x55b0860af688 <../../include/openssl/err.h:135:34, col:57> 'void'
+|-ImplicitCastExpr 0x55b0860af670 <col:34> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55b0860af4e8 <col:34> 'void (int, int, int, const char *, int)' Function 0x55b086090e70 'ERR_put_error' 'void (int, int, int, const char *, int)'
+|-IntegerLiteral 0x55b0860af510 <line:188:22> 'int' 37
+|-ParenExpr 0x55b0860af550 <line:224:47, col:49> 'int'
+| `-IntegerLiteral 0x55b0860af530 <../../include/openssl/dso.h:347:32> 'int' 103
+|-ParenExpr 0x55b0860af5f8 <../../include/openssl/err.h:224:51, col:53> 'int'
+| `-ParenExpr 0x55b0860af5d8 <line:305:38, col:52> 'int'
+|   `-BinaryOperator 0x55b0860af5b0 <col:39, line:302:24> 'int' '|'
+|     |-IntegerLiteral 0x55b0860af570 <line:305:39> 'int' 3
+|     `-IntegerLiteral 0x55b0860af590 <line:302:24> 'int' 64
+|-ImplicitCastExpr 0x55b0860af6f0 <<scratch space>:90:1> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55b0860af6d8 <col:1> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55b0860af618 <col:1> 'char [12]' lvalue "dso_dlfcn.c"
+`-IntegerLiteral 0x55b0860af650 <line:91:1> 'int' 211
+[B18.2]([B18.3], ([B18.4]), (([B18.7])), [B18.10], [B18.11])
+  13: IntegerLiteral 0x55b0860af708 <dso_dlfcn.c:212:10> 'int' 0
+0
+  14: ReturnStmt 0x55b0860af748 <dso_dlfcn.c:212:3, col:11>
+`-ParenExpr 0x55b0860af728 <col:9, col:11> 'int'
+  `-IntegerLiteral 0x55b0860af708 <col:10> 'int' 0
+return ([B18.13]);
+   Preds (1): B19
+   Succs (1): B0
+
+ [B19]
+   1: DeclStmt 0x55b0860af3d0 <dso_dlfcn.c:208:2, col:11>col:8
+`-VarDecl 0x55b0860af370 <col:2, col:8> col:8 used ptr 'void *'
+void *ptr;
+   2: DeclRefExpr 0x55b0860af3e8 <dso_dlfcn.c:209:5> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+dso
+   3: ImplicitCastExpr 0x55b0860af490 <dso_dlfcn.c:209:5> 'DSO *' <LValueToRValue>
+`-DeclRefExpr 0x55b0860af3e8 <col:5> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+[B19.2] (ImplicitCastExpr, LValueToRValue, DSO *)
+   4: IntegerLiteral 0x55b0860af410 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   5: CStyleCastExpr 0x55b0860af448 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55b0860af410 <col:24> 'int' 0
+(void *)[B19.4] (CStyleCastExpr, NullToPointer, void *)
+   6: ImplicitCastExpr 0x55b0860af4a8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'DSO *' <BitCast>
+`-ParenExpr 0x55b0860af470 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55b0860af448 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55b0860af410 <col:24> 'int' 0
+([B19.5]) (ImplicitCastExpr, BitCast, DSO *)
+   7: BinaryOperator 0x55b0860af4c0 <dso_dlfcn.c:209:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x55b0860af490 <dso_dlfcn.c:209:5> 'DSO *' <LValueToRValue>
+| `-DeclRefExpr 0x55b0860af3e8 <col:5> 'DSO *' lvalue ParmVar 0x55b0860af220 'dso' 'DSO *'
+`-ImplicitCastExpr 0x55b0860af4a8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'DSO *' <BitCast>
+  `-ParenExpr 0x55b0860af470 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55b0860af448 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55b0860af410 <col:24> 'int' 0
+[B19.3] == [B19.6]
+   T: if [B19.7]
+   Preds (1): B20
+   Succs (2): B18 B17
+
+ [B0 (EXIT)]
+   Preds (4): B1 B2 B13 B18

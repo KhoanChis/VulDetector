@@ -1,0 +1,438 @@
+static int dtls1_record_replay_check(SSL *s, DTLS1_BITMAP *bitmap)
+ [B8 (ENTRY)]
+   Succs (1): B7
+
+ [B1]
+   1: DeclRefExpr 0x5557172c8f10 <d1_pkt.c:1559:2> 'void *(void *, const void *, unsigned long)' Function 0x555716abc160 'memcpy' 'void *(void *, const void *, unsigned long)'
+memcpy
+   2: ImplicitCastExpr 0x5557172c90b0 <d1_pkt.c:1559:2> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5557172c8f10 <col:2> 'void *(void *, const void *, unsigned long)' Function 0x555716abc160 'memcpy' 'void *(void *, const void *, unsigned long)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, const void *, unsigned long))
+   3: DeclRefExpr 0x5557172c8f38 <d1_pkt.c:1559:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x5557172c8f60 <d1_pkt.c:1559:10> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: MemberExpr 0x5557172c8f78 <d1_pkt.c:1559:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+`-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.4]->s3
+   6: ImplicitCastExpr 0x5557172c8fb0 <d1_pkt.c:1559:10, col:13> 'struct ssl3_state_st *' <LValueToRValue>
+`-MemberExpr 0x5557172c8f78 <col:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+  `-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.5] (ImplicitCastExpr, LValueToRValue, struct ssl3_state_st *)
+   7: MemberExpr 0x5557172c8fc8 <d1_pkt.c:1559:10, col:17> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+`-ImplicitCastExpr 0x5557172c8fb0 <col:10, col:13> 'struct ssl3_state_st *' <LValueToRValue>
+  `-MemberExpr 0x5557172c8f78 <col:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+    `-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.6]->rrec
+   8: MemberExpr 0x5557172c9000 <d1_pkt.c:1559:10, col:22> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+`-MemberExpr 0x5557172c8fc8 <col:10, col:17> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+  `-ImplicitCastExpr 0x5557172c8fb0 <col:10, col:13> 'struct ssl3_state_st *' <LValueToRValue>
+    `-MemberExpr 0x5557172c8f78 <col:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+      `-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+        `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.7].seq_num
+   9: ImplicitCastExpr 0x5557172c9108 <d1_pkt.c:1559:10, col:22> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x5557172c9000 <col:10, col:22> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+  `-MemberExpr 0x5557172c8fc8 <col:10, col:17> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+    `-ImplicitCastExpr 0x5557172c8fb0 <col:10, col:13> 'struct ssl3_state_st *' <LValueToRValue>
+      `-MemberExpr 0x5557172c8f78 <col:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+        `-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+          `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.8] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+  10: ImplicitCastExpr 0x5557172c9120 <d1_pkt.c:1559:10, col:22> 'void *' <BitCast>
+`-ImplicitCastExpr 0x5557172c9108 <col:10, col:22> 'unsigned char *' <ArrayToPointerDecay>
+  `-MemberExpr 0x5557172c9000 <col:10, col:22> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+    `-MemberExpr 0x5557172c8fc8 <col:10, col:17> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+      `-ImplicitCastExpr 0x5557172c8fb0 <col:10, col:13> 'struct ssl3_state_st *' <LValueToRValue>
+        `-MemberExpr 0x5557172c8f78 <col:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+          `-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+            `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B1.9] (ImplicitCastExpr, BitCast, void *)
+  11: DeclRefExpr 0x5557172c9038 <d1_pkt.c:1559:30> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+seq
+  12: ImplicitCastExpr 0x5557172c9138 <d1_pkt.c:1559:30> 'const unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c9038 <col:30> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+[B1.11] (ImplicitCastExpr, LValueToRValue, const unsigned char *)
+  13: ImplicitCastExpr 0x5557172c9150 <d1_pkt.c:1559:30> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x5557172c9138 <col:30> 'const unsigned char *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c9038 <col:30> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+[B1.12] (ImplicitCastExpr, BitCast, const void *)
+  14: IntegerLiteral 0x5557172c9060 <d1_pkt.c:1559:34> 'int' 8
+8
+  15: ImplicitCastExpr 0x5557172c9168 <d1_pkt.c:1559:34> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5557172c9060 <col:34> 'int' 8
+[B1.14] (ImplicitCastExpr, IntegralCast, unsigned long)
+  16: CallExpr 0x5557172c90c8 <d1_pkt.c:1559:2, col:35> 'void *'
+|-ImplicitCastExpr 0x5557172c90b0 <col:2> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5557172c8f10 <col:2> 'void *(void *, const void *, unsigned long)' Function 0x555716abc160 'memcpy' 'void *(void *, const void *, unsigned long)'
+|-ImplicitCastExpr 0x5557172c9120 <col:10, col:22> 'void *' <BitCast>
+| `-ImplicitCastExpr 0x5557172c9108 <col:10, col:22> 'unsigned char *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x5557172c9000 <col:10, col:22> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+|     `-MemberExpr 0x5557172c8fc8 <col:10, col:17> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+|       `-ImplicitCastExpr 0x5557172c8fb0 <col:10, col:13> 'struct ssl3_state_st *' <LValueToRValue>
+|         `-MemberExpr 0x5557172c8f78 <col:10, col:13> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+|           `-ImplicitCastExpr 0x5557172c8f60 <col:10> 'SSL *' <LValueToRValue>
+|             `-DeclRefExpr 0x5557172c8f38 <col:10> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+|-ImplicitCastExpr 0x5557172c9150 <col:30> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x5557172c9138 <col:30> 'const unsigned char *' <LValueToRValue>
+|   `-DeclRefExpr 0x5557172c9038 <col:30> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+`-ImplicitCastExpr 0x5557172c9168 <col:34> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5557172c9060 <col:34> 'int' 8
+[B1.2]([B1.10], [B1.13], [B1.15])
+  17: IntegerLiteral 0x5557172c9180 <d1_pkt.c:1560:9> 'int' 1
+1
+  18: ReturnStmt 0x5557172c91a0 <d1_pkt.c:1560:2, col:9>
+`-IntegerLiteral 0x5557172c9180 <col:9> 'int' 1
+return [B1.17];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B2]
+   1: IntegerLiteral 0x5557172c8e68 <d1_pkt.c:1557:10> 'int' 0
+0
+   2: ReturnStmt 0x5557172c8e88 <d1_pkt.c:1557:3, col:10>
+`-IntegerLiteral 0x5557172c8e68 <col:10> 'int' 0
+return [B2.1];
+   Preds (1): B3
+   Succs (1): B0
+
+ [B3]
+   1: DeclRefExpr 0x5557172c8d08 <d1_pkt.c:1556:11> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+bitmap
+   2: ImplicitCastExpr 0x5557172c8d30 <d1_pkt.c:1556:11> 'DTLS1_BITMAP *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8d08 <col:11> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, DTLS1_BITMAP *)
+   3: MemberExpr 0x5557172c8d48 <d1_pkt.c:1556:11, col:19> 'unsigned long' lvalue ->map 0x5557171e4358
+`-ImplicitCastExpr 0x5557172c8d30 <col:11> 'DTLS1_BITMAP *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8d08 <col:11> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B3.2]->map
+   4: ImplicitCastExpr 0x5557172c8e28 <d1_pkt.c:1556:11, col:19> 'unsigned long' <LValueToRValue>
+`-MemberExpr 0x5557172c8d48 <col:11, col:19> 'unsigned long' lvalue ->map 0x5557171e4358
+  `-ImplicitCastExpr 0x5557172c8d30 <col:11> 'DTLS1_BITMAP *' <LValueToRValue>
+    `-DeclRefExpr 0x5557172c8d08 <col:11> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B3.3] (ImplicitCastExpr, LValueToRValue, unsigned long)
+   5: IntegerLiteral 0x5557172c8d80 <d1_pkt.c:1556:26> 'unsigned long' 1
+1UL
+   6: DeclRefExpr 0x5557172c8da0 <d1_pkt.c:1556:31> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+shift
+   7: ImplicitCastExpr 0x5557172c8dc8 <d1_pkt.c:1556:31> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8da0 <col:31> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+[B3.6] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   8: BinaryOperator 0x5557172c8de0 <d1_pkt.c:1556:26, col:31> 'unsigned long' '<<'
+|-IntegerLiteral 0x5557172c8d80 <col:26> 'unsigned long' 1
+`-ImplicitCastExpr 0x5557172c8dc8 <col:31> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8da0 <col:31> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+[B3.5] << [B3.7]
+   9: BinaryOperator 0x5557172c8e40 <d1_pkt.c:1556:11, col:36> 'unsigned long' '&'
+|-ImplicitCastExpr 0x5557172c8e28 <col:11, col:19> 'unsigned long' <LValueToRValue>
+| `-MemberExpr 0x5557172c8d48 <col:11, col:19> 'unsigned long' lvalue ->map 0x5557171e4358
+|   `-ImplicitCastExpr 0x5557172c8d30 <col:11> 'DTLS1_BITMAP *' <LValueToRValue>
+|     `-DeclRefExpr 0x5557172c8d08 <col:11> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+`-ParenExpr 0x5557172c8e08 <col:25, col:36> 'unsigned long'
+  `-BinaryOperator 0x5557172c8de0 <col:26, col:31> 'unsigned long' '<<'
+    |-IntegerLiteral 0x5557172c8d80 <col:26> 'unsigned long' 1
+    `-ImplicitCastExpr 0x5557172c8dc8 <col:31> 'unsigned int' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c8da0 <col:31> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+[B3.4] & ([B3.8])
+   T: if [B3.9]
+   Preds (1): B5
+   Succs (2): B2 B1
+
+ [B4]
+   1: IntegerLiteral 0x5557172c8cd0 <d1_pkt.c:1555:10> 'int' 0
+0
+   2: ReturnStmt 0x5557172c8cf0 <d1_pkt.c:1555:3, col:10>
+`-IntegerLiteral 0x5557172c8cd0 <col:10> 'int' 0
+return [B4.1];
+   Preds (1): B5
+   Succs (1): B0
+
+ [B5]
+   1: DeclRefExpr 0x5557172c8a98 <d1_pkt.c:1553:11> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+cmp
+   2: ImplicitCastExpr 0x5557172c8ac0 <d1_pkt.c:1553:11> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8a98 <col:11> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+[B5.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: UnaryOperator 0x5557172c8ad8 <d1_pkt.c:1553:10, col:11> 'int' prefix '-'
+`-ImplicitCastExpr 0x5557172c8ac0 <col:11> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8a98 <col:11> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+-[B5.2]
+   4: ImplicitCastExpr 0x5557172c8af8 <d1_pkt.c:1553:10, col:11> 'unsigned int' <IntegralCast>
+`-UnaryOperator 0x5557172c8ad8 <col:10, col:11> 'int' prefix '-'
+  `-ImplicitCastExpr 0x5557172c8ac0 <col:11> 'int' <LValueToRValue>
+    `-DeclRefExpr 0x5557172c8a98 <col:11> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+[B5.3] (ImplicitCastExpr, IntegralCast, unsigned int)
+   5: DeclRefExpr 0x5557172c8a70 <d1_pkt.c:1553:2> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+shift
+   6: BinaryOperator 0x5557172c8b10 <d1_pkt.c:1553:2, col:11> 'unsigned int' '='
+|-DeclRefExpr 0x5557172c8a70 <col:2> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+`-ImplicitCastExpr 0x5557172c8af8 <col:10, col:11> 'unsigned int' <IntegralCast>
+  `-UnaryOperator 0x5557172c8ad8 <col:10, col:11> 'int' prefix '-'
+    `-ImplicitCastExpr 0x5557172c8ac0 <col:11> 'int' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c8a98 <col:11> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+[B5.5] = [B5.4]
+   7: DeclRefExpr 0x5557172c8b38 <d1_pkt.c:1554:6> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+shift
+   8: ImplicitCastExpr 0x5557172c8c78 <d1_pkt.c:1554:6> 'unsigned int' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8b38 <col:6> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+[B5.7] (ImplicitCastExpr, LValueToRValue, unsigned int)
+   9: ImplicitCastExpr 0x5557172c8c90 <d1_pkt.c:1554:6> 'unsigned long' <IntegralCast>
+`-ImplicitCastExpr 0x5557172c8c78 <col:6> 'unsigned int' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8b38 <col:6> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+[B5.8] (ImplicitCastExpr, IntegralCast, unsigned long)
+  10: UnaryExprOrTypeTraitExpr 0x5557172c8bf8 <d1_pkt.c:1554:15, col:33> 'unsigned long' sizeof
+`-ParenExpr 0x5557172c8bd8 <col:21, col:33> 'unsigned long' lvalue
+  `-MemberExpr 0x5557172c8ba0 <col:22, col:30> 'unsigned long' lvalue ->map 0x5557171e4358
+    `-ImplicitCastExpr 0x5557172c8b88 <col:22> 'DTLS1_BITMAP *' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c8b60 <col:22> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+sizeof (bitmap->map)
+  11: IntegerLiteral 0x5557172c8c18 <d1_pkt.c:1554:35> 'int' 8
+8
+  12: ImplicitCastExpr 0x5557172c8c38 <d1_pkt.c:1554:35> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5557172c8c18 <col:35> 'int' 8
+[B5.11] (ImplicitCastExpr, IntegralCast, unsigned long)
+  13: BinaryOperator 0x5557172c8c50 <d1_pkt.c:1554:15, col:35> 'unsigned long' '*'
+|-UnaryExprOrTypeTraitExpr 0x5557172c8bf8 <col:15, col:33> 'unsigned long' sizeof
+| `-ParenExpr 0x5557172c8bd8 <col:21, col:33> 'unsigned long' lvalue
+|   `-MemberExpr 0x5557172c8ba0 <col:22, col:30> 'unsigned long' lvalue ->map 0x5557171e4358
+|     `-ImplicitCastExpr 0x5557172c8b88 <col:22> 'DTLS1_BITMAP *' <LValueToRValue>
+|       `-DeclRefExpr 0x5557172c8b60 <col:22> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+`-ImplicitCastExpr 0x5557172c8c38 <col:35> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5557172c8c18 <col:35> 'int' 8
+[B5.10] * [B5.12]
+  14: BinaryOperator 0x5557172c8ca8 <d1_pkt.c:1554:6, col:35> 'int' '>='
+|-ImplicitCastExpr 0x5557172c8c90 <col:6> 'unsigned long' <IntegralCast>
+| `-ImplicitCastExpr 0x5557172c8c78 <col:6> 'unsigned int' <LValueToRValue>
+|   `-DeclRefExpr 0x5557172c8b38 <col:6> 'unsigned int' lvalue Var 0x5557172c8308 'shift' 'unsigned int'
+`-BinaryOperator 0x5557172c8c50 <col:15, col:35> 'unsigned long' '*'
+  |-UnaryExprOrTypeTraitExpr 0x5557172c8bf8 <col:15, col:33> 'unsigned long' sizeof
+  | `-ParenExpr 0x5557172c8bd8 <col:21, col:33> 'unsigned long' lvalue
+  |   `-MemberExpr 0x5557172c8ba0 <col:22, col:30> 'unsigned long' lvalue ->map 0x5557171e4358
+  |     `-ImplicitCastExpr 0x5557172c8b88 <col:22> 'DTLS1_BITMAP *' <LValueToRValue>
+  |       `-DeclRefExpr 0x5557172c8b60 <col:22> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+  `-ImplicitCastExpr 0x5557172c8c38 <col:35> 'unsigned long' <IntegralCast>
+    `-IntegerLiteral 0x5557172c8c18 <col:35> 'int' 8
+[B5.9] >= [B5.13]
+   T: if [B5.14]
+   Preds (1): B7
+   Succs (2): B4 B3
+
+ [B6]
+   1: DeclRefExpr 0x5557172c8770 <d1_pkt.c:1550:3> 'void *(void *, const void *, unsigned long)' Function 0x555716abc160 'memcpy' 'void *(void *, const void *, unsigned long)'
+memcpy
+   2: ImplicitCastExpr 0x5557172c8910 <d1_pkt.c:1550:3> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5557172c8770 <col:3> 'void *(void *, const void *, unsigned long)' Function 0x555716abc160 'memcpy' 'void *(void *, const void *, unsigned long)'
+[B6.1] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, const void *, unsigned long))
+   3: DeclRefExpr 0x5557172c8798 <d1_pkt.c:1550:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x5557172c87c0 <d1_pkt.c:1550:11> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.3] (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: MemberExpr 0x5557172c87d8 <d1_pkt.c:1550:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+`-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.4]->s3
+   6: ImplicitCastExpr 0x5557172c8810 <d1_pkt.c:1550:11, col:14> 'struct ssl3_state_st *' <LValueToRValue>
+`-MemberExpr 0x5557172c87d8 <col:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+  `-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.5] (ImplicitCastExpr, LValueToRValue, struct ssl3_state_st *)
+   7: MemberExpr 0x5557172c8828 <d1_pkt.c:1550:11, col:18> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+`-ImplicitCastExpr 0x5557172c8810 <col:11, col:14> 'struct ssl3_state_st *' <LValueToRValue>
+  `-MemberExpr 0x5557172c87d8 <col:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+    `-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.6]->rrec
+   8: MemberExpr 0x5557172c8860 <d1_pkt.c:1550:11, col:23> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+`-MemberExpr 0x5557172c8828 <col:11, col:18> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+  `-ImplicitCastExpr 0x5557172c8810 <col:11, col:14> 'struct ssl3_state_st *' <LValueToRValue>
+    `-MemberExpr 0x5557172c87d8 <col:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+      `-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+        `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.7].seq_num
+   9: ImplicitCastExpr 0x5557172c8968 <d1_pkt.c:1550:11, col:23> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x5557172c8860 <col:11, col:23> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+  `-MemberExpr 0x5557172c8828 <col:11, col:18> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+    `-ImplicitCastExpr 0x5557172c8810 <col:11, col:14> 'struct ssl3_state_st *' <LValueToRValue>
+      `-MemberExpr 0x5557172c87d8 <col:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+        `-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+          `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.8] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+  10: ImplicitCastExpr 0x5557172c8980 <d1_pkt.c:1550:11, col:23> 'void *' <BitCast>
+`-ImplicitCastExpr 0x5557172c8968 <col:11, col:23> 'unsigned char *' <ArrayToPointerDecay>
+  `-MemberExpr 0x5557172c8860 <col:11, col:23> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+    `-MemberExpr 0x5557172c8828 <col:11, col:18> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+      `-ImplicitCastExpr 0x5557172c8810 <col:11, col:14> 'struct ssl3_state_st *' <LValueToRValue>
+        `-MemberExpr 0x5557172c87d8 <col:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+          `-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+            `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B6.9] (ImplicitCastExpr, BitCast, void *)
+  11: DeclRefExpr 0x5557172c8898 <d1_pkt.c:1550:31> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+seq
+  12: ImplicitCastExpr 0x5557172c8998 <d1_pkt.c:1550:31> 'const unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8898 <col:31> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+[B6.11] (ImplicitCastExpr, LValueToRValue, const unsigned char *)
+  13: ImplicitCastExpr 0x5557172c89b0 <d1_pkt.c:1550:31> 'const void *' <BitCast>
+`-ImplicitCastExpr 0x5557172c8998 <col:31> 'const unsigned char *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8898 <col:31> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+[B6.12] (ImplicitCastExpr, BitCast, const void *)
+  14: IntegerLiteral 0x5557172c88c0 <d1_pkt.c:1550:35> 'int' 8
+8
+  15: ImplicitCastExpr 0x5557172c89c8 <d1_pkt.c:1550:35> 'unsigned long' <IntegralCast>
+`-IntegerLiteral 0x5557172c88c0 <col:35> 'int' 8
+[B6.14] (ImplicitCastExpr, IntegralCast, unsigned long)
+  16: CallExpr 0x5557172c8928 <d1_pkt.c:1550:3, col:36> 'void *'
+|-ImplicitCastExpr 0x5557172c8910 <col:3> 'void *(*)(void *, const void *, unsigned long)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5557172c8770 <col:3> 'void *(void *, const void *, unsigned long)' Function 0x555716abc160 'memcpy' 'void *(void *, const void *, unsigned long)'
+|-ImplicitCastExpr 0x5557172c8980 <col:11, col:23> 'void *' <BitCast>
+| `-ImplicitCastExpr 0x5557172c8968 <col:11, col:23> 'unsigned char *' <ArrayToPointerDecay>
+|   `-MemberExpr 0x5557172c8860 <col:11, col:23> 'unsigned char [8]' lvalue .seq_num 0x5557171af838
+|     `-MemberExpr 0x5557172c8828 <col:11, col:18> 'SSL3_RECORD':'struct ssl3_record_st' lvalue ->rrec 0x5557171b0400
+|       `-ImplicitCastExpr 0x5557172c8810 <col:11, col:14> 'struct ssl3_state_st *' <LValueToRValue>
+|         `-MemberExpr 0x5557172c87d8 <col:11, col:14> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+|           `-ImplicitCastExpr 0x5557172c87c0 <col:11> 'SSL *' <LValueToRValue>
+|             `-DeclRefExpr 0x5557172c8798 <col:11> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+|-ImplicitCastExpr 0x5557172c89b0 <col:31> 'const void *' <BitCast>
+| `-ImplicitCastExpr 0x5557172c8998 <col:31> 'const unsigned char *' <LValueToRValue>
+|   `-DeclRefExpr 0x5557172c8898 <col:31> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+`-ImplicitCastExpr 0x5557172c89c8 <col:35> 'unsigned long' <IntegralCast>
+  `-IntegerLiteral 0x5557172c88c0 <col:35> 'int' 8
+[B6.2]([B6.10], [B6.13], [B6.15])
+  17: IntegerLiteral 0x5557172c89e0 <d1_pkt.c:1551:10> 'int' 1
+1
+  18: ReturnStmt 0x5557172c8a00 <d1_pkt.c:1551:3, col:10>
+`-IntegerLiteral 0x5557172c89e0 <col:10> 'int' 1
+return [B6.17];
+   Preds (1): B7
+   Succs (1): B0
+
+ [B7]
+   1: DeclStmt 0x5557172c82d8 <d1_pkt.c:1543:2, col:9>col:6
+`-VarDecl 0x5557172c8278 <col:2, col:6> col:6 used cmp 'int'
+int cmp;
+   2: DeclStmt 0x5557172c8368 <d1_pkt.c:1544:2, col:20>col:15
+`-VarDecl 0x5557172c8308 <col:2, col:15> col:15 used shift 'unsigned int'
+unsigned int shift;
+   3: DeclRefExpr 0x5557172c83f8 <d1_pkt.c:1545:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x5557172c8420 <d1_pkt.c:1545:29> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B7.3] (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: MemberExpr 0x5557172c8438 <d1_pkt.c:1545:29, col:32> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+`-ImplicitCastExpr 0x5557172c8420 <col:29> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B7.4]->s3
+   6: ImplicitCastExpr 0x5557172c8470 <d1_pkt.c:1545:29, col:32> 'struct ssl3_state_st *' <LValueToRValue>
+`-MemberExpr 0x5557172c8438 <col:29, col:32> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+  `-ImplicitCastExpr 0x5557172c8420 <col:29> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B7.5] (ImplicitCastExpr, LValueToRValue, struct ssl3_state_st *)
+   7: MemberExpr 0x5557172c8488 <d1_pkt.c:1545:29, col:36> 'unsigned char [8]' lvalue ->read_sequence 0x5557171afdc0
+`-ImplicitCastExpr 0x5557172c8470 <col:29, col:32> 'struct ssl3_state_st *' <LValueToRValue>
+  `-MemberExpr 0x5557172c8438 <col:29, col:32> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+    `-ImplicitCastExpr 0x5557172c8420 <col:29> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B7.6]->read_sequence
+   8: ImplicitCastExpr 0x5557172c84c0 <d1_pkt.c:1545:29, col:36> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x5557172c8488 <col:29, col:36> 'unsigned char [8]' lvalue ->read_sequence 0x5557171afdc0
+  `-ImplicitCastExpr 0x5557172c8470 <col:29, col:32> 'struct ssl3_state_st *' <LValueToRValue>
+    `-MemberExpr 0x5557172c8438 <col:29, col:32> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+      `-ImplicitCastExpr 0x5557172c8420 <col:29> 'SSL *' <LValueToRValue>
+        `-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B7.7] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+   9: ImplicitCastExpr 0x5557172c84d8 <d1_pkt.c:1545:29, col:36> 'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x5557172c84c0 <col:29, col:36> 'unsigned char *' <ArrayToPointerDecay>
+  `-MemberExpr 0x5557172c8488 <col:29, col:36> 'unsigned char [8]' lvalue ->read_sequence 0x5557171afdc0
+    `-ImplicitCastExpr 0x5557172c8470 <col:29, col:32> 'struct ssl3_state_st *' <LValueToRValue>
+      `-MemberExpr 0x5557172c8438 <col:29, col:32> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+        `-ImplicitCastExpr 0x5557172c8420 <col:29> 'SSL *' <LValueToRValue>
+          `-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+[B7.8] (ImplicitCastExpr, BitCast, const unsigned char *)
+  10: DeclStmt 0x5557172c84f0 <d1_pkt.c:1545:2, col:49>col:23
+`-VarDecl 0x5557172c8398 <col:2, col:36> col:23 used seq 'const unsigned char *' cinit
+  `-ImplicitCastExpr 0x5557172c84d8 <col:29, col:36> 'const unsigned char *' <BitCast>
+    `-ImplicitCastExpr 0x5557172c84c0 <col:29, col:36> 'unsigned char *' <ArrayToPointerDecay>
+      `-MemberExpr 0x5557172c8488 <col:29, col:36> 'unsigned char [8]' lvalue ->read_sequence 0x5557171afdc0
+        `-ImplicitCastExpr 0x5557172c8470 <col:29, col:32> 'struct ssl3_state_st *' <LValueToRValue>
+          `-MemberExpr 0x5557172c8438 <col:29, col:32> 'struct ssl3_state_st *' lvalue ->s3 0x5557171a2aa0
+            `-ImplicitCastExpr 0x5557172c8420 <col:29> 'SSL *' <LValueToRValue>
+              `-DeclRefExpr 0x5557172c83f8 <col:29> 'SSL *' lvalue ParmVar 0x5557172c80a8 's' 'SSL *'
+const unsigned char *seq = s->s3->read_sequence;
+  11: DeclRefExpr 0x5557172c8530 <d1_pkt.c:1547:8> 'int (const unsigned char *, const unsigned char *)' Function 0x5557172922e8 'satsub64be' 'int (const unsigned char *, const unsigned char *)'
+satsub64be
+  12: ImplicitCastExpr 0x5557172c8628 <d1_pkt.c:1547:8> 'int (*)(const unsigned char *, const unsigned char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5557172c8530 <col:8> 'int (const unsigned char *, const unsigned char *)' Function 0x5557172922e8 'satsub64be' 'int (const unsigned char *, const unsigned char *)'
+[B7.11] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const unsigned char *, const unsigned char *))
+  13: DeclRefExpr 0x5557172c8558 <d1_pkt.c:1547:19> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+seq
+  14: ImplicitCastExpr 0x5557172c8678 <d1_pkt.c:1547:19> 'const unsigned char *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8558 <col:19> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+[B7.13] (ImplicitCastExpr, LValueToRValue, const unsigned char *)
+  15: DeclRefExpr 0x5557172c8580 <d1_pkt.c:1547:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+bitmap
+  16: ImplicitCastExpr 0x5557172c85a8 <d1_pkt.c:1547:23> 'DTLS1_BITMAP *' <LValueToRValue>
+`-DeclRefExpr 0x5557172c8580 <col:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B7.15] (ImplicitCastExpr, LValueToRValue, DTLS1_BITMAP *)
+  17: MemberExpr 0x5557172c85c0 <d1_pkt.c:1547:23, col:31> 'unsigned char [8]' lvalue ->max_seq_num 0x5557171e43e8
+`-ImplicitCastExpr 0x5557172c85a8 <col:23> 'DTLS1_BITMAP *' <LValueToRValue>
+  `-DeclRefExpr 0x5557172c8580 <col:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B7.16]->max_seq_num
+  18: ImplicitCastExpr 0x5557172c8690 <d1_pkt.c:1547:23, col:31> 'unsigned char *' <ArrayToPointerDecay>
+`-MemberExpr 0x5557172c85c0 <col:23, col:31> 'unsigned char [8]' lvalue ->max_seq_num 0x5557171e43e8
+  `-ImplicitCastExpr 0x5557172c85a8 <col:23> 'DTLS1_BITMAP *' <LValueToRValue>
+    `-DeclRefExpr 0x5557172c8580 <col:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B7.17] (ImplicitCastExpr, ArrayToPointerDecay, unsigned char *)
+  19: ImplicitCastExpr 0x5557172c86a8 <d1_pkt.c:1547:23, col:31> 'const unsigned char *' <BitCast>
+`-ImplicitCastExpr 0x5557172c8690 <col:23, col:31> 'unsigned char *' <ArrayToPointerDecay>
+  `-MemberExpr 0x5557172c85c0 <col:23, col:31> 'unsigned char [8]' lvalue ->max_seq_num 0x5557171e43e8
+    `-ImplicitCastExpr 0x5557172c85a8 <col:23> 'DTLS1_BITMAP *' <LValueToRValue>
+      `-DeclRefExpr 0x5557172c8580 <col:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B7.18] (ImplicitCastExpr, BitCast, const unsigned char *)
+  20: CallExpr 0x5557172c8640 <d1_pkt.c:1547:8, col:42> 'int'
+|-ImplicitCastExpr 0x5557172c8628 <col:8> 'int (*)(const unsigned char *, const unsigned char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5557172c8530 <col:8> 'int (const unsigned char *, const unsigned char *)' Function 0x5557172922e8 'satsub64be' 'int (const unsigned char *, const unsigned char *)'
+|-ImplicitCastExpr 0x5557172c8678 <col:19> 'const unsigned char *' <LValueToRValue>
+| `-DeclRefExpr 0x5557172c8558 <col:19> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+`-ImplicitCastExpr 0x5557172c86a8 <col:23, col:31> 'const unsigned char *' <BitCast>
+  `-ImplicitCastExpr 0x5557172c8690 <col:23, col:31> 'unsigned char *' <ArrayToPointerDecay>
+    `-MemberExpr 0x5557172c85c0 <col:23, col:31> 'unsigned char [8]' lvalue ->max_seq_num 0x5557171e43e8
+      `-ImplicitCastExpr 0x5557172c85a8 <col:23> 'DTLS1_BITMAP *' <LValueToRValue>
+        `-DeclRefExpr 0x5557172c8580 <col:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B7.12]([B7.14], [B7.19])
+  21: DeclRefExpr 0x5557172c8508 <d1_pkt.c:1547:2> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+cmp
+  22: BinaryOperator 0x5557172c86c0 <d1_pkt.c:1547:2, col:42> 'int' '='
+|-DeclRefExpr 0x5557172c8508 <col:2> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+`-CallExpr 0x5557172c8640 <col:8, col:42> 'int'
+  |-ImplicitCastExpr 0x5557172c8628 <col:8> 'int (*)(const unsigned char *, const unsigned char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x5557172c8530 <col:8> 'int (const unsigned char *, const unsigned char *)' Function 0x5557172922e8 'satsub64be' 'int (const unsigned char *, const unsigned char *)'
+  |-ImplicitCastExpr 0x5557172c8678 <col:19> 'const unsigned char *' <LValueToRValue>
+  | `-DeclRefExpr 0x5557172c8558 <col:19> 'const unsigned char *' lvalue Var 0x5557172c8398 'seq' 'const unsigned char *'
+  `-ImplicitCastExpr 0x5557172c86a8 <col:23, col:31> 'const unsigned char *' <BitCast>
+    `-ImplicitCastExpr 0x5557172c8690 <col:23, col:31> 'unsigned char *' <ArrayToPointerDecay>
+      `-MemberExpr 0x5557172c85c0 <col:23, col:31> 'unsigned char [8]' lvalue ->max_seq_num 0x5557171e43e8
+        `-ImplicitCastExpr 0x5557172c85a8 <col:23> 'DTLS1_BITMAP *' <LValueToRValue>
+          `-DeclRefExpr 0x5557172c8580 <col:23> 'DTLS1_BITMAP *' lvalue ParmVar 0x5557172c8118 'bitmap' 'DTLS1_BITMAP *'
+[B7.21] = [B7.20]
+  23: DeclRefExpr 0x5557172c86e8 <d1_pkt.c:1548:6> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+cmp
+  24: ImplicitCastExpr 0x5557172c8730 <d1_pkt.c:1548:6> 'int' <LValueToRValue>
+`-DeclRefExpr 0x5557172c86e8 <col:6> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+[B7.23] (ImplicitCastExpr, LValueToRValue, int)
+  25: IntegerLiteral 0x5557172c8710 <d1_pkt.c:1548:12> 'int' 0
+0
+  26: BinaryOperator 0x5557172c8748 <d1_pkt.c:1548:6, col:12> 'int' '>'
+|-ImplicitCastExpr 0x5557172c8730 <col:6> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x5557172c86e8 <col:6> 'int' lvalue Var 0x5557172c8278 'cmp' 'int'
+`-IntegerLiteral 0x5557172c8710 <col:12> 'int' 0
+[B7.24] > [B7.25]
+   T: if [B7.26]
+   Preds (1): B8
+   Succs (2): B6 B5
+
+ [B0 (EXIT)]
+   Preds (4): B1 B2 B4 B6

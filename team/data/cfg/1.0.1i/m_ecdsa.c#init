@@ -1,0 +1,54 @@
+static int init(EVP_MD_CTX *ctx)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x55ad388c24f0 <m_ecdsa.c:122:11> 'int (SHA_CTX *)' Function 0x55ad387fc140 'SHA1_Init' 'int (SHA_CTX *)'
+SHA1_Init
+   2: ImplicitCastExpr 0x55ad388c25e8 <m_ecdsa.c:122:11> 'int (*)(SHA_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55ad388c24f0 <col:11> 'int (SHA_CTX *)' Function 0x55ad387fc140 'SHA1_Init' 'int (SHA_CTX *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(SHA_CTX *))
+   3: DeclRefExpr 0x55ad388c2518 <m_ecdsa.c:122:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+ctx
+   4: ImplicitCastExpr 0x55ad388c2540 <m_ecdsa.c:122:21> 'EVP_MD_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x55ad388c2518 <col:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+[B1.3] (ImplicitCastExpr, LValueToRValue, EVP_MD_CTX *)
+   5: MemberExpr 0x55ad388c2558 <m_ecdsa.c:122:21, col:26> 'void *' lvalue ->md_data 0x55ad3872ca50
+`-ImplicitCastExpr 0x55ad388c2540 <col:21> 'EVP_MD_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x55ad388c2518 <col:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+[B1.4]->md_data
+   6: ImplicitCastExpr 0x55ad388c2630 <m_ecdsa.c:122:21, col:26> 'void *' <LValueToRValue>
+`-MemberExpr 0x55ad388c2558 <col:21, col:26> 'void *' lvalue ->md_data 0x55ad3872ca50
+  `-ImplicitCastExpr 0x55ad388c2540 <col:21> 'EVP_MD_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x55ad388c2518 <col:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+[B1.5] (ImplicitCastExpr, LValueToRValue, void *)
+   7: ImplicitCastExpr 0x55ad388c2648 <m_ecdsa.c:122:21, col:26> 'SHA_CTX *' <BitCast>
+`-ImplicitCastExpr 0x55ad388c2630 <col:21, col:26> 'void *' <LValueToRValue>
+  `-MemberExpr 0x55ad388c2558 <col:21, col:26> 'void *' lvalue ->md_data 0x55ad3872ca50
+    `-ImplicitCastExpr 0x55ad388c2540 <col:21> 'EVP_MD_CTX *' <LValueToRValue>
+      `-DeclRefExpr 0x55ad388c2518 <col:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+[B1.6] (ImplicitCastExpr, BitCast, SHA_CTX *)
+   8: CallExpr 0x55ad388c2600 <m_ecdsa.c:122:11, col:33> 'int'
+|-ImplicitCastExpr 0x55ad388c25e8 <col:11> 'int (*)(SHA_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55ad388c24f0 <col:11> 'int (SHA_CTX *)' Function 0x55ad387fc140 'SHA1_Init' 'int (SHA_CTX *)'
+`-ImplicitCastExpr 0x55ad388c2648 <col:21, col:26> 'SHA_CTX *' <BitCast>
+  `-ImplicitCastExpr 0x55ad388c2630 <col:21, col:26> 'void *' <LValueToRValue>
+    `-MemberExpr 0x55ad388c2558 <col:21, col:26> 'void *' lvalue ->md_data 0x55ad3872ca50
+      `-ImplicitCastExpr 0x55ad388c2540 <col:21> 'EVP_MD_CTX *' <LValueToRValue>
+        `-DeclRefExpr 0x55ad388c2518 <col:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+[B1.2]([B1.7])
+   9: ReturnStmt 0x55ad388c2660 <m_ecdsa.c:122:4, col:33>
+`-CallExpr 0x55ad388c2600 <col:11, col:33> 'int'
+  |-ImplicitCastExpr 0x55ad388c25e8 <col:11> 'int (*)(SHA_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55ad388c24f0 <col:11> 'int (SHA_CTX *)' Function 0x55ad387fc140 'SHA1_Init' 'int (SHA_CTX *)'
+  `-ImplicitCastExpr 0x55ad388c2648 <col:21, col:26> 'SHA_CTX *' <BitCast>
+    `-ImplicitCastExpr 0x55ad388c2630 <col:21, col:26> 'void *' <LValueToRValue>
+      `-MemberExpr 0x55ad388c2558 <col:21, col:26> 'void *' lvalue ->md_data 0x55ad3872ca50
+        `-ImplicitCastExpr 0x55ad388c2540 <col:21> 'EVP_MD_CTX *' <LValueToRValue>
+          `-DeclRefExpr 0x55ad388c2518 <col:21> 'EVP_MD_CTX *' lvalue ParmVar 0x55ad388c23b8 'ctx' 'EVP_MD_CTX *'
+return [B1.8];
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

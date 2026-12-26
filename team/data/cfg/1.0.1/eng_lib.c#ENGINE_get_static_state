@@ -1,0 +1,24 @@
+void *ENGINE_get_static_state()
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x55669f684b40 <eng_lib.c:331:10> 'int' lvalue Var 0x55669f684988 'internal_static_hack' 'int'
+internal_static_hack
+   2: UnaryOperator 0x55669f684b68 <eng_lib.c:331:9, col:10> 'int *' prefix '&'
+`-DeclRefExpr 0x55669f684b40 <col:10> 'int' lvalue Var 0x55669f684988 'internal_static_hack' 'int'
+&[B1.1]
+   3: ImplicitCastExpr 0x55669f684b88 <eng_lib.c:331:9, col:10> 'void *' <BitCast>
+`-UnaryOperator 0x55669f684b68 <col:9, col:10> 'int *' prefix '&'
+  `-DeclRefExpr 0x55669f684b40 <col:10> 'int' lvalue Var 0x55669f684988 'internal_static_hack' 'int'
+[B1.2] (ImplicitCastExpr, BitCast, void *)
+   4: ReturnStmt 0x55669f684ba0 <eng_lib.c:331:2, col:10>
+`-ImplicitCastExpr 0x55669f684b88 <col:9, col:10> 'void *' <BitCast>
+  `-UnaryOperator 0x55669f684b68 <col:9, col:10> 'int *' prefix '&'
+    `-DeclRefExpr 0x55669f684b40 <col:10> 'int' lvalue Var 0x55669f684988 'internal_static_hack' 'int'
+return [B1.3];
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

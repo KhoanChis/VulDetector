@@ -1,0 +1,33 @@
+static void *default_malloc_ex(size_t num, const char *file, int line)
+ [B2 (ENTRY)]
+   Succs (1): B1
+
+ [B1]
+   1: DeclRefExpr 0x564fee18ee78 <mem.c:79:12> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+malloc_func
+   2: ImplicitCastExpr 0x564fee18eec8 <mem.c:79:12> 'void *(*)(size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee18ee78 <col:12> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+[B1.1] (ImplicitCastExpr, LValueToRValue, void *(*)(size_t))
+   3: DeclRefExpr 0x564fee18eea0 <mem.c:79:24> 'size_t':'unsigned long' lvalue ParmVar 0x564fee18ec30 'num' 'size_t':'unsigned long'
+num
+   4: ImplicitCastExpr 0x564fee18ef10 <mem.c:79:24> 'size_t':'unsigned long' <LValueToRValue>
+`-DeclRefExpr 0x564fee18eea0 <col:24> 'size_t':'unsigned long' lvalue ParmVar 0x564fee18ec30 'num' 'size_t':'unsigned long'
+[B1.3] (ImplicitCastExpr, LValueToRValue, size_t)
+   5: CallExpr 0x564fee18eee0 <mem.c:79:12, col:27> 'void *'
+|-ImplicitCastExpr 0x564fee18eec8 <col:12> 'void *(*)(size_t)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee18ee78 <col:12> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+`-ImplicitCastExpr 0x564fee18ef10 <col:24> 'size_t':'unsigned long' <LValueToRValue>
+  `-DeclRefExpr 0x564fee18eea0 <col:24> 'size_t':'unsigned long' lvalue ParmVar 0x564fee18ec30 'num' 'size_t':'unsigned long'
+[B1.2]([B1.4])
+   6: ReturnStmt 0x564fee18ef28 <mem.c:79:5, col:27>
+`-CallExpr 0x564fee18eee0 <col:12, col:27> 'void *'
+  |-ImplicitCastExpr 0x564fee18eec8 <col:12> 'void *(*)(size_t)' <LValueToRValue>
+  | `-DeclRefExpr 0x564fee18ee78 <col:12> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+  `-ImplicitCastExpr 0x564fee18ef10 <col:24> 'size_t':'unsigned long' <LValueToRValue>
+    `-DeclRefExpr 0x564fee18eea0 <col:24> 'size_t':'unsigned long' lvalue ParmVar 0x564fee18ec30 'num' 'size_t':'unsigned long'
+return [B1.5];
+   Preds (1): B2
+   Succs (1): B0
+
+ [B0 (EXIT)]
+   Preds (1): B1

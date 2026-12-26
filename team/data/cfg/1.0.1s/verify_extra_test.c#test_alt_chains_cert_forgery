@@ -1,0 +1,985 @@
+static int test_alt_chains_cert_forgery()
+ [B27 (ENTRY)]
+   Succs (1): B26
+
+ [B1]
+   1: DeclRefExpr 0x55bb08fed9e0 <verify_extra_test.c:184:12> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+ret
+   2: ImplicitCastExpr 0x55bb08feda08 <verify_extra_test.c:184:12> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fed9e0 <col:12> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+[B1.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: ReturnStmt 0x55bb08feda20 <verify_extra_test.c:184:5, col:12>
+`-ImplicitCastExpr 0x55bb08feda08 <col:12> 'int' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08fed9e0 <col:12> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+return [B1.2];
+   Preds (2): B2 B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55bb08fed8a0 <verify_extra_test.c:183:9> 'void (FILE *)' Function 0x55bb08fe4448 'ERR_print_errors_fp' 'void (FILE *)'
+ERR_print_errors_fp
+   2: ImplicitCastExpr 0x55bb08fed948 <verify_extra_test.c:183:9> 'void (*)(FILE *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fed8a0 <col:9> 'void (FILE *)' Function 0x55bb08fe4448 'ERR_print_errors_fp' 'void (FILE *)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(FILE *))
+   3: DeclRefExpr 0x55bb08fed8c8 </usr/include/stdio.h:143:16> 'FILE *' lvalue Var 0x55bb08994b30 'stderr' 'FILE *'
+stderr
+   4: ImplicitCastExpr 0x55bb08fed990 </usr/include/stdio.h:143:16> 'FILE *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fed8c8 <col:16> 'FILE *' lvalue Var 0x55bb08994b30 'stderr' 'FILE *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, FILE *)
+   5: CallExpr 0x55bb08fed960 <verify_extra_test.c:183:9, col:35> 'void'
+|-ImplicitCastExpr 0x55bb08fed948 <col:9> 'void (*)(FILE *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fed8a0 <col:9> 'void (FILE *)' Function 0x55bb08fe4448 'ERR_print_errors_fp' 'void (FILE *)'
+`-ImplicitCastExpr 0x55bb08fed990 </usr/include/stdio.h:143:16> 'FILE *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08fed8c8 <col:16> 'FILE *' lvalue Var 0x55bb08994b30 'stderr' 'FILE *'
+[B2.2]([B2.4])
+   Preds (1): B3
+   Succs (1): B1
+
+ [B3]
+   1: ConditionalOperator 0x55bb08feb568 <../include/openssl/safestack.h:79:27, col:53> 'void (*)(X509 *)'
+|-IntegerLiteral 0x55bb08feb3f8 <col:27> 'int' 1
+|-ImplicitCastExpr 0x55bb08feb550 <line:1656:70, col:80> 'void (*)(X509 *)' <FunctionToPointerDecay>
+| `-ParenExpr 0x55bb08feb440 <col:70, col:80> 'void (X509 *)'
+|   `-DeclRefExpr 0x55bb08feb418 <verify_extra_test.c:180:33> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+`-CStyleCastExpr 0x55bb08feb528 <../include/openssl/safestack.h:79:35, col:53> 'void (*)(X509 *)' <NullToPointer>
+  `-IntegerLiteral 0x55bb08feb4d0 <col:53> 'int' 0
+[B6.3] ? [B4.2] : [B5.2]
+   2: CStyleCastExpr 0x55bb08feb640 <../include/openssl/safestack.h:79:6, col:55> 'void (*)(void *)' <BitCast>
+`-ParenExpr 0x55bb08feb620 <col:25, col:55> 'void (*)(X509 *)'
+  `-ParenExpr 0x55bb08feb598 <col:26, col:54> 'void (*)(X509 *)'
+    `-ConditionalOperator 0x55bb08feb568 <col:27, col:53> 'void (*)(X509 *)'
+      |-IntegerLiteral 0x55bb08feb3f8 <col:27> 'int' 1
+      |-ImplicitCastExpr 0x55bb08feb550 <line:1656:70, col:80> 'void (*)(X509 *)' <FunctionToPointerDecay>
+      | `-ParenExpr 0x55bb08feb440 <col:70, col:80> 'void (X509 *)'
+      |   `-DeclRefExpr 0x55bb08feb418 <verify_extra_test.c:180:33> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+      `-CStyleCastExpr 0x55bb08feb528 <../include/openssl/safestack.h:79:35, col:53> 'void (*)(X509 *)' <NullToPointer>
+        `-IntegerLiteral 0x55bb08feb4d0 <col:53> 'int' 0
+(void (*)(void *))(([B3.1])) (CStyleCastExpr, BitCast, void (*)(void *))
+   3: CallExpr 0x55bb08feb6a0 <../include/openssl/safestack.h:179:9, col:86> 'void'
+|-ImplicitCastExpr 0x55bb08feb688 <col:9> 'void (*)(_STACK *, void (*)(void *))' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08feb190 <col:9> 'void (_STACK *, void (*)(void *))' Function 0x55bb08a20740 'sk_pop_free' 'void (_STACK *, void (*)(void *))'
+|-ParenExpr 0x55bb08feb360 <line:76:5, col:44> '_STACK *'
+| `-CStyleCastExpr 0x55bb08feb338 <col:6, col:43> '_STACK *' <BitCast>
+|   `-ParenExpr 0x55bb08feb318 <col:16, col:43> 'struct stack_st_X509 *'
+|     `-ConditionalOperator 0x55bb08feb2a8 <col:17, col:42> 'struct stack_st_X509 *'
+|       |-IntegerLiteral 0x55bb08feb1b8 <col:17> 'int' 1
+|       |-ImplicitCastExpr 0x55bb08feb290 <line:1656:64, col:67> 'struct stack_st_X509 *' <LValueToRValue>
+|       | `-ParenExpr 0x55bb08feb200 <col:64, col:67> 'struct stack_st_X509 *' lvalue
+|       |   `-DeclRefExpr 0x55bb08feb1d8 <verify_extra_test.c:180:22> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+|       `-CStyleCastExpr 0x55bb08feb268 <../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_X509 *' <NullToPointer>
+|         `-IntegerLiteral 0x55bb08feb220 <col:42> 'int' 0
+`-ParenExpr 0x55bb08feb668 <line:79:5, col:56> 'void (*)(void *)'
+  `-CStyleCastExpr 0x55bb08feb640 <col:6, col:55> 'void (*)(void *)' <BitCast>
+    `-ParenExpr 0x55bb08feb620 <col:25, col:55> 'void (*)(X509 *)'
+      `-ParenExpr 0x55bb08feb598 <col:26, col:54> 'void (*)(X509 *)'
+        `-ConditionalOperator 0x55bb08feb568 <col:27, col:53> 'void (*)(X509 *)'
+          |-IntegerLiteral 0x55bb08feb3f8 <col:27> 'int' 1
+          |-ImplicitCastExpr 0x55bb08feb550 <line:1656:70, col:80> 'void (*)(X509 *)' <FunctionToPointerDecay>
+          | `-ParenExpr 0x55bb08feb440 <col:70, col:80> 'void (X509 *)'
+          |   `-DeclRefExpr 0x55bb08feb418 <verify_extra_test.c:180:33> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+          `-CStyleCastExpr 0x55bb08feb528 <../include/openssl/safestack.h:79:35, col:53> 'void (*)(X509 *)' <NullToPointer>
+            `-IntegerLiteral 0x55bb08feb4d0 <col:53> 'int' 0
+[B9.17](([B6.2]), ([B3.2]))
+   4: DeclRefExpr 0x55bb08feb6d8 <verify_extra_test.c:181:5> 'void (X509_STORE *)' Function 0x55bb08edec60 'X509_STORE_free' 'void (X509_STORE *)'
+X509_STORE_free
+   5: ImplicitCastExpr 0x55bb08feb788 <verify_extra_test.c:181:5> 'void (*)(X509_STORE *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08feb6d8 <col:5> 'void (X509_STORE *)' Function 0x55bb08edec60 'X509_STORE_free' 'void (X509_STORE *)'
+[B3.4] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(X509_STORE *))
+   6: DeclRefExpr 0x55bb08feb700 <verify_extra_test.c:181:21> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+store
+   7: ImplicitCastExpr 0x55bb08feb7d0 <verify_extra_test.c:181:21> 'X509_STORE *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feb700 <col:21> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+[B3.6] (ImplicitCastExpr, LValueToRValue, X509_STORE *)
+   8: CallExpr 0x55bb08feb7a0 <verify_extra_test.c:181:5, col:26> 'void'
+|-ImplicitCastExpr 0x55bb08feb788 <col:5> 'void (*)(X509_STORE *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08feb6d8 <col:5> 'void (X509_STORE *)' Function 0x55bb08edec60 'X509_STORE_free' 'void (X509_STORE *)'
+`-ImplicitCastExpr 0x55bb08feb7d0 <col:21> 'X509_STORE *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08feb700 <col:21> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+[B3.5]([B3.7])
+   9: DeclRefExpr 0x55bb08feb7e8 <verify_extra_test.c:182:9> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+ret
+  10: ImplicitCastExpr 0x55bb08feb830 <verify_extra_test.c:182:9> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feb7e8 <col:9> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+[B3.9] (ImplicitCastExpr, LValueToRValue, int)
+  11: IntegerLiteral 0x55bb08feb810 <verify_extra_test.c:182:16> 'int' 1
+1
+  12: BinaryOperator 0x55bb08feb848 <verify_extra_test.c:182:9, col:16> 'int' '!='
+|-ImplicitCastExpr 0x55bb08feb830 <col:9> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08feb7e8 <col:9> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+`-IntegerLiteral 0x55bb08feb810 <col:16> 'int' 1
+[B3.10] != [B3.11]
+   T: if [B3.12]
+   Preds (2): B4 B5
+   Succs (2): B2 B1
+
+ [B4]
+   1: DeclRefExpr 0x55bb08feb418 <verify_extra_test.c:180:33> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+X509_free
+   2: ImplicitCastExpr 0x55bb08feb550 <../include/openssl/safestack.h:1656:70, col:80> 'void (*)(X509 *)' <FunctionToPointerDecay>
+`-ParenExpr 0x55bb08feb440 <col:70, col:80> 'void (X509 *)'
+  `-DeclRefExpr 0x55bb08feb418 <verify_extra_test.c:180:33> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+([B4.1]) (ImplicitCastExpr, FunctionToPointerDecay, void (*)(X509 *))
+   Preds (1): B6
+   Succs (1): B3
+
+ [B5]
+   1: IntegerLiteral 0x55bb08feb4d0 <../include/openssl/safestack.h:79:53> 'int' 0
+0
+   2: CStyleCastExpr 0x55bb08feb528 <../include/openssl/safestack.h:79:35, col:53> 'void (*)(X509 *)' <NullToPointer>
+`-IntegerLiteral 0x55bb08feb4d0 <col:53> 'int' 0
+(void (*)(X509 *))[B5.1] (CStyleCastExpr, NullToPointer, void (*)(X509 *))
+   Preds (1): B6(Unreachable)
+   Succs (1): B3
+
+ [B6]
+   1: ConditionalOperator 0x55bb08feb2a8 <../include/openssl/safestack.h:76:17, col:42> 'struct stack_st_X509 *'
+|-IntegerLiteral 0x55bb08feb1b8 <col:17> 'int' 1
+|-ImplicitCastExpr 0x55bb08feb290 <line:1656:64, col:67> 'struct stack_st_X509 *' <LValueToRValue>
+| `-ParenExpr 0x55bb08feb200 <col:64, col:67> 'struct stack_st_X509 *' lvalue
+|   `-DeclRefExpr 0x55bb08feb1d8 <verify_extra_test.c:180:22> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+`-CStyleCastExpr 0x55bb08feb268 <../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_X509 *' <NullToPointer>
+  `-IntegerLiteral 0x55bb08feb220 <col:42> 'int' 0
+[B9.18] ? [B7.2] : [B8.2]
+   2: CStyleCastExpr 0x55bb08feb338 <../include/openssl/safestack.h:76:6, col:43> '_STACK *' <BitCast>
+`-ParenExpr 0x55bb08feb318 <col:16, col:43> 'struct stack_st_X509 *'
+  `-ConditionalOperator 0x55bb08feb2a8 <col:17, col:42> 'struct stack_st_X509 *'
+    |-IntegerLiteral 0x55bb08feb1b8 <col:17> 'int' 1
+    |-ImplicitCastExpr 0x55bb08feb290 <line:1656:64, col:67> 'struct stack_st_X509 *' <LValueToRValue>
+    | `-ParenExpr 0x55bb08feb200 <col:64, col:67> 'struct stack_st_X509 *' lvalue
+    |   `-DeclRefExpr 0x55bb08feb1d8 <verify_extra_test.c:180:22> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+    `-CStyleCastExpr 0x55bb08feb268 <../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_X509 *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08feb220 <col:42> 'int' 0
+(_STACK *)([B6.1]) (CStyleCastExpr, BitCast, _STACK *)
+   3: IntegerLiteral 0x55bb08feb3f8 <../include/openssl/safestack.h:79:27> 'int' 1
+1
+   T: [B6.3] ? ... : ...
+   Preds (2): B7 B8
+   Succs (2): B4 B5(Unreachable)
+
+ [B7]
+   1: DeclRefExpr 0x55bb08feb1d8 <verify_extra_test.c:180:22> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+untrusted
+   2: ImplicitCastExpr 0x55bb08feb290 <../include/openssl/safestack.h:1656:64, col:67> 'struct stack_st_X509 *' <LValueToRValue>
+`-ParenExpr 0x55bb08feb200 <col:64, col:67> 'struct stack_st_X509 *' lvalue
+  `-DeclRefExpr 0x55bb08feb1d8 <verify_extra_test.c:180:22> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+([B7.1]) (ImplicitCastExpr, LValueToRValue, struct stack_st_X509 *)
+   Preds (1): B9
+   Succs (1): B6
+
+ [B8]
+   1: IntegerLiteral 0x55bb08feb220 <../include/openssl/safestack.h:76:42> 'int' 0
+0
+   2: CStyleCastExpr 0x55bb08feb268 <../include/openssl/safestack.h:76:25, col:42> 'struct stack_st_X509 *' <NullToPointer>
+`-IntegerLiteral 0x55bb08feb220 <col:42> 'int' 0
+(struct stack_st_X509 *)[B8.1] (CStyleCastExpr, NullToPointer, struct stack_st_X509 *)
+   Preds (1): B9(Unreachable)
+   Succs (1): B6
+
+ [B9]
+  err:
+   1: DeclRefExpr 0x55bb08feaf08 <verify_extra_test.c:177:5> 'void (X509_STORE_CTX *)' Function 0x55bb08ee0150 'X509_STORE_CTX_free' 'void (X509_STORE_CTX *)'
+X509_STORE_CTX_free
+   2: ImplicitCastExpr 0x55bb08feafb8 <verify_extra_test.c:177:5> 'void (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08feaf08 <col:5> 'void (X509_STORE_CTX *)' Function 0x55bb08ee0150 'X509_STORE_CTX_free' 'void (X509_STORE_CTX *)'
+[B9.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(X509_STORE_CTX *))
+   3: DeclRefExpr 0x55bb08feaf30 <verify_extra_test.c:177:25> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+sctx
+   4: ImplicitCastExpr 0x55bb08feb000 <verify_extra_test.c:177:25> 'X509_STORE_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feaf30 <col:25> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B9.3] (ImplicitCastExpr, LValueToRValue, X509_STORE_CTX *)
+   5: CallExpr 0x55bb08feafd0 <verify_extra_test.c:177:5, col:29> 'void'
+|-ImplicitCastExpr 0x55bb08feafb8 <col:5> 'void (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08feaf08 <col:5> 'void (X509_STORE_CTX *)' Function 0x55bb08ee0150 'X509_STORE_CTX_free' 'void (X509_STORE_CTX *)'
+`-ImplicitCastExpr 0x55bb08feb000 <col:25> 'X509_STORE_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08feaf30 <col:25> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B9.2]([B9.4])
+   6: DeclRefExpr 0x55bb08feb030 <verify_extra_test.c:178:5> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+X509_free
+   7: ImplicitCastExpr 0x55bb08feb080 <verify_extra_test.c:178:5> 'void (*)(X509 *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08feb030 <col:5> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+[B9.6] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(X509 *))
+   8: DeclRefExpr 0x55bb08feb058 <verify_extra_test.c:178:15> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+x
+   9: ImplicitCastExpr 0x55bb08feb0c8 <verify_extra_test.c:178:15> 'X509 *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feb058 <col:15> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+[B9.8] (ImplicitCastExpr, LValueToRValue, X509 *)
+  10: CallExpr 0x55bb08feb098 <verify_extra_test.c:178:5, col:16> 'void'
+|-ImplicitCastExpr 0x55bb08feb080 <col:5> 'void (*)(X509 *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08feb030 <col:5> 'void (X509 *)' Function 0x55bb08ddc4c0 'X509_free' 'void (X509 *)'
+`-ImplicitCastExpr 0x55bb08feb0c8 <col:15> 'X509 *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08feb058 <col:15> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+[B9.7]([B9.9])
+  11: DeclRefExpr 0x55bb08feb0e0 <verify_extra_test.c:179:5> 'int (BIO *)' Function 0x55bb08be7750 'BIO_free' 'int (BIO *)'
+BIO_free
+  12: ImplicitCastExpr 0x55bb08feb130 <verify_extra_test.c:179:5> 'int (*)(BIO *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08feb0e0 <col:5> 'int (BIO *)' Function 0x55bb08be7750 'BIO_free' 'int (BIO *)'
+[B9.11] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIO *))
+  13: DeclRefExpr 0x55bb08feb108 <verify_extra_test.c:179:14> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+bio
+  14: ImplicitCastExpr 0x55bb08feb178 <verify_extra_test.c:179:14> 'BIO *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feb108 <col:14> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+[B9.13] (ImplicitCastExpr, LValueToRValue, BIO *)
+  15: CallExpr 0x55bb08feb148 <verify_extra_test.c:179:5, col:17> 'int'
+|-ImplicitCastExpr 0x55bb08feb130 <col:5> 'int (*)(BIO *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08feb0e0 <col:5> 'int (BIO *)' Function 0x55bb08be7750 'BIO_free' 'int (BIO *)'
+`-ImplicitCastExpr 0x55bb08feb178 <col:14> 'BIO *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08feb108 <col:14> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+[B9.12]([B9.14])
+  16: DeclRefExpr 0x55bb08feb190 <../include/openssl/safestack.h:179:9> 'void (_STACK *, void (*)(void *))' Function 0x55bb08a20740 'sk_pop_free' 'void (_STACK *, void (*)(void *))'
+sk_pop_free
+  17: ImplicitCastExpr 0x55bb08feb688 <../include/openssl/safestack.h:179:9> 'void (*)(_STACK *, void (*)(void *))' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08feb190 <col:9> 'void (_STACK *, void (*)(void *))' Function 0x55bb08a20740 'sk_pop_free' 'void (_STACK *, void (*)(void *))'
+[B9.16] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(_STACK *, void (*)(void *)))
+  18: IntegerLiteral 0x55bb08feb1b8 <../include/openssl/safestack.h:76:17> 'int' 1
+1
+   T: [B9.18] ? ... : ...
+   Preds (10): B10 B11 B12 B13 B15 B17 B19 B21
+      B23 B25
+   Succs (2): B7 B8(Unreachable)
+
+ [B10]
+   1: IntegerLiteral 0x55bb08feae70 <verify_extra_test.c:174:15> 'int' 1
+1
+   2: DeclRefExpr 0x55bb08feae48 <verify_extra_test.c:174:9> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+ret
+   3: BinaryOperator 0x55bb08feae90 <verify_extra_test.c:174:9, col:15> 'int' '='
+|-DeclRefExpr 0x55bb08feae48 <col:9> 'int' lvalue Var 0x55bb08fe8d00 'ret' 'int'
+`-IntegerLiteral 0x55bb08feae70 <col:15> 'int' 1
+[B10.2] = [B10.1]
+   Preds (1): B11
+   Succs (1): B9
+
+ [B11]
+   1: DeclRefExpr 0x55bb08fead28 <verify_extra_test.c:171:18> 'int (X509_STORE_CTX *)' Function 0x55bb08ee41c8 'X509_STORE_CTX_get_error' 'int (X509_STORE_CTX *)'
+X509_STORE_CTX_get_error
+   2: ImplicitCastExpr 0x55bb08fead78 <verify_extra_test.c:171:18> 'int (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fead28 <col:18> 'int (X509_STORE_CTX *)' Function 0x55bb08ee41c8 'X509_STORE_CTX_get_error' 'int (X509_STORE_CTX *)'
+[B11.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(X509_STORE_CTX *))
+   3: DeclRefExpr 0x55bb08fead50 <verify_extra_test.c:171:43> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+sctx
+   4: ImplicitCastExpr 0x55bb08feadc0 <verify_extra_test.c:171:43> 'X509_STORE_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fead50 <col:43> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B11.3] (ImplicitCastExpr, LValueToRValue, X509_STORE_CTX *)
+   5: CallExpr 0x55bb08fead90 <verify_extra_test.c:171:18, col:47> 'int'
+|-ImplicitCastExpr 0x55bb08fead78 <col:18> 'int (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fead28 <col:18> 'int (X509_STORE_CTX *)' Function 0x55bb08ee41c8 'X509_STORE_CTX_get_error' 'int (X509_STORE_CTX *)'
+`-ImplicitCastExpr 0x55bb08feadc0 <col:43> 'X509_STORE_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08fead50 <col:43> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B11.2]([B11.4])
+   6: IntegerLiteral 0x55bb08feadd8 <../include/openssl/x509_vfy.h:315:66> 'int' 2
+2
+   7: BinaryOperator 0x55bb08feadf8 <verify_extra_test.c:171:18, ../include/openssl/x509_vfy.h:315:66> 'int' '=='
+|-CallExpr 0x55bb08fead90 <verify_extra_test.c:171:18, col:47> 'int'
+| |-ImplicitCastExpr 0x55bb08fead78 <col:18> 'int (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x55bb08fead28 <col:18> 'int (X509_STORE_CTX *)' Function 0x55bb08ee41c8 'X509_STORE_CTX_get_error' 'int (X509_STORE_CTX *)'
+| `-ImplicitCastExpr 0x55bb08feadc0 <col:43> 'X509_STORE_CTX *' <LValueToRValue>
+|   `-DeclRefExpr 0x55bb08fead50 <col:43> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+`-IntegerLiteral 0x55bb08feadd8 <../include/openssl/x509_vfy.h:315:66> 'int' 2
+[B11.5] == [B11.6]
+   T: if [B12.11] && [B11.7]
+   Preds (1): B12
+   Succs (2): B10 B9
+
+ [B12]
+   1: DeclRefExpr 0x55bb08feaba0 <verify_extra_test.c:169:9> 'int (X509_STORE_CTX *)' Function 0x55bb08f63140 'X509_verify_cert' 'int (X509_STORE_CTX *)'
+X509_verify_cert
+   2: ImplicitCastExpr 0x55bb08feac18 <verify_extra_test.c:169:9> 'int (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08feaba0 <col:9> 'int (X509_STORE_CTX *)' Function 0x55bb08f63140 'X509_verify_cert' 'int (X509_STORE_CTX *)'
+[B12.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(X509_STORE_CTX *))
+   3: DeclRefExpr 0x55bb08feabc8 <verify_extra_test.c:169:26> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+sctx
+   4: ImplicitCastExpr 0x55bb08feac60 <verify_extra_test.c:169:26> 'X509_STORE_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feabc8 <col:26> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B12.3] (ImplicitCastExpr, LValueToRValue, X509_STORE_CTX *)
+   5: CallExpr 0x55bb08feac30 <verify_extra_test.c:169:9, col:30> 'int'
+|-ImplicitCastExpr 0x55bb08feac18 <col:9> 'int (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08feaba0 <col:9> 'int (X509_STORE_CTX *)' Function 0x55bb08f63140 'X509_verify_cert' 'int (X509_STORE_CTX *)'
+`-ImplicitCastExpr 0x55bb08feac60 <col:26> 'X509_STORE_CTX *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08feabc8 <col:26> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B12.2]([B12.4])
+   6: DeclRefExpr 0x55bb08feab78 <verify_extra_test.c:169:5> 'int' lvalue Var 0x55bb08fe8db0 'i' 'int'
+i
+   7: BinaryOperator 0x55bb08feac78 <verify_extra_test.c:169:5, col:30> 'int' '='
+|-DeclRefExpr 0x55bb08feab78 <col:5> 'int' lvalue Var 0x55bb08fe8db0 'i' 'int'
+`-CallExpr 0x55bb08feac30 <col:9, col:30> 'int'
+  |-ImplicitCastExpr 0x55bb08feac18 <col:9> 'int (*)(X509_STORE_CTX *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08feaba0 <col:9> 'int (X509_STORE_CTX *)' Function 0x55bb08f63140 'X509_verify_cert' 'int (X509_STORE_CTX *)'
+  `-ImplicitCastExpr 0x55bb08feac60 <col:26> 'X509_STORE_CTX *' <LValueToRValue>
+    `-DeclRefExpr 0x55bb08feabc8 <col:26> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B12.6] = [B12.5]
+   8: DeclRefExpr 0x55bb08feaca0 <verify_extra_test.c:171:8> 'int' lvalue Var 0x55bb08fe8db0 'i' 'int'
+i
+   9: ImplicitCastExpr 0x55bb08feace8 <verify_extra_test.c:171:8> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55bb08feaca0 <col:8> 'int' lvalue Var 0x55bb08fe8db0 'i' 'int'
+[B12.8] (ImplicitCastExpr, LValueToRValue, int)
+  10: IntegerLiteral 0x55bb08feacc8 <verify_extra_test.c:171:13> 'int' 0
+0
+  11: BinaryOperator 0x55bb08fead00 <verify_extra_test.c:171:8, col:13> 'int' '=='
+|-ImplicitCastExpr 0x55bb08feace8 <col:8> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08feaca0 <col:8> 'int' lvalue Var 0x55bb08fe8db0 'i' 'int'
+`-IntegerLiteral 0x55bb08feacc8 <col:13> 'int' 0
+[B12.9] == [B12.10]
+   T: [B12.11] && ...
+   Preds (1): B14
+   Succs (2): B11 B9
+
+ [B13]
+   T: goto err;
+   Preds (1): B14
+   Succs (1): B9
+
+ [B14]
+   1: DeclRefExpr 0x55bb08fea920 <verify_extra_test.c:166:10> 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' Function 0x55bb08ee04b8 'X509_STORE_CTX_init' 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)'
+X509_STORE_CTX_init
+   2: ImplicitCastExpr 0x55bb08feaa48 <verify_extra_test.c:166:10> 'int (*)(X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fea920 <col:10> 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' Function 0x55bb08ee04b8 'X509_STORE_CTX_init' 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)'
+[B14.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *))
+   3: DeclRefExpr 0x55bb08fea948 <verify_extra_test.c:166:30> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+sctx
+   4: ImplicitCastExpr 0x55bb08feaaa8 <verify_extra_test.c:166:30> 'X509_STORE_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fea948 <col:30> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B14.3] (ImplicitCastExpr, LValueToRValue, X509_STORE_CTX *)
+   5: DeclRefExpr 0x55bb08fea970 <verify_extra_test.c:166:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+store
+   6: ImplicitCastExpr 0x55bb08feaac0 <verify_extra_test.c:166:36> 'X509_STORE *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fea970 <col:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+[B14.5] (ImplicitCastExpr, LValueToRValue, X509_STORE *)
+   7: DeclRefExpr 0x55bb08fea998 <verify_extra_test.c:166:43> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+x
+   8: ImplicitCastExpr 0x55bb08feaad8 <verify_extra_test.c:166:43> 'X509 *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fea998 <col:43> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+[B14.7] (ImplicitCastExpr, LValueToRValue, X509 *)
+   9: DeclRefExpr 0x55bb08fea9c0 <verify_extra_test.c:166:46> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+untrusted
+  10: ImplicitCastExpr 0x55bb08feaaf0 <verify_extra_test.c:166:46> 'struct stack_st_X509 *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fea9c0 <col:46> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+[B14.9] (ImplicitCastExpr, LValueToRValue, struct stack_st_X509 *)
+  11: CallExpr 0x55bb08feaa60 <verify_extra_test.c:166:10, col:55> 'int'
+|-ImplicitCastExpr 0x55bb08feaa48 <col:10> 'int (*)(X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fea920 <col:10> 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' Function 0x55bb08ee04b8 'X509_STORE_CTX_init' 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)'
+|-ImplicitCastExpr 0x55bb08feaaa8 <col:30> 'X509_STORE_CTX *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fea948 <col:30> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+|-ImplicitCastExpr 0x55bb08feaac0 <col:36> 'X509_STORE *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fea970 <col:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+|-ImplicitCastExpr 0x55bb08feaad8 <col:43> 'X509 *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fea998 <col:43> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+`-ImplicitCastExpr 0x55bb08feaaf0 <col:46> 'struct stack_st_X509 *' <LValueToRValue>
+  `-DeclRefExpr 0x55bb08fea9c0 <col:46> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+[B14.2]([B14.4], [B14.6], [B14.8], [B14.10])
+  12: UnaryOperator 0x55bb08feab08 <verify_extra_test.c:166:9, col:55> 'int' prefix '!'
+`-CallExpr 0x55bb08feaa60 <col:10, col:55> 'int'
+  |-ImplicitCastExpr 0x55bb08feaa48 <col:10> 'int (*)(X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08fea920 <col:10> 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)' Function 0x55bb08ee04b8 'X509_STORE_CTX_init' 'int (X509_STORE_CTX *, X509_STORE *, X509 *, struct stack_st_X509 *)'
+  |-ImplicitCastExpr 0x55bb08feaaa8 <col:30> 'X509_STORE_CTX *' <LValueToRValue>
+  | `-DeclRefExpr 0x55bb08fea948 <col:30> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+  |-ImplicitCastExpr 0x55bb08feaac0 <col:36> 'X509_STORE *' <LValueToRValue>
+  | `-DeclRefExpr 0x55bb08fea970 <col:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+  |-ImplicitCastExpr 0x55bb08feaad8 <col:43> 'X509 *' <LValueToRValue>
+  | `-DeclRefExpr 0x55bb08fea998 <col:43> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+  `-ImplicitCastExpr 0x55bb08feaaf0 <col:46> 'struct stack_st_X509 *' <LValueToRValue>
+    `-DeclRefExpr 0x55bb08fea9c0 <col:46> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+![B14.11]
+   T: if [B14.12]
+   Preds (1): B16
+   Succs (2): B13 B12
+
+ [B15]
+   T: goto err;
+   Preds (1): B16
+   Succs (1): B9
+
+ [B16]
+   1: DeclRefExpr 0x55bb08fea6e8 <verify_extra_test.c:162:12> 'X509_STORE_CTX *(void)' Function 0x55bb08edfd50 'X509_STORE_CTX_new' 'X509_STORE_CTX *(void)'
+X509_STORE_CTX_new
+   2: ImplicitCastExpr 0x55bb08fea768 <verify_extra_test.c:162:12> 'X509_STORE_CTX *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fea6e8 <col:12> 'X509_STORE_CTX *(void)' Function 0x55bb08edfd50 'X509_STORE_CTX_new' 'X509_STORE_CTX *(void)'
+[B16.1] (ImplicitCastExpr, FunctionToPointerDecay, X509_STORE_CTX *(*)(void))
+   3: CallExpr 0x55bb08fea780 <verify_extra_test.c:162:12, col:31> 'X509_STORE_CTX *'
+`-ImplicitCastExpr 0x55bb08fea768 <col:12> 'X509_STORE_CTX *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x55bb08fea6e8 <col:12> 'X509_STORE_CTX *(void)' Function 0x55bb08edfd50 'X509_STORE_CTX_new' 'X509_STORE_CTX *(void)'
+[B16.2]()
+   4: DeclRefExpr 0x55bb08fea6c0 <verify_extra_test.c:162:5> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+sctx
+   5: BinaryOperator 0x55bb08fea7a8 <verify_extra_test.c:162:5, col:31> 'X509_STORE_CTX *' '='
+|-DeclRefExpr 0x55bb08fea6c0 <col:5> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+`-CallExpr 0x55bb08fea780 <col:12, col:31> 'X509_STORE_CTX *'
+  `-ImplicitCastExpr 0x55bb08fea768 <col:12> 'X509_STORE_CTX *(*)(void)' <FunctionToPointerDecay>
+    `-DeclRefExpr 0x55bb08fea6e8 <col:12> 'X509_STORE_CTX *(void)' Function 0x55bb08edfd50 'X509_STORE_CTX_new' 'X509_STORE_CTX *(void)'
+[B16.4] = [B16.3]
+   6: DeclRefExpr 0x55bb08fea7d0 <verify_extra_test.c:163:9> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+sctx
+   7: ImplicitCastExpr 0x55bb08fea878 <verify_extra_test.c:163:9> 'X509_STORE_CTX *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fea7d0 <col:9> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+[B16.6] (ImplicitCastExpr, LValueToRValue, X509_STORE_CTX *)
+   8: IntegerLiteral 0x55bb08fea7f8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   9: CStyleCastExpr 0x55bb08fea830 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fea7f8 <col:24> 'int' 0
+(void *)[B16.8] (CStyleCastExpr, NullToPointer, void *)
+  10: ImplicitCastExpr 0x55bb08fea890 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE_CTX *' <BitCast>
+`-ParenExpr 0x55bb08fea858 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fea830 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fea7f8 <col:24> 'int' 0
+([B16.9]) (ImplicitCastExpr, BitCast, X509_STORE_CTX *)
+  11: BinaryOperator 0x55bb08fea8a8 <verify_extra_test.c:163:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x55bb08fea878 <verify_extra_test.c:163:9> 'X509_STORE_CTX *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fea7d0 <col:9> 'X509_STORE_CTX *' lvalue Var 0x55bb08fe91b0 'sctx' 'X509_STORE_CTX *'
+`-ImplicitCastExpr 0x55bb08fea890 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE_CTX *' <BitCast>
+  `-ParenExpr 0x55bb08fea858 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fea830 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fea7f8 <col:24> 'int' 0
+[B16.7] == [B16.10]
+   T: if [B16.11]
+   Preds (1): B18
+   Succs (2): B15 B14
+
+ [B17]
+   T: goto err;
+   Preds (1): B18
+   Succs (1): B9
+
+ [B18]
+   1: DeclRefExpr 0x55bb08fea350 <verify_extra_test.c:159:13> 'X509 *(BIO *, X509 **, pem_password_cb *, void *)' Function 0x55bb08f8dba0 'PEM_read_bio_X509' 'X509 *(BIO *, X509 **, pem_password_cb *, void *)'
+PEM_read_bio_X509
+   2: ImplicitCastExpr 0x55bb08fea4c0 <verify_extra_test.c:159:13> 'X509 *(*)(BIO *, X509 **, pem_password_cb *, void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fea350 <col:13> 'X509 *(BIO *, X509 **, pem_password_cb *, void *)' Function 0x55bb08f8dba0 'PEM_read_bio_X509' 'X509 *(BIO *, X509 **, pem_password_cb *, void *)'
+[B18.1] (ImplicitCastExpr, FunctionToPointerDecay, X509 *(*)(BIO *, X509 **, pem_password_cb *, void *))
+   3: DeclRefExpr 0x55bb08fea378 <verify_extra_test.c:159:31> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+bio
+   4: ImplicitCastExpr 0x55bb08fea520 <verify_extra_test.c:159:31> 'BIO *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fea378 <col:31> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+[B18.3] (ImplicitCastExpr, LValueToRValue, BIO *)
+   5: IntegerLiteral 0x55bb08fea3a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   6: CStyleCastExpr 0x55bb08fea3d8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fea3a0 <col:24> 'int' 0
+(void *)[B18.5] (CStyleCastExpr, NullToPointer, void *)
+   7: ImplicitCastExpr 0x55bb08fea538 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 **' <NullToPointer>
+`-ParenExpr 0x55bb08fea400 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fea3d8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fea3a0 <col:24> 'int' 0
+([B18.6]) (ImplicitCastExpr, NullToPointer, X509 **)
+   8: IntegerLiteral 0x55bb08fea420 <verify_extra_test.c:159:42> 'int' 0
+0
+   9: ImplicitCastExpr 0x55bb08fea550 <verify_extra_test.c:159:42> 'pem_password_cb *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fea420 <col:42> 'int' 0
+[B18.8] (ImplicitCastExpr, NullToPointer, pem_password_cb *)
+  10: IntegerLiteral 0x55bb08fea440 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  11: CStyleCastExpr 0x55bb08fea478 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fea440 <col:24> 'int' 0
+(void *)[B18.10] (CStyleCastExpr, NullToPointer, void *)
+  12: CallExpr 0x55bb08fea4d8 <verify_extra_test.c:159:13, col:49> 'X509 *'
+|-ImplicitCastExpr 0x55bb08fea4c0 <col:13> 'X509 *(*)(BIO *, X509 **, pem_password_cb *, void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fea350 <col:13> 'X509 *(BIO *, X509 **, pem_password_cb *, void *)' Function 0x55bb08f8dba0 'PEM_read_bio_X509' 'X509 *(BIO *, X509 **, pem_password_cb *, void *)'
+|-ImplicitCastExpr 0x55bb08fea520 <col:31> 'BIO *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fea378 <col:31> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+|-ImplicitCastExpr 0x55bb08fea538 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 **' <NullToPointer>
+| `-ParenExpr 0x55bb08fea400 <col:16, col:25> 'void *'
+|   `-CStyleCastExpr 0x55bb08fea3d8 <col:17, col:24> 'void *' <NullToPointer>
+|     `-IntegerLiteral 0x55bb08fea3a0 <col:24> 'int' 0
+|-ImplicitCastExpr 0x55bb08fea550 <verify_extra_test.c:159:42> 'pem_password_cb *' <NullToPointer>
+| `-IntegerLiteral 0x55bb08fea420 <col:42> 'int' 0
+`-ParenExpr 0x55bb08fea4a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fea478 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fea440 <col:24> 'int' 0
+[B18.2]([B18.4], [B18.7], [B18.9], ([B18.11]))
+  13: DeclRefExpr 0x55bb08fea328 <verify_extra_test.c:159:9> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+x
+  14: BinaryOperator 0x55bb08fea568 <verify_extra_test.c:159:9, col:49> 'X509 *' '='
+|-DeclRefExpr 0x55bb08fea328 <col:9> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+`-CallExpr 0x55bb08fea4d8 <col:13, col:49> 'X509 *'
+  |-ImplicitCastExpr 0x55bb08fea4c0 <col:13> 'X509 *(*)(BIO *, X509 **, pem_password_cb *, void *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08fea350 <col:13> 'X509 *(BIO *, X509 **, pem_password_cb *, void *)' Function 0x55bb08f8dba0 'PEM_read_bio_X509' 'X509 *(BIO *, X509 **, pem_password_cb *, void *)'
+  |-ImplicitCastExpr 0x55bb08fea520 <col:31> 'BIO *' <LValueToRValue>
+  | `-DeclRefExpr 0x55bb08fea378 <col:31> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+  |-ImplicitCastExpr 0x55bb08fea538 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 **' <NullToPointer>
+  | `-ParenExpr 0x55bb08fea400 <col:16, col:25> 'void *'
+  |   `-CStyleCastExpr 0x55bb08fea3d8 <col:17, col:24> 'void *' <NullToPointer>
+  |     `-IntegerLiteral 0x55bb08fea3a0 <col:24> 'int' 0
+  |-ImplicitCastExpr 0x55bb08fea550 <verify_extra_test.c:159:42> 'pem_password_cb *' <NullToPointer>
+  | `-IntegerLiteral 0x55bb08fea420 <col:42> 'int' 0
+  `-ParenExpr 0x55bb08fea4a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fea478 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fea440 <col:24> 'int' 0
+[B18.13] = [B18.12]
+  15: IntegerLiteral 0x55bb08fea5b0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  16: CStyleCastExpr 0x55bb08fea5e8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fea5b0 <col:24> 'int' 0
+(void *)[B18.15] (CStyleCastExpr, NullToPointer, void *)
+  17: ImplicitCastExpr 0x55bb08fea630 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 *' <BitCast>
+`-ParenExpr 0x55bb08fea610 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fea5e8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fea5b0 <col:24> 'int' 0
+([B18.16]) (ImplicitCastExpr, BitCast, X509 *)
+  18: BinaryOperator 0x55bb08fea648 <verify_extra_test.c:159:8, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ParenExpr 0x55bb08fea590 <verify_extra_test.c:159:8, col:50> 'X509 *'
+| `-BinaryOperator 0x55bb08fea568 <col:9, col:49> 'X509 *' '='
+|   |-DeclRefExpr 0x55bb08fea328 <col:9> 'X509 *' lvalue Var 0x55bb08fe8e38 'x' 'X509 *'
+|   `-CallExpr 0x55bb08fea4d8 <col:13, col:49> 'X509 *'
+|     |-ImplicitCastExpr 0x55bb08fea4c0 <col:13> 'X509 *(*)(BIO *, X509 **, pem_password_cb *, void *)' <FunctionToPointerDecay>
+|     | `-DeclRefExpr 0x55bb08fea350 <col:13> 'X509 *(BIO *, X509 **, pem_password_cb *, void *)' Function 0x55bb08f8dba0 'PEM_read_bio_X509' 'X509 *(BIO *, X509 **, pem_password_cb *, void *)'
+|     |-ImplicitCastExpr 0x55bb08fea520 <col:31> 'BIO *' <LValueToRValue>
+|     | `-DeclRefExpr 0x55bb08fea378 <col:31> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+|     |-ImplicitCastExpr 0x55bb08fea538 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 **' <NullToPointer>
+|     | `-ParenExpr 0x55bb08fea400 <col:16, col:25> 'void *'
+|     |   `-CStyleCastExpr 0x55bb08fea3d8 <col:17, col:24> 'void *' <NullToPointer>
+|     |     `-IntegerLiteral 0x55bb08fea3a0 <col:24> 'int' 0
+|     |-ImplicitCastExpr 0x55bb08fea550 <verify_extra_test.c:159:42> 'pem_password_cb *' <NullToPointer>
+|     | `-IntegerLiteral 0x55bb08fea420 <col:42> 'int' 0
+|     `-ParenExpr 0x55bb08fea4a0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+|       `-CStyleCastExpr 0x55bb08fea478 <col:17, col:24> 'void *' <NullToPointer>
+|         `-IntegerLiteral 0x55bb08fea440 <col:24> 'int' 0
+`-ImplicitCastExpr 0x55bb08fea630 <col:16, col:25> 'X509 *' <BitCast>
+  `-ParenExpr 0x55bb08fea610 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fea5e8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fea5b0 <col:24> 'int' 0
+([B18.14]) == [B18.17]
+   T: if [B18.18]
+   Preds (1): B20
+   Succs (2): B17 B16
+
+ [B19]
+   T: goto err;
+   Preds (1): B20
+   Succs (1): B9
+
+ [B20]
+   1: DeclRefExpr 0x55bb08fe9ec8 <verify_extra_test.c:154:17> 'struct stack_st_X509 *(const char *)' Function 0x55bb08fe68c8 'load_certs_from_file' 'struct stack_st_X509 *(const char *)'
+load_certs_from_file
+   2: ImplicitCastExpr 0x55bb08fe9f88 <verify_extra_test.c:154:17> 'struct stack_st_X509 *(*)(const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fe9ec8 <col:17> 'struct stack_st_X509 *(const char *)' Function 0x55bb08fe68c8 'load_certs_from_file' 'struct stack_st_X509 *(const char *)'
+[B20.1] (ImplicitCastExpr, FunctionToPointerDecay, struct stack_st_X509 *(*)(const char *))
+   3: StringLiteral 0x55bb08fe9ef0 <verify_extra_test.c:154:38> 'char [20]' lvalue "certs/untrusted.pem"
+"certs/untrusted.pem"
+   4: ImplicitCastExpr 0x55bb08fe9fd0 <verify_extra_test.c:154:38> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55bb08fe9ef0 <col:38> 'char [20]' lvalue "certs/untrusted.pem"
+[B20.3] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   5: ImplicitCastExpr 0x55bb08fe9fe8 <verify_extra_test.c:154:38> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55bb08fe9fd0 <col:38> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55bb08fe9ef0 <col:38> 'char [20]' lvalue "certs/untrusted.pem"
+[B20.4] (ImplicitCastExpr, BitCast, const char *)
+   6: CallExpr 0x55bb08fe9fa0 <verify_extra_test.c:154:17, col:59> 'struct stack_st_X509 *'
+|-ImplicitCastExpr 0x55bb08fe9f88 <col:17> 'struct stack_st_X509 *(*)(const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fe9ec8 <col:17> 'struct stack_st_X509 *(const char *)' Function 0x55bb08fe68c8 'load_certs_from_file' 'struct stack_st_X509 *(const char *)'
+`-ImplicitCastExpr 0x55bb08fe9fe8 <col:38> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55bb08fe9fd0 <col:38> 'char *' <ArrayToPointerDecay>
+    `-StringLiteral 0x55bb08fe9ef0 <col:38> 'char [20]' lvalue "certs/untrusted.pem"
+[B20.2]([B20.5])
+   7: DeclRefExpr 0x55bb08fe9ea0 <verify_extra_test.c:154:5> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+untrusted
+   8: BinaryOperator 0x55bb08fea000 <verify_extra_test.c:154:5, col:59> 'struct stack_st_X509 *' '='
+|-DeclRefExpr 0x55bb08fe9ea0 <col:5> 'struct stack_st_X509 *' lvalue Var 0x55bb08fe8f70 'untrusted' 'struct stack_st_X509 *'
+`-CallExpr 0x55bb08fe9fa0 <col:17, col:59> 'struct stack_st_X509 *'
+  |-ImplicitCastExpr 0x55bb08fe9f88 <col:17> 'struct stack_st_X509 *(*)(const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08fe9ec8 <col:17> 'struct stack_st_X509 *(const char *)' Function 0x55bb08fe68c8 'load_certs_from_file' 'struct stack_st_X509 *(const char *)'
+  `-ImplicitCastExpr 0x55bb08fe9fe8 <col:38> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55bb08fe9fd0 <col:38> 'char *' <ArrayToPointerDecay>
+      `-StringLiteral 0x55bb08fe9ef0 <col:38> 'char [20]' lvalue "certs/untrusted.pem"
+[B20.7] = [B20.6]
+   9: DeclRefExpr 0x55bb08fea050 <verify_extra_test.c:156:16> 'BIO *(const char *, const char *)' Function 0x55bb08be6f40 'BIO_new_file' 'BIO *(const char *, const char *)'
+BIO_new_file
+  10: ImplicitCastExpr 0x55bb08fea120 <verify_extra_test.c:156:16> 'BIO *(*)(const char *, const char *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fea050 <col:16> 'BIO *(const char *, const char *)' Function 0x55bb08be6f40 'BIO_new_file' 'BIO *(const char *, const char *)'
+[B20.9] (ImplicitCastExpr, FunctionToPointerDecay, BIO *(*)(const char *, const char *))
+  11: StringLiteral 0x55bb08fea0b8 <verify_extra_test.c:156:29> 'char [14]' lvalue "certs/bad.pem"
+"certs/bad.pem"
+  12: ImplicitCastExpr 0x55bb08fea170 <verify_extra_test.c:156:29> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55bb08fea0b8 <col:29> 'char [14]' lvalue "certs/bad.pem"
+[B20.11] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  13: ImplicitCastExpr 0x55bb08fea188 <verify_extra_test.c:156:29> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55bb08fea170 <col:29> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55bb08fea0b8 <col:29> 'char [14]' lvalue "certs/bad.pem"
+[B20.12] (ImplicitCastExpr, BitCast, const char *)
+  14: StringLiteral 0x55bb08fea0f0 <verify_extra_test.c:156:46> 'char [2]' lvalue "r"
+"r"
+  15: ImplicitCastExpr 0x55bb08fea1a0 <verify_extra_test.c:156:46> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55bb08fea0f0 <col:46> 'char [2]' lvalue "r"
+[B20.14] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  16: ImplicitCastExpr 0x55bb08fea1b8 <verify_extra_test.c:156:46> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55bb08fea1a0 <col:46> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55bb08fea0f0 <col:46> 'char [2]' lvalue "r"
+[B20.15] (ImplicitCastExpr, BitCast, const char *)
+  17: CallExpr 0x55bb08fea138 <verify_extra_test.c:156:16, col:49> 'BIO *'
+|-ImplicitCastExpr 0x55bb08fea120 <col:16> 'BIO *(*)(const char *, const char *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fea050 <col:16> 'BIO *(const char *, const char *)' Function 0x55bb08be6f40 'BIO_new_file' 'BIO *(const char *, const char *)'
+|-ImplicitCastExpr 0x55bb08fea188 <col:29> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55bb08fea170 <col:29> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55bb08fea0b8 <col:29> 'char [14]' lvalue "certs/bad.pem"
+`-ImplicitCastExpr 0x55bb08fea1b8 <col:46> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55bb08fea1a0 <col:46> 'char *' <ArrayToPointerDecay>
+    `-StringLiteral 0x55bb08fea0f0 <col:46> 'char [2]' lvalue "r"
+[B20.10]([B20.13], [B20.16])
+  18: DeclRefExpr 0x55bb08fea028 <verify_extra_test.c:156:10> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+bio
+  19: BinaryOperator 0x55bb08fea1d0 <verify_extra_test.c:156:10, col:49> 'BIO *' '='
+|-DeclRefExpr 0x55bb08fea028 <col:10> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+`-CallExpr 0x55bb08fea138 <col:16, col:49> 'BIO *'
+  |-ImplicitCastExpr 0x55bb08fea120 <col:16> 'BIO *(*)(const char *, const char *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08fea050 <col:16> 'BIO *(const char *, const char *)' Function 0x55bb08be6f40 'BIO_new_file' 'BIO *(const char *, const char *)'
+  |-ImplicitCastExpr 0x55bb08fea188 <col:29> 'const char *' <BitCast>
+  | `-ImplicitCastExpr 0x55bb08fea170 <col:29> 'char *' <ArrayToPointerDecay>
+  |   `-StringLiteral 0x55bb08fea0b8 <col:29> 'char [14]' lvalue "certs/bad.pem"
+  `-ImplicitCastExpr 0x55bb08fea1b8 <col:46> 'const char *' <BitCast>
+    `-ImplicitCastExpr 0x55bb08fea1a0 <col:46> 'char *' <ArrayToPointerDecay>
+      `-StringLiteral 0x55bb08fea0f0 <col:46> 'char [2]' lvalue "r"
+[B20.18] = [B20.17]
+  20: IntegerLiteral 0x55bb08fea218 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  21: CStyleCastExpr 0x55bb08fea250 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fea218 <col:24> 'int' 0
+(void *)[B20.20] (CStyleCastExpr, NullToPointer, void *)
+  22: ImplicitCastExpr 0x55bb08fea298 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIO *' <BitCast>
+`-ParenExpr 0x55bb08fea278 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fea250 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fea218 <col:24> 'int' 0
+([B20.21]) (ImplicitCastExpr, BitCast, BIO *)
+  23: BinaryOperator 0x55bb08fea2b0 <verify_extra_test.c:156:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ParenExpr 0x55bb08fea1f8 <verify_extra_test.c:156:9, col:50> 'BIO *'
+| `-BinaryOperator 0x55bb08fea1d0 <col:10, col:49> 'BIO *' '='
+|   |-DeclRefExpr 0x55bb08fea028 <col:10> 'BIO *' lvalue Var 0x55bb08fe9090 'bio' 'BIO *'
+|   `-CallExpr 0x55bb08fea138 <col:16, col:49> 'BIO *'
+|     |-ImplicitCastExpr 0x55bb08fea120 <col:16> 'BIO *(*)(const char *, const char *)' <FunctionToPointerDecay>
+|     | `-DeclRefExpr 0x55bb08fea050 <col:16> 'BIO *(const char *, const char *)' Function 0x55bb08be6f40 'BIO_new_file' 'BIO *(const char *, const char *)'
+|     |-ImplicitCastExpr 0x55bb08fea188 <col:29> 'const char *' <BitCast>
+|     | `-ImplicitCastExpr 0x55bb08fea170 <col:29> 'char *' <ArrayToPointerDecay>
+|     |   `-StringLiteral 0x55bb08fea0b8 <col:29> 'char [14]' lvalue "certs/bad.pem"
+|     `-ImplicitCastExpr 0x55bb08fea1b8 <col:46> 'const char *' <BitCast>
+|       `-ImplicitCastExpr 0x55bb08fea1a0 <col:46> 'char *' <ArrayToPointerDecay>
+|         `-StringLiteral 0x55bb08fea0f0 <col:46> 'char [2]' lvalue "r"
+`-ImplicitCastExpr 0x55bb08fea298 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIO *' <BitCast>
+  `-ParenExpr 0x55bb08fea278 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fea250 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fea218 <col:24> 'int' 0
+([B20.19]) == [B20.22]
+   T: if [B20.23]
+   Preds (1): B22
+   Succs (2): B19 B18
+
+ [B21]
+   T: goto err;
+   Preds (1): B22
+   Succs (1): B9
+
+ [B22]
+   1: DeclRefExpr 0x55bb08fe9b28 <../include/openssl/x509_vfy.h:307:17> 'int (X509_LOOKUP *, int, const char *, long, char **)' Function 0x55bb08ee18c8 'X509_LOOKUP_ctrl' 'int (X509_LOOKUP *, int, const char *, long, char **)'
+X509_LOOKUP_ctrl
+   2: ImplicitCastExpr 0x55bb08fe9d68 <../include/openssl/x509_vfy.h:307:17> 'int (*)(X509_LOOKUP *, int, const char *, long, char **)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fe9b28 <col:17> 'int (X509_LOOKUP *, int, const char *, long, char **)' Function 0x55bb08ee18c8 'X509_LOOKUP_ctrl' 'int (X509_LOOKUP *, int, const char *, long, char **)'
+[B22.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(X509_LOOKUP *, int, const char *, long, char **))
+   3: DeclRefExpr 0x55bb08fe9b50 <verify_extra_test.c:151:31> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+lookup
+   4: ImplicitCastExpr 0x55bb08fe9dd0 <../include/openssl/x509_vfy.h:307:34, col:36> 'X509_LOOKUP *' <LValueToRValue>
+`-ParenExpr 0x55bb08fe9b78 <col:34, col:36> 'X509_LOOKUP *' lvalue
+  `-DeclRefExpr 0x55bb08fe9b50 <verify_extra_test.c:151:31> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+([B22.3]) (ImplicitCastExpr, LValueToRValue, X509_LOOKUP *)
+   5: IntegerLiteral 0x55bb08fe9b98 <../include/openssl/x509_vfy.h:303:34> 'int' 1
+1
+   6: StringLiteral 0x55bb08fe9bb8 <verify_extra_test.c:151:39> 'char [16]' lvalue "certs/roots.pem"
+"certs/roots.pem"
+   7: ImplicitCastExpr 0x55bb08fe9de8 <../include/openssl/x509_vfy.h:307:55, col:60> 'char *' <ArrayToPointerDecay>
+`-ParenExpr 0x55bb08fe9bf0 <col:55, col:60> 'char [16]' lvalue
+  `-StringLiteral 0x55bb08fe9bb8 <verify_extra_test.c:151:39> 'char [16]' lvalue "certs/roots.pem"
+([B22.6]) (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   8: ImplicitCastExpr 0x55bb08fe9e00 <../include/openssl/x509_vfy.h:307:55, col:60> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55bb08fe9de8 <col:55, col:60> 'char *' <ArrayToPointerDecay>
+  `-ParenExpr 0x55bb08fe9bf0 <col:55, col:60> 'char [16]' lvalue
+    `-StringLiteral 0x55bb08fe9bb8 <verify_extra_test.c:151:39> 'char [16]' lvalue "certs/roots.pem"
+[B22.7] (ImplicitCastExpr, BitCast, const char *)
+   9: IntegerLiteral 0x55bb08fe9c10 <../include/openssl/x509.h:122:34> 'int' 1
+1
+  10: CStyleCastExpr 0x55bb08fe9c98 <../include/openssl/x509_vfy.h:307:62, col:73> 'long' <IntegralCast>
+`-ParenExpr 0x55bb08fe9c78 <col:68, col:73> 'int'
+  `-IntegerLiteral 0x55bb08fe9c10 <../include/openssl/x509.h:122:34> 'int' 1
+(long)([B22.9]) (CStyleCastExpr, IntegralCast, long)
+  11: IntegerLiteral 0x55bb08fe9cc0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  12: CStyleCastExpr 0x55bb08fe9cf8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe9cc0 <col:24> 'int' 0
+(void *)[B22.11] (CStyleCastExpr, NullToPointer, void *)
+  13: ImplicitCastExpr 0x55bb08fe9e18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'char **' <NullToPointer>
+`-ParenExpr 0x55bb08fe9d20 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9cf8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe9cc0 <col:24> 'int' 0
+([B22.12]) (ImplicitCastExpr, NullToPointer, char **)
+  14: CallExpr 0x55bb08fe9d80 <../include/openssl/x509_vfy.h:307:17, col:79> 'int'
+|-ImplicitCastExpr 0x55bb08fe9d68 <col:17> 'int (*)(X509_LOOKUP *, int, const char *, long, char **)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fe9b28 <col:17> 'int (X509_LOOKUP *, int, const char *, long, char **)' Function 0x55bb08ee18c8 'X509_LOOKUP_ctrl' 'int (X509_LOOKUP *, int, const char *, long, char **)'
+|-ImplicitCastExpr 0x55bb08fe9dd0 <col:34, col:36> 'X509_LOOKUP *' <LValueToRValue>
+| `-ParenExpr 0x55bb08fe9b78 <col:34, col:36> 'X509_LOOKUP *' lvalue
+|   `-DeclRefExpr 0x55bb08fe9b50 <verify_extra_test.c:151:31> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+|-IntegerLiteral 0x55bb08fe9b98 <../include/openssl/x509_vfy.h:303:34> 'int' 1
+|-ImplicitCastExpr 0x55bb08fe9e00 <line:307:55, col:60> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55bb08fe9de8 <col:55, col:60> 'char *' <ArrayToPointerDecay>
+|   `-ParenExpr 0x55bb08fe9bf0 <col:55, col:60> 'char [16]' lvalue
+|     `-StringLiteral 0x55bb08fe9bb8 <verify_extra_test.c:151:39> 'char [16]' lvalue "certs/roots.pem"
+|-CStyleCastExpr 0x55bb08fe9c98 <../include/openssl/x509_vfy.h:307:62, col:73> 'long' <IntegralCast>
+| `-ParenExpr 0x55bb08fe9c78 <col:68, col:73> 'int'
+|   `-IntegerLiteral 0x55bb08fe9c10 <../include/openssl/x509.h:122:34> 'int' 1
+`-ImplicitCastExpr 0x55bb08fe9e18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'char **' <NullToPointer>
+  `-ParenExpr 0x55bb08fe9d20 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fe9cf8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fe9cc0 <col:24> 'int' 0
+[B22.2]([B22.4], [B22.5], [B22.8], [B22.10], [B22.13])
+  15: UnaryOperator 0x55bb08fe9e30 <verify_extra_test.c:151:8, ../include/openssl/x509_vfy.h:307:79> 'int' prefix '!'
+`-CallExpr 0x55bb08fe9d80 <col:17, col:79> 'int'
+  |-ImplicitCastExpr 0x55bb08fe9d68 <col:17> 'int (*)(X509_LOOKUP *, int, const char *, long, char **)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08fe9b28 <col:17> 'int (X509_LOOKUP *, int, const char *, long, char **)' Function 0x55bb08ee18c8 'X509_LOOKUP_ctrl' 'int (X509_LOOKUP *, int, const char *, long, char **)'
+  |-ImplicitCastExpr 0x55bb08fe9dd0 <col:34, col:36> 'X509_LOOKUP *' <LValueToRValue>
+  | `-ParenExpr 0x55bb08fe9b78 <col:34, col:36> 'X509_LOOKUP *' lvalue
+  |   `-DeclRefExpr 0x55bb08fe9b50 <verify_extra_test.c:151:31> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+  |-IntegerLiteral 0x55bb08fe9b98 <../include/openssl/x509_vfy.h:303:34> 'int' 1
+  |-ImplicitCastExpr 0x55bb08fe9e00 <line:307:55, col:60> 'const char *' <BitCast>
+  | `-ImplicitCastExpr 0x55bb08fe9de8 <col:55, col:60> 'char *' <ArrayToPointerDecay>
+  |   `-ParenExpr 0x55bb08fe9bf0 <col:55, col:60> 'char [16]' lvalue
+  |     `-StringLiteral 0x55bb08fe9bb8 <verify_extra_test.c:151:39> 'char [16]' lvalue "certs/roots.pem"
+  |-CStyleCastExpr 0x55bb08fe9c98 <../include/openssl/x509_vfy.h:307:62, col:73> 'long' <IntegralCast>
+  | `-ParenExpr 0x55bb08fe9c78 <col:68, col:73> 'int'
+  |   `-IntegerLiteral 0x55bb08fe9c10 <../include/openssl/x509.h:122:34> 'int' 1
+  `-ImplicitCastExpr 0x55bb08fe9e18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'char **' <NullToPointer>
+    `-ParenExpr 0x55bb08fe9d20 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe9cf8 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe9cc0 <col:24> 'int' 0
+![B22.14]
+   T: if [B22.15]
+   Preds (1): B24
+   Succs (2): B21 B20
+
+ [B23]
+   T: goto err;
+   Preds (1): B24
+   Succs (1): B9
+
+ [B24]
+   1: DeclRefExpr 0x55bb08fe97d0 <verify_extra_test.c:148:14> 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)' Function 0x55bb08ee0ab0 'X509_STORE_add_lookup' 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)'
+X509_STORE_add_lookup
+   2: ImplicitCastExpr 0x55bb08fe9948 <verify_extra_test.c:148:14> 'X509_LOOKUP *(*)(X509_STORE *, X509_LOOKUP_METHOD *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fe97d0 <col:14> 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)' Function 0x55bb08ee0ab0 'X509_STORE_add_lookup' 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)'
+[B24.1] (ImplicitCastExpr, FunctionToPointerDecay, X509_LOOKUP *(*)(X509_STORE *, X509_LOOKUP_METHOD *))
+   3: DeclRefExpr 0x55bb08fe97f8 <verify_extra_test.c:148:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+store
+   4: ImplicitCastExpr 0x55bb08fe9998 <verify_extra_test.c:148:36> 'X509_STORE *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fe97f8 <col:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+[B24.3] (ImplicitCastExpr, LValueToRValue, X509_STORE *)
+   5: DeclRefExpr 0x55bb08fe9820 <verify_extra_test.c:148:43> 'X509_LOOKUP_METHOD *(void)' Function 0x55bb08ee0d80 'X509_LOOKUP_file' 'X509_LOOKUP_METHOD *(void)'
+X509_LOOKUP_file
+   6: ImplicitCastExpr 0x55bb08fe98a8 <verify_extra_test.c:148:43> 'X509_LOOKUP_METHOD *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fe9820 <col:43> 'X509_LOOKUP_METHOD *(void)' Function 0x55bb08ee0d80 'X509_LOOKUP_file' 'X509_LOOKUP_METHOD *(void)'
+[B24.5] (ImplicitCastExpr, FunctionToPointerDecay, X509_LOOKUP_METHOD *(*)(void))
+   7: CallExpr 0x55bb08fe98c0 <verify_extra_test.c:148:43, col:60> 'X509_LOOKUP_METHOD *'
+`-ImplicitCastExpr 0x55bb08fe98a8 <col:43> 'X509_LOOKUP_METHOD *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x55bb08fe9820 <col:43> 'X509_LOOKUP_METHOD *(void)' Function 0x55bb08ee0d80 'X509_LOOKUP_file' 'X509_LOOKUP_METHOD *(void)'
+[B24.6]()
+   8: CallExpr 0x55bb08fe9960 <verify_extra_test.c:148:14, col:61> 'X509_LOOKUP *'
+|-ImplicitCastExpr 0x55bb08fe9948 <col:14> 'X509_LOOKUP *(*)(X509_STORE *, X509_LOOKUP_METHOD *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55bb08fe97d0 <col:14> 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)' Function 0x55bb08ee0ab0 'X509_STORE_add_lookup' 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)'
+|-ImplicitCastExpr 0x55bb08fe9998 <col:36> 'X509_STORE *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fe97f8 <col:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+`-CallExpr 0x55bb08fe98c0 <col:43, col:60> 'X509_LOOKUP_METHOD *'
+  `-ImplicitCastExpr 0x55bb08fe98a8 <col:43> 'X509_LOOKUP_METHOD *(*)(void)' <FunctionToPointerDecay>
+    `-DeclRefExpr 0x55bb08fe9820 <col:43> 'X509_LOOKUP_METHOD *(void)' Function 0x55bb08ee0d80 'X509_LOOKUP_file' 'X509_LOOKUP_METHOD *(void)'
+[B24.2]([B24.4], [B24.7])
+   9: DeclRefExpr 0x55bb08fe97a8 <verify_extra_test.c:148:5> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+lookup
+  10: BinaryOperator 0x55bb08fe99b0 <verify_extra_test.c:148:5, col:61> 'X509_LOOKUP *' '='
+|-DeclRefExpr 0x55bb08fe97a8 <col:5> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+`-CallExpr 0x55bb08fe9960 <col:14, col:61> 'X509_LOOKUP *'
+  |-ImplicitCastExpr 0x55bb08fe9948 <col:14> 'X509_LOOKUP *(*)(X509_STORE *, X509_LOOKUP_METHOD *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55bb08fe97d0 <col:14> 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)' Function 0x55bb08ee0ab0 'X509_STORE_add_lookup' 'X509_LOOKUP *(X509_STORE *, X509_LOOKUP_METHOD *)'
+  |-ImplicitCastExpr 0x55bb08fe9998 <col:36> 'X509_STORE *' <LValueToRValue>
+  | `-DeclRefExpr 0x55bb08fe97f8 <col:36> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+  `-CallExpr 0x55bb08fe98c0 <col:43, col:60> 'X509_LOOKUP_METHOD *'
+    `-ImplicitCastExpr 0x55bb08fe98a8 <col:43> 'X509_LOOKUP_METHOD *(*)(void)' <FunctionToPointerDecay>
+      `-DeclRefExpr 0x55bb08fe9820 <col:43> 'X509_LOOKUP_METHOD *(void)' Function 0x55bb08ee0d80 'X509_LOOKUP_file' 'X509_LOOKUP_METHOD *(void)'
+[B24.9] = [B24.8]
+  11: DeclRefExpr 0x55bb08fe99d8 <verify_extra_test.c:149:9> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+lookup
+  12: ImplicitCastExpr 0x55bb08fe9a80 <verify_extra_test.c:149:9> 'X509_LOOKUP *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fe99d8 <col:9> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+[B24.11] (ImplicitCastExpr, LValueToRValue, X509_LOOKUP *)
+  13: IntegerLiteral 0x55bb08fe9a00 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  14: CStyleCastExpr 0x55bb08fe9a38 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe9a00 <col:24> 'int' 0
+(void *)[B24.13] (CStyleCastExpr, NullToPointer, void *)
+  15: ImplicitCastExpr 0x55bb08fe9a98 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_LOOKUP *' <BitCast>
+`-ParenExpr 0x55bb08fe9a60 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9a38 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe9a00 <col:24> 'int' 0
+([B24.14]) (ImplicitCastExpr, BitCast, X509_LOOKUP *)
+  16: BinaryOperator 0x55bb08fe9ab0 <verify_extra_test.c:149:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x55bb08fe9a80 <verify_extra_test.c:149:9> 'X509_LOOKUP *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fe99d8 <col:9> 'X509_LOOKUP *' lvalue Var 0x55bb08fe93f0 'lookup' 'X509_LOOKUP *'
+`-ImplicitCastExpr 0x55bb08fe9a98 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_LOOKUP *' <BitCast>
+  `-ParenExpr 0x55bb08fe9a60 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fe9a38 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fe9a00 <col:24> 'int' 0
+[B24.12] == [B24.15]
+   T: if [B24.16]
+   Preds (1): B26
+   Succs (2): B23 B22
+
+ [B25]
+   T: goto err;
+   Preds (1): B26
+   Succs (1): B9
+
+ [B26]
+   1: IntegerLiteral 0x55bb08fe8d60 <verify_extra_test.c:135:15> 'int' 0
+0
+   2: DeclStmt 0x55bb08fe8d80 <verify_extra_test.c:135:5, col:16>col:9
+`-VarDecl 0x55bb08fe8d00 <col:5, col:15> col:9 used ret 'int' cinit
+  `-IntegerLiteral 0x55bb08fe8d60 <col:15> 'int' 0
+int ret = 0;
+   3: DeclStmt 0x55bb08fe8e10 <verify_extra_test.c:136:5, col:10>col:9
+`-VarDecl 0x55bb08fe8db0 <col:5, col:9> col:9 used i 'int'
+int i;
+   4: IntegerLiteral 0x55bb08fe8e98 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   5: CStyleCastExpr 0x55bb08fe8ed0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe8e98 <col:24> 'int' 0
+(void *)[B26.4] (CStyleCastExpr, NullToPointer, void *)
+   6: ImplicitCastExpr 0x55bb08fe8f18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 *' <NullToPointer>
+`-ParenExpr 0x55bb08fe8ef8 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe8ed0 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe8e98 <col:24> 'int' 0
+([B26.5]) (ImplicitCastExpr, NullToPointer, X509 *)
+   7: DeclStmt 0x55bb08fe8f30 <verify_extra_test.c:137:5, col:19>col:11
+`-VarDecl 0x55bb08fe8e38 <col:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> verify_extra_test.c:137:11 used x 'X509 *' cinit
+  `-ImplicitCastExpr 0x55bb08fe8f18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509 *' <NullToPointer>
+    `-ParenExpr 0x55bb08fe8ef8 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe8ed0 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe8e98 <col:24> 'int' 0
+X509 *x = ((void *)0);
+   8: IntegerLiteral 0x55bb08fe8fd0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   9: CStyleCastExpr 0x55bb08fe9008 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe8fd0 <col:24> 'int' 0
+(void *)[B26.8] (CStyleCastExpr, NullToPointer, void *)
+  10: ImplicitCastExpr 0x55bb08fe9050 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'struct stack_st_X509 *' <NullToPointer>
+`-ParenExpr 0x55bb08fe9030 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9008 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe8fd0 <col:24> 'int' 0
+([B26.9]) (ImplicitCastExpr, NullToPointer, struct stack_st_X509 *)
+  11: DeclStmt 0x55bb08fe9068 <../include/openssl/safestack.h:88:25, verify_extra_test.c:138:37>col:21
+`-VarDecl 0x55bb08fe8f70 <../include/openssl/safestack.h:88:25, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> verify_extra_test.c:138:21 used untrusted 'struct stack_st_X509 *' cinit
+  `-ImplicitCastExpr 0x55bb08fe9050 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'struct stack_st_X509 *' <NullToPointer>
+    `-ParenExpr 0x55bb08fe9030 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe9008 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe8fd0 <col:24> 'int' 0
+struct stack_st_X509 *untrusted = ((void *)0);
+  12: IntegerLiteral 0x55bb08fe90f0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  13: CStyleCastExpr 0x55bb08fe9128 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe90f0 <col:24> 'int' 0
+(void *)[B26.12] (CStyleCastExpr, NullToPointer, void *)
+  14: ImplicitCastExpr 0x55bb08fe9170 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIO *' <NullToPointer>
+`-ParenExpr 0x55bb08fe9150 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9128 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe90f0 <col:24> 'int' 0
+([B26.13]) (ImplicitCastExpr, NullToPointer, BIO *)
+  15: DeclStmt 0x55bb08fe9188 <verify_extra_test.c:139:5, col:20>col:10
+`-VarDecl 0x55bb08fe9090 <col:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> verify_extra_test.c:139:10 used bio 'BIO *' cinit
+  `-ImplicitCastExpr 0x55bb08fe9170 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'BIO *' <NullToPointer>
+    `-ParenExpr 0x55bb08fe9150 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe9128 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe90f0 <col:24> 'int' 0
+BIO *bio = ((void *)0);
+  16: IntegerLiteral 0x55bb08fe9210 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  17: CStyleCastExpr 0x55bb08fe9248 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe9210 <col:24> 'int' 0
+(void *)[B26.16] (CStyleCastExpr, NullToPointer, void *)
+  18: ImplicitCastExpr 0x55bb08fe9290 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE_CTX *' <NullToPointer>
+`-ParenExpr 0x55bb08fe9270 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9248 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe9210 <col:24> 'int' 0
+([B26.17]) (ImplicitCastExpr, NullToPointer, X509_STORE_CTX *)
+  19: DeclStmt 0x55bb08fe92a8 <verify_extra_test.c:140:5, col:32>col:21
+`-VarDecl 0x55bb08fe91b0 <col:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> verify_extra_test.c:140:21 used sctx 'X509_STORE_CTX *' cinit
+  `-ImplicitCastExpr 0x55bb08fe9290 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE_CTX *' <NullToPointer>
+    `-ParenExpr 0x55bb08fe9270 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe9248 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe9210 <col:24> 'int' 0
+X509_STORE_CTX *sctx = ((void *)0);
+  20: IntegerLiteral 0x55bb08fe9330 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  21: CStyleCastExpr 0x55bb08fe9368 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe9330 <col:24> 'int' 0
+(void *)[B26.20] (CStyleCastExpr, NullToPointer, void *)
+  22: ImplicitCastExpr 0x55bb08fe93b0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE *' <NullToPointer>
+`-ParenExpr 0x55bb08fe9390 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9368 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe9330 <col:24> 'int' 0
+([B26.21]) (ImplicitCastExpr, NullToPointer, X509_STORE *)
+  23: DeclStmt 0x55bb08fe93c8 <verify_extra_test.c:141:5, col:29>col:17
+`-VarDecl 0x55bb08fe92d0 <col:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> verify_extra_test.c:141:17 used store 'X509_STORE *' cinit
+  `-ImplicitCastExpr 0x55bb08fe93b0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE *' <NullToPointer>
+    `-ParenExpr 0x55bb08fe9390 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe9368 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe9330 <col:24> 'int' 0
+X509_STORE *store = ((void *)0);
+  24: IntegerLiteral 0x55bb08fe9450 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  25: CStyleCastExpr 0x55bb08fe9488 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe9450 <col:24> 'int' 0
+(void *)[B26.24] (CStyleCastExpr, NullToPointer, void *)
+  26: ImplicitCastExpr 0x55bb08fe94d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_LOOKUP *' <NullToPointer>
+`-ParenExpr 0x55bb08fe94b0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9488 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe9450 <col:24> 'int' 0
+([B26.25]) (ImplicitCastExpr, NullToPointer, X509_LOOKUP *)
+  27: DeclStmt 0x55bb08fe94e8 <verify_extra_test.c:142:5, col:31>col:18
+`-VarDecl 0x55bb08fe93f0 <col:5, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> verify_extra_test.c:142:18 used lookup 'X509_LOOKUP *' cinit
+  `-ImplicitCastExpr 0x55bb08fe94d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_LOOKUP *' <NullToPointer>
+    `-ParenExpr 0x55bb08fe94b0 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55bb08fe9488 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55bb08fe9450 <col:24> 'int' 0
+X509_LOOKUP *lookup = ((void *)0);
+  28: DeclRefExpr 0x55bb08fe9528 <verify_extra_test.c:144:13> 'X509_STORE *(void)' Function 0x55bb08edeab0 'X509_STORE_new' 'X509_STORE *(void)'
+X509_STORE_new
+  29: ImplicitCastExpr 0x55bb08fe95a8 <verify_extra_test.c:144:13> 'X509_STORE *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55bb08fe9528 <col:13> 'X509_STORE *(void)' Function 0x55bb08edeab0 'X509_STORE_new' 'X509_STORE *(void)'
+[B26.28] (ImplicitCastExpr, FunctionToPointerDecay, X509_STORE *(*)(void))
+  30: CallExpr 0x55bb08fe95c0 <verify_extra_test.c:144:13, col:28> 'X509_STORE *'
+`-ImplicitCastExpr 0x55bb08fe95a8 <col:13> 'X509_STORE *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x55bb08fe9528 <col:13> 'X509_STORE *(void)' Function 0x55bb08edeab0 'X509_STORE_new' 'X509_STORE *(void)'
+[B26.29]()
+  31: DeclRefExpr 0x55bb08fe9500 <verify_extra_test.c:144:5> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+store
+  32: BinaryOperator 0x55bb08fe95e8 <verify_extra_test.c:144:5, col:28> 'X509_STORE *' '='
+|-DeclRefExpr 0x55bb08fe9500 <col:5> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+`-CallExpr 0x55bb08fe95c0 <col:13, col:28> 'X509_STORE *'
+  `-ImplicitCastExpr 0x55bb08fe95a8 <col:13> 'X509_STORE *(*)(void)' <FunctionToPointerDecay>
+    `-DeclRefExpr 0x55bb08fe9528 <col:13> 'X509_STORE *(void)' Function 0x55bb08edeab0 'X509_STORE_new' 'X509_STORE *(void)'
+[B26.31] = [B26.30]
+  33: DeclRefExpr 0x55bb08fe9610 <verify_extra_test.c:145:9> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+store
+  34: ImplicitCastExpr 0x55bb08fe96b8 <verify_extra_test.c:145:9> 'X509_STORE *' <LValueToRValue>
+`-DeclRefExpr 0x55bb08fe9610 <col:9> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+[B26.33] (ImplicitCastExpr, LValueToRValue, X509_STORE *)
+  35: IntegerLiteral 0x55bb08fe9638 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+  36: CStyleCastExpr 0x55bb08fe9670 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55bb08fe9638 <col:24> 'int' 0
+(void *)[B26.35] (CStyleCastExpr, NullToPointer, void *)
+  37: ImplicitCastExpr 0x55bb08fe96d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE *' <BitCast>
+`-ParenExpr 0x55bb08fe9698 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55bb08fe9670 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55bb08fe9638 <col:24> 'int' 0
+([B26.36]) (ImplicitCastExpr, BitCast, X509_STORE *)
+  38: BinaryOperator 0x55bb08fe96e8 <verify_extra_test.c:145:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '=='
+|-ImplicitCastExpr 0x55bb08fe96b8 <verify_extra_test.c:145:9> 'X509_STORE *' <LValueToRValue>
+| `-DeclRefExpr 0x55bb08fe9610 <col:9> 'X509_STORE *' lvalue Var 0x55bb08fe92d0 'store' 'X509_STORE *'
+`-ImplicitCastExpr 0x55bb08fe96d0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'X509_STORE *' <BitCast>
+  `-ParenExpr 0x55bb08fe9698 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55bb08fe9670 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55bb08fe9638 <col:24> 'int' 0
+[B26.34] == [B26.37]
+   T: if [B26.38]
+   Preds (1): B27
+   Succs (2): B25 B24
+
+ [B0 (EXIT)]
+   Preds (1): B1

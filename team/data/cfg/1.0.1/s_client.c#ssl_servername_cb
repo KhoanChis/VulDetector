@@ -1,0 +1,280 @@
+static int ssl_servername_cb(SSL *s, int *ad, void *arg)
+ [B7 (ENTRY)]
+   Succs (1): B6
+
+ [B1]
+   1: IntegerLiteral 0x55fb5b41c220 <../include/openssl/tls1.h:328:27> 'int' 0
+0
+   2: ReturnStmt 0x55fb5b41c240 <s_client.c:388:2, ../include/openssl/tls1.h:328:27>
+`-IntegerLiteral 0x55fb5b41c220 <col:27> 'int' 0
+return [B1.1];
+   Preds (2): B2 B3
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55fb5b41c0b8 <s_client.c:386:3> 'int (BIO *, const char *, ...)' Function 0x55fb5ae75f88 'BIO_printf' 'int (BIO *, const char *, ...)'
+BIO_printf
+   2: ImplicitCastExpr 0x55fb5b41c150 <s_client.c:386:3> 'int (*)(BIO *, const char *, ...)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55fb5b41c0b8 <col:3> 'int (BIO *, const char *, ...)' Function 0x55fb5ae75f88 'BIO_printf' 'int (BIO *, const char *, ...)'
+[B2.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(BIO *, const char *, ...))
+   3: DeclRefExpr 0x55fb5b41c0e0 <s_client.c:386:14> 'BIO *' lvalue Var 0x55fb5b2cf528 'bio_err' 'BIO *'
+bio_err
+   4: ImplicitCastExpr 0x55fb5b41c1a0 <s_client.c:386:14> 'BIO *' <LValueToRValue>
+`-DeclRefExpr 0x55fb5b41c0e0 <col:14> 'BIO *' lvalue Var 0x55fb5b2cf528 'bio_err' 'BIO *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, BIO *)
+   5: StringLiteral 0x55fb5b41c108 <s_client.c:386:22> 'char [30]' lvalue "Can't use SSL_get_servername\n"
+"Can't use SSL_get_servername\n"
+   6: ImplicitCastExpr 0x55fb5b41c1b8 <s_client.c:386:22> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55fb5b41c108 <col:22> 'char [30]' lvalue "Can't use SSL_get_servername\n"
+[B2.5] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+   7: ImplicitCastExpr 0x55fb5b41c1d0 <s_client.c:386:22> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55fb5b41c1b8 <col:22> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55fb5b41c108 <col:22> 'char [30]' lvalue "Can't use SSL_get_servername\n"
+[B2.6] (ImplicitCastExpr, BitCast, const char *)
+   8: CallExpr 0x55fb5b41c168 <s_client.c:386:3, col:54> 'int'
+|-ImplicitCastExpr 0x55fb5b41c150 <col:3> 'int (*)(BIO *, const char *, ...)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55fb5b41c0b8 <col:3> 'int (BIO *, const char *, ...)' Function 0x55fb5ae75f88 'BIO_printf' 'int (BIO *, const char *, ...)'
+|-ImplicitCastExpr 0x55fb5b41c1a0 <col:14> 'BIO *' <LValueToRValue>
+| `-DeclRefExpr 0x55fb5b41c0e0 <col:14> 'BIO *' lvalue Var 0x55fb5b2cf528 'bio_err' 'BIO *'
+`-ImplicitCastExpr 0x55fb5b41c1d0 <col:22> 'const char *' <BitCast>
+  `-ImplicitCastExpr 0x55fb5b41c1b8 <col:22> 'char *' <ArrayToPointerDecay>
+    `-StringLiteral 0x55fb5b41c108 <col:22> 'char [30]' lvalue "Can't use SSL_get_servername\n"
+[B2.2]([B2.4], [B2.7])
+   Preds (1): B6
+   Succs (1): B1
+
+ [B3]
+   1: BinaryOperator 0x55fb5b41c068 <s_client.c:384:20, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '&&'
+|-UnaryOperator 0x55fb5b41bf48 <s_client.c:384:20, ../include/openssl/ssl.h:1615:51> 'int' prefix '!'
+| `-CallExpr 0x55fb5b41bed0 <col:2, col:51> 'long'
+|   |-ImplicitCastExpr 0x55fb5b41beb8 <col:2> 'long (*)(SSL *, int, long, void *)' <FunctionToPointerDecay>
+|   | `-DeclRefExpr 0x55fb5b41bd30 <col:2> 'long (SSL *, int, long, void *)' Function 0x55fb5b3c0818 'SSL_ctrl' 'long (SSL *, int, long, void *)'
+|   |-ImplicitCastExpr 0x55fb5b41bf18 <col:11, col:15> 'SSL *' <LValueToRValue>
+|   | `-ParenExpr 0x55fb5b41bd80 <col:11, col:15> 'SSL *' lvalue
+|   |   `-DeclRefExpr 0x55fb5b41bd58 <s_client.c:384:40> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+|   |-IntegerLiteral 0x55fb5b41bda0 <../include/openssl/ssl.h:1516:38> 'int' 8
+|   |-ImplicitCastExpr 0x55fb5b41bf30 <line:1615:45> 'long' <IntegralCast>
+|   | `-IntegerLiteral 0x55fb5b41bdc0 <col:45> 'int' 0
+|   `-ParenExpr 0x55fb5b41be40 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+|     `-CStyleCastExpr 0x55fb5b41be18 <col:17, col:24> 'void *' <NullToPointer>
+|       `-IntegerLiteral 0x55fb5b41bde0 <col:24> 'int' 0
+`-BinaryOperator 0x55fb5b41c040 <s_client.c:384:46, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+  |-ImplicitCastExpr 0x55fb5b41c010 <s_client.c:384:46> 'const char *' <LValueToRValue>
+  | `-DeclRefExpr 0x55fb5b41bf68 <col:46> 'const char *' lvalue Var 0x55fb5b41b970 'hn' 'const char *'
+  `-ImplicitCastExpr 0x55fb5b41c028 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <BitCast>
+    `-ParenExpr 0x55fb5b41bff0 <col:16, col:25> 'void *'
+      `-CStyleCastExpr 0x55fb5b41bfc8 <col:17, col:24> 'void *' <NullToPointer>
+        `-IntegerLiteral 0x55fb5b41bf90 <col:24> 'int' 0
+[B5.11] && [B4.6]
+   2: DeclRefExpr 0x55fb5b41bcb8 <s_client.c:384:11> 'tlsextctx *' lvalue Var 0x55fb5b41b868 'p' 'tlsextctx *'
+p
+   3: ImplicitCastExpr 0x55fb5b41bce0 <s_client.c:384:11> 'tlsextctx *' <LValueToRValue>
+`-DeclRefExpr 0x55fb5b41bcb8 <col:11> 'tlsextctx *' lvalue Var 0x55fb5b41b868 'p' 'tlsextctx *'
+[B3.2] (ImplicitCastExpr, LValueToRValue, tlsextctx *)
+   4: MemberExpr 0x55fb5b41bcf8 <s_client.c:384:11, col:14> 'int' lvalue ->ack 0x55fb5b41b470
+`-ImplicitCastExpr 0x55fb5b41bce0 <col:11> 'tlsextctx *' <LValueToRValue>
+  `-DeclRefExpr 0x55fb5b41bcb8 <col:11> 'tlsextctx *' lvalue Var 0x55fb5b41b868 'p' 'tlsextctx *'
+[B3.3]->ack
+   5: BinaryOperator 0x55fb5b41c090 <s_client.c:384:11, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '='
+|-MemberExpr 0x55fb5b41bcf8 <s_client.c:384:11, col:14> 'int' lvalue ->ack 0x55fb5b41b470
+| `-ImplicitCastExpr 0x55fb5b41bce0 <col:11> 'tlsextctx *' <LValueToRValue>
+|   `-DeclRefExpr 0x55fb5b41bcb8 <col:11> 'tlsextctx *' lvalue Var 0x55fb5b41b868 'p' 'tlsextctx *'
+`-BinaryOperator 0x55fb5b41c068 <col:20, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '&&'
+  |-UnaryOperator 0x55fb5b41bf48 <s_client.c:384:20, ../include/openssl/ssl.h:1615:51> 'int' prefix '!'
+  | `-CallExpr 0x55fb5b41bed0 <col:2, col:51> 'long'
+  |   |-ImplicitCastExpr 0x55fb5b41beb8 <col:2> 'long (*)(SSL *, int, long, void *)' <FunctionToPointerDecay>
+  |   | `-DeclRefExpr 0x55fb5b41bd30 <col:2> 'long (SSL *, int, long, void *)' Function 0x55fb5b3c0818 'SSL_ctrl' 'long (SSL *, int, long, void *)'
+  |   |-ImplicitCastExpr 0x55fb5b41bf18 <col:11, col:15> 'SSL *' <LValueToRValue>
+  |   | `-ParenExpr 0x55fb5b41bd80 <col:11, col:15> 'SSL *' lvalue
+  |   |   `-DeclRefExpr 0x55fb5b41bd58 <s_client.c:384:40> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+  |   |-IntegerLiteral 0x55fb5b41bda0 <../include/openssl/ssl.h:1516:38> 'int' 8
+  |   |-ImplicitCastExpr 0x55fb5b41bf30 <line:1615:45> 'long' <IntegralCast>
+  |   | `-IntegerLiteral 0x55fb5b41bdc0 <col:45> 'int' 0
+  |   `-ParenExpr 0x55fb5b41be40 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+  |     `-CStyleCastExpr 0x55fb5b41be18 <col:17, col:24> 'void *' <NullToPointer>
+  |       `-IntegerLiteral 0x55fb5b41bde0 <col:24> 'int' 0
+  `-BinaryOperator 0x55fb5b41c040 <s_client.c:384:46, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+    |-ImplicitCastExpr 0x55fb5b41c010 <s_client.c:384:46> 'const char *' <LValueToRValue>
+    | `-DeclRefExpr 0x55fb5b41bf68 <col:46> 'const char *' lvalue Var 0x55fb5b41b970 'hn' 'const char *'
+    `-ImplicitCastExpr 0x55fb5b41c028 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <BitCast>
+      `-ParenExpr 0x55fb5b41bff0 <col:16, col:25> 'void *'
+        `-CStyleCastExpr 0x55fb5b41bfc8 <col:17, col:24> 'void *' <NullToPointer>
+          `-IntegerLiteral 0x55fb5b41bf90 <col:24> 'int' 0
+[B3.4] = [B3.1]
+   Preds (2): B4 B5
+   Succs (1): B1
+
+ [B4]
+   1: DeclRefExpr 0x55fb5b41bf68 <s_client.c:384:46> 'const char *' lvalue Var 0x55fb5b41b970 'hn' 'const char *'
+hn
+   2: ImplicitCastExpr 0x55fb5b41c010 <s_client.c:384:46> 'const char *' <LValueToRValue>
+`-DeclRefExpr 0x55fb5b41bf68 <col:46> 'const char *' lvalue Var 0x55fb5b41b970 'hn' 'const char *'
+[B4.1] (ImplicitCastExpr, LValueToRValue, const char *)
+   3: IntegerLiteral 0x55fb5b41bf90 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x55fb5b41bfc8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55fb5b41bf90 <col:24> 'int' 0
+(void *)[B4.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x55fb5b41c028 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <BitCast>
+`-ParenExpr 0x55fb5b41bff0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55fb5b41bfc8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55fb5b41bf90 <col:24> 'int' 0
+([B4.4]) (ImplicitCastExpr, BitCast, const char *)
+   6: BinaryOperator 0x55fb5b41c040 <s_client.c:384:46, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x55fb5b41c010 <s_client.c:384:46> 'const char *' <LValueToRValue>
+| `-DeclRefExpr 0x55fb5b41bf68 <col:46> 'const char *' lvalue Var 0x55fb5b41b970 'hn' 'const char *'
+`-ImplicitCastExpr 0x55fb5b41c028 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const char *' <BitCast>
+  `-ParenExpr 0x55fb5b41bff0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55fb5b41bfc8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55fb5b41bf90 <col:24> 'int' 0
+[B4.2] != [B4.5]
+   Preds (1): B5
+   Succs (1): B3
+
+ [B5]
+   1: DeclRefExpr 0x55fb5b41bd30 <../include/openssl/ssl.h:1615:2> 'long (SSL *, int, long, void *)' Function 0x55fb5b3c0818 'SSL_ctrl' 'long (SSL *, int, long, void *)'
+SSL_ctrl
+   2: ImplicitCastExpr 0x55fb5b41beb8 <../include/openssl/ssl.h:1615:2> 'long (*)(SSL *, int, long, void *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55fb5b41bd30 <col:2> 'long (SSL *, int, long, void *)' Function 0x55fb5b3c0818 'SSL_ctrl' 'long (SSL *, int, long, void *)'
+[B5.1] (ImplicitCastExpr, FunctionToPointerDecay, long (*)(SSL *, int, long, void *))
+   3: DeclRefExpr 0x55fb5b41bd58 <s_client.c:384:40> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x55fb5b41bf18 <../include/openssl/ssl.h:1615:11, col:15> 'SSL *' <LValueToRValue>
+`-ParenExpr 0x55fb5b41bd80 <col:11, col:15> 'SSL *' lvalue
+  `-DeclRefExpr 0x55fb5b41bd58 <s_client.c:384:40> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+([B5.3]) (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: IntegerLiteral 0x55fb5b41bda0 <../include/openssl/ssl.h:1516:38> 'int' 8
+8
+   6: IntegerLiteral 0x55fb5b41bdc0 <../include/openssl/ssl.h:1615:45> 'int' 0
+0
+   7: ImplicitCastExpr 0x55fb5b41bf30 <../include/openssl/ssl.h:1615:45> 'long' <IntegralCast>
+`-IntegerLiteral 0x55fb5b41bdc0 <col:45> 'int' 0
+[B5.6] (ImplicitCastExpr, IntegralCast, long)
+   8: IntegerLiteral 0x55fb5b41bde0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   9: CStyleCastExpr 0x55fb5b41be18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x55fb5b41bde0 <col:24> 'int' 0
+(void *)[B5.8] (CStyleCastExpr, NullToPointer, void *)
+  10: CallExpr 0x55fb5b41bed0 <../include/openssl/ssl.h:1615:2, col:51> 'long'
+|-ImplicitCastExpr 0x55fb5b41beb8 <col:2> 'long (*)(SSL *, int, long, void *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55fb5b41bd30 <col:2> 'long (SSL *, int, long, void *)' Function 0x55fb5b3c0818 'SSL_ctrl' 'long (SSL *, int, long, void *)'
+|-ImplicitCastExpr 0x55fb5b41bf18 <col:11, col:15> 'SSL *' <LValueToRValue>
+| `-ParenExpr 0x55fb5b41bd80 <col:11, col:15> 'SSL *' lvalue
+|   `-DeclRefExpr 0x55fb5b41bd58 <s_client.c:384:40> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+|-IntegerLiteral 0x55fb5b41bda0 <../include/openssl/ssl.h:1516:38> 'int' 8
+|-ImplicitCastExpr 0x55fb5b41bf30 <line:1615:45> 'long' <IntegralCast>
+| `-IntegerLiteral 0x55fb5b41bdc0 <col:45> 'int' 0
+`-ParenExpr 0x55fb5b41be40 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+  `-CStyleCastExpr 0x55fb5b41be18 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x55fb5b41bde0 <col:24> 'int' 0
+[B5.2]([B5.4], [B5.5], [B5.7], ([B5.9]))
+  11: UnaryOperator 0x55fb5b41bf48 <s_client.c:384:20, ../include/openssl/ssl.h:1615:51> 'int' prefix '!'
+`-CallExpr 0x55fb5b41bed0 <col:2, col:51> 'long'
+  |-ImplicitCastExpr 0x55fb5b41beb8 <col:2> 'long (*)(SSL *, int, long, void *)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55fb5b41bd30 <col:2> 'long (SSL *, int, long, void *)' Function 0x55fb5b3c0818 'SSL_ctrl' 'long (SSL *, int, long, void *)'
+  |-ImplicitCastExpr 0x55fb5b41bf18 <col:11, col:15> 'SSL *' <LValueToRValue>
+  | `-ParenExpr 0x55fb5b41bd80 <col:11, col:15> 'SSL *' lvalue
+  |   `-DeclRefExpr 0x55fb5b41bd58 <s_client.c:384:40> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+  |-IntegerLiteral 0x55fb5b41bda0 <../include/openssl/ssl.h:1516:38> 'int' 8
+  |-ImplicitCastExpr 0x55fb5b41bf30 <line:1615:45> 'long' <IntegralCast>
+  | `-IntegerLiteral 0x55fb5b41bdc0 <col:45> 'int' 0
+  `-ParenExpr 0x55fb5b41be40 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *'
+    `-CStyleCastExpr 0x55fb5b41be18 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x55fb5b41bde0 <col:24> 'int' 0
+![B5.10]
+   T: [B5.11] && ...
+   Preds (1): B6
+   Succs (2): B4 B3
+
+ [B6]
+   1: DeclRefExpr 0x55fb5b41b8c8 <s_client.c:381:32> 'void *' lvalue ParmVar 0x55fb5b41b680 'arg' 'void *'
+arg
+   2: ImplicitCastExpr 0x55fb5b41b900 <s_client.c:381:32> 'void *' <LValueToRValue>
+`-DeclRefExpr 0x55fb5b41b8c8 <col:32> 'void *' lvalue ParmVar 0x55fb5b41b680 'arg' 'void *'
+[B6.1] (ImplicitCastExpr, LValueToRValue, void *)
+   3: CStyleCastExpr 0x55fb5b41b918 <s_client.c:381:18, col:32> 'tlsextctx *' <BitCast>
+`-ImplicitCastExpr 0x55fb5b41b900 <col:32> 'void *' <LValueToRValue>
+  `-DeclRefExpr 0x55fb5b41b8c8 <col:32> 'void *' lvalue ParmVar 0x55fb5b41b680 'arg' 'void *'
+(tlsextctx *)[B6.2] (CStyleCastExpr, BitCast, tlsextctx *)
+   4: DeclStmt 0x55fb5b41b940 <s_client.c:381:2, col:35>col:14
+`-VarDecl 0x55fb5b41b868 <col:2, col:32> col:14 used p 'tlsextctx *' cinit
+  `-CStyleCastExpr 0x55fb5b41b918 <col:18, col:32> 'tlsextctx *' <BitCast>
+    `-ImplicitCastExpr 0x55fb5b41b900 <col:32> 'void *' <LValueToRValue>
+      `-DeclRefExpr 0x55fb5b41b8c8 <col:32> 'void *' lvalue ParmVar 0x55fb5b41b680 'arg' 'void *'
+tlsextctx *p = (tlsextctx *)arg;
+   5: DeclRefExpr 0x55fb5b41b9d0 <s_client.c:382:19> 'const char *(const SSL *, const int)' Function 0x55fb5b345288 'SSL_get_servername' 'const char *(const SSL *, const int)'
+SSL_get_servername
+   6: ImplicitCastExpr 0x55fb5b41ba98 <s_client.c:382:19> 'const char *(*)(const SSL *, const int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55fb5b41b9d0 <col:19> 'const char *(const SSL *, const int)' Function 0x55fb5b345288 'SSL_get_servername' 'const char *(const SSL *, const int)'
+[B6.5] (ImplicitCastExpr, FunctionToPointerDecay, const char *(*)(const SSL *, const int))
+   7: DeclRefExpr 0x55fb5b41b9f8 <s_client.c:382:38> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+s
+   8: ImplicitCastExpr 0x55fb5b41bae8 <s_client.c:382:38> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55fb5b41b9f8 <col:38> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+[B6.7] (ImplicitCastExpr, LValueToRValue, SSL *)
+   9: ImplicitCastExpr 0x55fb5b41bb00 <s_client.c:382:38> 'const SSL *' <BitCast>
+`-ImplicitCastExpr 0x55fb5b41bae8 <col:38> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55fb5b41b9f8 <col:38> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+[B6.8] (ImplicitCastExpr, BitCast, const SSL *)
+  10: IntegerLiteral 0x55fb5b41ba20 <../include/openssl/tls1.h:252:35> 'int' 0
+0
+  11: CallExpr 0x55fb5b41bab0 <s_client.c:382:19, col:66> 'const char *'
+|-ImplicitCastExpr 0x55fb5b41ba98 <col:19> 'const char *(*)(const SSL *, const int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55fb5b41b9d0 <col:19> 'const char *(const SSL *, const int)' Function 0x55fb5b345288 'SSL_get_servername' 'const char *(const SSL *, const int)'
+|-ImplicitCastExpr 0x55fb5b41bb00 <col:38> 'const SSL *' <BitCast>
+| `-ImplicitCastExpr 0x55fb5b41bae8 <col:38> 'SSL *' <LValueToRValue>
+|   `-DeclRefExpr 0x55fb5b41b9f8 <col:38> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+`-IntegerLiteral 0x55fb5b41ba20 <../include/openssl/tls1.h:252:35> 'int' 0
+[B6.6]([B6.9], [B6.10])
+  12: DeclStmt 0x55fb5b41bb18 <s_client.c:382:2, col:67>col:15
+`-VarDecl 0x55fb5b41b970 <col:2, col:66> col:15 used hn 'const char *' cinit
+  `-CallExpr 0x55fb5b41bab0 <col:19, col:66> 'const char *'
+    |-ImplicitCastExpr 0x55fb5b41ba98 <col:19> 'const char *(*)(const SSL *, const int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55fb5b41b9d0 <col:19> 'const char *(const SSL *, const int)' Function 0x55fb5b345288 'SSL_get_servername' 'const char *(const SSL *, const int)'
+    |-ImplicitCastExpr 0x55fb5b41bb00 <col:38> 'const SSL *' <BitCast>
+    | `-ImplicitCastExpr 0x55fb5b41bae8 <col:38> 'SSL *' <LValueToRValue>
+    |   `-DeclRefExpr 0x55fb5b41b9f8 <col:38> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+    `-IntegerLiteral 0x55fb5b41ba20 <../include/openssl/tls1.h:252:35> 'int' 0
+const char *hn = SSL_get_servername(s, 0);
+  13: DeclRefExpr 0x55fb5b41bb30 <s_client.c:383:6> 'int (const SSL *)' Function 0x55fb5b345458 'SSL_get_servername_type' 'int (const SSL *)'
+SSL_get_servername_type
+  14: ImplicitCastExpr 0x55fb5b41bbd8 <s_client.c:383:6> 'int (*)(const SSL *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55fb5b41bb30 <col:6> 'int (const SSL *)' Function 0x55fb5b345458 'SSL_get_servername_type' 'int (const SSL *)'
+[B6.13] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const SSL *))
+  15: DeclRefExpr 0x55fb5b41bb58 <s_client.c:383:30> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+s
+  16: ImplicitCastExpr 0x55fb5b41bc20 <s_client.c:383:30> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55fb5b41bb58 <col:30> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+[B6.15] (ImplicitCastExpr, LValueToRValue, SSL *)
+  17: ImplicitCastExpr 0x55fb5b41bc38 <s_client.c:383:30> 'const SSL *' <BitCast>
+`-ImplicitCastExpr 0x55fb5b41bc20 <col:30> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55fb5b41bb58 <col:30> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+[B6.16] (ImplicitCastExpr, BitCast, const SSL *)
+  18: CallExpr 0x55fb5b41bbf0 <s_client.c:383:6, col:31> 'int'
+|-ImplicitCastExpr 0x55fb5b41bbd8 <col:6> 'int (*)(const SSL *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55fb5b41bb30 <col:6> 'int (const SSL *)' Function 0x55fb5b345458 'SSL_get_servername_type' 'int (const SSL *)'
+`-ImplicitCastExpr 0x55fb5b41bc38 <col:30> 'const SSL *' <BitCast>
+  `-ImplicitCastExpr 0x55fb5b41bc20 <col:30> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55fb5b41bb58 <col:30> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+[B6.14]([B6.17])
+  19: IntegerLiteral 0x55fb5b41bc50 <s_client.c:383:37> 'int' 1
+1
+  20: UnaryOperator 0x55fb5b41bc70 <s_client.c:383:36, col:37> 'int' prefix '-'
+`-IntegerLiteral 0x55fb5b41bc50 <col:37> 'int' 1
+-[B6.19]
+  21: BinaryOperator 0x55fb5b41bc90 <s_client.c:383:6, col:37> 'int' '!='
+|-CallExpr 0x55fb5b41bbf0 <col:6, col:31> 'int'
+| |-ImplicitCastExpr 0x55fb5b41bbd8 <col:6> 'int (*)(const SSL *)' <FunctionToPointerDecay>
+| | `-DeclRefExpr 0x55fb5b41bb30 <col:6> 'int (const SSL *)' Function 0x55fb5b345458 'SSL_get_servername_type' 'int (const SSL *)'
+| `-ImplicitCastExpr 0x55fb5b41bc38 <col:30> 'const SSL *' <BitCast>
+|   `-ImplicitCastExpr 0x55fb5b41bc20 <col:30> 'SSL *' <LValueToRValue>
+|     `-DeclRefExpr 0x55fb5b41bb58 <col:30> 'SSL *' lvalue ParmVar 0x55fb5b41b590 's' 'SSL *'
+`-UnaryOperator 0x55fb5b41bc70 <col:36, col:37> 'int' prefix '-'
+  `-IntegerLiteral 0x55fb5b41bc50 <col:37> 'int' 1
+[B6.18] != [B6.20]
+   T: if [B6.21]
+   Preds (1): B7
+   Succs (2): B5 B2
+
+ [B0 (EXIT)]
+   Preds (1): B1

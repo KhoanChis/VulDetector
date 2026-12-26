@@ -1,0 +1,275 @@
+void CRYPTO_get_mem_functions(void *(**m)(size_t), void *(**r)(void *, size_t), void (**f)(void *))
+ [B13 (ENTRY)]
+   Succs (1): B12
+
+ [B1]
+   1: DeclRefExpr 0x564fee195fe8 <mem.c:225:14> 'void (*)(void *)' lvalue Var 0x564fee18fb50 'free_func' 'void (*)(void *)'
+free_func
+   2: ImplicitCastExpr 0x564fee196030 <mem.c:225:14> 'void (*)(void *)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195fe8 <col:14> 'void (*)(void *)' lvalue Var 0x564fee18fb50 'free_func' 'void (*)(void *)'
+[B1.1] (ImplicitCastExpr, LValueToRValue, void (*)(void *))
+   3: DeclRefExpr 0x564fee195f88 <mem.c:225:10> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+f
+   4: ImplicitCastExpr 0x564fee195fb0 <mem.c:225:10> 'void (**)(void *)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195f88 <col:10> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+[B1.3] (ImplicitCastExpr, LValueToRValue, void (**)(void *))
+   5: UnaryOperator 0x564fee195fc8 <mem.c:225:9, col:10> 'void (*)(void *)' lvalue prefix '*'
+`-ImplicitCastExpr 0x564fee195fb0 <col:10> 'void (**)(void *)' <LValueToRValue>
+  `-DeclRefExpr 0x564fee195f88 <col:10> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+*[B1.4]
+   6: BinaryOperator 0x564fee196048 <mem.c:225:9, col:14> 'void (*)(void *)' '='
+|-UnaryOperator 0x564fee195fc8 <col:9, col:10> 'void (*)(void *)' lvalue prefix '*'
+| `-ImplicitCastExpr 0x564fee195fb0 <col:10> 'void (**)(void *)' <LValueToRValue>
+|   `-DeclRefExpr 0x564fee195f88 <col:10> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+`-ImplicitCastExpr 0x564fee196030 <col:14> 'void (*)(void *)' <LValueToRValue>
+  `-DeclRefExpr 0x564fee195fe8 <col:14> 'void (*)(void *)' lvalue Var 0x564fee18fb50 'free_func' 'void (*)(void *)'
+[B1.5] = [B1.2]
+   Preds (1): B2
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x564fee195e88 <mem.c:224:9> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+f
+   2: ImplicitCastExpr 0x564fee195f30 <mem.c:224:9> 'void (**)(void *)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195e88 <col:9> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+[B2.1] (ImplicitCastExpr, LValueToRValue, void (**)(void *))
+   3: IntegerLiteral 0x564fee195eb0 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x564fee195ee8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x564fee195eb0 <col:24> 'int' 0
+(void *)[B2.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x564fee195f48 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void (**)(void *)' <BitCast>
+`-ParenExpr 0x564fee195f10 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x564fee195ee8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x564fee195eb0 <col:24> 'int' 0
+([B2.4]) (ImplicitCastExpr, BitCast, void (**)(void *))
+   6: BinaryOperator 0x564fee195f60 <mem.c:224:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x564fee195f30 <mem.c:224:9> 'void (**)(void *)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195e88 <col:9> 'void (**)(void *)' lvalue ParmVar 0x564fee1956d8 'f' 'void (**)(void *)'
+`-ImplicitCastExpr 0x564fee195f48 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void (**)(void *)' <BitCast>
+  `-ParenExpr 0x564fee195f10 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x564fee195ee8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x564fee195eb0 <col:24> 'int' 0
+[B2.2] != [B2.5]
+   T: if [B2.6]
+   Preds (2): B3 B7
+   Succs (2): B1 B0
+
+ [B3]
+   1: ConditionalOperator 0x564fee195df8 <mem.c:223:14, col:71> 'void *(*)(void *, size_t)'
+|-ParenExpr 0x564fee195d60 <col:14, col:52> 'int'
+| `-BinaryOperator 0x564fee195d38 <col:15, col:34> 'int' '=='
+|   |-ImplicitCastExpr 0x564fee195d08 <col:15> 'void *(*)(void *, size_t, const char *, int)' <LValueToRValue>
+|   | `-DeclRefExpr 0x564fee195cb8 <col:15> 'void *(*)(void *, size_t, const char *, int)' lvalue Var 0x564fee18f9d8 'realloc_ex_func' 'void *(*)(void *, size_t, const char *, int)'
+|   `-ImplicitCastExpr 0x564fee195d20 <col:34> 'void *(*)(void *, size_t, const char *, int)' <FunctionToPointerDecay>
+|     `-DeclRefExpr 0x564fee195ce0 <col:34> 'void *(void *, size_t, const char *, int)' Function 0x564fee18f5c0 'default_realloc_ex' 'void *(void *, size_t, const char *, int)'
+|-ImplicitCastExpr 0x564fee195dc8 <col:56> 'void *(*)(void *, size_t)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195d80 <col:56> 'void *(*)(void *, size_t)' lvalue Var 0x564fee18f300 'realloc_func' 'void *(*)(void *, size_t)'
+`-ImplicitCastExpr 0x564fee195de0 <col:71> 'void *(*)(void *, size_t)' <NullToPointer>
+  `-IntegerLiteral 0x564fee195da8 <col:71> 'int' 0
+([B6.5]) ? [B4.2] : [B5.2]
+   2: DeclRefExpr 0x564fee195c58 <mem.c:223:10> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+r
+   3: ImplicitCastExpr 0x564fee195c80 <mem.c:223:10> 'void *(**)(void *, size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195c58 <col:10> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+[B3.2] (ImplicitCastExpr, LValueToRValue, void *(**)(void *, size_t))
+   4: UnaryOperator 0x564fee195c98 <mem.c:223:9, col:10> 'void *(*)(void *, size_t)' lvalue prefix '*'
+`-ImplicitCastExpr 0x564fee195c80 <col:10> 'void *(**)(void *, size_t)' <LValueToRValue>
+  `-DeclRefExpr 0x564fee195c58 <col:10> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+*[B3.3]
+   5: BinaryOperator 0x564fee195e28 <mem.c:223:9, col:71> 'void *(*)(void *, size_t)' '='
+|-UnaryOperator 0x564fee195c98 <col:9, col:10> 'void *(*)(void *, size_t)' lvalue prefix '*'
+| `-ImplicitCastExpr 0x564fee195c80 <col:10> 'void *(**)(void *, size_t)' <LValueToRValue>
+|   `-DeclRefExpr 0x564fee195c58 <col:10> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+`-ConditionalOperator 0x564fee195df8 <col:14, col:71> 'void *(*)(void *, size_t)'
+  |-ParenExpr 0x564fee195d60 <col:14, col:52> 'int'
+  | `-BinaryOperator 0x564fee195d38 <col:15, col:34> 'int' '=='
+  |   |-ImplicitCastExpr 0x564fee195d08 <col:15> 'void *(*)(void *, size_t, const char *, int)' <LValueToRValue>
+  |   | `-DeclRefExpr 0x564fee195cb8 <col:15> 'void *(*)(void *, size_t, const char *, int)' lvalue Var 0x564fee18f9d8 'realloc_ex_func' 'void *(*)(void *, size_t, const char *, int)'
+  |   `-ImplicitCastExpr 0x564fee195d20 <col:34> 'void *(*)(void *, size_t, const char *, int)' <FunctionToPointerDecay>
+  |     `-DeclRefExpr 0x564fee195ce0 <col:34> 'void *(void *, size_t, const char *, int)' Function 0x564fee18f5c0 'default_realloc_ex' 'void *(void *, size_t, const char *, int)'
+  |-ImplicitCastExpr 0x564fee195dc8 <col:56> 'void *(*)(void *, size_t)' <LValueToRValue>
+  | `-DeclRefExpr 0x564fee195d80 <col:56> 'void *(*)(void *, size_t)' lvalue Var 0x564fee18f300 'realloc_func' 'void *(*)(void *, size_t)'
+  `-ImplicitCastExpr 0x564fee195de0 <col:71> 'void *(*)(void *, size_t)' <NullToPointer>
+    `-IntegerLiteral 0x564fee195da8 <col:71> 'int' 0
+[B3.4] = [B3.1]
+   Preds (2): B4 B5
+   Succs (1): B2
+
+ [B4]
+   1: DeclRefExpr 0x564fee195d80 <mem.c:223:56> 'void *(*)(void *, size_t)' lvalue Var 0x564fee18f300 'realloc_func' 'void *(*)(void *, size_t)'
+realloc_func
+   2: ImplicitCastExpr 0x564fee195dc8 <mem.c:223:56> 'void *(*)(void *, size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195d80 <col:56> 'void *(*)(void *, size_t)' lvalue Var 0x564fee18f300 'realloc_func' 'void *(*)(void *, size_t)'
+[B4.1] (ImplicitCastExpr, LValueToRValue, void *(*)(void *, size_t))
+   Preds (1): B6
+   Succs (1): B3
+
+ [B5]
+   1: IntegerLiteral 0x564fee195da8 <mem.c:223:71> 'int' 0
+0
+   2: ImplicitCastExpr 0x564fee195de0 <mem.c:223:71> 'void *(*)(void *, size_t)' <NullToPointer>
+`-IntegerLiteral 0x564fee195da8 <col:71> 'int' 0
+[B5.1] (ImplicitCastExpr, NullToPointer, void *(*)(void *, size_t))
+   Preds (1): B6
+   Succs (1): B3
+
+ [B6]
+   1: DeclRefExpr 0x564fee195cb8 <mem.c:223:15> 'void *(*)(void *, size_t, const char *, int)' lvalue Var 0x564fee18f9d8 'realloc_ex_func' 'void *(*)(void *, size_t, const char *, int)'
+realloc_ex_func
+   2: ImplicitCastExpr 0x564fee195d08 <mem.c:223:15> 'void *(*)(void *, size_t, const char *, int)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195cb8 <col:15> 'void *(*)(void *, size_t, const char *, int)' lvalue Var 0x564fee18f9d8 'realloc_ex_func' 'void *(*)(void *, size_t, const char *, int)'
+[B6.1] (ImplicitCastExpr, LValueToRValue, void *(*)(void *, size_t, const char *, int))
+   3: DeclRefExpr 0x564fee195ce0 <mem.c:223:34> 'void *(void *, size_t, const char *, int)' Function 0x564fee18f5c0 'default_realloc_ex' 'void *(void *, size_t, const char *, int)'
+default_realloc_ex
+   4: ImplicitCastExpr 0x564fee195d20 <mem.c:223:34> 'void *(*)(void *, size_t, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x564fee195ce0 <col:34> 'void *(void *, size_t, const char *, int)' Function 0x564fee18f5c0 'default_realloc_ex' 'void *(void *, size_t, const char *, int)'
+[B6.3] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(void *, size_t, const char *, int))
+   5: BinaryOperator 0x564fee195d38 <mem.c:223:15, col:34> 'int' '=='
+|-ImplicitCastExpr 0x564fee195d08 <col:15> 'void *(*)(void *, size_t, const char *, int)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195cb8 <col:15> 'void *(*)(void *, size_t, const char *, int)' lvalue Var 0x564fee18f9d8 'realloc_ex_func' 'void *(*)(void *, size_t, const char *, int)'
+`-ImplicitCastExpr 0x564fee195d20 <col:34> 'void *(*)(void *, size_t, const char *, int)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x564fee195ce0 <col:34> 'void *(void *, size_t, const char *, int)' Function 0x564fee18f5c0 'default_realloc_ex' 'void *(void *, size_t, const char *, int)'
+[B6.2] == [B6.4]
+   T: ([B6.5]) ? ... : ...
+   Preds (1): B7
+   Succs (2): B4 B5
+
+ [B7]
+   1: DeclRefExpr 0x564fee195b58 <mem.c:222:9> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+r
+   2: ImplicitCastExpr 0x564fee195c00 <mem.c:222:9> 'void *(**)(void *, size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195b58 <col:9> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+[B7.1] (ImplicitCastExpr, LValueToRValue, void *(**)(void *, size_t))
+   3: IntegerLiteral 0x564fee195b80 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x564fee195bb8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x564fee195b80 <col:24> 'int' 0
+(void *)[B7.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x564fee195c18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *(**)(void *, size_t)' <BitCast>
+`-ParenExpr 0x564fee195be0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x564fee195bb8 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x564fee195b80 <col:24> 'int' 0
+([B7.4]) (ImplicitCastExpr, BitCast, void *(**)(void *, size_t))
+   6: BinaryOperator 0x564fee195c30 <mem.c:222:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x564fee195c00 <mem.c:222:9> 'void *(**)(void *, size_t)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195b58 <col:9> 'void *(**)(void *, size_t)' lvalue ParmVar 0x564fee1955c8 'r' 'void *(**)(void *, size_t)'
+`-ImplicitCastExpr 0x564fee195c18 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *(**)(void *, size_t)' <BitCast>
+  `-ParenExpr 0x564fee195be0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x564fee195bb8 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x564fee195b80 <col:24> 'int' 0
+[B7.2] != [B7.5]
+   T: if [B7.6]
+   Preds (2): B8 B12
+   Succs (2): B6 B2
+
+ [B8]
+   1: ConditionalOperator 0x564fee195ac8 <mem.c:221:14, col:68> 'void *(*)(size_t)'
+|-ParenExpr 0x564fee195a30 <col:14, col:50> 'int'
+| `-BinaryOperator 0x564fee195a08 <col:15, col:33> 'int' '=='
+|   |-ImplicitCastExpr 0x564fee1959d8 <col:15> 'void *(*)(size_t, const char *, int)' <LValueToRValue>
+|   | `-DeclRefExpr 0x564fee195988 <col:15> 'void *(*)(size_t, const char *, int)' lvalue Var 0x564fee18f108 'malloc_ex_func' 'void *(*)(size_t, const char *, int)'
+|   `-ImplicitCastExpr 0x564fee1959f0 <col:33> 'void *(*)(size_t, const char *, int)' <FunctionToPointerDecay>
+|     `-DeclRefExpr 0x564fee1959b0 <col:33> 'void *(size_t, const char *, int)' Function 0x564fee18edc0 'default_malloc_ex' 'void *(size_t, const char *, int)'
+|-ImplicitCastExpr 0x564fee195a98 <col:54> 'void *(*)(size_t)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195a50 <col:54> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+`-ImplicitCastExpr 0x564fee195ab0 <col:68> 'void *(*)(size_t)' <NullToPointer>
+  `-IntegerLiteral 0x564fee195a78 <col:68> 'int' 0
+([B11.5]) ? [B9.2] : [B10.2]
+   2: DeclRefExpr 0x564fee195928 <mem.c:221:10> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+m
+   3: ImplicitCastExpr 0x564fee195950 <mem.c:221:10> 'void *(**)(size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195928 <col:10> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+[B8.2] (ImplicitCastExpr, LValueToRValue, void *(**)(size_t))
+   4: UnaryOperator 0x564fee195968 <mem.c:221:9, col:10> 'void *(*)(size_t)' lvalue prefix '*'
+`-ImplicitCastExpr 0x564fee195950 <col:10> 'void *(**)(size_t)' <LValueToRValue>
+  `-DeclRefExpr 0x564fee195928 <col:10> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+*[B8.3]
+   5: BinaryOperator 0x564fee195af8 <mem.c:221:9, col:68> 'void *(*)(size_t)' '='
+|-UnaryOperator 0x564fee195968 <col:9, col:10> 'void *(*)(size_t)' lvalue prefix '*'
+| `-ImplicitCastExpr 0x564fee195950 <col:10> 'void *(**)(size_t)' <LValueToRValue>
+|   `-DeclRefExpr 0x564fee195928 <col:10> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+`-ConditionalOperator 0x564fee195ac8 <col:14, col:68> 'void *(*)(size_t)'
+  |-ParenExpr 0x564fee195a30 <col:14, col:50> 'int'
+  | `-BinaryOperator 0x564fee195a08 <col:15, col:33> 'int' '=='
+  |   |-ImplicitCastExpr 0x564fee1959d8 <col:15> 'void *(*)(size_t, const char *, int)' <LValueToRValue>
+  |   | `-DeclRefExpr 0x564fee195988 <col:15> 'void *(*)(size_t, const char *, int)' lvalue Var 0x564fee18f108 'malloc_ex_func' 'void *(*)(size_t, const char *, int)'
+  |   `-ImplicitCastExpr 0x564fee1959f0 <col:33> 'void *(*)(size_t, const char *, int)' <FunctionToPointerDecay>
+  |     `-DeclRefExpr 0x564fee1959b0 <col:33> 'void *(size_t, const char *, int)' Function 0x564fee18edc0 'default_malloc_ex' 'void *(size_t, const char *, int)'
+  |-ImplicitCastExpr 0x564fee195a98 <col:54> 'void *(*)(size_t)' <LValueToRValue>
+  | `-DeclRefExpr 0x564fee195a50 <col:54> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+  `-ImplicitCastExpr 0x564fee195ab0 <col:68> 'void *(*)(size_t)' <NullToPointer>
+    `-IntegerLiteral 0x564fee195a78 <col:68> 'int' 0
+[B8.4] = [B8.1]
+   Preds (2): B9 B10
+   Succs (1): B7
+
+ [B9]
+   1: DeclRefExpr 0x564fee195a50 <mem.c:221:54> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+malloc_func
+   2: ImplicitCastExpr 0x564fee195a98 <mem.c:221:54> 'void *(*)(size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195a50 <col:54> 'void *(*)(size_t)' lvalue Var 0x564fee18eb80 'malloc_func' 'void *(*)(size_t)'
+[B9.1] (ImplicitCastExpr, LValueToRValue, void *(*)(size_t))
+   Preds (1): B11
+   Succs (1): B8
+
+ [B10]
+   1: IntegerLiteral 0x564fee195a78 <mem.c:221:68> 'int' 0
+0
+   2: ImplicitCastExpr 0x564fee195ab0 <mem.c:221:68> 'void *(*)(size_t)' <NullToPointer>
+`-IntegerLiteral 0x564fee195a78 <col:68> 'int' 0
+[B10.1] (ImplicitCastExpr, NullToPointer, void *(*)(size_t))
+   Preds (1): B11
+   Succs (1): B8
+
+ [B11]
+   1: DeclRefExpr 0x564fee195988 <mem.c:221:15> 'void *(*)(size_t, const char *, int)' lvalue Var 0x564fee18f108 'malloc_ex_func' 'void *(*)(size_t, const char *, int)'
+malloc_ex_func
+   2: ImplicitCastExpr 0x564fee1959d8 <mem.c:221:15> 'void *(*)(size_t, const char *, int)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195988 <col:15> 'void *(*)(size_t, const char *, int)' lvalue Var 0x564fee18f108 'malloc_ex_func' 'void *(*)(size_t, const char *, int)'
+[B11.1] (ImplicitCastExpr, LValueToRValue, void *(*)(size_t, const char *, int))
+   3: DeclRefExpr 0x564fee1959b0 <mem.c:221:33> 'void *(size_t, const char *, int)' Function 0x564fee18edc0 'default_malloc_ex' 'void *(size_t, const char *, int)'
+default_malloc_ex
+   4: ImplicitCastExpr 0x564fee1959f0 <mem.c:221:33> 'void *(*)(size_t, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x564fee1959b0 <col:33> 'void *(size_t, const char *, int)' Function 0x564fee18edc0 'default_malloc_ex' 'void *(size_t, const char *, int)'
+[B11.3] (ImplicitCastExpr, FunctionToPointerDecay, void *(*)(size_t, const char *, int))
+   5: BinaryOperator 0x564fee195a08 <mem.c:221:15, col:33> 'int' '=='
+|-ImplicitCastExpr 0x564fee1959d8 <col:15> 'void *(*)(size_t, const char *, int)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195988 <col:15> 'void *(*)(size_t, const char *, int)' lvalue Var 0x564fee18f108 'malloc_ex_func' 'void *(*)(size_t, const char *, int)'
+`-ImplicitCastExpr 0x564fee1959f0 <col:33> 'void *(*)(size_t, const char *, int)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x564fee1959b0 <col:33> 'void *(size_t, const char *, int)' Function 0x564fee18edc0 'default_malloc_ex' 'void *(size_t, const char *, int)'
+[B11.2] == [B11.4]
+   T: ([B11.5]) ? ... : ...
+   Preds (1): B12
+   Succs (2): B9 B10
+
+ [B12]
+   1: DeclRefExpr 0x564fee195828 <mem.c:220:9> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+m
+   2: ImplicitCastExpr 0x564fee1958d0 <mem.c:220:9> 'void *(**)(size_t)' <LValueToRValue>
+`-DeclRefExpr 0x564fee195828 <col:9> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+[B12.1] (ImplicitCastExpr, LValueToRValue, void *(**)(size_t))
+   3: IntegerLiteral 0x564fee195850 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x564fee195888 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x564fee195850 <col:24> 'int' 0
+(void *)[B12.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x564fee1958e8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *(**)(size_t)' <BitCast>
+`-ParenExpr 0x564fee1958b0 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x564fee195888 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x564fee195850 <col:24> 'int' 0
+([B12.4]) (ImplicitCastExpr, BitCast, void *(**)(size_t))
+   6: BinaryOperator 0x564fee195900 <mem.c:220:9, /home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:25> 'int' '!='
+|-ImplicitCastExpr 0x564fee1958d0 <mem.c:220:9> 'void *(**)(size_t)' <LValueToRValue>
+| `-DeclRefExpr 0x564fee195828 <col:9> 'void *(**)(size_t)' lvalue ParmVar 0x564fee195438 'm' 'void *(**)(size_t)'
+`-ImplicitCastExpr 0x564fee1958e8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'void *(**)(size_t)' <BitCast>
+  `-ParenExpr 0x564fee1958b0 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x564fee195888 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x564fee195850 <col:24> 'int' 0
+[B12.2] != [B12.5]
+   T: if [B12.6]
+   Preds (1): B13
+   Succs (2): B11 B7
+
+ [B0 (EXIT)]
+   Preds (2): B1 B2

@@ -1,0 +1,101 @@
+void RAND_cleanup()
+ [B5 (ENTRY)]
+   Succs (1): B4
+
+ [B1]
+   1: DeclRefExpr 0x5567e7d724d8 <rand_lib.c:137:2> 'int (const RAND_METHOD *)' Function 0x5567e7d68e18 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+RAND_set_rand_method
+   2: ImplicitCastExpr 0x5567e7d72580 <rand_lib.c:137:2> 'int (*)(const RAND_METHOD *)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5567e7d724d8 <col:2> 'int (const RAND_METHOD *)' Function 0x5567e7d68e18 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+[B1.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(const RAND_METHOD *))
+   3: IntegerLiteral 0x5567e7d72500 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:24> 'int' 0
+0
+   4: CStyleCastExpr 0x5567e7d72538 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:17, col:24> 'void *' <NullToPointer>
+`-IntegerLiteral 0x5567e7d72500 <col:24> 'int' 0
+(void *)[B1.3] (CStyleCastExpr, NullToPointer, void *)
+   5: ImplicitCastExpr 0x5567e7d725c8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const RAND_METHOD *' <NullToPointer>
+`-ParenExpr 0x5567e7d72560 <col:16, col:25> 'void *'
+  `-CStyleCastExpr 0x5567e7d72538 <col:17, col:24> 'void *' <NullToPointer>
+    `-IntegerLiteral 0x5567e7d72500 <col:24> 'int' 0
+([B1.4]) (ImplicitCastExpr, NullToPointer, const RAND_METHOD *)
+   6: CallExpr 0x5567e7d72598 <rand_lib.c:137:2, col:27> 'int'
+|-ImplicitCastExpr 0x5567e7d72580 <col:2> 'int (*)(const RAND_METHOD *)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x5567e7d724d8 <col:2> 'int (const RAND_METHOD *)' Function 0x5567e7d68e18 'RAND_set_rand_method' 'int (const RAND_METHOD *)'
+`-ImplicitCastExpr 0x5567e7d725c8 </home/khoan/llvm6/install/lib/clang/6.0.1/include/stddef.h:105:16, col:25> 'const RAND_METHOD *' <NullToPointer>
+  `-ParenExpr 0x5567e7d72560 <col:16, col:25> 'void *'
+    `-CStyleCastExpr 0x5567e7d72538 <col:17, col:24> 'void *' <NullToPointer>
+      `-IntegerLiteral 0x5567e7d72500 <col:24> 'int' 0
+[B1.2]([B1.5])
+   Preds (3): B2 B3 B4
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x5567e7d723e8 <rand_lib.c:136:3> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+meth
+   2: ImplicitCastExpr 0x5567e7d72410 <rand_lib.c:136:3> 'const RAND_METHOD *' <LValueToRValue>
+`-DeclRefExpr 0x5567e7d723e8 <col:3> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B2.1] (ImplicitCastExpr, LValueToRValue, const RAND_METHOD *)
+   3: MemberExpr 0x5567e7d72428 <rand_lib.c:136:3, col:9> 'void (*const)(void)' lvalue ->cleanup 0x5567e7a08c28
+`-ImplicitCastExpr 0x5567e7d72410 <col:3> 'const RAND_METHOD *' <LValueToRValue>
+  `-DeclRefExpr 0x5567e7d723e8 <col:3> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B2.2]->cleanup
+   4: ImplicitCastExpr 0x5567e7d72460 <rand_lib.c:136:3, col:9> 'void (*)(void)' <LValueToRValue>
+`-MemberExpr 0x5567e7d72428 <col:3, col:9> 'void (*const)(void)' lvalue ->cleanup 0x5567e7a08c28
+  `-ImplicitCastExpr 0x5567e7d72410 <col:3> 'const RAND_METHOD *' <LValueToRValue>
+    `-DeclRefExpr 0x5567e7d723e8 <col:3> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B2.3] (ImplicitCastExpr, LValueToRValue, void (*)(void))
+   5: CallExpr 0x5567e7d72478 <rand_lib.c:136:3, col:17> 'void'
+`-ImplicitCastExpr 0x5567e7d72460 <col:3, col:9> 'void (*)(void)' <LValueToRValue>
+  `-MemberExpr 0x5567e7d72428 <col:3, col:9> 'void (*const)(void)' lvalue ->cleanup 0x5567e7a08c28
+    `-ImplicitCastExpr 0x5567e7d72410 <col:3> 'const RAND_METHOD *' <LValueToRValue>
+      `-DeclRefExpr 0x5567e7d723e8 <col:3> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B2.4]()
+   Preds (1): B3
+   Succs (1): B1
+
+ [B3]
+   1: DeclRefExpr 0x5567e7d72318 <rand_lib.c:135:14> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+meth
+   2: ImplicitCastExpr 0x5567e7d72340 <rand_lib.c:135:14> 'const RAND_METHOD *' <LValueToRValue>
+`-DeclRefExpr 0x5567e7d72318 <col:14> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B3.1] (ImplicitCastExpr, LValueToRValue, const RAND_METHOD *)
+   3: MemberExpr 0x5567e7d72358 <rand_lib.c:135:14, col:20> 'void (*const)(void)' lvalue ->cleanup 0x5567e7a08c28
+`-ImplicitCastExpr 0x5567e7d72340 <col:14> 'const RAND_METHOD *' <LValueToRValue>
+  `-DeclRefExpr 0x5567e7d72318 <col:14> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B3.2]->cleanup
+   4: ImplicitCastExpr 0x5567e7d723a8 <rand_lib.c:135:14, col:20> 'void (*)(void)' <LValueToRValue>
+`-MemberExpr 0x5567e7d72358 <col:14, col:20> 'void (*const)(void)' lvalue ->cleanup 0x5567e7a08c28
+  `-ImplicitCastExpr 0x5567e7d72340 <col:14> 'const RAND_METHOD *' <LValueToRValue>
+    `-DeclRefExpr 0x5567e7d72318 <col:14> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B3.3] (ImplicitCastExpr, LValueToRValue, void (*)(void))
+   T: if [B4.6] && [B3.4]
+   Preds (1): B4
+   Succs (2): B2 B1
+
+ [B4]
+   1: DeclRefExpr 0x5567e7d72218 <rand_lib.c:134:28> 'const RAND_METHOD *(void)' Function 0x5567e7d69298 'RAND_get_rand_method' 'const RAND_METHOD *(void)'
+RAND_get_rand_method
+   2: ImplicitCastExpr 0x5567e7d72298 <rand_lib.c:134:28> 'const RAND_METHOD *(*)(void)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x5567e7d72218 <col:28> 'const RAND_METHOD *(void)' Function 0x5567e7d69298 'RAND_get_rand_method' 'const RAND_METHOD *(void)'
+[B4.1] (ImplicitCastExpr, FunctionToPointerDecay, const RAND_METHOD *(*)(void))
+   3: CallExpr 0x5567e7d722b0 <rand_lib.c:134:28, col:49> 'const RAND_METHOD *'
+`-ImplicitCastExpr 0x5567e7d72298 <col:28> 'const RAND_METHOD *(*)(void)' <FunctionToPointerDecay>
+  `-DeclRefExpr 0x5567e7d72218 <col:28> 'const RAND_METHOD *(void)' Function 0x5567e7d69298 'RAND_get_rand_method' 'const RAND_METHOD *(void)'
+[B4.2]()
+   4: DeclStmt 0x5567e7d722d8 <rand_lib.c:134:2, col:50>col:21
+`-VarDecl 0x5567e7d721b8 <col:2, col:49> col:21 used meth 'const RAND_METHOD *' cinit
+  `-CallExpr 0x5567e7d722b0 <col:28, col:49> 'const RAND_METHOD *'
+    `-ImplicitCastExpr 0x5567e7d72298 <col:28> 'const RAND_METHOD *(*)(void)' <FunctionToPointerDecay>
+      `-DeclRefExpr 0x5567e7d72218 <col:28> 'const RAND_METHOD *(void)' Function 0x5567e7d69298 'RAND_get_rand_method' 'const RAND_METHOD *(void)'
+const RAND_METHOD *meth = RAND_get_rand_method();
+   5: DeclRefExpr 0x5567e7d722f0 <rand_lib.c:135:6> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+meth
+   6: ImplicitCastExpr 0x5567e7d72390 <rand_lib.c:135:6> 'const RAND_METHOD *' <LValueToRValue>
+`-DeclRefExpr 0x5567e7d722f0 <col:6> 'const RAND_METHOD *' lvalue Var 0x5567e7d721b8 'meth' 'const RAND_METHOD *'
+[B4.5] (ImplicitCastExpr, LValueToRValue, const RAND_METHOD *)
+   T: [B4.6] && ...
+   Preds (1): B5
+   Succs (2): B3 B1
+
+ [B0 (EXIT)]
+   Preds (1): B1

@@ -1,0 +1,357 @@
+long ssl3_callback_ctrl(SSL *s, int cmd, void (*fp)(void))
+ [B13 (ENTRY)]
+   Succs (1): B12
+
+ [B1]
+   1: DeclRefExpr 0x55e59c95cb50 <s3_lib.c:3470:13> 'int' lvalue Var 0x55e59c95b4f8 'ret' 'int'
+ret
+   2: ImplicitCastExpr 0x55e59c95cb98 <s3_lib.c:3470:12, col:16> 'int' <LValueToRValue>
+`-ParenExpr 0x55e59c95cb78 <col:12, col:16> 'int' lvalue
+  `-DeclRefExpr 0x55e59c95cb50 <col:13> 'int' lvalue Var 0x55e59c95b4f8 'ret' 'int'
+([B1.1]) (ImplicitCastExpr, LValueToRValue, int)
+   3: ImplicitCastExpr 0x55e59c95cbb0 <s3_lib.c:3470:12, col:16> 'long' <IntegralCast>
+`-ImplicitCastExpr 0x55e59c95cb98 <col:12, col:16> 'int' <LValueToRValue>
+  `-ParenExpr 0x55e59c95cb78 <col:12, col:16> 'int' lvalue
+    `-DeclRefExpr 0x55e59c95cb50 <col:13> 'int' lvalue Var 0x55e59c95b4f8 'ret' 'int'
+[B1.2] (ImplicitCastExpr, IntegralCast, long)
+   4: ReturnStmt 0x55e59c95cbc8 <s3_lib.c:3470:5, col:16>
+`-ImplicitCastExpr 0x55e59c95cbb0 <col:12, col:16> 'long' <IntegralCast>
+  `-ImplicitCastExpr 0x55e59c95cb98 <col:12, col:16> 'int' <LValueToRValue>
+    `-ParenExpr 0x55e59c95cb78 <col:12, col:16> 'int' lvalue
+      `-DeclRefExpr 0x55e59c95cb50 <col:13> 'int' lvalue Var 0x55e59c95b4f8 'ret' 'int'
+return [B1.3];
+   Preds (5): B3 B4 B5 B6 B7
+   Succs (1): B0
+
+ [B2]
+   1: DeclRefExpr 0x55e59c95bb68 <s3_lib.c:3439:13> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+cmd
+   2: ImplicitCastExpr 0x55e59c95bb90 <s3_lib.c:3439:13> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95bb68 <col:13> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+[B2.1] (ImplicitCastExpr, LValueToRValue, int)
+   T: switch [B2.2]
+   Preds (2): B9 B10
+   Succs (5): B4 B5 B6 B7 B3
+
+ [B3]
+  default:
+   T: break;
+   Preds (1): B2
+   Succs (1): B1
+
+ [B4]
+  case 56:
+   1: DeclRefExpr 0x55e59c95c9d8 <s3_lib.c:3464:70> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+fp
+   2: ImplicitCastExpr 0x55e59c95ca60 <s3_lib.c:3464:70> 'void (*)(void)' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95c9d8 <col:70> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B4.1] (ImplicitCastExpr, LValueToRValue, void (*)(void))
+   3: CStyleCastExpr 0x55e59c95ca78 <s3_lib.c:3463:30, line:3464:70> 'void (*)(SSL *, int, int, unsigned char *, int, void *)' <BitCast>
+`-ImplicitCastExpr 0x55e59c95ca60 <col:70> 'void (*)(void)' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95c9d8 <col:70> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+(void (*)(SSL *, int, int, unsigned char *, int, void *))[B4.2] (CStyleCastExpr, BitCast, void (*)(SSL *, int, int, unsigned char *, int, void *))
+   4: DeclRefExpr 0x55e59c95c698 <s3_lib.c:3463:9> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+s
+   5: ImplicitCastExpr 0x55e59c95c6c0 <s3_lib.c:3463:9> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95c698 <col:9> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B4.4] (ImplicitCastExpr, LValueToRValue, SSL *)
+   6: MemberExpr 0x55e59c95c6d8 <s3_lib.c:3463:9, col:12> 'void (*)(SSL *, int, int, unsigned char *, int, void *)' lvalue ->tlsext_debug_cb 0x55e59c705408
+`-ImplicitCastExpr 0x55e59c95c6c0 <col:9> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95c698 <col:9> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B4.5]->tlsext_debug_cb
+   7: BinaryOperator 0x55e59c95caa0 <s3_lib.c:3463:9, line:3464:70> 'void (*)(SSL *, int, int, unsigned char *, int, void *)' '='
+|-MemberExpr 0x55e59c95c6d8 <line:3463:9, col:12> 'void (*)(SSL *, int, int, unsigned char *, int, void *)' lvalue ->tlsext_debug_cb 0x55e59c705408
+| `-ImplicitCastExpr 0x55e59c95c6c0 <col:9> 'SSL *' <LValueToRValue>
+|   `-DeclRefExpr 0x55e59c95c698 <col:9> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+`-CStyleCastExpr 0x55e59c95ca78 <col:30, line:3464:70> 'void (*)(SSL *, int, int, unsigned char *, int, void *)' <BitCast>
+  `-ImplicitCastExpr 0x55e59c95ca60 <col:70> 'void (*)(void)' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95c9d8 <col:70> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B4.6] = [B4.3]
+   T: break;
+   Preds (1): B2
+   Succs (1): B1
+
+ [B5]
+  case 7:
+   1: DeclRefExpr 0x55e59c95c548 <s3_lib.c:3457:66> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+fp
+   2: ImplicitCastExpr 0x55e59c95c5b8 <s3_lib.c:3457:66> 'void (*)(void)' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95c548 <col:66> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B5.1] (ImplicitCastExpr, LValueToRValue, void (*)(void))
+   3: CStyleCastExpr 0x55e59c95c5d0 <s3_lib.c:3457:36, col:66> 'EC_KEY *(*)(SSL *, int, int)' <BitCast>
+`-ImplicitCastExpr 0x55e59c95c5b8 <col:66> 'void (*)(void)' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95c548 <col:66> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+(EC_KEY *(*)(SSL *, int, int))[B5.2] (CStyleCastExpr, BitCast, EC_KEY *(*)(SSL *, int, int))
+   4: DeclRefExpr 0x55e59c95c320 <s3_lib.c:3457:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+s
+   5: ImplicitCastExpr 0x55e59c95c348 <s3_lib.c:3457:13> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95c320 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B5.4] (ImplicitCastExpr, LValueToRValue, SSL *)
+   6: MemberExpr 0x55e59c95c360 <s3_lib.c:3457:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+`-ImplicitCastExpr 0x55e59c95c348 <col:13> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95c320 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B5.5]->cert
+   7: ImplicitCastExpr 0x55e59c95c398 <s3_lib.c:3457:13, col:16> 'struct cert_st *' <LValueToRValue>
+`-MemberExpr 0x55e59c95c360 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+  `-ImplicitCastExpr 0x55e59c95c348 <col:13> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95c320 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B5.6] (ImplicitCastExpr, LValueToRValue, struct cert_st *)
+   8: MemberExpr 0x55e59c95c3b0 <s3_lib.c:3457:13, col:22> 'EC_KEY *(*)(SSL *, int, int)' lvalue ->ecdh_tmp_cb 0x55e59c79e580
+`-ImplicitCastExpr 0x55e59c95c398 <col:13, col:16> 'struct cert_st *' <LValueToRValue>
+  `-MemberExpr 0x55e59c95c360 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+    `-ImplicitCastExpr 0x55e59c95c348 <col:13> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x55e59c95c320 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B5.7]->ecdh_tmp_cb
+   9: BinaryOperator 0x55e59c95c5f8 <s3_lib.c:3457:13, col:66> 'EC_KEY *(*)(SSL *, int, int)' '='
+|-MemberExpr 0x55e59c95c3b0 <col:13, col:22> 'EC_KEY *(*)(SSL *, int, int)' lvalue ->ecdh_tmp_cb 0x55e59c79e580
+| `-ImplicitCastExpr 0x55e59c95c398 <col:13, col:16> 'struct cert_st *' <LValueToRValue>
+|   `-MemberExpr 0x55e59c95c360 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+|     `-ImplicitCastExpr 0x55e59c95c348 <col:13> 'SSL *' <LValueToRValue>
+|       `-DeclRefExpr 0x55e59c95c320 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+`-CStyleCastExpr 0x55e59c95c5d0 <col:36, col:66> 'EC_KEY *(*)(SSL *, int, int)' <BitCast>
+  `-ImplicitCastExpr 0x55e59c95c5b8 <col:66> 'void (*)(void)' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95c548 <col:66> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B5.8] = [B5.3]
+   T: break;
+   Preds (1): B2
+   Succs (1): B1
+
+ [B6]
+  case 6:
+   1: DeclRefExpr 0x55e59c95c1d0 <s3_lib.c:3450:60> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+fp
+   2: ImplicitCastExpr 0x55e59c95c240 <s3_lib.c:3450:60> 'void (*)(void)' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95c1d0 <col:60> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B6.1] (ImplicitCastExpr, LValueToRValue, void (*)(void))
+   3: CStyleCastExpr 0x55e59c95c258 <s3_lib.c:3450:34, col:60> 'DH *(*)(SSL *, int, int)' <BitCast>
+`-ImplicitCastExpr 0x55e59c95c240 <col:60> 'void (*)(void)' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95c1d0 <col:60> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+(DH *(*)(SSL *, int, int))[B6.2] (CStyleCastExpr, BitCast, DH *(*)(SSL *, int, int))
+   4: DeclRefExpr 0x55e59c95bfa8 <s3_lib.c:3450:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+s
+   5: ImplicitCastExpr 0x55e59c95bfd0 <s3_lib.c:3450:13> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95bfa8 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B6.4] (ImplicitCastExpr, LValueToRValue, SSL *)
+   6: MemberExpr 0x55e59c95bfe8 <s3_lib.c:3450:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+`-ImplicitCastExpr 0x55e59c95bfd0 <col:13> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95bfa8 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B6.5]->cert
+   7: ImplicitCastExpr 0x55e59c95c020 <s3_lib.c:3450:13, col:16> 'struct cert_st *' <LValueToRValue>
+`-MemberExpr 0x55e59c95bfe8 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+  `-ImplicitCastExpr 0x55e59c95bfd0 <col:13> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95bfa8 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B6.6] (ImplicitCastExpr, LValueToRValue, struct cert_st *)
+   8: MemberExpr 0x55e59c95c038 <s3_lib.c:3450:13, col:22> 'DH *(*)(SSL *, int, int)' lvalue ->dh_tmp_cb 0x55e59c79e338
+`-ImplicitCastExpr 0x55e59c95c020 <col:13, col:16> 'struct cert_st *' <LValueToRValue>
+  `-MemberExpr 0x55e59c95bfe8 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+    `-ImplicitCastExpr 0x55e59c95bfd0 <col:13> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x55e59c95bfa8 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B6.7]->dh_tmp_cb
+   9: BinaryOperator 0x55e59c95c280 <s3_lib.c:3450:13, col:60> 'DH *(*)(SSL *, int, int)' '='
+|-MemberExpr 0x55e59c95c038 <col:13, col:22> 'DH *(*)(SSL *, int, int)' lvalue ->dh_tmp_cb 0x55e59c79e338
+| `-ImplicitCastExpr 0x55e59c95c020 <col:13, col:16> 'struct cert_st *' <LValueToRValue>
+|   `-MemberExpr 0x55e59c95bfe8 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+|     `-ImplicitCastExpr 0x55e59c95bfd0 <col:13> 'SSL *' <LValueToRValue>
+|       `-DeclRefExpr 0x55e59c95bfa8 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+`-CStyleCastExpr 0x55e59c95c258 <col:34, col:60> 'DH *(*)(SSL *, int, int)' <BitCast>
+  `-ImplicitCastExpr 0x55e59c95c240 <col:60> 'void (*)(void)' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95c1d0 <col:60> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B6.8] = [B6.3]
+   T: break;
+   Preds (1): B2
+   Succs (1): B1
+
+ [B7]
+  case 5:
+   1: DeclRefExpr 0x55e59c95be58 <s3_lib.c:3443:62> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+fp
+   2: ImplicitCastExpr 0x55e59c95bec8 <s3_lib.c:3443:62> 'void (*)(void)' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95be58 <col:62> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B7.1] (ImplicitCastExpr, LValueToRValue, void (*)(void))
+   3: CStyleCastExpr 0x55e59c95bee0 <s3_lib.c:3443:35, col:62> 'RSA *(*)(SSL *, int, int)' <BitCast>
+`-ImplicitCastExpr 0x55e59c95bec8 <col:62> 'void (*)(void)' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95be58 <col:62> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+(RSA *(*)(SSL *, int, int))[B7.2] (CStyleCastExpr, BitCast, RSA *(*)(SSL *, int, int))
+   4: DeclRefExpr 0x55e59c95bc30 <s3_lib.c:3443:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+s
+   5: ImplicitCastExpr 0x55e59c95bc58 <s3_lib.c:3443:13> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95bc30 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B7.4] (ImplicitCastExpr, LValueToRValue, SSL *)
+   6: MemberExpr 0x55e59c95bc70 <s3_lib.c:3443:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+`-ImplicitCastExpr 0x55e59c95bc58 <col:13> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95bc30 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B7.5]->cert
+   7: ImplicitCastExpr 0x55e59c95bca8 <s3_lib.c:3443:13, col:16> 'struct cert_st *' <LValueToRValue>
+`-MemberExpr 0x55e59c95bc70 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+  `-ImplicitCastExpr 0x55e59c95bc58 <col:13> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95bc30 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B7.6] (ImplicitCastExpr, LValueToRValue, struct cert_st *)
+   8: MemberExpr 0x55e59c95bcc0 <s3_lib.c:3443:13, col:22> 'RSA *(*)(SSL *, int, int)' lvalue ->rsa_tmp_cb 0x55e59c79e0f0
+`-ImplicitCastExpr 0x55e59c95bca8 <col:13, col:16> 'struct cert_st *' <LValueToRValue>
+  `-MemberExpr 0x55e59c95bc70 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+    `-ImplicitCastExpr 0x55e59c95bc58 <col:13> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x55e59c95bc30 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B7.7]->rsa_tmp_cb
+   9: BinaryOperator 0x55e59c95bf08 <s3_lib.c:3443:13, col:62> 'RSA *(*)(SSL *, int, int)' '='
+|-MemberExpr 0x55e59c95bcc0 <col:13, col:22> 'RSA *(*)(SSL *, int, int)' lvalue ->rsa_tmp_cb 0x55e59c79e0f0
+| `-ImplicitCastExpr 0x55e59c95bca8 <col:13, col:16> 'struct cert_st *' <LValueToRValue>
+|   `-MemberExpr 0x55e59c95bc70 <col:13, col:16> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+|     `-ImplicitCastExpr 0x55e59c95bc58 <col:13> 'SSL *' <LValueToRValue>
+|       `-DeclRefExpr 0x55e59c95bc30 <col:13> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+`-CStyleCastExpr 0x55e59c95bee0 <col:35, col:62> 'RSA *(*)(SSL *, int, int)' <BitCast>
+  `-ImplicitCastExpr 0x55e59c95bec8 <col:62> 'void (*)(void)' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95be58 <col:62> 'void (*)(void)' lvalue ParmVar 0x55e59c95b388 'fp' 'void (*)(void)'
+[B7.8] = [B7.3]
+   T: break;
+   Preds (1): B2
+   Succs (1): B1
+
+ [B8]
+   1: DeclRefExpr 0x55e59c95b838 <../include/openssl/err.h:135:43> 'void (int, int, int, const char *, int)' Function 0x55e59c507640 'ERR_put_error' 'void (int, int, int, const char *, int)'
+ERR_put_error
+   2: ImplicitCastExpr 0x55e59c95b9b8 <../include/openssl/err.h:135:43> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55e59c95b838 <col:43> 'void (int, int, int, const char *, int)' Function 0x55e59c507640 'ERR_put_error' 'void (int, int, int, const char *, int)'
+[B8.1] (ImplicitCastExpr, FunctionToPointerDecay, void (*)(int, int, int, const char *, int))
+   3: IntegerLiteral 0x55e59c95b860 <../include/openssl/err.h:176:34> 'int' 20
+20
+   4: IntegerLiteral 0x55e59c95b880 <../include/openssl/ssl.h:2303:59> 'int' 233
+233
+   5: IntegerLiteral 0x55e59c95b8c0 <../include/openssl/err.h:302:51> 'int' 1
+1
+   6: IntegerLiteral 0x55e59c95b8e0 <../include/openssl/err.h:301:50> 'int' 64
+64
+   7: BinaryOperator 0x55e59c95b900 <../include/openssl/err.h:302:51, line:301:50> 'int' '|'
+|-IntegerLiteral 0x55e59c95b8c0 <line:302:51> 'int' 1
+`-IntegerLiteral 0x55e59c95b8e0 <line:301:50> 'int' 64
+[B8.5] | [B8.6]
+   8: StringLiteral 0x55e59c95b968 <<scratch space>:104:1> 'char [9]' lvalue "s3_lib.c"
+"s3_lib.c"
+   9: ImplicitCastExpr 0x55e59c95ba20 <<scratch space>:104:1> 'char *' <ArrayToPointerDecay>
+`-StringLiteral 0x55e59c95b968 <col:1> 'char [9]' lvalue "s3_lib.c"
+[B8.8] (ImplicitCastExpr, ArrayToPointerDecay, char *)
+  10: ImplicitCastExpr 0x55e59c95ba38 <<scratch space>:104:1> 'const char *' <BitCast>
+`-ImplicitCastExpr 0x55e59c95ba20 <col:1> 'char *' <ArrayToPointerDecay>
+  `-StringLiteral 0x55e59c95b968 <col:1> 'char [9]' lvalue "s3_lib.c"
+[B8.9] (ImplicitCastExpr, BitCast, const char *)
+  11: IntegerLiteral 0x55e59c95b998 <<scratch space>:105:1> 'int' 3433
+3433
+  12: CallExpr 0x55e59c95b9d0 <../include/openssl/err.h:135:43, col:66> 'void'
+|-ImplicitCastExpr 0x55e59c95b9b8 <col:43> 'void (*)(int, int, int, const char *, int)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55e59c95b838 <col:43> 'void (int, int, int, const char *, int)' Function 0x55e59c507640 'ERR_put_error' 'void (int, int, int, const char *, int)'
+|-IntegerLiteral 0x55e59c95b860 <line:176:34> 'int' 20
+|-ParenExpr 0x55e59c95b8a0 <line:217:49, col:51> 'int'
+| `-IntegerLiteral 0x55e59c95b880 <../include/openssl/ssl.h:2303:59> 'int' 233
+|-ParenExpr 0x55e59c95b948 <../include/openssl/err.h:217:53, col:55> 'int'
+| `-ParenExpr 0x55e59c95b928 <line:302:50, col:64> 'int'
+|   `-BinaryOperator 0x55e59c95b900 <col:51, line:301:50> 'int' '|'
+|     |-IntegerLiteral 0x55e59c95b8c0 <line:302:51> 'int' 1
+|     `-IntegerLiteral 0x55e59c95b8e0 <line:301:50> 'int' 64
+|-ImplicitCastExpr 0x55e59c95ba38 <<scratch space>:104:1> 'const char *' <BitCast>
+| `-ImplicitCastExpr 0x55e59c95ba20 <col:1> 'char *' <ArrayToPointerDecay>
+|   `-StringLiteral 0x55e59c95b968 <col:1> 'char [9]' lvalue "s3_lib.c"
+`-IntegerLiteral 0x55e59c95b998 <line:105:1> 'int' 3433
+[B8.2]([B8.3], ([B8.4]), (([B8.7])), [B8.10], [B8.11])
+  13: IntegerLiteral 0x55e59c95ba50 <s3_lib.c:3434:21> 'int' 0
+0
+  14: ImplicitCastExpr 0x55e59c95ba90 <s3_lib.c:3434:20, col:22> 'long' <IntegralCast>
+`-ParenExpr 0x55e59c95ba70 <col:20, col:22> 'int'
+  `-IntegerLiteral 0x55e59c95ba50 <col:21> 'int' 0
+([B8.13]) (ImplicitCastExpr, IntegralCast, long)
+  15: ReturnStmt 0x55e59c95baa8 <s3_lib.c:3434:13, col:22>
+`-ImplicitCastExpr 0x55e59c95ba90 <col:20, col:22> 'long' <IntegralCast>
+  `-ParenExpr 0x55e59c95ba70 <col:20, col:22> 'int'
+    `-IntegerLiteral 0x55e59c95ba50 <col:21> 'int' 0
+return [B8.14];
+   Preds (1): B9
+   Succs (1): B0
+
+ [B9]
+   1: DeclRefExpr 0x55e59c95b710 <s3_lib.c:3432:14> 'int (CERT **)' Function 0x55e59c7eb0e8 'ssl_cert_inst' 'int (CERT **)'
+ssl_cert_inst
+   2: ImplicitCastExpr 0x55e59c95b7d0 <s3_lib.c:3432:14> 'int (*)(CERT **)' <FunctionToPointerDecay>
+`-DeclRefExpr 0x55e59c95b710 <col:14> 'int (CERT **)' Function 0x55e59c7eb0e8 'ssl_cert_inst' 'int (CERT **)'
+[B9.1] (ImplicitCastExpr, FunctionToPointerDecay, int (*)(CERT **))
+   3: DeclRefExpr 0x55e59c95b738 <s3_lib.c:3432:29> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+s
+   4: ImplicitCastExpr 0x55e59c95b760 <s3_lib.c:3432:29> 'SSL *' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95b738 <col:29> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B9.3] (ImplicitCastExpr, LValueToRValue, SSL *)
+   5: MemberExpr 0x55e59c95b778 <s3_lib.c:3432:29, col:32> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+`-ImplicitCastExpr 0x55e59c95b760 <col:29> 'SSL *' <LValueToRValue>
+  `-DeclRefExpr 0x55e59c95b738 <col:29> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B9.4]->cert
+   6: UnaryOperator 0x55e59c95b7b0 <s3_lib.c:3432:28, col:32> 'struct cert_st **' prefix '&'
+`-MemberExpr 0x55e59c95b778 <col:29, col:32> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+  `-ImplicitCastExpr 0x55e59c95b760 <col:29> 'SSL *' <LValueToRValue>
+    `-DeclRefExpr 0x55e59c95b738 <col:29> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+&[B9.5]
+   7: CallExpr 0x55e59c95b7e8 <s3_lib.c:3432:14, col:36> 'int'
+|-ImplicitCastExpr 0x55e59c95b7d0 <col:14> 'int (*)(CERT **)' <FunctionToPointerDecay>
+| `-DeclRefExpr 0x55e59c95b710 <col:14> 'int (CERT **)' Function 0x55e59c7eb0e8 'ssl_cert_inst' 'int (CERT **)'
+`-UnaryOperator 0x55e59c95b7b0 <col:28, col:32> 'struct cert_st **' prefix '&'
+  `-MemberExpr 0x55e59c95b778 <col:29, col:32> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+    `-ImplicitCastExpr 0x55e59c95b760 <col:29> 'SSL *' <LValueToRValue>
+      `-DeclRefExpr 0x55e59c95b738 <col:29> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+[B9.2]([B9.6])
+   8: UnaryOperator 0x55e59c95b818 <s3_lib.c:3432:13, col:36> 'int' prefix '!'
+`-CallExpr 0x55e59c95b7e8 <col:14, col:36> 'int'
+  |-ImplicitCastExpr 0x55e59c95b7d0 <col:14> 'int (*)(CERT **)' <FunctionToPointerDecay>
+  | `-DeclRefExpr 0x55e59c95b710 <col:14> 'int (CERT **)' Function 0x55e59c7eb0e8 'ssl_cert_inst' 'int (CERT **)'
+  `-UnaryOperator 0x55e59c95b7b0 <col:28, col:32> 'struct cert_st **' prefix '&'
+    `-MemberExpr 0x55e59c95b778 <col:29, col:32> 'struct cert_st *' lvalue ->cert 0x55e59c701e70
+      `-ImplicitCastExpr 0x55e59c95b760 <col:29> 'SSL *' <LValueToRValue>
+        `-DeclRefExpr 0x55e59c95b738 <col:29> 'SSL *' lvalue ParmVar 0x55e59c95b210 's' 'SSL *'
+![B9.7]
+   T: if [B9.8]
+   Preds (3): B10(Unreachable) B11 B12
+   Succs (2): B8 B2
+
+ [B10]
+   1: IntegerLiteral 0x55e59c95b6c8 <s3_lib.c:3431:12> 'int' 0
+0
+   T: if [B12.6] || [B11.4] || [B10.1]
+   Preds (1): B11
+   Succs (2): B9(Unreachable) B2
+
+ [B11]
+   1: DeclRefExpr 0x55e59c95b618 <s3_lib.c:3429:12> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+cmd
+   2: ImplicitCastExpr 0x55e59c95b660 <s3_lib.c:3429:12> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95b618 <col:12> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+[B11.1] (ImplicitCastExpr, LValueToRValue, int)
+   3: IntegerLiteral 0x55e59c95b640 <../include/openssl/ssl.h:1690:50> 'int' 6
+6
+   4: BinaryOperator 0x55e59c95b678 <s3_lib.c:3429:12, ../include/openssl/ssl.h:1690:50> 'int' '=='
+|-ImplicitCastExpr 0x55e59c95b660 <s3_lib.c:3429:12> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55e59c95b618 <col:12> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+`-IntegerLiteral 0x55e59c95b640 <../include/openssl/ssl.h:1690:50> 'int' 6
+[B11.2] == [B11.3]
+   T: [B12.6] || [B11.4] || ...
+   Preds (1): B12
+   Succs (2): B9 B10
+
+ [B12]
+   1: IntegerLiteral 0x55e59c95b558 <s3_lib.c:3421:15> 'int' 0
+0
+   2: DeclStmt 0x55e59c95b578 <s3_lib.c:3421:5, col:16>col:9
+`-VarDecl 0x55e59c95b4f8 <col:5, col:15> col:9 used ret 'int' cinit
+  `-IntegerLiteral 0x55e59c95b558 <col:15> 'int' 0
+int ret = 0;
+   3: DeclRefExpr 0x55e59c95b590 <s3_lib.c:3426:12> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+cmd
+   4: ImplicitCastExpr 0x55e59c95b5d8 <s3_lib.c:3426:12> 'int' <LValueToRValue>
+`-DeclRefExpr 0x55e59c95b590 <col:12> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+[B12.3] (ImplicitCastExpr, LValueToRValue, int)
+   5: IntegerLiteral 0x55e59c95b5b8 <../include/openssl/ssl.h:1689:50> 'int' 5
+5
+   6: BinaryOperator 0x55e59c95b5f0 <s3_lib.c:3426:12, ../include/openssl/ssl.h:1689:50> 'int' '=='
+|-ImplicitCastExpr 0x55e59c95b5d8 <s3_lib.c:3426:12> 'int' <LValueToRValue>
+| `-DeclRefExpr 0x55e59c95b590 <col:12> 'int' lvalue ParmVar 0x55e59c95b288 'cmd' 'int'
+`-IntegerLiteral 0x55e59c95b5b8 <../include/openssl/ssl.h:1689:50> 'int' 5
+[B12.4] == [B12.5]
+   T: [B12.6] || ...
+   Preds (1): B13
+   Succs (2): B9 B11
+
+ [B0 (EXIT)]
+   Preds (2): B1 B8

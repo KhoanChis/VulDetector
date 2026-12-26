@@ -10,8 +10,8 @@ IEEE TIFS 16 (2021) ([IEEE Xplore](https://ieeexplore.ieee.org/document/9309254)
 VulDetector cắt CFG của hàm cần kiểm tra (T) quanh các dòng chứa từ khóa nhạy cảm (slicing), gắn cho mỗi nút một vector đếm
 loại nút AST và một trọng số giảm dần theo khoảng cách tới dòng gốc. Kết quả là các WFG (Weighted Feature Graph), được so bằng
 ghép cặp Hungarian. T bị báo lỗi khi `sim(T,V) >= θ` và `sim(T,V) > sim(T,P)`.
-Mã gốc: <https://github.com/leontsui1987/VulDetector>, commit `4daea71` (26/02/2021). Repo gốc chỉ có phần lõi (trích CFG,
-slicing, WFG, so sánh); thu thập CVE, bước so với P, đánh giá và baseline do nhóm viết (mục 7).
+
+Mã gốc: <https://github.com/leontsui1987/VulDetector>, commit `4daea71` (26/02/2021).
 
 ## 2. Kết quả chính
 
@@ -70,16 +70,15 @@ ma trận T×V và T×P của `ASW_fix` (có cặp hòa), `ASW_fix_diff`, rồi 
 - **Không nâng networkx lên 2.x.** Mã gốc dùng `graph.node[...]` và `repr(graph.nodes())`, sẽ lỗi `NodeView`.
 - Script python3 của nhóm chỉ dùng thư viện chuẩn, trừ phần đánh giá: `plots.py` cần matplotlib, `baselines/token_sim.py` cần pygments, `baselines/vuddy.py` cần tree-sitter (`requirements-py3.txt`, phiên bản chỉ ghi khi tài liệu có ghi). Hai test `test_token_sim`, `test_vuddy` chưa chạy được trên máy không có các gói này.
 - Clang 6.0.1 có vá của tác giả (chỉ cần cho trích CFG và chạy lại `run_vd.py`): tải `llvm-6.0.1.src` và `cfe-6.0.1.src`, đổi tên cfe thành `clang`, chạy
-  `patch -p0 < llvm_clang/clang.patch` (README gốc ghi nhầm `clang.path`), chép vào `llvm-6.0.1/tools/` rồi build theo hướng dẫn của LLVM. Thời gian build: chưa đo.
-  Đưa `bin/` của bản cài (có `clang` và `scan-build`) vào `PATH`.
-- Dự án OpenSSL nên chạy trong `tmux`; VS Code, giao diện đồ họa và tác vụ nặng dùng chung RAM, hãy xem `free -h` trước khi chạy song song.
+  `patch -p0 < llvm_clang/clang.patch` (README gốc ghi nhầm `clang.path`), chép vào `llvm-6.0.1/tools/` rồi build theo hướng dẫn của LLVM.
+
 
 ## 5. Tái hiện từng bước
 
 **Hai điều bắt buộc.** (1) `scan-build make` luôn dùng `-j1`. README gốc không ghi điều này; với `-j2` các tiến trình clang trộn dòng ở stderr: trên 1.0.2 log chỉ còn 6646 ENTRY và bản `extract_cfg_desc.py` gốc dừng sau 642 CFG mà vẫn thoát mã 0 (`team/results/timing.csv`, dòng 4 và 5). (2) Khi tự gọi `code2graph.py`, đặt `VD_WFG_DIR` trỏ ra ngoài `data/wfgs/`, nếu không file WFG mẫu của tác giả bị ghi đè (mã gốc ghi cố định vào `../data/wfgs/`). `run_vd.py` tự đặt biến này cho từng config.
 Các script gốc phải chạy từ đúng thư mục của chúng (`cd WFGParse`, `cd SimCompare`...). Thời gian "chưa đo" nghĩa là không có trong log của nhóm.
 
-### Mức 1. Chạy ngay sau khi clone (đã chạy trên bản clone mới; nhật ký ở `team/results/logs/readme_quickstart_check.txt`)
+### Mức 1. Chạy ngay sau khi clone
 
 ```bash
 bash team/scripts/demo.sh --no-pause --brief
@@ -109,7 +108,7 @@ python3 -I scripts/label.py --old results/labels_v1_substring.csv --expect CVE-2
 
 `keywords_tfdf.py` và `check_vp.py` đã chạy lại trên bản clone mới (xem mục kiểm ở cuối). `label.py` **chưa chạy lại**: khoảng 2 phút theo `team/docs/labeling_notes.md`, mục 10, và nó ghi đè `team/data/labels.csv`; chỉ chạy trong bản sao tạm. Nhãn tay nằm trong `team/labels/` (xem mục 6).
 
-### Mức 3. Cần clang có vá và chạy lâu (chưa chạy lại trong lần viết README này)
+### Mức 3. Cần clang có vá
 
 ```bash
 tmux new -s cfg_102        # mỗi phiên bản một lần; ghi log ra file

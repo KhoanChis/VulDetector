@@ -48,8 +48,8 @@ WC_COLS = ['config', 'role', 'cve', 'version', 'wfg', 'n_nodes', 'n_code_nodes',
 DEFAULT_KW_SCORES = os.path.join(DATA, 'b5', 'kw_scores.csv')
 SCORE_COLS = ['method', 'config', 'cve', 'version', 'sim_v', 'sim_p', 'n_wfg_t', 'time_s', 'blind']
 
-# Fixed parameters (original defaults). Setting them in the env makes config.load_weight()
-# ignore /tmp/weight (trap 3).
+# Default WFG parameters. Every worker receives all four values so config.load_weight()
+# ignores any stale /tmp/weight (trap 3).
 PARAM_ENV = collections.OrderedDict([
     ('VD_PRED_DEPTH', '5'), ('VD_SUCC_DEPTH', '5'),
     ('VD_PRED_RATIO', '0.85'), ('VD_SUCC_RATIO', '0.85')])
@@ -78,10 +78,11 @@ def kw_tag(keywords):
         return 'kw_' + hashlib.sha1(fd.read()).hexdigest()[:8]
 
 
-def worker_env(config, keywords, cache_root, dedup=False, kw_scores=''):
+def worker_env(config, keywords, cache_root, dedup=False, kw_scores='', param_env=None):
     env = dict((k, v) for k, v in os.environ.items() if not k.startswith('VD_'))
     env['PYTHONDONTWRITEBYTECODE'] = '1'   # do not rewrite the tracked .pyc files of the original code
-    env.update(PARAM_ENV)
+    env['PYTHONPATH'] = os.pathsep.join(x for x in (REPO, env.get('PYTHONPATH', '')) if x)
+    env.update(param_env or PARAM_ENV)
     env.update(CONFIGS[config]['env'])
     env['VD_WFG_DIR'] = os.path.join(cache_root, config + '_' + kw_tag(keywords) + ('_o2' if dedup else '')) + '/'
     if dedup:
@@ -475,6 +476,13 @@ def parent(args):
             raise SystemExit('unknown config ' + c)
     if args.dedup and not args.tag:
         raise SystemExit('--dedup needs --tag (otherwise it would overwrite the legacy matrices and logs)')
+    if args.pred_depth < 1 or args.succ_depth < 1:
+        raise SystemExit('predecessor/successor depth must be >= 1')
+    if not (0 < args.pred_ratio <= 1) or not (0 < args.succ_ratio <= 1):
+        raise SystemExit('predecessor/successor ratio must be in (0, 1]')
+    param_env = collections.OrderedDict([
+        ('VD_PRED_DEPTH', str(args.pred_depth)), ('VD_SUCC_DEPTH', str(args.succ_depth)),
+        ('VD_PRED_RATIO', str(args.pred_ratio)), ('VD_SUCC_RATIO', str(args.succ_ratio))])
     tasks = select_tasks(args.cves, args.versions)
     if not tasks:
         raise SystemExit('no (CVE, version) pair selected')
@@ -497,7 +505,7 @@ def parent(args):
     while queue or running:
         while queue and len(running) < args.jobs:
             c = queue.pop(0)
-            env = worker_env(c, args.keywords, cache_root, args.dedup, args.kw_scores)
+            env = worker_env(c, args.keywords, cache_root, args.dedup, args.kw_scores, param_env)
             log_path = os.path.join(LOGS, 'a4_%s%s.log' % (args.tag + '_' if args.tag else '', c))
             cmd = [sys.executable, os.path.abspath(__file__), '--worker', c, '--part-dir', part_dir]
             if args.tag:
@@ -513,7 +521,9 @@ def parent(args):
             logfd = open(log_path, 'w')
             logfd.write('# env: %s\n' % json.dumps(vd_env_subset(env)))
             logfd.flush()
-            proc = subprocess.Popen(cmd, env=env, stdout=logfd, stderr=subprocess.STDOUT, cwd=REPO)
+            if not os.path.isdir(args.work_dir):
+                os.makedirs(args.work_dir)
+            proc = subprocess.Popen(cmd, env=env, stdout=logfd, stderr=subprocess.STDOUT, cwd=args.work_dir)
             print('started worker %s pid=%d log=%s' % (c, proc.pid, log_path))
             running.append((c, proc, logfd))
         time.sleep(0.5)
@@ -575,6 +585,11 @@ def main():
     ap.add_argument('--kw-scores', default=DEFAULT_KW_SCORES, help='keyword,tf,df,score table used to pick the root line of a node')
     ap.add_argument('--gen-csv', default=GEN_TIME_CSV)
     ap.add_argument('--wc-csv', default=WEIGHT_CHECK_CSV)
+    ap.add_argument('--pred-depth', type=int, default=5, help='WFG predecessor depth (default: 5)')
+    ap.add_argument('--succ-depth', type=int, default=5, help='WFG successor depth (default: 5)')
+    ap.add_argument('--pred-ratio', type=float, default=0.85, help='WFG predecessor decay ratio (default: 0.85)')
+    ap.add_argument('--succ-ratio', type=float, default=0.85, help='WFG successor decay ratio (default: 0.85)')
+    ap.add_argument('--work-dir', default=REPO, help='worker cwd; use a private scratch directory for rm *.plist safety')
     ap.add_argument('--print-matrix', action='store_true')
     ap.add_argument('--worker', default='', help=argparse.SUPPRESS)
     ap.add_argument('--part-dir', default='', help=argparse.SUPPRESS)

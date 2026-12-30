@@ -1,188 +1,230 @@
 #!/usr/bin/env python3
-"""Sequential, isolated sensitivity pilot using the committed V/P CFGs for one CVE.
+"""Sequential full-data WFG depth/decay sweep and in-sample P/R/F1 evaluation.
 
-This is a V-to-P WFG similarity proxy, not a 139-pair F1 sweep. The committed demo
-contains V/P CFGs but no T CFGs, so it cannot regenerate the full detection dataset.
+The original analyzer remains Python 2.7. This Python 3 driver starts one run_vd
+process at a time, gives every setting isolated caches/work/matrix tags, and uses
+eval.py on all eligible rows from team/data/labels.csv.
 """
-import csv
 import argparse
+import csv
+import math
 import os
-import re
-import shutil
 import subprocess
 import sys
-import tempfile
 import time
+from datetime import datetime
+from pathlib import Path
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-TEAM = os.path.join(ROOT, 'team')
-OUT = os.path.join(ROOT, 'results')
-LOGS = os.path.join(ROOT, 'logs')
-CVE = 'CVE-2015-1792'
-SETTINGS = [
-    ('default', 5, 5, .85, .85),
-    ('depth_1', 1, 1, .85, .85),
-    ('depth_3', 3, 3, .85, .85),
-    ('depth_7', 7, 7, .85, .85),
-    ('ratio_050', 5, 5, .50, .50),
-    ('ratio_070', 5, 5, .70, .70),
-    ('ratio_095', 5, 5, .95, .95),
-]
+ROOT = Path(__file__).resolve().parents[2]
+TEAM = ROOT / 'team'
+DATA = TEAM / 'data'
+RESULTS = ROOT / 'results'
+LOGS = ROOT / 'logs'
+CONFIG = 'ASW_fix_diff'
 
 
-def log(f, s):
-    print(s, flush=True)
-    f.write(s + '\n')
-    f.flush()
+def emit(stream, message):
+    line = str(message)
+    print(line, flush=True)
+    stream.write(line + '\n')
+    stream.flush()
 
 
-def svg(path, rows):
-    width, height = 900, 470
-    left, right, top, bottom = 70, 30, 45, 70
-    plot_w, plot_h = width-left-right, height-top-bottom
-    vals = [float(r['mean_vp_similarity']) for r in rows]
-    points = []
-    for i, v in enumerate(vals):
-        x = left + (plot_w * i / max(1, len(vals)-1))
-        y = top + plot_h * (1-v)
-        points.append((x, y))
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">' % (width,height,width,height),
-             '<rect width="100%" height="100%" fill="white"/>',
-             '<text x="%d" y="25" font-size="18">Figure 9 pilot: mean sim(V,P) vs WFG parameter</text>' % left]
-    for tick in range(0, 11, 2):
-        y = top + plot_h*(1-tick/10.0)
-        parts += ['<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#ddd"/>' % (left,y,width-right,y),
-                  '<text x="25" y="%.1f" font-size="12">%.1f</text>' % (y+4,tick/10.0)]
-    parts.append('<polyline fill="none" stroke="#2457a7" stroke-width="3" points="%s"/>' % ' '.join('%.1f,%.1f' % p for p in points))
-    for (x,y),r in zip(points,rows):
-        parts.append('<circle cx="%.1f" cy="%.1f" r="5" fill="#d64b32"/><text x="%.1f" y="%.1f" font-size="11" text-anchor="middle">%s</text>' % (x,y,x,top+plot_h+22,r['setting']))
-    parts += ['<text x="%d" y="%d" font-size="13">Sequential settings (depth and ratio varied one at a time)</text>' % (left,height-15), '</svg>']
-    with open(path,'w',encoding='utf-8') as f: f.write('\n'.join(parts))
+def read_csv(path):
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
 
 
-def container_command(container, cmd, cwd, env):
-    def mapped(s):
-        if isinstance(s, str) and (s == ROOT or s.startswith(ROOT + os.sep)):
-            return '/work' + s[len(ROOT):]
-        return s
-    full = ['docker', 'exec', '-w', mapped(cwd)]
-    for key, value in sorted(env.items()):
-        if key.startswith('VD_') or key in ('PYTHONDONTWRITEBYTECODE','PYTHONPATH'):
-            if key == 'PYTHONPATH':
-                value=os.pathsep.join(mapped(p) for p in value.split(os.pathsep))
-            else:
-                value=mapped(value)
-            full += ['-e', '%s=%s' % (key, value)]
-    full += [container] + [mapped(x) for x in cmd]
-    return full
+def repo_to_container(path):
+    path = str(path)
+    root = str(ROOT)
+    if path == root:
+        return '/work'
+    if path.startswith(root + os.sep):
+        return '/work' + path[len(root):]
+    return path
+
+
+def make_command(args, tag, pred_depth, succ_depth, pred_ratio, succ_ratio,
+                 scores, cache, gen_csv, weight_csv, work_dir):
+    run_script = str(TEAM / 'scripts' / 'run_vd.py')
+    words = [
+        'python2.7', run_script,
+        '--configs', CONFIG,
+        '--keywords', str(DATA / 'keywords.txt'),
+        '--dedup', '--jobs', '1', '--tag', tag,
+        '--out', str(scores), '--cache', str(cache),
+        '--gen-csv', str(gen_csv), '--wc-csv', str(weight_csv),
+        '--pred-depth', str(pred_depth), '--succ-depth', str(succ_depth),
+        '--pred-ratio', str(pred_ratio), '--succ-ratio', str(succ_ratio),
+        '--work-dir', str(work_dir),
+    ]
+    if args.cves:
+        words += ['--cves', args.cves]
+    if args.container:
+        words = ['docker', 'exec', '-w', '/work', args.container,
+                 'python2.7', repo_to_container(run_script)] + [
+                    repo_to_container(x) if os.path.isabs(x) else x for x in words[2:]]
+        return words
+    return words
+
+
+def plot_svg(path, rows, depths, ratios):
+    width, height = 1080, 700
+    left, right = 80, 210
+    panel_top = [72, 375]
+    panel_h = 225
+    plot_w = width - left - right
+    colors = ['#2457a7', '#d14a32', '#22845a', '#8c52a1', '#bd7e00']
+    result = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">' % (width,height,width,height),
+        '<rect width="100%%" height="100%%" fill="white"/>',
+        '<text x="%d" y="30" font-size="20" font-family="sans-serif">Figure 9 — full-data parameter sweep (%d labeled pairs)</text>' % (left, 139),
+    ]
+    for panel, rule in enumerate(('noP', 'withP')):
+        top = panel_top[panel]
+        result.append('<text x="%d" y="%d" font-size="16" font-family="sans-serif">F1 (%s)</text>' % (left, top-16, rule))
+        for tick in range(0, 11, 2):
+            y = top + panel_h * (1 - tick/10.0)
+            result.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#ddd"/>' % (left,y,left+plot_w,y))
+            result.append('<text x="%d" y="%.1f" text-anchor="end" font-size="11" font-family="sans-serif">%.1f</text>' % (left-10,y+4,tick/10.0))
+        for i, depth in enumerate(depths):
+            x = left + (plot_w * i / max(1, len(depths)-1))
+            result.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#aaa"/>' % (x,top,x,top+panel_h))
+            result.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="12" font-family="sans-serif">%s</text>' % (x,top+panel_h+20,depth))
+        for ri, ratio in enumerate(ratios):
+            color = colors[ri % len(colors)]
+            chosen = [next(r for r in rows if int(r['pred_depth']) == depth and float(r['pred_ratio']) == ratio and r['rule'] == rule) for depth in depths]
+            pts=[]
+            for i, row in enumerate(chosen):
+                x = left + (plot_w * i / max(1, len(depths)-1))
+                y = top + panel_h * (1 - float(row['f1']))
+                pts.append((x,y))
+            result.append('<polyline fill="none" stroke="%s" stroke-width="3" points="%s"/>' % (color,' '.join('%.1f,%.1f'%p for p in pts)))
+            for x,y in pts:
+                result.append('<circle cx="%.1f" cy="%.1f" r="4.5" fill="%s"/>'%(x,y,color))
+            ly=top+20+ri*25
+            result.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="3"/>'%(left+plot_w+25,ly,left+plot_w+55,ly,color))
+            result.append('<text x="%d" y="%d" font-size="12" font-family="sans-serif">ratio %.2f</text>'%(left+plot_w+63,ly+4,ratio))
+        result.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="12" font-family="sans-serif">depth</text>'%(left+plot_w/2,top+panel_h+42))
+    result.append('<text x="%d" y="685" font-size="11" font-family="sans-serif">Threshold is selected in-sample per setting by eval.py; one config: ASW_fix_diff.</text>'%left)
+    result.append('</svg>')
+    path.write_text('\n'.join(result),encoding='utf-8')
 
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--container', default='', help='run Python 2 subprocesses via docker exec in an already prepared container')
-    args=ap.parse_args()
-    os.makedirs(OUT, exist_ok=True)
-    os.makedirs(LOGS, exist_ok=True)
-    log_path = os.path.join(LOGS, 'figure9_parameter_sweep.log')
-    with open(log_path, 'w', encoding='utf-8') as logf:
-        log(logf, 'VulDetector Figure 9 parameter sensitivity pilot')
-        log(logf, 'UTC/local start: ' + time.strftime('%Y-%m-%d %H:%M:%S %z'))
-        py2 = shutil.which('python2.7')
-        if not py2 and not args.container:
-            log(logf, 'BLOCKED: python2.7 not found; source WFGParse/SimCompare is Python 2.7.')
-            log(logf, 'No sweep values were run; no measurement or chart was fabricated.')
-            return 2
-        if args.container:
-            py2='python2.7'
-            check=subprocess.run(['docker','exec',args.container,'python2.7','-c',
-                                  'import numpy, networkx, hungarian; print("Python 2 dependencies OK")'],
-                                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-            log(logf,'CONTAINER DEPENDENCY CHECK\n'+check.stdout.rstrip())
-            if check.returncode:
-                log(logf,'BLOCKED: Python 2 dependencies unavailable in container.')
-                return check.returncode
-        vcfg = os.path.join(TEAM, 'data', 'vuln', CVE, 'V.cfg')
-        pcfg = os.path.join(TEAM, 'data', 'vuln', CVE, 'P.cfg')
-        vsrc = os.path.join(TEAM, 'data', 'vuln', CVE, 'V.c')
-        psrc = os.path.join(TEAM, 'data', 'vuln', CVE, 'P.c')
-        for p in (vcfg, pcfg, vsrc, psrc):
-            if not os.path.isfile(p):
-                log(logf, 'BLOCKED: required committed V/P input missing: ' + p)
-                return 2
-        meta = {}
-        with open(os.path.join(TEAM,'data','vuln',CVE,'meta.txt'),encoding='utf-8') as f:
-            for line in f:
-                if '=' in line:
-                    k,v=line.rstrip('\n').split('=',1); meta[k]=v
-        vname, pname = meta.get('v_func_file',''), meta.get('p_func_file','')
-        if not re.search(r'#\d+\.c$',vname) or not re.search(r'#\d+\.c$',pname):
-            log(logf,'BLOCKED: meta.txt lacks function filenames with start-line numbers.')
-            return 2
-        scratch = tempfile.mkdtemp(prefix='_figure9_sweep_work_', dir=OUT)
-        rows = []
-        for name, pd, sd, pr, sr in SETTINGS:
-            run_dir = os.path.join(scratch, name)
-            os.makedirs(run_dir, exist_ok=True)
-            generated = os.path.join(run_dir, 'wfg')
-            os.makedirs(generated, exist_ok=True)
-            srcdir = os.path.join(run_dir,'src')
-            os.makedirs(srcdir,exist_ok=True)
-            vstage,pstage=os.path.join(srcdir,os.path.basename(vname)),os.path.join(srcdir,os.path.basename(pname))
-            shutil.copyfile(vsrc,vstage); shutil.copyfile(psrc,pstage)
-            env = os.environ.copy()
-            env.update({'VD_PRED_DEPTH': str(pd), 'VD_SUCC_DEPTH': str(sd),
-                        'VD_PRED_RATIO': str(pr), 'VD_SUCC_RATIO': str(sr),
-                        'VD_USE_WEIGHT': '1', 'VD_FIX_SLICING': '1',
-                        'VD_KEYWORDS': os.path.join(TEAM, 'data', 'keywords.txt'),
-                        'VD_WFG_DIR': generated + os.sep, 'PYTHONDONTWRITEBYTECODE': '1',
-                        'PYTHONPATH': os.path.join(ROOT,'WFGParse') + os.pathsep +
-                                       os.path.join(ROOT,'SenLocate') + os.pathsep + ROOT})
-            log(logf, 'SETTING %s depth=(%d,%d) ratio=(%.2f,%.2f); isolated cwd=%s' % (name,pd,sd,pr,sr,run_dir))
-            for role, cfg, src in (('V',vcfg,vstage),('P',pcfg,pstage)):
-                cmd = [py2, os.path.join(ROOT,'WFGParse','code2graph.py'), cfg, src, '-1']
-                log(logf, 'CMD ' + ' '.join(cmd))
-                actual=container_command(args.container,cmd,run_dir,env) if args.container else cmd
-                p = subprocess.run(actual, cwd=None if args.container else run_dir, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-                log(logf, '--- %s generation output (exit %d) ---\n%s' % (role,p.returncode,p.stdout.rstrip()))
-                if p.returncode:
-                    log(logf, 'FAILED: WFG generation; stopping sweep.')
-                    return p.returncode
-            files = sorted(os.listdir(generated))
-            vfiles = [os.path.join(generated,x) for x in files if x.startswith('V.cfg_')]
-            pfiles = [os.path.join(generated,x) for x in files if x.startswith('P.cfg_')]
-            sims = []
-            for vf in vfiles:
-                for pf in pfiles:
-                    cmd = [py2, os.path.join(ROOT,'SimCompare','cfgcmp.py'), vf, pf]
-                    actual=container_command(args.container,cmd,run_dir,env) if args.container else cmd
-                    p = subprocess.run(actual, cwd=None if args.container else run_dir, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-                    log(logf, 'CMD ' + ' '.join(actual))
-                    log(logf, p.stdout.rstrip())
-                    if p.returncode:
-                        log(logf, 'FAILED: comparison; stopping sweep.')
-                        return p.returncode
-                    for line in p.stdout.splitlines():
-                        if 'Similarity of two WFGs:' in line:
-                            sims.append(float(line.rsplit(':',1)[1].strip()))
-            if not sims:
-                log(logf, 'FAILED: no comparable WFG pair produced.')
-                return 2
-            rows.append({'setting':name,'pred_depth':pd,'succ_depth':sd,'pred_ratio':pr,'succ_ratio':sr,
-                         'n_v_wfg':len(vfiles),'n_p_wfg':len(pfiles),'n_pairs':len(sims),
-                         'mean_vp_similarity':'%.3f' % (sum(sims)/len(sims)),
-                         'min_vp_similarity':'%.3f' % min(sims),
-                         'max_vp_similarity':'%.3f' % max(sims)})
-            log(logf, 'RESULT %s mean/min/max sim(V,P)=%.3f/%.3f/%.3f pairs=%d' %
-                (name,sum(sims)/len(sims),min(sims),max(sims),len(sims)))
-        csv_path = os.path.join(OUT,'figure9_parameter_sweep.csv')
-        with open(csv_path,'w',newline='',encoding='utf-8') as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-        svg(os.path.join(OUT,'figure9_parameter_sweep.svg'),rows)
-        log(logf,'Wrote '+csv_path)
-        log(logf,'Wrote '+os.path.join(OUT,'figure9_parameter_sweep.svg'))
-        log(logf,'SCOPE: this is a single-CVE V-to-P similarity proxy, not dataset-level P/R/F1.')
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--container', default='', help='running Python 2 container with clang and pinned requirements')
+    parser.add_argument('--depths', default='3,5,7')
+    parser.add_argument('--ratios', default='0.70,0.85,0.95')
+    parser.add_argument('--config', default=CONFIG)
+    parser.add_argument('--heartbeat-seconds', type=int, default=60)
+    parser.add_argument('--cves', default='', help='optional smoke subset; omit for all labeled pairs')
+    args=parser.parse_args()
+    if args.config != CONFIG:
+        parser.error('this Figure 9 sweep is defined for %s' % CONFIG)
+    depths=[int(x) for x in args.depths.split(',') if x]
+    ratios=[float(x) for x in args.ratios.split(',') if x]
+    if not depths or any(d<1 for d in depths): parser.error('depths must be positive integers')
+    if not ratios or any(not 0<r<=1 for r in ratios): parser.error('ratios must be in (0, 1]')
+    labels=read_csv(DATA/'labels.csv')
+    eligible=[r for r in labels if r['t_present']=='1' and r['label'] in ('0','1')]
+    if not eligible: parser.error('no labeled-present rows found')
+
+    if args.container:
+        check=['docker','exec',args.container,'sh','-c',
+               'python2.7 -c "import numpy,networkx,hungarian" && echo deps_OK && clang --version | head -1']
+    else:
+        check=['sh','-c','python2.7 -c "import numpy,networkx,hungarian" && echo deps_OK && clang --version | head -1']
+    pre=subprocess.run(check,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    if pre.returncode:
+        parser.exit(pre.returncode,'Python 2/Clang preflight failed:\n'+pre.stdout)
+
+    run_id=datetime.now().strftime('%Y%m%d_%H%M%S')
+    root_out=RESULTS/('figure9_full_'+run_id)
+    root_out.mkdir(parents=True,exist_ok=False)
+    LOGS.mkdir(parents=True,exist_ok=True)
+    master_log=LOGS/('figure9_full_'+run_id+'.log')
+    summary=[]
+    with master_log.open('w',encoding='utf-8') as master:
+        emit(master,'Figure 9 full-data parameter sweep')
+        emit(master,'run_id=%s config=%s eligible_pairs=%d depths=%s ratios=%s sequential=true jobs=1' %
+             (run_id,args.config,len(eligible),depths,ratios))
+        emit(master,'preflight: '+pre.stdout.strip().replace('\n',' | '))
+        emit(master,'labels source: %s' % (DATA/'labels.csv'))
+        for depth in depths:
+            for ratio in ratios:
+                name='d%d_r%02d'%(depth,int(round(ratio*100)))
+                tag='h9_%s_%s'%(run_id,name)
+                setting_dir=root_out/name
+                setting_dir.mkdir()
+                work_dir=setting_dir/'work'
+                cache=setting_dir/'wfg_cache'
+                scores=setting_dir/'scores.csv'
+                gen_csv=setting_dir/'gen.csv'
+                weight_csv=setting_dir/'weight.csv'
+                eval_dir=setting_dir/'eval'
+                setting_log=LOGS/('figure9_%s.log'%tag)
+                runargs=argparse.Namespace(container=args.container,cves=args.cves)
+                cmd=make_command(runargs,tag,depth,depth,ratio,ratio,scores,cache,gen_csv,weight_csv,work_dir)
+                # Map all repository paths in the container invocation.
+                if args.container:
+                    cmd=[repo_to_container(x) if os.path.isabs(x) else x for x in cmd]
+                emit(master,'START %s depth=%d ratio=%.2f' %(tag,depth,ratio))
+                emit(master,'COMMAND '+' '.join(cmd))
+                start=time.monotonic()
+                with setting_log.open('w',encoding='utf-8') as lf:
+                    lf.write('COMMAND '+' '.join(cmd)+'\n'); lf.flush()
+                    proc=subprocess.Popen(cmd,cwd=str(ROOT),stdout=lf,stderr=subprocess.STDOUT,text=True)
+                    while proc.poll() is None:
+                        time.sleep(max(10,args.heartbeat_seconds))
+                        elapsed=time.monotonic()-start
+                        worker_log=TEAM/'results'/'logs'/('a4_%s_%s.log'%(tag,CONFIG))
+                        tail=''
+                        if worker_log.exists():
+                            try: tail=worker_log.read_text(errors='replace').splitlines()[-1]
+                            except (OSError,UnicodeError): pass
+                        emit(master,'HEARTBEAT %s elapsed=%.0fs %s'%(tag,elapsed,tail))
+                    rc=proc.wait()
+                    elapsed=time.monotonic()-start
+                    # Include the per-worker detail log in our logs/ artifact.
+                    worker_log=TEAM/'results'/'logs'/('a4_%s_%s.log'%(tag,CONFIG))
+                    if worker_log.exists():
+                        lf.write('\n=== run_vd worker detail ===\n')
+                        lf.write(worker_log.read_text(errors='replace'))
+                emit(master,'END %s exit=%d elapsed=%.1fs'%(tag,rc,elapsed))
+                if rc:
+                    parser.exit(rc,'run_vd failed; inspect '+str(setting_log))
+                eval_cmd=[sys.executable,str(TEAM/'scripts'/'eval.py'),'--scores',str(scores),
+                          '--labels',str(DATA/'labels.csv'),'--out-dir',str(eval_dir)]
+                ev=subprocess.run(eval_cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+                with setting_log.open('a',encoding='utf-8') as lf:
+                    lf.write('\n=== evaluation ===\n'+ev.stdout)
+                emit(master,'EVAL %s rc=%d %s'%(tag,ev.returncode,ev.stdout.strip().replace('\n',' | ')))
+                if ev.returncode:
+                    parser.exit(ev.returncode,'evaluation failed for '+tag)
+                metric_rows=read_csv(eval_dir/'metrics.csv')
+                for m in metric_rows:
+                    summary.append({'setting':name,'pred_depth':depth,'succ_depth':depth,
+                                    'pred_ratio':'%.2f'%ratio,'succ_ratio':'%.2f'%ratio,
+                                    'config':CONFIG,'rule':m['rule'],'threshold':m['threshold'],
+                                    'n':len(eligible),'tp':m['tp'],'fp':m['fp'],'tn':m['tn'],'fn':m['fn'],
+                                    'precision':m['precision'],'recall':m['recall'],'f1':m['f1'],
+                                    'accuracy':m['accuracy'],'run_seconds':'%.1f'%elapsed})
+        fields=list(summary[0])
+        csv_path=root_out/'summary.csv'
+        with csv_path.open('w',newline='',encoding='utf-8') as f:
+            writer=csv.DictWriter(f,fieldnames=fields); writer.writeheader(); writer.writerows(summary)
+        svg_path=root_out/'figure9_parameter_sweep.svg'
+        plot_svg(svg_path,summary,depths,ratios)
+        emit(master,'WROTE '+str(csv_path))
+        emit(master,'WROTE '+str(svg_path))
+        emit(master,'SCOPE: %d labeled-present pairs, in-sample thresholds, config %s.'%(len(eligible),CONFIG))
+    print('SUMMARY_CSV='+str(csv_path))
+    print('FIGURE_SVG='+str(svg_path))
+    print('MASTER_LOG='+str(master_log))
     return 0
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     sys.exit(main())
